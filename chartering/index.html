@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06080d">
+<title>Pult for chartering brokers · demo</title>
+<meta name="description" content="Demo: how an AI Pult helps a chartering broker stay in touch with the whole market, every day">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06080d;--bg2:#0b0f17;--card:#10151f;--card2:#151c29;--text:#eef2f8;--muted:#8b97ab;--border:#ffffff14;--brand:#2de2c4;--brand2:#7c8cff;--brand-soft:#2de2c41a;--em:#34d399;--em-soft:#34d3991c;--am:#fbbf24;--am-soft:#fbbf241c;--sk:#38bdf8;--sk-soft:#38bdf81c;--vi:#a78bfa;--vi-soft:#a78bfa1f;--ro:#fb7185;--ro-soft:#fb71851c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:radial-gradient(900px 600px at 85% -10%,#2de2c422,transparent 60%),radial-gradient(800px 600px at -20% 20%,#7c8cff1f,transparent 60%),var(--bg);background-attachment:fixed;color:var(--text);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif}
+.demo{display:inline-block;background:var(--am-soft);color:var(--am);border:1px solid #fbbf2433;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600}
+header.cover{padding:26px 2px 6px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo i{font-style:normal;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#06080d;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 8px 30px #2de2c440}
+.tag{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 10px}
+h1{font-size:34px;line-height:1.06;margin:22px 0 10px;letter-spacing:-.03em}
+h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:24px;line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:0 0 8px}
+.pillars{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.pillars span{font-size:12px;font-weight:600;border-radius:999px;padding:6px 11px;background:var(--card);border:1px solid var(--border)}
+.pillars b{color:var(--brand)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 4px}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:16px;padding:12px}
+.stat .big{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.stat .big small{font-size:13px;color:var(--brand)}
+.src{font-size:10.5px;color:#64708a;margin-top:6px}
+.toc{display:grid;gap:6px;margin:18px 0 4px}
+.toc a{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:11px 13px;color:inherit;text-decoration:none;font-size:14px}
+.num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--brand);font-size:12px;min-width:20px}
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;margin:0 -16px;background:#06080dd9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);scrollbar-width:none;border-bottom:1px solid var(--border)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);text-decoration:none;white-space:nowrap}
+.chips a.on{background:var(--brand);border-color:var(--brand);color:#06080d;font-weight:600}
+section.f{padding-top:30px;scroll-margin-top:54px}
+.kicker{font-size:11.5px;font-weight:700;color:var(--brand);letter-spacing:.12em}
+ul.pts{margin:8px 0 14px;padding:0;list-style:none;display:grid;gap:6px}
+ul.pts li{display:flex;gap:9px;font-size:14px;color:#cdd5e2}
+ul.pts li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 10px var(--brand)}
+.frame{background:#0c1119cc;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px #0008,inset 0 1px 0 #ffffff0d}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--border);background:#ffffff05;font-size:12px;color:var(--muted);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%}
+.body{padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;font-size:14px}
+.box{border:1px solid var(--border);border-radius:15px;padding:11px;background:var(--card)}
+.row{display:flex;align-items:center;gap:9px}
+.grow{flex:1;min-width:0}
+.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm{font-size:12px;color:var(--muted)}
+.xs{font-size:11px;color:var(--muted)}
+.av{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.pill{flex:none;display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:600}
+.em{background:var(--em-soft);color:var(--em)}.am{background:var(--am-soft);color:var(--am)}.sk{background:var(--sk-soft);color:var(--sk)}.vi{background:var(--vi-soft);color:var(--vi)}.ro{background:var(--ro-soft);color:var(--ro)}.br{background:var(--brand-soft);color:var(--brand)}.sl{background:#ffffff0d;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:7px 13px;border:1px solid var(--border);background:#ffffff08;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.btn.p{background:linear-gradient(135deg,var(--brand),#5ee7d0);border-color:transparent;color:#06080d}
+.btn:active,.btn.tap{transform:scale(.95)}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;margin-top:8px}
+.spec b{font-weight:600}
+.reply{display:none;margin-top:10px;border-radius:13px;background:var(--brand-soft);border:1px solid #2de2c433;padding:10px;font-size:13.5px}
+.reply.show{display:block;animation:up .4s both}
+.bub{display:flex}.bub>div{max-width:85%;border-radius:16px;padding:8px 11px;background:#ffffff0d}
+.bub.me{justify-content:flex-end}.bub.me>div{background:#2de2c42b}
+.meta{font-size:10px;color:var(--muted);text-align:right;margin-top:2px}
+.wait{color:var(--ro);font-size:11px;flex:none}
+.gate{border:1px solid #fbbf2455;background:var(--am-soft);border-radius:15px;padding:11px}
+.note{background:#ffffff08;border:1px solid var(--border);border-radius:13px;padding:10px;font-size:13px}
+.wave{display:flex;align-items:flex-end;gap:2px;height:16px}
+.wave i{width:3px;border-radius:2px;background:var(--vi);animation:w 1s ease-in-out infinite alternate}
+@keyframes w{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sent{display:none;color:var(--em);font-weight:600;font-size:13px;margin-top:8px}
+.meter{height:7px;border-radius:99px;background:#ffffff10;overflow:hidden}
+.meter>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.funnel{display:grid;gap:7px}
+.funnel .lvl{display:flex;align-items:center;gap:10px}
+.funnel .lvl .lbl{width:92px;font-size:12px;color:var(--muted)}
+.funnel .lvl .meter{flex:1;height:22px;border-radius:8px}
+.funnel .lvl .meter>i{border-radius:8px}
+.funnel .lvl b{width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.cmp{width:100%;border-collapse:collapse;font-size:12.5px}
+.cmp th,.cmp td{padding:7px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.cmp th{font-size:11px;color:var(--muted);font-weight:600}
+.cmp tr.best td{background:#2de2c40f}
+.steps{display:grid;gap:0}
+.step{display:flex;gap:10px;position:relative;padding-bottom:12px}
+.step:last-child{padding-bottom:0}
+.step .b{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.step:not(:last-child)::after{content:"";position:absolute;left:12.5px;top:28px;bottom:2px;width:1px;background:var(--border)}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cal>div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px;text-align:center}
+.cal .big{font-size:20px;font-weight:700}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.term{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 11px;min-height:118px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s}
+.term .ic{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:8px}
+.term .t{font-weight:700;font-size:14px;font-family:"Space Grotesk",Inter,sans-serif}
+.term .s{font-size:12px;color:var(--muted);margin-top:2px}
+.term .d{display:none;font-size:12px;color:#cdd5e2;margin-top:6px;animation:up .3s both}
+.term.open{border-color:#2de2c466}
+.term.open .d{display:block}
+.term .ref{position:absolute;top:10px;right:10px;font-size:10px;color:#64708a}
+.why{display:grid;gap:8px}
+.why .box{display:flex;gap:11px}
+.why .big{font-size:26px;font-weight:700;color:var(--brand);min-width:62px}
+footer{margin-top:30px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--brand)}
+.cta{margin-top:26px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#2de2c42a,#7c8cff2a);border:1px solid #2de2c440}
+.cta h2{margin-top:0}
+.match{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:6px;align-items:stretch}
+.match .side{background:var(--card2);border:1px solid var(--border);border-radius:13px;padding:9px;font-size:12.5px;min-width:0}
+.match .arrow{display:flex;align-items:center;justify-content:center;color:var(--brand);font-weight:700;font-size:18px}
+.score{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:20px;color:var(--em)}
+.raw{font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#aab4c5;background:#00000040;border:1px dashed var(--border);border-radius:12px;padding:9px;white-space:pre-wrap;word-break:break-word}
+.heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.heat>div{border-radius:11px;padding:8px 6px;text-align:center;font-size:11px;border:1px solid var(--border)}
+.heat .big{font-size:19px;font-weight:700;display:block}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vs>div{border-radius:15px;padding:12px;border:1px solid var(--border);background:var(--card)}
+.vs .big{font-size:30px;font-weight:700;letter-spacing:-.02em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover" id="top">
+  <div class="top"><div class="logo"><i>⚓</i>Pult · Chartering</div><span class="tag">AI · DEMO</span></div>
+  <h1>Stay in touch with <em>the whole market</em>, every day.</h1>
+  <p class="lead">An AI Pult for chartering brokers. Owners, operators, charterers and fellow brokers on one phone screen. The agent reads every positions list and cargo order, matches tonnage to cargo and drafts the message in your style. You approve, call and fix.</p>
+  <div class="pillars"><span><b>x10</b> touches a day</span><span><b>1</b> inbox</span><span><b>0</b> sent without you</span></div>
+  <div class="stats">
+    <div class="stat"><div class="big">214 <small>vs 21</small></div><div class="sm">personal touches a day, one broker with the Pult vs before</div><div class="src">demo figures</div></div>
+    <div class="stat"><div class="big">1,840</div><div class="sm">market contacts kept warm: owners, operators, charterers, brokers</div><div class="src">demo figures</div></div>
+    <div class="stat"><div class="big">~600</div><div class="sm">positions and orders read and structured every day from mail and chats</div><div class="src">demo figures</div></div>
+    <div class="stat"><div class="big">3 min</div><div class="sm">from a new cargo order to a ready shortlist of open tonnage</div><div class="src">demo figures</div></div>
+  </div>
+  <p class="lead" style="margin-top:12px">Chartering is a relationship business. The broker who is in touch with every owner and every cargo holder today hears about the cargo and the open ship first. The Pult makes that daily, personal, multi-channel touch possible at the scale of the whole market.</p>
+  <span class="demo">Demo: all vessels, companies, names, rates and messages are fictional</span>
+  <nav class="toc">
+    <a href="#today"><span class="num">01</span><span>Today: the touch counter</span></a>
+    <a href="#parse"><span class="num">02</span><span>Positions and orders, read for you</span></a>
+    <a href="#match"><span class="num">03</span><span>Open tonnage matched to cargo</span></a>
+    <a href="#draft"><span class="num">04</span><span>A draft in your style, one tap to send</span></a>
+    <a href="#feed"><span class="num">05</span><span>One inbox for every channel</span></a>
+    <a href="#memory"><span class="num">06</span><span>It remembers every counterparty</span></a>
+    <a href="#funnel"><span class="num">07</span><span>Funnel and relationships</span></a>
+    <a href="#voice"><span class="num">08</span><span>Voice: run the desk from the car</span></a>
+    <a href="#lang"><span class="num">09</span><span>The language of chartering</span></a>
+  </nav>
+</header>
+
+<div class="chips" id="chips">
+  <a href="#today">01 Today</a><a href="#parse">02 Positions</a><a href="#match">03 Matching</a><a href="#draft">04 Draft</a><a href="#feed">05 Inbox</a><a href="#memory">06 Memory</a><a href="#funnel">07 Funnel</a><a href="#voice">08 Voice</a><a href="#lang">09 Language</a>
+</div>
+
+<!-- 01 -->
+<section class="f" id="today">
+  <div class="kicker">01 · TODAY</div>
+  <h2>Ten times more touches, <em>same one broker</em></h2>
+  <p class="lead">The morning starts with a plan: who to answer, who to offer a ship to, who has gone quiet. The agent has already read the night’s mail and chats.</p>
+  <ul class="pts">
+    <li>A daily target of personal touches, split by channel</li>
+    <li>Live cargoes and open ships that need an answer today, the hottest on top</li>
+    <li>Who to come back to: promised a reply, gone quiet, a ship opening in their area</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;Today · Tuesday, Dubai desk</div>
+    <div class="body">
+      <div class="vs">
+        <div><div class="xs">Before the Pult</div><div class="big" style="color:var(--muted)">21</div><div class="xs">touches a day: calls, a few emails, whoever shouted loudest</div></div>
+        <div style="border-color:#2de2c455;background:var(--brand-soft)"><div class="xs" style="color:var(--brand)">With the Pult</div><div class="big">214</div><div class="xs">personal touches, each one approved by you</div></div>
+      </div>
+      <div class="box">
+        <div class="row"><b class="grow">Touches today</b><span class="pill br">214 / 240</span></div>
+        <div class="meter" style="margin-top:8px"><i style="width:89%"></i></div>
+        <div class="xs" style="margin-top:6px">WhatsApp 92 · Email 71 · Telegram 33 · LinkedIn 18</div>
+      </div>
+      <div class="cal">
+        <div><div class="big">7</div><div class="xs">live cargo orders</div></div>
+        <div><div class="big">42</div><div class="xs">open ships nearby</div></div>
+        <div><div class="big" style="color:var(--am)">11</div><div class="xs">come back today</div></div>
+        <div><div class="big" style="color:var(--ro)">5</div><div class="xs">silent 14 days</div></div>
+      </div>
+      <div class="box">
+        <div class="row"><span class="av em">GS</span><div class="grow"><b>Order: 45,000 mt gypsum</b><div class="sm trunc">Gulfstone Minerals · Mina Saqr to Chittagong · 12-18 Dec</div></div><span class="pill em">3 ships fit</span></div>
+      </div>
+      <div class="box">
+        <div class="row"><span class="av am">AN</span><div class="grow"><b>Come back: Andreas, Helios Bulk</b><div class="sm trunc">You promised an idea for MV Helios Grace, open Jebel Ali 9 Dec</div></div><span class="pill am">today</span></div>
+      </div>
+      <div class="box">
+        <div class="row"><span class="av ro">RK</span><div class="grow"><b>Gone quiet: Rahul, Coastline Cement</b><div class="sm trunc">Last talk 16 days ago · clinker stems, Jan</div></div><span class="pill ro">16 d</span></div>
+        <div class="btns"><button class="btn p" data-reply="r0">✨ Draft a check-in</button></div>
+        <div class="reply" id="r0">“Hi Rahul, hope the kiln restart went well. Supra rates in the Gulf softened this week, so it may be a good moment to look at your January clinker stems. Shall I send two or three ideas?”<div class="xs" style="margin-top:6px">Draft: sent only after your “yes”</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="f" id="parse">
+  <div class="kicker">02 · INTAKE</div>
+  <h2>Positions and orders, <em>read for you</em></h2>
+  <p class="lead">Hundreds of positions lists and cargo orders arrive every day by email, WhatsApp and Telegram. The agent reads each one, in any format, and turns it into a clean record.</p>
+  <ul class="pts">
+    <li>Ships: name, type, DWT, built, open port and date, owner or operator</li>
+    <li>Cargoes: commodity, quantity, ports, laycan, terms, who sent it</li>
+    <li>Duplicates from five brokers become one record, with every source kept</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;Intake · 08:12, from WhatsApp</div>
+    <div class="body">
+      <div class="raw">pls offer firm for
+abt 45k mt gypsum in bulk 10% moloo
+1 sb mina saqr / 1 sb chittagong
+laycan 12-18 dec
+6000 shinc / 3000 fhinc
+pls advise frt idea
+3.75 ttl comm</div>
+      <div class="note sm" style="text-align:center">↓ the agent turns it into a record</div>
+      <div class="box">
+        <div class="row"><b class="grow">Cargo order · gypsum</b><span class="pill em">new</span></div>
+        <div class="spec">
+          <span class="sm">Charterer</span><b>Gulfstone Minerals</b>
+          <span class="sm">Cargo</span><b>45,000 mt ±10% MOLOO, bulk</b>
+          <span class="sm">Route</span><b>Mina Saqr, UAE to Chittagong, BD</b>
+          <span class="sm">Laycan</span><b>12-18 December</b>
+          <span class="sm">Terms</span><b>6,000 SHINC load · 3,000 FHINC disch</b>
+          <span class="sm">Commission</span><b>3.75% total</b>
+          <span class="sm">Fits</span><b>Supramax / Ultramax</b>
+        </div>
+      </div>
+      <div class="box row"><span class="av sk">📥</span><div class="grow"><b>Today so far</b><div class="xs">412 ship positions · 63 cargo orders · 118 duplicates merged</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="f" id="match">
+  <div class="kicker">03 · MATCHING</div>
+  <h2>Open tonnage <em>matched to cargo</em></h2>
+  <p class="lead">For every live cargo the agent shortlists the ships that fit: size, open date and position, ballast to the load port, gear and trading limits. It works the other way too: for every open ship, the cargoes it could take.</p>
+  <ul class="pts">
+    <li>Ranked by fit and by your relationship with the owner</li>
+    <li>Ballast days and an indicative time charter equivalent for each idea</li>
+    <li>Flags what to check: trading exclusions, age, gear, draft at the berth</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;Matching · gypsum, Mina Saqr, 12-18 Dec</div>
+    <div class="body">
+      <div class="match">
+        <div class="side"><div class="xs">Cargo</div><b>45k mt gypsum</b><div class="xs">Mina Saqr → Chittagong</div><div class="xs">laycan 12-18 Dec</div></div>
+        <div class="arrow">⇄</div>
+        <div class="side" style="border-color:#34d39955"><div class="xs">Best ship</div><b>MV Helios Grace</b><div class="xs">57k Supra · 2014 · 4x30t</div><div class="xs">open Jebel Ali 9 Dec</div></div>
+      </div>
+      <div class="box">
+        <div class="row"><span class="score">94</span><div class="grow"><b>MV Helios Grace · Helios Bulk</b><div class="xs">ballast 1 day · fits laycan · warm owner, 3 fixtures together</div></div><span class="pill em">best</span></div>
+        <div class="spec"><span class="sm">Idea</span><b>$ 21.50 pmt · TCE about $ 17,000/day</b><span class="sm">Check</span><b>draft at Chittagong outer anchorage</b></div>
+      </div>
+      <div class="box">
+        <div class="row"><span class="score" style="color:var(--sk)">86</span><div class="grow"><b>MV Coral Venture · Ultra 63k</b><div class="xs">open Sohar 11 Dec · ballast 2 days · new owner contact</div></div><span class="pill sk">option</span></div>
+      </div>
+      <div class="box">
+        <div class="row"><span class="score" style="color:var(--am)">71</span><div class="grow"><b>MV Baltic Lark · Supra 55k</b><div class="xs">open Dammam 14 Dec · tight for laycan · 2009 built</div></div><span class="pill am">tight</span></div>
+      </div>
+      <div class="btns" style="margin-top:0"><button class="btn p" data-reply="r3">✨ Draft offer to owner</button><button class="btn">Show 39 more</button></div>
+      <div class="reply" id="r3">The draft for Andreas at Helios Bulk is ready: see step 04.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="f" id="draft">
+  <div class="kicker">04 · AI AGENT</div>
+  <h2>A draft in your style, <em>one tap to send</em></h2>
+  <p class="lead">The agent writes the way you write: your greeting, your shorthand, your sign-off. It knows the owner, the ship and the last conversation. You read it, tap “yes”, and it goes out on the right channel.</p>
+  <ul class="pts">
+    <li>Learns your tone from your own sent messages</li>
+    <li>Two or three variants, each with the reason behind it</li>
+    <li>Exactly the approved text goes out, once, in working hours</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;Draft · WhatsApp · Andreas, Helios Bulk</div>
+    <div class="body">
+      <div class="note sm">The agent read: Helios Bulk card, 3 past fixtures, Helios Grace open position, yesterday’s chat, today’s gypsum order</div>
+      <div class="gate">
+        <div class="sm" style="color:var(--am);font-weight:600">Awaiting your approval · option 1 of 2</div>
+        <div style="margin-top:6px">“Morning Andreas, as promised: a nice prompt cargo for Helios Grace. Abt 45k gypsum Mina Saqr to Chittagong, 12-18 Dec, 6k shinc / 3k fhinc, good charterer, we fixed with them in Sept. Only one day ballast from Jebel Ali. Can you work it? Idea around 21.50 pmt. Tks, Ali”</div>
+        <div class="xs" style="margin-top:6px">why: he asked yesterday for a short-haul cargo close to the open port</div>
+        <div class="btns"><button class="btn p" data-send="s1">Yes, send</button><button class="btn">Option 2</button><button class="btn">Edit</button></div>
+        <div class="sent" id="s1">✓ Sent on WhatsApp after your “yes” · logged to Helios Bulk</div>
+      </div>
+      <div class="box row"><span>🛡️</span><span>The agent never sends on its own</span></div>
+      <div class="box row"><span>☎️</span><span>Calls, negotiation and the fixture stay with you</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="f" id="feed">
+  <div class="kicker">05 · ONE INBOX</div>
+  <h2>Every channel in <em>one inbox</em></h2>
+  <p class="lead">WhatsApp, Telegram, email and LinkedIn in one feed, each conversation tied to a company and a deal. Nothing gets lost between apps.</p>
+  <ul class="pts">
+    <li>Who waits for your answer and for how long, the longest on top</li>
+    <li>Voice notes become text, photos of documents become text</li>
+    <li>Open a counterparty and see every channel in one thread</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;💬 Inbox · all channels</div>
+    <div class="body">
+      <div class="row" style="gap:6px;overflow-x:auto;scrollbar-width:none"><span class="pill" style="background:var(--text);color:#06080d">All</span><span class="pill sl">WhatsApp</span><span class="pill sl">Telegram</span><span class="pill sl">Email</span><span class="pill sl">LinkedIn</span></div>
+      <div class="box row"><span class="av em">AN</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Andreas · Helios Bulk</b><span class="pill em">WhatsApp</span></div><div class="xs trunc">“Interesting. Charterers’ last 3 cargoes?”</div></div><span class="wait">waiting 4 min</span></div>
+      <div class="box row"><span class="av sk">DS</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Delta Sugar Refinery</b><span class="pill sk">Email</span></div><div class="xs trunc">Raw sugar Santos to Jebel Ali, Jan: freight idea?</div></div><span class="wait">waiting 1 h</span></div>
+      <div class="box row"><span class="av vi">MK</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Mehmet · broker, Istanbul</b><span class="pill vi">Telegram</span></div><div class="xs trunc">🎙 0:42 → “Have an Ultra open Port Said, any Gulf cargo?”</div></div><span class="wait">waiting 2 h</span></div>
+      <div class="box row"><span class="av br">LI</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Sofia · chartering, Nordvik Shipping</b><span class="pill br">LinkedIn</span></div><div class="xs trunc">Accepted your request · new owner contact</div></div><span class="pill sl">new</span></div>
+      <div class="box">
+        <div class="sm" style="margin-bottom:8px"><b style="color:var(--text)">Andreas</b> · WhatsApp</div>
+        <div style="display:grid;gap:7px">
+          <div class="bub me"><div>Morning Andreas, as promised: a nice prompt cargo for Helios Grace…<div class="meta">09:02 · ✓✓</div></div></div>
+          <div class="bub"><div>Interesting. Charterers’ last 3 cargoes? Any issues at disport?<div class="meta">09:06</div></div></div>
+          <div class="bub me"><div>3 cargoes this year, all smooth, avg 5 days at Chittagong. Will call you in 10 min.<div class="meta">09:08 · drafted by the agent</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="f" id="memory">
+  <div class="kicker">06 · MEMORY</div>
+  <h2>It remembers <em>every counterparty</em></h2>
+  <p class="lead">Every owner, operator, charterer and broker has a card the agent keeps up to date from every message: what they trade, how they like to talk, what you promised them.</p>
+  <ul class="pts">
+    <li>Fleet, trades, preferred cargoes and regions, decision makers</li>
+    <li>Past fixtures, rates, disputes, and who introduced whom</li>
+    <li>Personal details: family, holidays, a ship they are proud of</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;Card · Helios Bulk, Athens</div>
+    <div class="body">
+      <div class="box">
+        <div class="row"><span class="av em">HB</span><div class="grow"><b>Helios Bulk · owner, 11 ships</b><div class="xs">Supra and Ultra · Gulf, India, East Africa</div></div><span class="pill em">warm</span></div>
+        <div class="spec">
+          <span class="sm">Contact</span><b>Andreas, chartering manager</b>
+          <span class="sm">Prefers</span><b>WhatsApp, short messages, mornings</b>
+          <span class="sm">Fixtures</span><b>3 with us · last in Sept, $ 22.00 pmt</b>
+          <span class="sm">Avoids</span><b>Red Sea transits, steel scrap</b>
+          <span class="sm">Personal</span><b>daughter starts university, Jan</b>
+          <span class="sm">Promised</span><b style="color:var(--am)">idea for Helios Grace by today</b>
+        </div>
+      </div>
+      <div class="box">
+        <div class="sm" style="margin-bottom:6px">Next touches · planned by the agent</div>
+        <div class="steps">
+          <div class="step"><span class="b em">✓</span><div class="grow"><b>Today · cargo idea</b><div class="xs">gypsum for Helios Grace, sent 09:02</div></div></div>
+          <div class="step"><span class="b br">2</span><div class="grow"><b>Friday · market note</b><div class="xs">Gulf Supra rates, two lines, his style</div></div></div>
+          <div class="step"><span class="b sl">3</span><div class="grow"><b>In 3 weeks · positions check</b><div class="xs">Helios Spirit opens in Kandla, ask for plans</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="f" id="funnel">
+  <div class="kicker">07 · FUNNEL</div>
+  <h2>Funnel and <em>relationships</em></h2>
+  <p class="lead">Sales is a numbers game. More personal touches mean more orders heard first, more ships offered first, more fixtures. The Pult shows the arithmetic and the temperature of every relationship.</p>
+  <ul class="pts">
+    <li>From touch to fixture, by month and by counterparty type</li>
+    <li>Relationship temperature: warm, cooling, cold, new</li>
+    <li>Cooling contacts go straight into tomorrow’s touch plan</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;Funnel · November (illustration)</div>
+    <div class="body">
+      <div class="funnel">
+        <div class="lvl"><span class="lbl">Touches</span><span class="meter"><i style="width:100%"></i></span><b>4,600</b></div>
+        <div class="lvl"><span class="lbl">Replies</span><span class="meter"><i style="width:38%"></i></span><b>1,150</b></div>
+        <div class="lvl"><span class="lbl">Orders worked</span><span class="meter"><i style="width:14%"></i></span><b>140</b></div>
+        <div class="lvl"><span class="lbl">Firm offers</span><span class="meter"><i style="width:7%"></i></span><b>46</b></div>
+        <div class="lvl"><span class="lbl">Fixtures</span><span class="meter"><i style="width:3%"></i></span><b>12</b></div>
+      </div>
+      <div class="heat">
+        <div style="background:var(--em-soft);color:var(--em)"><span class="big">312</span>warm</div>
+        <div style="background:var(--am-soft);color:var(--am)"><span class="big">97</span>cooling</div>
+        <div style="background:var(--ro-soft);color:var(--ro)"><span class="big">41</span>cold</div>
+        <div style="background:var(--sk-soft);color:var(--sk)"><span class="big">58</span>new</div>
+      </div>
+      <table class="cmp">
+        <tr><th>Who</th><th>Contacts</th><th>Touched this week</th><th>Fixtures</th></tr>
+        <tr><td><b>Owners</b></td><td>640</td><td>88%</td><td>7</td></tr>
+        <tr><td><b>Operators</b></td><td>310</td><td>91%</td><td>3</td></tr>
+        <tr class="best"><td><b>Charterers</b></td><td>520</td><td>94%</td><td>12</td></tr>
+        <tr><td><b>Brokers</b></td><td>370</td><td>76%</td><td>2</td></tr>
+      </table>
+      <div class="note sm">Numbers are an illustration of the arithmetic, not a forecast. Your own funnel appears after the first weeks.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="f" id="voice">
+  <div class="kicker">08 · VOICE</div>
+  <h2>Run the desk <em>by voice</em></h2>
+  <p class="lead">Between calls, in the car, at a port: ask what is urgent and approve replies by voice.</p>
+  <ul class="pts">
+    <li>“What’s urgent?” covers orders, open ships, replies and promises</li>
+    <li>Approve or edit drafts without opening the laptop</li>
+    <li>“Hey Siri, Pult” works on a locked iPhone</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;🎙 Voice assistant</div>
+    <div class="body">
+      <div class="bub me"><div>Pult, what’s urgent?</div></div>
+      <div class="bub"><div>Andreas is interested in the gypsum for Helios Grace and asks about the charterer. Delta Sugar wants a freight idea for January raw sugar. And Mehmet has an Ultra open Port Said.</div></div>
+      <div class="bub me"><div>Send Delta Sugar two ideas, Ultra and Panamax.</div></div>
+      <div class="bub"><div>Prepared in your style: Ultra about $ 37 pmt, Panamax about $ 33 pmt, both indicative. Send?</div></div>
+      <div class="bub me"><div>Yes.</div></div>
+      <div class="bub"><div>Sent by email. Shall I call Andreas now?</div></div>
+      <div class="row" style="background:var(--vi-soft);color:var(--vi);border-radius:999px;padding:8px 14px;font-size:12.5px">
+        <span class="wave"><i style="height:5px"></i><i style="height:10px;animation-delay:.1s"></i><i style="height:15px;animation-delay:.2s"></i><i style="height:8px;animation-delay:.3s"></i><i style="height:13px;animation-delay:.4s"></i></span>
+        <span>Listening… “Hey Siri, Pult”</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="f" id="lang">
+  <div class="kicker">09 · KNOWLEDGE</div>
+  <h2>The language <em>of chartering</em></h2>
+  <p class="lead">The agent speaks the market’s shorthand, so it reads a positions list like a broker and writes like one. Tap a term.</p>
+  <div class="gloss">
+    <div class="term"><div class="ic br">📅</div><div class="t">Laycan</div><div class="s">laydays / cancelling</div><div class="d">The window in which the ship must arrive at the load port. If she is late, the charterer may cancel.</div></div>
+    <div class="term"><div class="ic em">📍</div><div class="t">Open position</div><div class="s">where and when free</div><div class="d">The port and date when a ship finishes discharge and is free for the next cargo.</div></div>
+    <div class="term"><div class="ic sk">🧭</div><div class="t">Ballast</div><div class="s">sailing empty</div><div class="d">The empty leg from the open port to the next load port. Shorter ballast, better economics for the owner.</div></div>
+    <div class="term"><div class="ic vi">💵</div><div class="t">TCE</div><div class="s">time charter equivalent</div><div class="d">Voyage freight minus voyage costs (fuel, port dues), per day. Lets owners compare voyage and time charter ideas.</div></div>
+    <div class="term"><div class="ic am">📝</div><div class="t">Firm offer</div><div class="s">and “subjects”</div><div class="d">A binding offer for a set time. Subjects are conditions to be lifted before the fixture is clean.</div></div>
+    <div class="term"><div class="ic br">✅</div><div class="t">Recap</div><div class="s">the fixture summary</div><div class="d">After the fixture the broker sends a recap: every agreed term, the base for the charter party.</div></div>
+    <div class="term"><div class="ic ro">⏱️</div><div class="t">Demurrage</div><div class="s">and despatch</div><div class="d">Demurrage: paid to the owner when loading or discharge exceeds laytime. Despatch: paid back when it is faster.</div></div>
+    <div class="term"><div class="ic sk">🗓️</div><div class="t">SHINC / SHEX</div><div class="s">laytime terms</div><div class="d">Sundays and holidays included, or excluded, when counting laytime.</div></div>
+    <div class="term"><div class="ic em">🚢</div><div class="t">Voyage vs TC</div><div class="s">two ways to charter</div><div class="d">Voyage: freight per tonne for one trip. Time charter: hire per day, the charterer directs the ship.</div></div>
+    <div class="term"><div class="ic vi">📄</div><div class="t">GENCON / NYPE</div><div class="s">charter party forms</div><div class="d">Standard contract forms: GENCON for voyage charters, NYPE for time charters.</div></div>
+  </div>
+</section>
+
+<section class="cta" id="end">
+  <div class="kicker">THE POINT</div>
+  <h2>x100 on personal, gentle touch. <em>Across every channel.</em></h2>
+  <p class="lead" style="color:#cdd5e2">Stay in close contact with every personality in your market, every day. The Pult reads, matches, remembers and drafts. You approve, call and fix. One broker, the reach of a whole desk.</p>
+  <div class="why">
+    <div class="box"><span class="big">x10</span><span>more personal touches a day, still in your own words</span></div>
+    <div class="box"><span class="big">1</span><span>inbox for WhatsApp, Telegram, email and LinkedIn</span></div>
+    <div class="box"><span class="big">0</span><span>messages sent without your approval</span></div>
+    <div class="box"><span class="big">24/7</span><span>the agent reads positions and orders while you sleep</span></div>
+  </div>
+</section>
+
+<footer>
+  <b style="color:var(--text)">This is a demo.</b> All vessels, companies, names, rates, figures and messages are made up for illustration. Rates and TCE are indicative examples, not market quotes. The Pult is set up around your own contacts, channels and trades.
+</footer>
+
+</div>
+<script>
+document.querySelectorAll("[data-reply]").forEach(function(b){b.addEventListener("click",function(){var r=document.getElementById(b.dataset.reply);r.classList.add("show");b.textContent="✨ Draft ready";});});
+document.querySelectorAll("[data-send]").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.send).style.display="block";b.disabled=true;b.style.opacity=.5;});});
+document.querySelectorAll(".term").forEach(function(t){t.addEventListener("click",function(){t.classList.toggle("open");});});
+var chips=[].slice.call(document.querySelectorAll("#chips a"));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){chips.forEach(function(c){var on=c.getAttribute("href")==="#"+e.target.id;c.classList.toggle("on",on);if(on){var box=c.parentNode;box.scrollTo({left:c.offsetLeft-box.clientWidth/2+c.clientWidth/2,behavior:"smooth"});}});}});},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section.f").forEach(function(s){io.observe(s);});
+</script>
+</body>
+</html>
