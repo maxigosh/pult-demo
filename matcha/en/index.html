@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b120d">
+<title>Pult for Matcha Vibes · demo</title>
+<meta name="description" content="Demo of a Pult for Matcha Vibes in Dubai: wholesale client search, personal offers, conversations and repeat orders">
+<style>
+:root{--bg:#0b120d;--bg2:#0e1710;--card:#132119;--card2:#182a1e;--text:#f4efdf;--muted:#a6b8a1;--border:#ffffff14;--brand:#a6d16e;--brand2:#59a97a;--brand-soft:#a6d16e1a;--em:#7bd88f;--em-soft:#7bd88f1c;--am:#e8c86a;--am-soft:#e8c86a1c;--sk:#7cc7d8;--sk-soft:#7cc7d81c;--vi:#c7a6ff;--vi-soft:#c7a6ff1f;--ro:#ff857a;--ro-soft:#ff857a1c;--cream:#f4efdf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:radial-gradient(900px 620px at 88% -8%,#a6d16e22,transparent 60%),radial-gradient(820px 620px at -18% 22%,#59a97a22,transparent 60%),var(--bg);background-attachment:fixed;color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+h1,h2,.big,.logo b{letter-spacing:-.025em}
+.demo{display:inline-block;background:var(--am-soft);color:var(--am);border:1px solid #e8c86a33;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600}
+header.cover{padding:26px 2px 6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo i{font-style:normal;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#0b120d;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;box-shadow:0 8px 30px #a6d16e40}
+.lang{font-size:12px;font-weight:700;color:var(--brand);text-decoration:none;border:1px solid var(--border);background:#ffffff08;border-radius:999px;padding:6px 11px;white-space:nowrap}
+h1{font-size:36px;line-height:1.06;margin:22px 0 10px}
+h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--brand),#d7e9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:25px;line-height:1.14;margin:5px 0 8px}
+.lead{color:var(--muted);margin:0 0 8px;max-width:54ch}
+.pillars{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.pillars span{font-size:12px;font-weight:600;border-radius:999px;padding:6px 11px;background:var(--card);border:1px solid var(--border)}
+.pillars b{color:var(--brand)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0 4px}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:15px;padding:11px 10px}
+.stat .big{font-size:22px;font-weight:800;line-height:1.1}
+.stat .big small{font-size:11px;color:var(--brand);font-weight:700}
+.stat .sm{line-height:1.35;margin-top:3px}
+.toc{display:grid;gap:6px;margin:18px 0 4px}
+.toc a{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:11px 13px;color:inherit;text-decoration:none;font-size:14px}
+.toc a:active{transform:scale(.99)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--brand);font-size:12px;min-width:20px}
+.chips{position:sticky;top:0;z-index:8;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;margin:0 -16px;background:#0b120dd9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);scrollbar-width:none;border-bottom:1px solid var(--border)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);text-decoration:none;white-space:nowrap}
+.chips a.on{background:var(--brand);border-color:var(--brand);color:#0b120d;font-weight:700}
+section.f{padding-top:30px;scroll-margin-top:54px}
+.kicker{font-size:11.5px;font-weight:800;color:var(--brand);letter-spacing:.13em}
+ul.pts{margin:8px 0 14px;padding:0;list-style:none;display:grid;gap:6px}
+ul.pts li{display:flex;gap:9px;font-size:14px;color:#d5ddca}
+ul.pts li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 10px var(--brand)}
+.frame{background:#0e1710d9;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px #0008,inset 0 1px 0 #ffffff0d;min-width:0}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--border);background:#ffffff05;font-size:12px;color:var(--muted);font-weight:600;min-width:0}
+.bar span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.body{padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;font-size:14px}
+.box{border:1px solid var(--border);border-radius:15px;padding:11px;background:var(--card);min-width:0}
+.row{display:flex;align-items:center;gap:9px;min-width:0}
+.grow{flex:1;min-width:0}
+.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm{font-size:12px;color:var(--muted)}
+.xs{font-size:11px;color:var(--muted);line-height:1.45}
+.av{flex:none;width:35px;height:35px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.pill{flex:none;display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700}
+.em{background:var(--em-soft);color:var(--em)}.am{background:var(--am-soft);color:var(--am)}.sk{background:var(--sk-soft);color:var(--sk)}.vi{background:var(--vi-soft);color:var(--vi)}.ro{background:var(--ro-soft);color:var(--ro)}.br{background:var(--brand-soft);color:var(--brand)}.sl{background:#ffffff0d;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 13px;border:1px solid var(--border);background:#ffffff08;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,opacity .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.btn.p{background:linear-gradient(135deg,var(--brand),#c3e08f);border-color:transparent;color:#0b120d}
+.btn:active,.btn.tap{transform:scale(.95)}
+.btn[disabled]{opacity:.55;cursor:default}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13px;margin-top:8px}
+.spec b{font-weight:600;min-width:0}
+.reply,.draft{display:none;margin-top:10px;border-radius:13px;background:var(--brand-soft);border:1px solid #a6d16e33;padding:10px;font-size:13.5px;min-width:0}
+.reply.show,.draft.show{display:block;animation:up .4s both}
+.draft-text{white-space:pre-wrap}
+textarea{width:100%;max-width:100%;min-height:98px;border-radius:10px;border:1px solid #a6d16e55;background:#0b120d;color:var(--text);font:inherit;font-size:13.5px;padding:9px;resize:vertical}
+.bub{display:flex;min-width:0}.bub>div{max-width:86%;border-radius:16px;padding:8px 11px;background:#ffffff0d;min-width:0}
+.bub.me{justify-content:flex-end}.bub.me>div{background:#a6d16e2b}
+.meta{font-size:10px;color:var(--muted);text-align:right;margin-top:2px}
+.wait{color:var(--ro);font-size:11px;flex:none;font-weight:600}
+.gate{border:1px solid #e8c86a55;background:var(--am-soft);border-radius:15px;padding:11px}
+.note{background:#ffffff08;border:1px solid var(--border);border-radius:13px;padding:10px;font-size:13px;min-width:0}
+.why{border-left:2px solid var(--brand);padding-left:9px;margin-top:9px;font-size:12.5px;color:#d5ddca;min-width:0}
+.why b{color:var(--brand)}
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px;margin:0 -1px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;background:#ffffff08;color:var(--muted);border:1px solid var(--border);cursor:pointer}
+.filters button.on{background:var(--text);color:#0b120d;border-color:var(--text)}
+[hidden]{display:none!important}
+.inbox-card{transition:border-color .2s,opacity .2s}
+.msg{margin-top:8px;font-size:13.5px;color:#e2e6d8}
+.funnel{display:grid;gap:7px}
+.funnel .lvl{display:flex;align-items:center;gap:9px;min-width:0}
+.funnel .lvl .lbl{width:112px;flex:none;font-size:11.5px;color:var(--muted)}
+.funnel .lvl .meter{flex:1;height:23px;border-radius:8px}
+.funnel .lvl b{width:54px;flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.meter{height:7px;border-radius:99px;background:#ffffff10;overflow:hidden;min-width:0}
+.meter>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2));min-width:5px}
+.funnel .lvl .meter>i{border-radius:8px;min-width:6px}
+.steps{display:grid;gap:0}
+.step{display:flex;gap:10px;position:relative;padding:7px 8px 10px 6px;border:1px solid transparent;border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;min-width:0}
+.step:hover{background:#ffffff05}
+.step.active{background:#a6d16e0d;border-color:#a6d16e33}
+.step.done .b{background:var(--em-soft);color:var(--em)}
+.step .b{flex:none;width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:#ffffff0d;color:var(--muted)}
+.step .b.work{background:var(--brand-soft);color:var(--brand)}
+.step:not(:last-child)::after{content:"";position:absolute;left:19px;top:34px;bottom:0;width:1px;background:var(--border)}
+.step .grow b{display:block;font-size:13.5px;line-height:1.35}
+.flow-detail{border:1px solid #a6d16e33;background:#a6d16e0d}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cal>div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 5px;text-align:center;min-width:0}
+.cal .big{font-size:19px;font-weight:800;line-height:1.1}
+.cal .xs{font-size:10px;line-height:1.3}
+.timeline{display:grid;gap:0}
+.tl{display:flex;gap:9px;position:relative;padding-bottom:11px;min-width:0}
+.tl:last-child{padding-bottom:0}
+.tl .b{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#ffffff0d;color:var(--muted)}
+.tl.done .b{background:var(--em-soft);color:var(--em)}
+.tl.now .b{background:var(--brand-soft);color:var(--brand)}
+.tl:not(:last-child)::after{content:"";position:absolute;left:11.5px;top:26px;bottom:2px;width:1px;background:var(--border)}
+.cta{margin-top:30px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#a6d16e2a,#59a97a2a);border:1px solid #a6d16e40}
+.cta h2{margin-top:0}
+.why-grid{display:grid;gap:8px}
+.why-grid .box{display:flex;gap:11px;align-items:center}
+.why-grid .big{font-size:23px;font-weight:800;color:var(--brand);min-width:52px}
+footer{margin-top:26px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:380px){.stat .big{font-size:20px}h1{font-size:32px}.funnel .lvl .lbl{width:96px;font-size:11px}.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover" id="top">
+  <div class="top"><div class="logo"><i>茶</i><b>Pult · Matcha Vibes</b></div><a class="lang" href="../index.html">RU</a></div>
+  <h1>A Pult for <em>wholesale matcha</em></h1>
+  <p class="lead">Pult finds cafes, hotels and studios across Dubai, writes them personal wholesale matcha offers, runs every channel and takes each deal to an order. You approve each send with a simple yes.</p>
+  <div class="pillars"><span><b>Dubai</b> and the UAE</span><span><b>All channels</b> in one place</span><span><b>Sends</b> only with your yes</span></div>
+  <div class="stats">
+    <div class="stat"><div class="big">6 <small>channels</small></div><div class="sm">WhatsApp, Instagram, email, website and more</div></div>
+    <div class="stat"><div class="big">Uji <small>Japan</small></div><div class="sm">ceremonial single-origin matcha</div></div>
+    <div class="stat"><div class="big">0</div><div class="sm">messages leave without your approval</div></div>
+  </div>
+  <span class="demo">Demo: all names, companies, conversations and numbers are fictional</span>
+  <nav class="toc">
+    <a href="#inbox"><span class="num">01</span><span>Inbox across all channels</span></a>
+    <a href="#b2b"><span class="num">02</span><span>B2B matcha sales</span></a>
+    <a href="#radar"><span class="num">03</span><span>Wholesale client search</span></a>
+    <a href="#offers"><span class="num">04</span><span>Personal offers</span></a>
+    <a href="#funnel"><span class="num">05</span><span>B2B funnel</span></a>
+    <a href="#events"><span class="num">06</span><span>Workshops and events</span></a>
+    <a href="#reminders"><span class="num">07</span><span>Repeat orders</span></a>
+  </nav>
+</header>
+
+<div class="chips" id="chips">
+  <a href="#inbox">01 Inbox</a><a href="#b2b">02 B2B</a><a href="#radar">03 Wholesale</a><a href="#offers">04 Offers</a><a href="#funnel">05 Funnel</a><a href="#events">06 Workshops</a><a href="#reminders">07 Repeat</a>
+</div>
+
+<!-- 01 -->
+<section class="f" id="inbox">
+  <div class="kicker">01 · CONVERSATIONS</div>
+  <h2>Every channel in <em>one feed</em></h2>
+  <p class="lead">WhatsApp, Instagram, email and website requests side by side. Every inbound already has a draft in your voice: approve it or make a quick edit.</p>
+  <ul class="pts">
+    <li>Who is waiting and for how long, the most urgent on top</li>
+    <li>The draft knows your matcha grades, wholesale prices, delivery and workshops</li>
+    <li>Sends only after your yes, exactly the text you approved</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>Inbox · all channels</span></div>
+    <div class="body">
+      <div class="filters" id="filters">
+        <button class="on" data-filter="all">All</button>
+        <button data-filter="whatsapp">WhatsApp</button>
+        <button data-filter="instagram">Instagram</button>
+        <button data-filter="email">Email</button>
+        <button data-filter="site">Website</button>
+      </div>
+
+      <div class="box inbox-card" data-ch="site">
+        <div class="row"><span class="av sk">OR</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Oasis Roasters</b><span class="pill sk">Website</span></div><div class="xs trunc">Saeed Al Mansour · cafe in Jumeirah</div></div><span class="wait">8 min</span></div>
+        <div class="msg">"Hello! We are opening a second branch in Jumeirah and want to add a matcha latte to the menu. Please send wholesale terms: price per kg of ceremonial matcha and whether you have a trial batch?"</div>
+        <div class="draft" id="d1"><div class="draft-text">"Hello Saeed! For a cafe we offer a trial batch: 1 kg of ceremonial Uji matcha at AED 640. From 5 kg the price is AED 590 per kg, with free same-day delivery to Jumeirah. I can bring a sample this week and show your team how to prepare it in your kitchen."</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: sends only after your yes</div></div>
+        <div class="btns"><button class="btn p" data-draft="d1">Show draft</button><button class="btn" data-send="s1">Send</button><button class="btn" data-edit>Edit</button></div>
+        <div class="sent xs" id="s1" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div>
+      </div>
+
+      <div class="box inbox-card" data-ch="whatsapp">
+        <div class="row"><span class="av em">MP</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Marina Pearl Hotel</b><span class="pill em">WhatsApp</span></div><div class="xs trunc">Fatima Al Zaher · F&amp;B, hotel in Dubai</div></div><span class="wait">32 min</span></div>
+        <div class="msg">"Good afternoon! For breakfast and the spa we want a local matcha supplier. Around 8 kg per month, consistent quality and paperwork. What can you offer?"</div>
+        <div class="draft" id="d2"><div class="draft-text">"Hello Fatima! For a hotel I recommend ceremonial single-origin matcha from Uji: consistent taste from batch to batch, all documents and certificates. For 8 kg per month the price is AED 585 per kg, with same-day delivery across Dubai. I would like to offer a free tasting for the breakfast and spa teams."</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: sends only after your yes</div></div>
+        <div class="btns"><button class="btn p" data-draft="d2">Show draft</button><button class="btn" data-send="s2">Send</button><button class="btn" data-edit>Edit</button></div>
+        <div class="sent xs" id="s2" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div>
+      </div>
+
+      <div class="box inbox-card" data-ch="instagram">
+        <div class="row"><span class="av vi">FF</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Fern & Flow</b><span class="pill vi">Instagram</span></div><div class="xs trunc">Nika Morozova · yoga studio in Dubai</div></div><span class="wait">1 hr</span></div>
+        <div class="msg">"Hi! We drink matcha after class, currently buying it from a shop. We want to buy wholesale and maybe run a workshop for our students. What do you have?"</div>
+        <div class="draft" id="d3"><div class="draft-text">"Hello Nika! For a studio we offer wholesale from 2 kg at AED 610 per kg with free delivery. We can also run a workshop with a ceremony and latte art at your place: 12 seats, 90 minutes, matcha and equipment included. Would you like two date options to choose from?"</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: sends only after your yes</div></div>
+        <div class="btns"><button class="btn p" data-draft="d3">Show draft</button><button class="btn" data-send="s3">Send</button><button class="btn" data-edit>Edit</button></div>
+        <div class="sent xs" id="s3" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div>
+      </div>
+
+      <div class="box inbox-card" data-ch="site">
+        <div class="row"><span class="av br">TH</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Tech Harbor</b><span class="pill sk">Website</span></div><div class="xs trunc">Irina Sokolova · office in Dubai Internet City</div></div><span class="wait">2 hr</span></div>
+        <div class="msg">"We want to close our employee wellness week with a matcha masterclass for 25 people. How much is it and what is included?"</div>
+        <div class="draft" id="d4"><div class="draft-text">"Hello Irina! A corporate tasting for 25 people: 60 minutes, ceremonial matcha, lattes and desserts, host and equipment included. The price is AED 3,200 per group, with travel across Dubai included. I can host it at your office in Dubai Internet City next week."</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: sends only after your yes</div></div>
+        <div class="btns"><button class="btn p" data-draft="d4">Show draft</button><button class="btn" data-send="s4">Send</button><button class="btn" data-edit>Edit</button></div>
+        <div class="sent xs" id="s4" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div>
+      </div>
+
+      <div class="box inbox-card" data-ch="email">
+        <div class="row"><span class="av am">LH</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Layla Hashim</b><span class="pill am">Email</span></div><div class="xs trunc">delivery subscription · Dubai</div></div><span class="wait">3 hr</span></div>
+        <div class="msg">"I signed up for matcha delivery but could not figure out how to change the frequency. And what is the minimum for free delivery?"</div>
+        <div class="draft" id="d5"><div class="draft-text">"Hello Layla! You can change the subscription frequency in one click: weekly, every two weeks or monthly. Free delivery across Dubai starts at AED 200, otherwise it is AED 20. I can set yours to every two weeks if that works better."</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: sends only after your yes</div></div>
+        <div class="btns"><button class="btn p" data-draft="d5">Show draft</button><button class="btn" data-send="s5">Send</button><button class="btn" data-edit>Edit</button></div>
+        <div class="sent xs" id="s5" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div>
+      </div>
+
+      <div class="gate">
+        <div class="sm" style="color:var(--am);font-weight:700">Pult rule</div>
+        <div style="margin-top:5px">Edit any draft. Sending happens only after your yes. After sending, the message lands in the person's card and in the funnel.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 B2B -->
+<section class="f" id="b2b">
+  <div class="kicker">02 · B2B SALES</div>
+  <h2>B2B <em>matcha sales</em></h2>
+  <p class="lead">Who you spoke with, what was promised, who got samples, who waits for a quote, who needs a follow-up and which deals have stalled. Built from WhatsApp, email and Instagram, with no manual spreadsheet.</p>
+  <ul class="pts"><li>Every promise to a client is logged with a date and cannot slip</li><li>The pult notices silence and suggests a follow-up message</li><li>Every incoming request is assigned to a teammate and put on a timer</li></ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>B2B · summary and funnel</span></div>
+    <div class="body">
+      <div class="stats" style="margin:0"><div class="stat"><div class="big" style="color:var(--text)">18</div><div class="sm">in progress</div></div><div class="stat"><div class="big" style="color:var(--sk)">6</div><div class="sm">samples out</div></div><div class="stat"><div class="big" style="color:var(--am)">4</div><div class="sm">waiting for a quote</div></div><div class="stat"><div class="big" style="color:var(--vi)">5</div><div class="sm">time to follow up</div></div><div class="stat"><div class="big" style="color:var(--ro)">3</div><div class="sm">stalled</div></div><div class="stat"><div class="big" style="color:var(--em)">0</div><div class="sm">unanswered</div></div></div>
+      <div class="row" style="margin-top:6px"><b class="grow">First contact</b><span class="pill br">3</span></div>
+      <div class="box"><div class="row"><span class="av vi">PB</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Palm Bay Brunch</b><span class="pill vi">Instagram</span></div><div class="xs trunc">Yasmin Karim</div></div></div><div class="spec"><span class="sm">Last contact</span><b>yesterday</b><span class="sm">Promised</span><b>send the matcha drinks menu</b><span class="sm">Next step</span><b>Dec 5</b></div></div>
+      <div class="box"><div class="row"><span class="av em">ZF</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Zenith Fit Club</b><span class="pill em">WhatsApp</span></div><div class="xs trunc">Omar Farid</div></div></div><div class="spec"><span class="sm">Last contact</span><b>2 days ago</b><span class="sm">Promised</span><b>call about the poolside bar</b><span class="sm">Next step</span><b>Dec 4</b></div></div>
+      <div class="box"><div class="row"><span class="av am">SS</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Saffron &amp; Sage Catering</b><span class="pill am">Email</span></div><div class="xs trunc">Lina Khoury</div></div></div><div class="spec"><span class="sm">Last contact</span><b>today</b><span class="sm">Promised</span><b>price list for 3 kg ceremonial</b><span class="sm">Next step</span><b>Dec 4</b></div></div>
+      <div class="row" style="margin-top:6px"><b class="grow">Samples sent</b><span class="pill sk">6</span></div>
+      <div class="box"><div class="row"><span class="av em">MP</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Marina Pearl Hotel</b><span class="pill em">WhatsApp</span></div><div class="xs trunc">Fatima Al Zaher</div></div></div><div class="spec"><span class="sm">Last contact</span><b>Dec 1</b><span class="sm">Promised</span><b>200 g samples by Thursday</b><span class="sm">Next step</span><b>Dec 5, call after the tasting</b></div></div>
+      <div class="box"><div class="row"><span class="av am">OR</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Oasis Roasters</b><span class="pill am">Email</span></div><div class="xs trunc">Saeed Al Mansouri</div></div></div><div class="spec"><span class="sm">Last contact</span><b>Dec 2</b><span class="sm">Promised</span><b>1 kg trial batch on Wednesday</b><span class="sm">Next step</span><b>Dec 4, deliver the trial</b></div></div>
+      <div class="row" style="margin-top:6px"><b class="grow">Waiting for a quote</b><span class="pill am">4</span></div>
+      <div class="box"><div class="row"><span class="av am">CC</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Cedar &amp; Cloud</b><span class="pill am">Email</span></div><div class="xs trunc">Tarek Nazir</div></div></div><div class="spec"><span class="sm">Last contact</span><b>Dec 1</b><span class="sm">Promised</span><b>quote for a 200 employee subscription</b><span class="sm">Next step</span><b>today by 6 pm, send the quote</b></div></div>
+      <div class="box"><div class="row"><span class="av em">DG</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Date Grove Café</b><span class="pill em">WhatsApp</span></div><div class="xs trunc">Mariam Sharif</div></div></div><div class="spec"><span class="sm">Last contact</span><b>Nov 30</b><span class="sm">Promised</span><b>price list for 5 kg ceremonial</b><span class="sm">Next step</span><b>Dec 4, send the price list</b></div></div>
+      <div class="row" style="margin-top:6px"><b class="grow">Negotiation</b><span class="pill em">2</span></div>
+      <div class="box"><div class="row"><span class="av vi">FF</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Fern &amp; Flow</b><span class="pill vi">Instagram</span></div><div class="xs trunc">Nika Morozova</div></div></div><div class="spec"><span class="sm">Last contact</span><b>Dec 2</b><span class="sm">Promised</span><b>two date options for a workshop</b><span class="sm">Next step</span><b>Dec 5, confirm the date</b></div></div>
+      <div class="box"><div class="row"><span class="av em">PP</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Pulse &amp; Palms</b><span class="pill em">WhatsApp</span></div><div class="xs trunc">Karim Basit</div></div></div><div class="spec"><span class="sm">Last contact</span><b>Dec 1</b><span class="sm">Promised</span><b>counter price for a 10 kg order</b><span class="sm">Next step</span><b>Dec 6, reply on price</b></div></div>
+      <div class="row" style="margin-top:6px"><b class="grow">Stalled</b><span class="pill ro">3</span></div>
+      <div class="box"><div class="row"><span class="av am">BD</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Blue Dune Hotel</b><span class="pill am">Email</span></div><div class="xs trunc">Hassan Idris</div></div></div><div class="spec"><span class="sm">Last contact</span><b>Nov 21, 12 days of silence</b><span class="sm">Promised</span><b>recalculate the price for 6 kg a month</b><span class="sm">Next step</span><b>today, follow-up email</b></div></div>
+      <div class="box"><div class="row"><span class="av vi">LS</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Lotus Studio</b><span class="pill vi">Instagram</span></div><div class="xs trunc">Dana Yousef</div></div></div><div class="spec"><span class="sm">Last contact</span><b>Nov 24, 9 days of silence</b><span class="sm">Promised</span><b>feedback on the samples</b><span class="sm">Next step</span><b>today, gentle nudge</b></div></div>
+      <div class="box"><div class="row"><span class="av em">HB</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Harbor Bites Catering</b><span class="pill em">WhatsApp</span></div><div class="xs trunc">Rami Saleh</div></div></div><div class="spec"><span class="sm">Last contact</span><b>Nov 19, 14 days of silence</b><span class="sm">Promised</span><b>decision on the 4 kg quote</b><span class="sm">Next step</span><b>today, ask about timing</b></div></div>
+    </div>
+  </div>
+  <div class="frame" style="margin-top:14px">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>B2B · who to write today</span></div>
+    <div class="body">
+      <div class="note sm"><b style="color:var(--text)">Who to write today</b><br>The pult found silence after promises and prepared follow-ups in your tone.</div>
+      <div class="box"><div class="row"><span class="av ro">BD</span><div class="grow"><b class="trunc">Blue Dune Hotel</b><div class="xs trunc">Hassan Idris · email · 12 days of silence</div></div></div><div class="draft" id="bt1"><div class="draft-text">"Hello Hassan! I promised to recalculate the price for 6 kg a month, and here it is: AED 595 per kg with same-day delivery. If it suits you, I can bring samples for the breakfast team this week. Would Thursday work?"</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: goes out only after your approval</div></div><div class="btns"><button class="btn p" data-draft="bt1">Show draft</button><button class="btn" data-send="bs1">Send</button><button class="btn" data-edit>Edit</button><button class="btn" data-later>Remind me tomorrow</button></div><div class="sent xs" id="bs1" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div></div>
+      <div class="box"><div class="row"><span class="av ro">LS</span><div class="grow"><b class="trunc">Lotus Studio</b><div class="xs trunc">Dana Yousef · Instagram · 9 days of silence</div></div></div><div class="draft" id="bt2"><div class="draft-text">"Hi Dana! How did you like the samples? If the matcha landed well, I can put together a 2 kg starter order for the studio and deliver it on Thursday. If you want other flavours, I will pick some. What suits you?"</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: goes out only after your approval</div></div><div class="btns"><button class="btn p" data-draft="bt2">Show draft</button><button class="btn" data-send="bs2">Send</button><button class="btn" data-edit>Edit</button><button class="btn" data-later>Remind me tomorrow</button></div><div class="sent xs" id="bs2" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div></div>
+      <div class="box"><div class="row"><span class="av ro">CC</span><div class="grow"><b class="trunc">Cedar &amp; Cloud</b><div class="xs trunc">Tarek Nazir · email · quote due today</div></div></div><div class="draft" id="bt3"><div class="draft-text">"Hello Tarek! Sending the quote for the office subscription for 200 employees: 12 kg a month, AED 585 per kg, delivery and barista training included. Happy to walk through it on a short call tomorrow."</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: goes out only after your approval</div></div><div class="btns"><button class="btn p" data-draft="bt3">Show draft</button><button class="btn" data-send="bs3">Send</button><button class="btn" data-edit>Edit</button><button class="btn" data-later>Remind me tomorrow</button></div><div class="sent xs" id="bs3" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div></div>
+      <div class="box"><div class="row"><span class="av ro">HB</span><div class="grow"><b class="trunc">Harbor Bites Catering</b><div class="xs trunc">Rami Saleh · WhatsApp · 14 days of silence</div></div></div><div class="draft" id="bt4"><div class="draft-text">"Hello Rami! Checking in on our 4 kg quote: is it still relevant and what timing do you need? I can hold AED 600 per kg until the end of the month."</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: goes out only after your approval</div></div><div class="btns"><button class="btn p" data-draft="bt4">Show draft</button><button class="btn" data-send="bs4">Send</button><button class="btn" data-edit>Edit</button><button class="btn" data-later>Remind me tomorrow</button></div><div class="sent xs" id="bs4" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div></div>
+    </div>
+  </div>
+  <div class="frame" style="margin-top:14px">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>B2B · inbox and owners</span></div>
+    <div class="body">
+      <div class="gate"><div class="row"><b class="grow" style="color:var(--am)">Unanswered for over 2 hours</b><span class="big" style="font-size:26px;font-weight:800;color:var(--em)">0</span></div><div class="xs" style="margin-top:4px">Emails and messages are routed to teammates by topic. The timer starts when the client writes.</div></div>
+      <div class="box"><div class="row"><span class="av sk">RA</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Oasis Roasters</b><span class="pill am">Email</span></div><div class="xs trunc">Invoice for the trial batch</div></div></div><div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><span class="pill sk">Rashid · accounting</span><span class="pill sl">in progress</span><span class="wait" style="margin-left:auto;color:var(--am)">waiting 14 min</span></div></div>
+      <div class="box"><div class="row"><span class="av br">AM</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Marina Pearl Hotel</b><span class="pill em">WhatsApp</span></div><div class="xs trunc">Question about documents and certificates</div></div></div><div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><span class="pill br">Amina · B2B manager</span><span class="pill sl">in progress</span><span class="wait" style="margin-left:auto;color:var(--am)">waiting 9 min</span></div></div>
+      <div class="box"><div class="row"><span class="av br">AM</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Tech Harbor</b><span class="pill sk">Site</span></div><div class="xs trunc">Corporate tasting for 25 people</div></div></div><div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><span class="pill br">Amina · B2B manager</span><span class="pill sl">new</span><span class="wait" style="margin-left:auto;color:var(--am)">waiting 22 min</span></div></div>
+      <div class="box"><div class="row"><span class="av am">DA</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Fern &amp; Flow</b><span class="pill vi">Instagram</span></div><div class="xs trunc">How to prepare matcha for students</div></div></div><div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><span class="pill am">Daniel · barista trainer</span><span class="pill sl">in progress</span><span class="wait" style="margin-left:auto;color:var(--am)">waiting 41 min</span></div></div>
+      <div class="box"><div class="row"><span class="av am">DA</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Zenith Fit Club</b><span class="pill em">WhatsApp</span></div><div class="xs trunc">Needs a preparation cheat sheet</div></div></div><div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><span class="pill am">Daniel · barista trainer</span><span class="pill sl">new</span><span class="wait" style="margin-left:auto;color:var(--am)">waiting 3 min</span></div></div>
+      <div class="note sm">If a request waits longer than 30 minutes, the pult reminds the owner. After 2 hours it tells you and offers to hand the request to another teammate. No request is left without an answer.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="f" id="radar">
+  <div class="kicker">03 · SALES</div>
+  <h2>Wholesale <em>client search</em></h2>
+  <p class="lead">Every day the agent scans new cafes, hotels, fitness clubs, offices and yoga studios in Dubai. The list fills with places where wholesale matcha solves a real task: a menu, a wellness program or an office subscription.</p>
+  <ul class="pts">
+    <li>Not a contact database, but a reason to write today</li>
+    <li>Every place shows why it fits Matcha Vibes</li>
+    <li>One tap moves the card into the funnel</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>Radar · new opportunities</span></div>
+    <div class="body">
+      <div class="cal">
+        <div><div class="big">42</div><div class="xs">found today</div></div>
+        <div><div class="big" style="color:var(--am)">11</div><div class="xs">strong reasons</div></div>
+        <div><div class="big" style="color:var(--sk)">16</div><div class="xs">in progress</div></div>
+        <div><div class="big" style="color:var(--em)">5</div><div class="xs">replied</div></div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="av sk">OR</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Oasis Roasters</b><span class="pill sk">Website</span></div><div class="xs trunc">Saeed Al Mansour · cafe in Jumeirah</div></div><span class="pill am">signal</span></div>
+        <div class="msg">Opening a second branch in Jumeirah and refreshing the menu.</div>
+        <div class="why"><b>Why it fits:</b> a new branch in an area where the brand is already known. A matcha latte lifts the average check and looks great in social content.</div>
+        <div class="btns"><button class="btn p" data-add>Add to funnel</button><a class="btn" href="#offers">Sample message</a></div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="av em">MP</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Marina Pearl Hotel</b><span class="pill em">WhatsApp</span></div><div class="xs trunc">Fatima Al Zaher · hotel in Dubai</div></div><span class="pill sk">reason</span></div>
+        <div class="msg">Looking for a local supplier for breakfast and the spa.</div>
+        <div class="why"><b>Why it fits:</b> premium matcha strengthens the hotel's wellness positioning, with 8 kg per month and steady repeat orders.</div>
+        <div class="btns"><button class="btn p" data-add>Add to funnel</button><a class="btn" href="#offers">Sample message</a></div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="av vi">FF</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Fern & Flow</b><span class="pill vi">Instagram</span></div><div class="xs trunc">Nika Morozova · yoga studio</div></div><span class="pill em">warm</span></div>
+        <div class="msg">Drinks matcha after class and wants a workshop for students.</div>
+        <div class="why"><b>Why it fits:</b> the audience already pays for wellness, 2 kg a week plus a live workshop that brings new guests to the cafe.</div>
+        <div class="btns"><button class="btn p" data-add>Add to funnel</button><a class="btn" href="#offers">Sample message</a></div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="av br">CC</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Cedar &amp; Cloud</b><span class="pill sk">Website</span></div><div class="xs trunc">coworking space · Business Bay</div></div><span class="pill br">hot</span></div>
+        <div class="msg">Launching a wellness program for 200 employees.</div>
+        <div class="why"><b>Why it fits:</b> an office matcha subscription gives a predictable monthly volume and a reason for corporate tastings.</div>
+        <div class="btns"><button class="btn p" data-add>Add to funnel</button><a class="btn" href="#offers">Sample message</a></div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="av am">PP</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Pulse &amp; Palms</b><span class="pill vi">Instagram</span></div><div class="xs trunc">fitness club · Dubai Marina</div></div><span class="pill am">signal</span></div>
+        <div class="msg">Adding protein and matcha drinks to the poolside bar.</div>
+        <div class="why"><b>Why it fits:</b> 1,200 people a day, the bar already sells drinks, and a matcha latte fits the menu with no new equipment.</div>
+        <div class="btns"><button class="btn p" data-add>Add to funnel</button><a class="btn" href="#offers">Sample message</a></div>
+      </div>
+
+      <div class="note sm">The agent added 42 cards. This is not a spam list: every place has a fresh reason and a clear case for why wholesale matcha helps it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="f" id="offers">
+  <div class="kicker">04 · FIRST CONTACT</div>
+  <h2>Personal <em>offers</em></h2>
+  <p class="lead">Not a blast: every message has a reason, a calculation and a detail from the cafe's menu or posts. Below is an example for a fictional cafe and the follow-up plan by day.</p>
+  <ul class="pts">
+    <li>The first message is short, with a calculation and no pressure</li>
+    <li>Then a series of touches by day, not one message into the void</li>
+    <li>The reply is captured automatically, the next step is ready</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>Offer · Oasis Roasters</span></div>
+    <div class="body">
+      <div class="box">
+        <div class="row"><span class="av sk">OR</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Oasis Roasters</b><span class="pill sk">Website</span></div><div class="xs trunc">Saeed Al Mansour · Jumeirah</div></div><span class="pill br">warm</span></div>
+        <div class="note sm" style="margin-top:9px">The agent read: the menu, the second branch announcement, 4 launch posts and guest reviews about the matcha latte.</div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="pill br">Day 1</span><b class="grow">First message</b><span class="pill em">sent</span></div>
+        <div class="draft show" id="doffer" style="margin-top:8px"><div class="draft-text">"Hello Saeed! I see you are opening a second Oasis Roasters in Jumeirah. A matcha latte is one of the most profitable drinks in a cafe: at AED 640 per kg, 1 kg makes about 50 servings of 4 g, which is roughly AED 13 per serving. I would like to offer a 1 kg trial batch at a discount with free delivery. Shall I bring it on Wednesday?"</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: sends only after your yes</div></div>
+        <div class="btns"><button class="btn" data-send="soffer">Send</button><button class="btn" data-edit>Edit</button></div>
+        <div class="sent xs" id="soffer" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="pill br">Touches</span><b class="grow">10 day plan</b></div>
+        <div class="timeline" style="margin-top:9px">
+          <div class="tl done"><span class="b">✓</span><div class="grow"><b>Day 1 · personal message</b><div class="xs">A reason from the menu, a per-serving calculation and a clear next step</div></div></div>
+          <div class="tl"><span class="b">3</span><div class="grow"><b>Day 3 · menu ideas</b><div class="xs">Three drinks that already work for Dubai cafe guests</div></div></div>
+          <div class="tl"><span class="b">7</span><div class="grow"><b>Day 7 · tasting invitation</b><div class="xs">Two time slots to choose from, no "when is convenient for you?"</div></div></div>
+          <div class="tl now"><span class="b">10</span><div class="grow"><b>Day 10 · short reminder</b><div class="xs">One sentence, an easy out and no pressure</div></div></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="pill em">Replied</span><b class="grow">Two hours later</b></div>
+        <div class="bub" style="margin-top:8px"><div>"Yes, interesting. Bring the sample on Wednesday."<div class="meta">Website · 2 hr</div></div></div>
+        <div class="note sm" style="margin-top:8px"><b style="color:var(--text)">Next step:</b> the Pult offered two delivery times and sent a short barista note. The trial batch is in the funnel.</div>
+      </div>
+
+      <div class="box">
+        <div class="row"><b class="grow">Who replied after the first touches</b><span class="pill sl">example</span></div>
+        <div class="spec"><span class="sm">Oasis Roasters</span><b>replied, trial batch on Wednesday</b><span class="sm">Marina Pearl Hotel</span><b>read it, waiting for the 8 kg quote</b><span class="sm">Fern & Flow</span><b>discussing workshop and wholesale</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="f" id="funnel">
+  <div class="kicker">05 · SALES</div>
+  <h2>The <em>B2B funnel</em></h2>
+  <p class="lead">Every touch and reply moves the card. You see where deals stall and who needs a follow-up now.</p>
+  <ul class="pts">
+    <li>Six stages from first signal to repeat order</li>
+    <li>Numbers and percentages recalculate themselves</li>
+    <li>The bottleneck is visible at a glance, with no spreadsheets</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>Funnel · this month (sample numbers)</span></div>
+    <div class="body">
+      <div class="funnel">
+        <div class="lvl"><span class="lbl">Found</span><span class="meter"><i style="width:100%"></i></span><b>420</b></div>
+        <div class="lvl"><span class="lbl">Contacted</span><span class="meter"><i style="width:68%"></i></span><b>286</b></div>
+        <div class="lvl"><span class="lbl">Replied</span><span class="meter"><i style="width:27%"></i></span><b>112</b></div>
+        <div class="lvl"><span class="lbl">Trial batch</span><span class="meter"><i style="width:14%"></i></span><b>58</b></div>
+        <div class="lvl"><span class="lbl">Regular wholesale</span><span class="meter"><i style="width:6%"></i></span><b>24</b></div>
+        <div class="lvl"><span class="lbl">Repeat order</span><span class="meter"><i style="width:4%"></i></span><b>15</b></div>
+      </div>
+      <div class="cal">
+        <div><div class="big">39%</div><div class="xs">replied</div></div>
+        <div><div class="big">52%</div><div class="xs">reached trial</div></div>
+        <div><div class="big">41%</div><div class="xs">became wholesale</div></div>
+        <div><div class="big">63%</div><div class="xs">returned again</div></div>
+      </div>
+      <div class="note"><b style="color:var(--text)">What it shows:</b> the main bottleneck is between a reply and the trial batch. So the Pult immediately offers two delivery times and a free tasting instead of asking "when is convenient for you?".</div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="f" id="events">
+  <div class="kicker">06 · WORKSHOPS</div>
+  <h2>Workshop <em>groups</em></h2>
+  <p class="lead">The Pult fills groups for matcha ceremonies, latte art and corporate tastings. It finds people, invites them, reminds them and closes the seats.</p>
+  <ul class="pts">
+    <li>Groups fill from the database, past guests and website requests</li>
+    <li>Corporate tastings for offices and hotels with per-group calculations</li>
+    <li>Reminders and payment without manual back and forth</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>Workshops · this week</span></div>
+    <div class="body">
+      <div class="cal">
+        <div><div class="big">4</div><div class="xs">workshops this week</div></div>
+        <div><div class="big" style="color:var(--em)">31</div><div class="xs">of 48 seats filled</div></div>
+        <div><div class="big" style="color:var(--am)">2</div><div class="xs">corporate tastings</div></div>
+        <div><div class="big" style="color:var(--sk)">9</div><div class="xs">groups forming</div></div>
+      </div>
+
+      <div class="box steps" id="flowSteps">
+        <button class="step done" data-step="0" data-title="New request" data-copy="A person leaves a request on the website or in Instagram. The Pult immediately sees the topic, group size and preferred dates.">
+          <span class="b">✓</span><div class="grow"><b>New request</b><div class="xs">website, Instagram, WhatsApp</div></div>
+        </button>
+        <button class="step done" data-step="1" data-title="Fill the group" data-copy="The Pult picks people from the database and past guests, invites them across channels and fills the open seats.">
+          <span class="b">✓</span><div class="grow"><b>Fill the group</b><div class="xs">invitations across all channels</div></div>
+        </button>
+        <button class="step active" data-step="2" data-title="Confirmation and payment" data-copy="A reminder and payment link go out automatically. The seat is locked after payment, with no manual messages.">
+          <span class="b work">3</span><div class="grow"><b>Confirmation and payment</b><div class="xs">reminder and payment link</div></div>
+        </button>
+        <button class="step" data-step="3" data-title="The tasting" data-copy="The guest list, matcha usage and host checklist are ready. Guests receive photos and recipes after the session.">
+          <span class="b">4</span><div class="grow"><b>The tasting</b><div class="xs">guest list, usage, checklist</div></div>
+        </button>
+        <button class="step" data-step="4" data-title="Follow-up and review" data-copy="The Pult asks for a review, suggests the next workshop and offers wholesale for anyone who wants to make matcha at home.">
+          <span class="b">5</span><div class="grow"><b>Follow-up and review</b><div class="xs">next workshop and wholesale</div></div>
+        </button>
+      </div>
+      <div class="box flow-detail">
+        <div class="row"><span class="pill br" id="flowNum">3</span><b class="grow" id="flowTitle">Confirmation and payment</b></div>
+        <div class="sm" id="flowCopy" style="margin-top:6px">A reminder and payment link go out automatically. The seat is locked after payment, with no manual messages.</div>
+      </div>
+      <div class="btns" style="margin-top:0"><button class="btn p" id="runFlow">▶ Play the chain</button><span class="btn" style="cursor:default">Everything important waits for your yes</span></div>
+
+      <div class="box">
+        <div class="row"><span class="av br">MC</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Matcha ceremony</b><span class="pill em">11 of 12</span></div><div class="xs trunc">Friday, 18:00 · cafe in Jumeirah</div></div><span class="pill am">filling</span></div>
+        <div class="msg">One seat left. The Pult invited three guests from past workshops and is waiting for confirmations.</div>
+        <div class="btns"><button class="btn p" data-add>Fill the group</button><button class="btn" data-later>Remind me tomorrow</button></div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="av vi">LA</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Matcha latte art</b><span class="pill em">9 of 12</span></div><div class="xs trunc">Saturday, 11:00 · cafe in Jumeirah</div></div><span class="pill br">almost full</span></div>
+        <div class="msg">Three seats left and demand is high. The Pult suggests moving the waiting list to the next session.</div>
+        <div class="btns"><button class="btn p" data-add>Fill the group</button><button class="btn" data-later>Remind me tomorrow</button></div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="av sk">TH</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Tech Harbor</b><span class="pill sk">25 people</span></div><div class="xs trunc">corporate tasting · Dubai Internet City</div></div><span class="pill em">confirmed</span></div>
+        <div class="msg">The office confirmed the date. The Pult calculated matcha, equipment and desserts, and the invoice is ready.</div>
+        <div class="btns"><button class="btn" data-later>Remind me tomorrow</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="f" id="reminders">
+  <div class="kicker">07 · REPEAT ORDERS</div>
+  <h2>Who is ready to <em>reorder</em></h2>
+  <p class="lead">The Pult remembers whose matcha is running out, who buys on subscription and who promised to come back. Every prompt comes with a ready next step.</p>
+  <ul class="pts">
+    <li>Reminders based on usage, not on an alarm</li>
+    <li>Every reorder has a draft already written</li>
+    <li>Postpone to tomorrow with one tap</li>
+  </ul>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>Reorders · for today</span></div>
+    <div class="body">
+      <div class="box">
+        <div class="row"><span class="av am">LH</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Layla Hashim</b><span class="pill am">subscription</span></div><div class="xs trunc">500 g every two weeks · running low</div></div><span class="wait">2 days</span></div>
+        <div class="msg">Usually buys 500 g. Based on usage, the current supply lasts until Friday.</div>
+        <div class="draft" id="dr1"><div class="draft-text">"Hello Layla! Based on your usage, your matcha runs out by Friday. I can send 500 g tomorrow with free delivery. If you like, I can set it to every two weeks automatically."</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: sends only after your yes</div></div>
+        <div class="btns"><button class="btn p" data-draft="dr1">Show draft</button><button class="btn" data-send="sr1">Send</button><button class="btn" data-later>Remind me tomorrow</button></div>
+        <div class="sent xs" id="sr1" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="av sk">OR</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Oasis Roasters</b><span class="pill br">wholesale</span></div><div class="xs trunc">5 kg per month · ready to reorder</div></div><span class="wait">6 days</span></div>
+        <div class="msg">The trial batch is gone and the menu is updated. Time to offer a regular volume.</div>
+        <div class="draft" id="dr2"><div class="draft-text">"Hello Saeed! Two weeks have passed since the trial batch. If the matcha latte is still on the menu, I can lock in 5 kg per month at AED 590 per kg and deliver on schedule. There is an open slot this Wednesday."</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: sends only after your yes</div></div>
+        <div class="btns"><button class="btn p" data-draft="dr2">Show draft</button><button class="btn" data-send="sr2">Send</button><button class="btn" data-later>Remind me tomorrow</button></div>
+        <div class="sent xs" id="sr2" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="av em">MP</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Marina Pearl Hotel</b><span class="pill br">wholesale</span></div><div class="xs trunc">8 kg per month · stock running low</div></div><span class="wait">4 days</span></div>
+        <div class="msg">Breakfast and the spa used the batch faster than planned. Time to extend the order.</div>
+        <div class="draft" id="dr3"><div class="draft-text">"Hello Fatima! Based on breakfast and spa usage, the matcha runs out on Thursday. I can bring 8 kg the same day at the same price. Would you like 2 kg extra for a tasting with new staff?"</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: sends only after your yes</div></div>
+        <div class="btns"><button class="btn p" data-draft="dr3">Show draft</button><button class="btn" data-send="sr3">Send</button><button class="btn" data-later>Remind me tomorrow</button></div>
+        <div class="sent xs" id="sr3" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div>
+      </div>
+
+      <div class="box">
+        <div class="row"><span class="av vi">FF</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Fern & Flow</b><span class="pill ro">quiet</span></div><div class="xs trunc">2 kg per week · went quiet after the workshop</div></div><span class="wait">8 days</span></div>
+        <div class="msg">The workshop went well. Bring the conversation back through a new flavour, not a discount.</div>
+        <div class="draft" id="dr4"><div class="draft-text">"Hello Nika! After the workshop, guests asked about making matcha at home. I can bring 2 kg for the week and leave recipe cards for your students. If the format worked, let's discuss a regular supply."</div><textarea hidden></textarea><div class="xs" style="margin-top:6px">Draft: sends only after your yes</div></div>
+        <div class="btns"><button class="btn p" data-draft="dr4">Show draft</button><button class="btn" data-send="sr4">Send</button><button class="btn" data-later>Remind me tomorrow</button></div>
+        <div class="sent xs" id="sr4" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Sent after your approval</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="end">
+  <div class="kicker">THE RESULT</div>
+  <h2>Wholesale grows <em>while you run the cafe</em></h2>
+  <p class="lead" style="color:#d5ddca">The Pult takes client search, first messages, reorder reminders and workshop groups off your plate. You keep the important part: approve the text and host the tasting.</p>
+  <div class="why-grid">
+    <div class="box"><span class="big">1</span><span>screen for inbox, wholesale, funnel and repeat orders</span></div>
+    <div class="box"><span class="big">0</span><span>messages without your approval</span></div>
+    <div class="box"><span class="big">24/7</span><span>the agent finds wholesale clients and reasons to reach out</span></div>
+  </div>
+</section>
+
+<footer><b style="color:var(--text)">This is a demo.</b> All names, companies, conversations and numbers are fictional. Matcha Vibes: a cafe in Jumeirah, ceremonial single-origin matcha from Uji, 500+ reviews, same-day delivery across Dubai. The Pult is configured for your channels, services, tone and formats.</footer>
+
+</div>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll("#chips a"));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){chips.forEach(function(c){var on=c.getAttribute("href")==="#"+e.target.id;c.classList.toggle("on",on);if(on){var box=c.parentNode;box.scrollTo({left:c.offsetLeft-box.clientWidth/2+c.clientWidth/2,behavior:"smooth"});}});}});},{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("section.f").forEach(function(s){io.observe(s);});
+
+  document.querySelectorAll("[data-draft]").forEach(function(b){b.addEventListener("click",function(){var r=document.getElementById(b.dataset.draft);if(!r)return;r.classList.add("show");b.textContent="Draft opened";});});
+
+  document.querySelectorAll("[data-send]").forEach(function(b){b.addEventListener("click",function(){var card=b.closest(".box");var sent=document.getElementById(b.dataset.send);var draft=card?card.querySelector(".draft"):null;if(draft)draft.classList.add("show");if(sent)sent.style.display="block";b.disabled=true;b.textContent="Sent";});});
+
+  document.querySelectorAll("[data-edit]").forEach(function(b){b.addEventListener("click",function(){var card=b.closest(".box");if(!card)return;var draft=card.querySelector(".draft");if(!draft)return;var copy=draft.querySelector(".draft-text");var ta=draft.querySelector("textarea");if(!copy||!ta)return;draft.classList.add("show");if(ta.hidden){ta.value=copy.textContent.trim();ta.hidden=false;copy.hidden=true;b.textContent="Save";}else{copy.textContent=ta.value.trim();copy.hidden=false;ta.hidden=true;b.textContent="Edit";}});});
+
+  document.querySelectorAll("[data-later]").forEach(function(b){b.addEventListener("click",function(){b.disabled=true;b.textContent="Reminder set";});});
+
+  document.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){b.disabled=true;b.textContent="✓ In funnel";});});
+
+  var filterButtons=[].slice.call(document.querySelectorAll("#filters button"));
+  filterButtons.forEach(function(b){b.addEventListener("click",function(){filterButtons.forEach(function(x){x.classList.toggle("on",x===b);});var f=b.dataset.filter;document.querySelectorAll(".inbox-card").forEach(function(c){c.hidden=f!=="all"&&c.dataset.ch!==f;});});});
+
+  var steps=[].slice.call(document.querySelectorAll("#flowSteps .step"));
+  var flowNum=document.getElementById("flowNum");
+  var flowTitle=document.getElementById("flowTitle");
+  var flowCopy=document.getElementById("flowCopy");
+  function selectStep(i){steps.forEach(function(s,j){s.classList.toggle("active",j===i);});var s=steps[i];if(!s)return;flowNum.textContent=s.querySelector(".b").textContent;flowTitle.textContent=s.dataset.title;flowCopy.textContent=s.dataset.copy;}
+  steps.forEach(function(s,i){s.addEventListener("click",function(){selectStep(i);});});
+  var run=document.getElementById("runFlow");
+  var timer=null;
+  run.addEventListener("click",function(){if(timer){clearInterval(timer);timer=null;}steps.forEach(function(s,i){s.classList.remove("done","active");var b=s.querySelector(".b");b.className="b";b.textContent=String(i+1);});var i=0;run.disabled=true;run.textContent="Chain started";selectStep(0);timer=setInterval(function(){var s=steps[i];if(s){s.classList.add("done");s.querySelector(".b").textContent="✓";selectStep(i);i++;}else{clearInterval(timer);timer=null;run.disabled=false;run.textContent="▶ Play again";}},650);});
+})();
+</script>
+</body>
+</html>
