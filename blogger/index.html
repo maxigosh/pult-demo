@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120c10">
+<title>Пульт для блогера · демо</title>
+<meta name="description" content="Демо пульта для блогера: директ после вирусного рилса, гайды, туры, реклама и контент в одном месте.">
+<style>
+:root{--bg:#120c10;--bg2:#160f14;--card:#1e151b;--card2:#261a22;--text:#fbf1ec;--muted:#b9a8b0;--border:#ffffff14;--brand:#ff9a6b;--brand2:#e8638a;--brand-soft:#ff9a6b1a;--em:#7bd88f;--em-soft:#7bd88f1c;--am:#e8c86a;--am-soft:#e8c86a1c;--sk:#7cc7d8;--sk-soft:#7cc7d81c;--vi:#c7a6ff;--vi-soft:#c7a6ff1f;--ro:#ff857a;--ro-soft:#ff857a1c;--cream:#fbf1ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:radial-gradient(900px 620px at 88% -8%,#ff9a6b22,transparent 60%),radial-gradient(820px 620px at -18% 22%,#e8638a22,transparent 60%),var(--bg);background-attachment:fixed;color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+h1,h2,.big,.logo b{letter-spacing:-.025em}
+.demo{display:inline-block;background:var(--am-soft);color:var(--am);border:1px solid #e8c86a33;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600}
+header.cover{padding:26px 2px 6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo i{font-style:normal;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#120c10;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;box-shadow:0 8px 30px #ff9a6b40}
+.lang{font-size:12px;font-weight:700;color:var(--brand);text-decoration:none;border:1px solid var(--border);background:#ffffff08;border-radius:999px;padding:6px 11px;white-space:nowrap}
+h1{font-size:36px;line-height:1.06;margin:22px 0 10px}
+h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--brand),#ffd3a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:25px;line-height:1.14;margin:5px 0 8px}
+.lead{color:var(--muted);margin:0 0 8px;max-width:54ch}
+.pillars{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.pillars span{font-size:12px;font-weight:600;border-radius:999px;padding:6px 11px;background:var(--card);border:1px solid var(--border)}
+.pillars b{color:var(--brand)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0 4px}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:15px;padding:11px 10px}
+.stat .big{font-size:22px;font-weight:800;line-height:1.1}
+.stat .big small{font-size:11px;color:var(--brand);font-weight:700}
+.stat .sm{line-height:1.35;margin-top:3px}
+.toc{display:grid;gap:6px;margin:18px 0 4px}
+.toc a{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:11px 13px;color:inherit;text-decoration:none;font-size:14px}
+.toc a:active{transform:scale(.99)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--brand);font-size:12px;min-width:20px}
+.chips{position:sticky;top:0;z-index:8;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;margin:0 -16px;background:#120c10d9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);scrollbar-width:none;border-bottom:1px solid var(--border)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);text-decoration:none;white-space:nowrap}
+.chips a.on{background:var(--brand);border-color:var(--brand);color:#120c10;font-weight:700}
+section.f{padding-top:30px;scroll-margin-top:54px}
+.kicker{font-size:11.5px;font-weight:800;color:var(--brand);letter-spacing:.13em}
+ul.pts{margin:8px 0 14px;padding:0;list-style:none;display:grid;gap:6px}
+ul.pts li{display:flex;gap:9px;font-size:14px;color:#e6d6d6}
+ul.pts li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 10px var(--brand)}
+.frame{background:#160f14d9;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px #0008,inset 0 1px 0 #ffffff0d;min-width:0}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--border);background:#ffffff05;font-size:12px;color:var(--muted);font-weight:600;min-width:0}
+.bar span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.body{padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;font-size:14px}
+.box{border:1px solid var(--border);border-radius:15px;padding:11px;background:var(--card);min-width:0}
+.row{display:flex;align-items:center;gap:9px;min-width:0}
+.grow{flex:1;min-width:0}
+.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm{font-size:12px;color:var(--muted)}
+.xs{font-size:11px;color:var(--muted);line-height:1.45}
+.av{flex:none;width:35px;height:35px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.pill{flex:none;display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700}
+.em{background:var(--em-soft);color:var(--em)}.am{background:var(--am-soft);color:var(--am)}.sk{background:var(--sk-soft);color:var(--sk)}.vi{background:var(--vi-soft);color:var(--vi)}.ro{background:var(--ro-soft);color:var(--ro)}.br{background:var(--brand-soft);color:var(--brand)}.sl{background:#ffffff0d;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 13px;border:1px solid var(--border);background:#ffffff08;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,opacity .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.btn.p{background:linear-gradient(135deg,var(--brand),#ffbe8f);border-color:transparent;color:#120c10}
+.btn:active,.btn.tap{transform:scale(.95)}
+.btn[disabled]{opacity:.55;cursor:default}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13px;margin-top:8px}
+.spec b{font-weight:600;min-width:0}
+.reply,.draft{display:none;margin-top:10px;border-radius:13px;background:var(--brand-soft);border:1px solid #ff9a6b33;padding:10px;font-size:13.5px;min-width:0}
+.reply.show,.draft.show{display:block;animation:up .4s both}
+.draft-text{white-space:pre-wrap}
+textarea{width:100%;max-width:100%;min-height:98px;border-radius:10px;border:1px solid #ff9a6b55;background:#120c10;color:var(--text);font:inherit;font-size:13.5px;padding:9px;resize:vertical}
+.bub{display:flex;min-width:0}.bub>div{max-width:86%;border-radius:16px;padding:8px 11px;background:#ffffff0d;min-width:0}
+.bub.me{justify-content:flex-end}.bub.me>div{background:#ff9a6b2b}
+.meta{font-size:10px;color:var(--muted);text-align:right;margin-top:2px}
+.wait{color:var(--ro);font-size:11px;flex:none;font-weight:600}
+.gate{border:1px solid #e8c86a55;background:var(--am-soft);border-radius:15px;padding:11px}
+.note{background:#ffffff08;border:1px solid var(--border);border-radius:13px;padding:10px;font-size:13px;min-width:0}
+.why{border-left:2px solid var(--brand);padding-left:9px;margin-top:9px;font-size:12.5px;color:#e6d6d6;min-width:0}
+.why b{color:var(--brand)}
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px;margin:0 -1px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;background:#ffffff08;color:var(--muted);border:1px solid var(--border);cursor:pointer}
+.filters button.on{background:var(--text);color:#120c10;border-color:var(--text)}
+[hidden]{display:none!important}
+.inbox-card{transition:border-color .2s,opacity .2s}
+.msg{margin-top:8px;font-size:13.5px;color:#efe2e2}
+.funnel{display:grid;gap:7px}
+.funnel .lvl{display:flex;align-items:center;gap:9px;min-width:0}
+.funnel .lvl .lbl{width:112px;flex:none;font-size:11.5px;color:var(--muted)}
+.funnel .lvl .meter{flex:1;height:23px;border-radius:8px}
+.funnel .lvl b{width:54px;flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.meter{height:7px;border-radius:99px;background:#ffffff10;overflow:hidden;min-width:0}
+.meter>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2));min-width:5px}
+.funnel .lvl .meter>i{border-radius:8px;min-width:6px}
+.steps{display:grid;gap:0}
+.step{display:flex;gap:10px;position:relative;padding:7px 8px 10px 6px;border:1px solid transparent;border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;min-width:0}
+.step:hover{background:#ffffff05}
+.step.active{background:#ff9a6b0d;border-color:#ff9a6b33}
+.step.done .b{background:var(--em-soft);color:var(--em)}
+.step .b{flex:none;width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:#ffffff0d;color:var(--muted)}
+.step .b.work{background:var(--brand-soft);color:var(--brand)}
+.step:not(:last-child)::after{content:"";position:absolute;left:19px;top:34px;bottom:0;width:1px;background:var(--border)}
+.step .grow b{display:block;font-size:13.5px;line-height:1.35}
+.flow-detail{border:1px solid #ff9a6b33;background:#ff9a6b0d}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cal>div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 5px;text-align:center;min-width:0}
+.cal .big{font-size:19px;font-weight:800;line-height:1.1}
+.cal .xs{font-size:10px;line-height:1.3}
+.timeline{display:grid;gap:0}
+.tl{display:flex;gap:9px;position:relative;padding-bottom:11px;min-width:0}
+.tl:last-child{padding-bottom:0}
+.tl .b{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#ffffff0d;color:var(--muted)}
+.tl.done .b{background:var(--em-soft);color:var(--em)}
+.tl.now .b{background:var(--brand-soft);color:var(--brand)}
+.tl:not(:last-child)::after{content:"";position:absolute;left:11.5px;top:26px;bottom:2px;width:1px;background:var(--border)}
+.cta{margin-top:30px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#ff9a6b2a,#e8638a2a);border:1px solid #ff9a6b40}
+.cta h2{margin-top:0}
+.why-grid{display:grid;gap:8px}
+.why-grid .box{display:flex;gap:11px;align-items:center}
+.why-grid .big{font-size:23px;font-weight:800;color:var(--brand);min-width:52px}
+footer{margin-top:26px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:380px){.stat .big{font-size:20px}h1{font-size:32px}.funnel .lvl .lbl{width:96px;font-size:11px}.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover" id="top">
+  <div class="top"><div class="logo"><i>✦</i><b>Pult · для блогера</b></div><span class="demo">демо</span></div>
+  <h1>Пульт для <em>блогера</em>, который снимает, а не сидит в директе</h1>
+  <p class="lead">Залетел рилс, и в директ упало 1 000+ сообщений. Пульт сам отвечает на «где это место», отдаёт гайд, находит среди всех тех, кто хочет тур, собирает рекламу в одну ленту и каждое утро говорит, что важно сегодня.</p>
+  <div class="pillars"><span><b>Instagram</b>, Telegram, WhatsApp, почта</span><span><b>Твоим тоном</b></span><span><b>Важное</b> только с твоего «да»</span></div>
+  <div class="stats">
+    <div class="stat"><div class="big">1 240</div><div class="sm">сообщений за сутки после вирусного рилса</div></div>
+    <div class="stat"><div class="big">94<small>%</small></div><div class="sm">разобрал и ответил пульт сам</div></div>
+    <div class="stat"><div class="big">66</div><div class="sm">ждут только тебя: туры, реклама, личное</div></div>
+  </div>
+  <span class="demo">Демо: имена, бренды, переписки и продажи вымышлены</span>
+  <nav class="toc">
+    <a href="#inbox"><span class="num">01</span><span>Директ после залетевшего рилса</span></a>
+    <a href="#keyword"><span class="num">02</span><span>Слово в комментариях → гайд → тур</span></a>
+    <a href="#sales"><span class="num">03</span><span>Продажи гайдов и туров</span></a>
+    <a href="#ads"><span class="num">04</span><span>Реклама и коллаборации</span></a>
+    <a href="#content"><span class="num">05</span><span>Что снимать дальше</span></a>
+    <a href="#morning"><span class="num">06</span><span>Утро за 2 минуты голосом</span></a>
+  </nav>
+</header>
+
+<div class="chips" id="chips">
+  <a href="#inbox">01 Директ</a><a href="#keyword">02 Слово → гайд</a><a href="#sales">03 Продажи</a><a href="#ads">04 Реклама</a><a href="#content">05 Контент</a><a href="#morning">06 Утро</a>
+</div>
+
+<!-- 01 -->
+<section class="f" id="inbox">
+  <div class="kicker">01 · ДИРЕКТ</div>
+  <h2>Тысяча сообщений, <em>ни одного потерянного</em></h2>
+  <p class="lead">Пульт читает директ, комментарии, Telegram и WhatsApp и раскладывает всё по смыслу. Типовые вопросы закрывает сам, остальным готовит черновик твоим тоном.</p>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#ff857a"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>Разбор за сутки · рилс «рисовые террасы на рассвете»</span></div>
+    <div class="body">
+      <div class="funnel">
+        <div class="lvl"><span class="lbl">«где это место?»</span><div class="meter"><i style="width:100%"></i></div><b>812</b></div>
+        <div class="lvl"><span class="lbl">«хочу гайд»</span><div class="meter"><i style="width:26%"></i></div><b>214</b></div>
+        <div class="lvl"><span class="lbl">комплименты</span><div class="meter"><i style="width:19%"></i></div><b>148</b></div>
+        <div class="lvl"><span class="lbl">«хочу в тур»</span><div class="meter"><i style="width:6%"></i></div><b>49</b></div>
+        <div class="lvl"><span class="lbl">реклама, коллабы</span><div class="meter"><i style="width:2%"></i></div><b>11</b></div>
+        <div class="lvl"><span class="lbl">личное, важное</span><div class="meter"><i style="width:1%"></i></div><b>6</b></div>
+      </div>
+      <div class="why"><b>Сам ответил 1 174:</b> точка на карте, ссылка на гайд, спасибо за тёплые слова. <b>Ждут тебя 66:</b> туры, реклама и личное, самое денежное сверху.</div>
+
+      <div class="filters" id="filters">
+        <button class="on" data-filter="all">Все</button>
+        <button data-filter="instagram">Instagram</button>
+        <button data-filter="telegram">Telegram</button>
+        <button data-filter="whatsapp">WhatsApp</button>
+        <button data-filter="email">Почта</button>
+      </div>
+
+      <div class="box inbox-card" data-ch="instagram">
+        <div class="row"><span class="av br">АК</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Аня Ковалёва</b><span class="pill vi">Instagram</span><span class="pill ro">тур</span></div><div class="xs trunc">подписана 2 года · смотрела гайд по Убуду</div></div><span class="wait">ждёт 12 мин</span></div>
+        <div class="msg">«Привет! Мы с подругой прилетаем 14 января на 10 дней, хотим в тур на рассвет как в рилсе. Есть места?»</div>
+        <div class="draft" id="d1"><div class="draft-text">«Аня, привет! На 15 и 17 января есть места в рассветный тур по террасам и водопадам, выезд в 4:30, вернёмся к обеду. Для двоих 1 900 000 IDR, трансфер из Убуда включён. Закрепить за вами 17-е?»</div><textarea hidden></textarea></div>
+        <div class="btns"><button class="btn p" data-draft="d1">Показать черновик</button><button class="btn" data-send="s1">Отправить</button><button class="btn" data-edit>Поправить</button></div>
+        <div class="sent xs" id="s1" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Отправлено после твоего подтверждения</div>
+      </div>
+
+      <div class="box inbox-card" data-ch="email">
+        <div class="row"><span class="av sk">SV</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Serene Villas Ubud</b><span class="pill sk">Почта</span><span class="pill am">реклама</span></div><div class="xs trunc">отель · бюджет указан · 3 письма за неделю</div></div><span class="wait">ждёт 2 дня</span></div>
+        <div class="msg">«Hi Diana! We'd love to host you for 2 nights and get 1 reel + 3 stories. What are your rates?»</div>
+        <div class="draft" id="d2"><div class="draft-text">«Hi! Thank you, love your villas. My rate for 1 reel + 3 stories is $450, plus a 2-night stay. Reels in my profile average 25K views. Dates in January work for me. Shall I send the media kit?»</div><textarea hidden></textarea></div>
+        <div class="btns"><button class="btn p" data-draft="d2">Показать черновик</button><button class="btn" data-send="s2">Отправить</button><button class="btn" data-edit>Поправить</button></div>
+        <div class="sent xs" id="s2" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Отправлено после твоего подтверждения</div>
+      </div>
+
+      <div class="box inbox-card" data-ch="telegram">
+        <div class="row"><span class="av em">ИМ</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Игорь М.</b><span class="pill em">Telegram</span><span class="pill br">гайд</span></div><div class="xs trunc">купил гайд по Бали вчера</div></div><span class="wait">ждёт 40 мин</span></div>
+        <div class="msg">«Купил гайд, а есть такой же по Пхукету? Летим туда в феврале»</div>
+        <div class="draft" id="d3"><div class="draft-text">«Игорь, есть! Гайд по Пхукету: пляжи без толпы, где жить, куда ехать на байке. Тебе как покупателю гайда по Бали скидка 30%, вот ссылка. Хорошей поездки!»</div><textarea hidden></textarea></div>
+        <div class="btns"><button class="btn p" data-draft="d3">Показать черновик</button><button class="btn" data-send="s3">Отправить</button><button class="btn" data-edit>Поправить</button></div>
+        <div class="sent xs" id="s3" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Отправлено после твоего подтверждения</div>
+      </div>
+
+      <div class="box inbox-card" data-ch="whatsapp">
+        <div class="row"><span class="av am">BT</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Партнёр по турам</b><span class="pill em">WhatsApp</span></div><div class="xs trunc">туроператор · общий чат</div></div><span class="wait">ждёт 1 ч</span></div>
+        <div class="msg">«На 17 января водитель есть, но группа максимум 6 человек. Кого ставим?»</div>
+        <div class="draft" id="d4"><div class="draft-text">«Ставим 4 человека: Аня Ковалёва +1 (ждём подтверждения) и пара Смирновых (оплачено). Остаётся 2 места, держу их для директа до пятницы.»</div><textarea hidden></textarea></div>
+        <div class="btns"><button class="btn p" data-draft="d4">Показать черновик</button><button class="btn" data-send="s4">Отправить</button><button class="btn" data-edit>Поправить</button></div>
+        <div class="sent xs" id="s4" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Отправлено после твоего подтверждения</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="f" id="keyword">
+  <div class="kicker">02 · СЛОВО В КОММЕНТАРИЯХ</div>
+  <h2>«Напиши БАЛИ», <em>и дальше без тебя</em></h2>
+  <p class="lead">Классическая механика, но умнее: пульт не просто шлёт ссылку, а ведёт человека до покупки и помнит его. Через месяц он не «новый подписчик», а «купил гайд, летит в январе, интересовался туром».</p>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#ff857a"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>Цепочка · рилс про водопады</span></div>
+    <div class="body">
+      <div class="box steps" id="flowSteps">
+        <button class="step done" data-step="0" data-title="Комментарий «БАЛИ»" data-copy="Человек пишет слово под рилсом. Пульт отвечает в комментарии, чтобы рилс рос, и сразу пишет в директ.">
+          <span class="b">✓</span><div class="grow"><b>Комментарий «БАЛИ»</b><div class="xs">ответ в комментарии и в директ</div></div>
+        </button>
+        <button class="step done" data-step="1" data-title="Бесплатная карта мест" data-copy="В директ приходит карта 15 мест из рилсов и вопрос: когда летишь и надолго? Ответ сохраняется в карточке человека.">
+          <span class="b">✓</span><div class="grow"><b>Бесплатная карта мест</b><div class="xs">и вопрос «когда летишь?»</div></div>
+        </button>
+        <button class="step active" data-step="2" data-title="Полный гайд" data-copy="Через день пульт предлагает полный гайд: районы, где жить, цены, байк, связь. Оплата по ссылке, гайд приходит сам.">
+          <span class="b work">3</span><div class="grow"><b>Полный гайд</b><div class="xs">оплата по ссылке, выдача сама</div></div>
+        </button>
+        <button class="step" data-step="3" data-title="Тур под даты" data-copy="За 2 недели до прилёта пульт предлагает тур именно на его даты и показывает свободные места у партнёра.">
+          <span class="b">4</span><div class="grow"><b>Тур под даты</b><div class="xs">за 2 недели до прилёта</div></div>
+        </button>
+        <button class="step" data-step="4" data-title="Отзыв и следующая страна" data-copy="После поездки пульт просит отзыв и сторис с отметкой, а через пару месяцев предлагает гайд по Пхукету.">
+          <span class="b">5</span><div class="grow"><b>Отзыв и следующая страна</b><div class="xs">сторис с отметкой, гайд по Пхукету</div></div>
+        </button>
+      </div>
+      <div class="box flow-detail">
+        <div class="row"><span class="pill br" id="flowNum">3</span><b class="grow" id="flowTitle">Полный гайд</b></div>
+        <div class="sm" id="flowCopy" style="margin-top:6px">Через день пульт предлагает полный гайд: районы, где жить, цены, байк, связь. Оплата по ссылке, гайд приходит сам.</div>
+      </div>
+      <div class="btns" style="margin-top:0"><button class="btn p" id="runFlow">▶ Показать цепочку</button><span class="btn" style="cursor:default">Тексты в твоём стиле</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="f" id="sales">
+  <div class="kicker">03 · ДЕНЬГИ</div>
+  <h2>Видно, <em>сколько приносит</em> каждый рилс</h2>
+  <p class="lead">От просмотра до оплаты: где люди отваливаются и кого стоит дожать. Пульт сам напоминает тем, кто открыл ссылку и не купил.</p>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#ff857a"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>Воронка · ноябрь</span></div>
+    <div class="body">
+      <div class="funnel">
+        <div class="lvl"><span class="lbl">Написали слово</span><div class="meter"><i style="width:100%"></i></div><b>3 480</b></div>
+        <div class="lvl"><span class="lbl">Получили карту</span><div class="meter"><i style="width:92%"></i></div><b>3 210</b></div>
+        <div class="lvl"><span class="lbl">Купили гайд</span><div class="meter"><i style="width:12%"></i></div><b>412</b></div>
+        <div class="lvl"><span class="lbl">Спросили тур</span><div class="meter"><i style="width:4%"></i></div><b>138</b></div>
+        <div class="lvl"><span class="lbl">Поехали в тур</span><div class="meter"><i style="width:2%"></i></div><b>61</b></div>
+      </div>
+      <div class="cal">
+        <div><div class="big">$4 120</div><div class="xs">гайды</div></div>
+        <div><div class="big">$3 050</div><div class="xs">туры, твоя доля</div></div>
+        <div><div class="big">$2 700</div><div class="xs">реклама</div></div>
+        <div><div class="big">77</div><div class="xs">ждут напоминания</div></div>
+      </div>
+      <div class="box">
+        <div class="row"><span class="av ro">!</span><div class="grow"><b>77 человек открыли ссылку на гайд и не купили</b><div class="xs">пульт подготовил мягкое напоминание с отзывом покупателя</div></div></div>
+        <div class="btns"><button class="btn p" data-add>Отправить всем</button><button class="btn" data-later>Напомнить завтра</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="f" id="ads">
+  <div class="kicker">04 · РЕКЛАМА</div>
+  <h2>Коллаборации <em>не тонут</em> в директе</h2>
+  <p class="lead">Каждое предложение бренда в одной таблице: кто, бюджет, формат, дедлайн, оплачено ли. Пульт отвечает прайсом, напоминает про съёмку и про деньги, которые не пришли.</p>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#ff857a"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>Реклама · декабрь</span></div>
+    <div class="body">
+      <div class="box">
+        <div class="row"><span class="av sk">SV</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Serene Villas Ubud</b><span class="pill am">торг</span></div><div class="xs trunc">рилс + 3 сторис · $450 + 2 ночи</div></div></div>
+      </div>
+      <div class="box">
+        <div class="row"><span class="av vi">ES</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">eSIM для путешественников</b><span class="pill em">оплачено</span></div><div class="xs trunc">сторис с промокодом · выход 8 декабря</div></div></div>
+        <div class="why"><b>Напоминание:</b> 7 декабря вечером пульт пришлёт ТЗ, промокод и ссылку, чтобы не искать в переписке.</div>
+      </div>
+      <div class="box">
+        <div class="row"><span class="av ro">BC</span><div class="grow"><div class="row" style="gap:5px"><b class="trunc">Beach Club Canggu</b><span class="pill ro">долг 5 дней</span></div><div class="xs trunc">рилс вышел 29 ноября · $300 не пришли</div></div></div>
+        <div class="draft" id="d5"><div class="draft-text">«Привет! Рилс вышел 29-го, уже 41K просмотров, статистику прикрепила. Напомню про оплату $300 по договорённости, реквизиты ниже. Спасибо!»</div><textarea hidden></textarea></div>
+        <div class="btns"><button class="btn p" data-draft="d5">Показать черновик</button><button class="btn" data-send="s5">Отправить</button><button class="btn" data-edit>Поправить</button></div>
+        <div class="sent xs" id="s5" style="display:none;color:var(--em);font-weight:700;margin-top:8px">✓ Отправлено после твоего подтверждения</div>
+      </div>
+      <div class="note">После выхода рекламы пульт сам собирает статистику рилса и сторис в отчёт для бренда: просмотры, охват, переходы.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="f" id="content">
+  <div class="kicker">05 · КОНТЕНТ</div>
+  <h2>Что снимать, <em>подсказывает аудитория</em></h2>
+  <p class="lead">Пульт видит, какие рилсы залетели и почему, и что люди чаще всего спрашивают в директе. Из этого получается список тем, которые точно зайдут.</p>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#ff857a"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>Контент · последние 12 рилсов</span></div>
+    <div class="body">
+      <div class="box">
+        <div class="row"><span class="av br">🔥</span><div class="grow"><b class="trunc">«Доплатила за комфорт, а поспать не дали»</b><div class="xs">2,6 млн просмотров · в 100 раз выше обычного</div></div><span class="pill ro">вирусный</span></div>
+        <div class="why"><b>Почему:</b> спорная бытовая ситуация и вопрос «кто прав?» в подписи. 1 700 комментариев, люди спорят между собой.</div>
+      </div>
+      <div class="box">
+        <div class="sm" style="margin-bottom:6px"><b style="color:var(--text)">Чаще всего спрашивают в директе за неделю</b></div>
+        <ul class="pts" style="margin:0">
+          <li>Где жить на Бали с ребёнком: 64 раза</li>
+          <li>Сколько стоит месяц на Бали: 51 раз</li>
+          <li>Чиангмай или Бали для зимовки: 38 раз</li>
+        </ul>
+        <div class="btns"><button class="btn p" data-add>В контент-план</button><button class="btn" data-later>Позже</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="f" id="morning">
+  <div class="kicker">06 · УТРО</div>
+  <h2>Утро за <em>2 минуты</em> голосом</h2>
+  <p class="lead">Пока пьёшь кофе, пульт рассказывает, что произошло за ночь. Отвечать можно тоже голосом, прямо на съёмке.</p>
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#ff857a"></span><span class="dot" style="background:#e8c86a"></span><span class="dot" style="background:#7bd88f"></span><span>Голосовой помощник · 08:30</span></div>
+    <div class="body">
+      <div class="bub"><div>Доброе утро! За ночь 312 сообщений, 296 я закрыла сама. Продано 14 гайдов на $140. Аня хочет в тур 17-го, черновик готов. Beach Club так и не оплатил, предлагаю напомнить. В 11:00 у тебя съёмка для eSIM.<div class="meta">08:30</div></div></div>
+      <div class="bub me"><div>Ане отправляй, Beach Club напомни, в съёмку добавь промокод<div class="meta">08:31 · голосом</div></div></div>
+      <div class="bub"><div>Готово: Ане ушло, Beach Club напомнила, промокод в заметке к съёмке.<div class="meta">08:31</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="end">
+  <div class="kicker">ИТОГ</div>
+  <h2>Ты снимаешь, <em>пульт ведёт бизнес</em></h2>
+  <p class="lead" style="color:#e6d6d6">Директ, гайды, туры, реклама и деньги в одном месте. Пульт снимает рутину, а важное оставляет тебе: подтвердить текст, выбрать бренд, снять рилс.</p>
+  <div class="why-grid">
+    <div class="box"><span class="big">1</span><span>экран для директа, продаж, рекламы и контента</span></div>
+    <div class="box"><span class="big">0</span><span>важных ответов без твоего «да»: туры, реклама, личное</span></div>
+    <div class="box"><span class="big">15</span><span>минут, чтобы показать вживую на твоём директе</span></div>
+  </div>
+</section>
+
+<footer><b style="color:var(--text)">Это демо.</b> Имена, бренды, переписки, цены и цифры продаж придуманы для примера; вирусный рилс и средние просмотры взяты из открытой статистики профиля. Пульт настраивается под твои каналы, продукты, партнёров и тон общения.</footer>
+
+</div>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll("#chips a"));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){chips.forEach(function(c){var on=c.getAttribute("href")==="#"+e.target.id;c.classList.toggle("on",on);if(on){var box=c.parentNode;box.scrollTo({left:c.offsetLeft-box.clientWidth/2+c.clientWidth/2,behavior:"smooth"});}});}});},{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("section.f").forEach(function(s){io.observe(s);});
+
+  document.querySelectorAll("[data-draft]").forEach(function(b){b.addEventListener("click",function(){var r=document.getElementById(b.dataset.draft);if(!r)return;r.classList.add("show");b.textContent="Черновик открыт";});});
+
+  document.querySelectorAll("[data-send]").forEach(function(b){b.addEventListener("click",function(){var card=b.closest(".box");var sent=document.getElementById(b.dataset.send);var draft=card?card.querySelector(".draft"):null;if(draft)draft.classList.add("show");if(sent)sent.style.display="block";b.disabled=true;b.textContent="Отправлено";});});
+
+  document.querySelectorAll("[data-edit]").forEach(function(b){b.addEventListener("click",function(){var card=b.closest(".box");if(!card)return;var draft=card.querySelector(".draft");if(!draft)return;var copy=draft.querySelector(".draft-text");var ta=draft.querySelector("textarea");if(!copy||!ta)return;draft.classList.add("show");if(ta.hidden){ta.value=copy.textContent.trim();ta.hidden=false;copy.hidden=true;b.textContent="Сохранить";}else{copy.textContent=ta.value.trim();copy.hidden=false;ta.hidden=true;b.textContent="Поправить";}});});
+
+  document.querySelectorAll("[data-later]").forEach(function(b){b.addEventListener("click",function(){b.disabled=true;b.textContent="Напомню завтра";});});
+
+  document.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){b.disabled=true;b.textContent="✓ В воронке";});});
+
+  var filterButtons=[].slice.call(document.querySelectorAll("#filters button"));
+  filterButtons.forEach(function(b){b.addEventListener("click",function(){filterButtons.forEach(function(x){x.classList.toggle("on",x===b);});var f=b.dataset.filter;document.querySelectorAll(".inbox-card").forEach(function(c){c.hidden=f!=="all"&&c.dataset.ch!==f;});});});
+
+  var steps=[].slice.call(document.querySelectorAll("#flowSteps .step"));
+  var flowNum=document.getElementById("flowNum");
+  var flowTitle=document.getElementById("flowTitle");
+  var flowCopy=document.getElementById("flowCopy");
+  function selectStep(i){steps.forEach(function(s,j){s.classList.toggle("active",j===i);});var s=steps[i];if(!s)return;flowNum.textContent=s.querySelector(".b").textContent;flowTitle.textContent=s.dataset.title;flowCopy.textContent=s.dataset.copy;}
+  steps.forEach(function(s,i){s.addEventListener("click",function(){selectStep(i);});});
+  var run=document.getElementById("runFlow");
+  var timer=null;
+  run.addEventListener("click",function(){if(timer){clearInterval(timer);timer=null;}steps.forEach(function(s,i){s.classList.remove("done","active");var b=s.querySelector(".b");b.className="b";b.textContent=String(i+1);});var i=0;run.disabled=true;run.textContent="Цепочка пошла";selectStep(0);timer=setInterval(function(){var s=steps[i];if(s){s.classList.add("done");s.querySelector(".b").textContent="✓";selectStep(i);i++;}else{clearInterval(timer);timer=null;run.disabled=false;run.textContent="▶ Показать снова";}},650);});
+})();
+</script>
+</body>
+</html>
