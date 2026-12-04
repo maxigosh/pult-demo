@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0b08">
+<title>ИИ-помощник для отдела продаж Fenix Energy · демо</title>
+<meta name="description" content="Демо: как ИИ-помощник помогает менеджеру по продажам нафты и мазута в Китае и Азии: покупатели, предложения, переписка, сделки, сводка">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0b08;--card:#1a130d;--card2:#221912;--text:#f6efe8;--muted:#b3a393;--border:#ffffff14;--brand:#ff9f1c;--brand2:#ff5e1a;--brand-soft:#ff9f1c1a;--am:#ffd166;--am-soft:#ffd1661c;--em:#5fdc9a;--em-soft:#5fdc9a1c;--sk:#6cb6ff;--sk-soft:#6cb6ff1c;--ro:#ff8a7a;--ro-soft:#ff8a7a1c;--on:#2a1400}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:radial-gradient(900px 600px at 90% -8%,#ff5e1a22,transparent 60%),radial-gradient(800px 600px at -20% 30%,#ff9f1c14,transparent 60%),var(--bg);background-attachment:fixed;color:var(--text);font:15px/1.5 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans CJK SC","WenQuanYi Zen Hei",Arial,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+h1,h2,.big{letter-spacing:-.025em}
+.demo{display:inline-block;background:var(--am-soft);color:var(--am);border:1px solid #ffd16633;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600}
+header.cover{padding:26px 2px 6px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}
+.logo i{font-style:normal;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--on);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;box-shadow:0 8px 30px #ff7a1a40}
+.logo span{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em;display:block}
+h1{font-size:31px;line-height:1.1;margin:22px 0 10px}
+h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--brand),#ffd08a);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:25px;line-height:1.14;margin:5px 0 8px}
+.lead{color:var(--muted);margin:0 0 8px}
+.stats{display:grid;gap:8px;margin:16px 0 8px}
+.stat{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:15px;padding:12px 13px}
+.stat .big{font-size:21px;font-weight:800;line-height:1.1;color:var(--brand);min-width:108px;white-space:nowrap}
+.stat .big small{display:block;font-size:10.5px;color:var(--am);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.stat .sm{line-height:1.35;color:var(--text);font-size:13px}
+.mix{margin:10px 0 8px;background:var(--card);border:1px solid var(--border);border-radius:15px;padding:11px 12px}
+.mix .bar2{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;margin:8px 0}
+.mix .bar2 i{display:block;height:100%;background:#ffffff26}
+.mix .bar2 i.f{background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--muted)}
+.leg b{color:var(--text);font-weight:700}
+.leg .f{color:var(--brand)}.leg .f b{color:var(--brand)}
+.disc{border:1px solid #ffd16644;background:var(--am-soft);border-radius:14px;padding:10px 12px;font-size:13px;color:#f1dcae;margin:6px 0 12px}
+.disc b{color:var(--am)}
+.chips{position:sticky;top:0;z-index:8;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;margin:14px -16px 0;background:#0f0b08d9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);scrollbar-width:none;border-bottom:1px solid var(--border)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);text-decoration:none;white-space:nowrap}
+.chips a.on{background:var(--brand);border-color:var(--brand);color:var(--on);font-weight:700}
+section.f{padding-top:30px;scroll-margin-top:54px}
+.kicker{font-size:11.5px;font-weight:800;color:var(--brand);letter-spacing:.13em;text-transform:uppercase}
+.lead2{color:#d6c9bc;font-size:14.5px;margin:0 0 10px}
+.pain{border-left:2px solid var(--am);padding:2px 0 2px 10px;font-size:13px;color:#e6ddd3;margin:0 0 12px}
+.pain b{color:var(--am)}
+.frame{background:#150f0ad9;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px #0008,inset 0 1px 0 #ffffff0d;min-width:0}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--border);background:#ffffff05;font-size:12px;color:var(--muted);font-weight:600;min-width:0}
+.bar span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--brand)}
+.body{padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;font-size:14px}
+.box{border:1px solid var(--border);border-radius:15px;padding:11px;background:var(--card);min-width:0}
+.row{display:flex;align-items:center;gap:9px;min-width:0}
+.grow{flex:1;min-width:0}
+.sm{font-size:12px;color:var(--muted)}
+.xs{font-size:11px;color:var(--muted);line-height:1.45}
+.pill{flex:none;display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+.em{background:var(--em-soft);color:var(--em)}.am{background:var(--am-soft);color:var(--am)}.sk{background:var(--sk-soft);color:var(--sk)}.ro{background:var(--ro-soft);color:var(--ro)}.br{background:var(--brand-soft);color:var(--brand)}.sl{background:#ffffff0d;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:8px 14px;border:1px solid var(--border);background:#ffffff08;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,opacity .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.btn.p{background:linear-gradient(135deg,var(--brand),#ffc470);border-color:transparent;color:var(--on)}
+.btn:active{transform:scale(.95)}
+.btn[disabled]{opacity:.6;cursor:default}
+.reveal{display:none;min-width:0}
+.reveal.show{display:grid;gap:9px;animation:up .4s both}
+.item{border:1px solid var(--border);border-radius:13px;padding:10px;background:#ffffff06;min-width:0}
+.item.warn{border-color:#ffd16655;background:var(--am-soft)}
+.item.late{border-color:#ff8a7a66;background:var(--ro-soft)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item .nm{font-weight:700;font-size:13.5px;min-width:0}
+.sign{border:1px dashed #ff9f1c66;border-radius:13px;padding:10px;font-size:12.5px;color:#f3dcc0;background:#ff9f1c0d}
+.src-note{font-size:12px;color:var(--muted)}
+h3{font-size:13px;margin:4px 0 6px;color:var(--brand);letter-spacing:.06em;text-transform:uppercase}
+ul.l{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px}
+ul.l li{display:flex;gap:9px;min-width:0}
+ul.l li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--brand)}
+.risk{border:1px solid #ff8a7a44;background:var(--ro-soft);border-radius:13px;padding:10px;font-size:13px}
+.risk b{color:var(--ro)}
+.risk .xs{margin-top:4px;color:#e8c4be}
+.prog{height:8px;border-radius:99px;background:#ffffff12;overflow:hidden}
+.prog>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .3s}
+.qstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.qstats>div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 4px;text-align:center;min-width:0}
+.qstats .big{font-size:20px;font-weight:800;line-height:1.1}
+.qstats .xs{font-size:10px;line-height:1.25;margin-top:2px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button,.pick button{font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:6px 11px;background:#ffffff08;color:var(--muted);border:1px solid var(--border);cursor:pointer}
+.filters button.on,.pick button.on{background:var(--text);color:#0f0b08;border-color:var(--text)}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.flab{font-size:10.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.tl{display:flex;gap:11px;position:relative;padding-bottom:14px;min-width:0}
+.tl:last-child{padding-bottom:0}
+.tl .b{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:var(--brand-soft);color:var(--brand);border:1px solid #ff9f1c44}
+.tl:not(:last-child)::after{content:"";position:absolute;left:13.5px;top:30px;bottom:2px;width:1px;background:var(--border)}
+.tl b{display:block;font-size:14px}
+.tl .when{font-size:11.5px;color:var(--am);font-weight:700;letter-spacing:.04em}
+.safe{display:grid;gap:8px}
+.safe .box{display:flex;gap:11px;align-items:flex-start;font-size:13.5px}
+.safe .ic{flex:none;width:32px;height:32px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.cta{margin-top:30px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#ff9f1c26,#ff5e1a26);border:1px solid #ff9f1c45}
+.cta h2{margin-top:0}
+.cta .ok{display:none;margin-top:10px;border-radius:12px;background:var(--em-soft);color:var(--em);padding:10px;font-size:13.5px;font-weight:600}
+.cta .ok.show{display:block;animation:up .4s both}
+footer{margin-top:26px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--border);font-size:12px;color:var(--muted)}
+/* buyers */
+.cards{display:grid;gap:9px}
+.by{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:11px;min-width:0;animation:up .35s both}
+.by[hidden]{display:none!important}
+.by .hd2{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.by .hd2 b{font-size:14px;min-width:0}
+.by .tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.by .kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:3px 8px;font-size:12.5px}
+.by .kv span:nth-child(odd){color:var(--muted)}
+.by .sig{color:var(--am)}
+/* accordion */
+.bo{display:grid;gap:7px}
+.bo .it{border:1px solid var(--border);border-radius:14px;background:var(--card);min-width:0;overflow:hidden}
+.bo .it[hidden]{display:none!important}
+.bo .hd{display:flex;align-items:center;gap:10px;padding:10px 11px;cursor:pointer;width:100%;font:inherit;color:inherit;background:none;border:0;text-align:left}
+.bo .ic{flex:none;font-size:10.5px;font-weight:800;border-radius:8px;padding:3px 6px;min-width:62px;text-align:center}
+.bo .t{font-weight:700;font-size:13.5px;display:block}
+.bo .s{font-size:11.5px;color:var(--muted);display:block;margin-top:1px}
+.bo .ch{flex:none;color:var(--muted);transition:transform .2s;font-size:12px}
+.bo .it.open .ch{transform:rotate(180deg)}
+.bo .dt{display:none;padding:0 11px 11px;font-size:13px}
+.bo .it.open .dt{display:grid;gap:8px;animation:up .3s both}
+.msg{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 11px 11px 0;padding:8px 10px;font-size:13px;color:#f6e4cf;white-space:pre-line}
+.msg.zh{border-color:var(--sk);background:var(--sk-soft);color:#dcecff}
+.gloss{font-size:12px;color:var(--muted);border-left:3px solid #ffffff22;padding:4px 10px;display:none}
+.gloss.show{display:block}
+.terms{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:12.5px;border-top:1px solid var(--border);padding-top:8px}
+.terms span:nth-child(odd){color:var(--muted)}
+.terms b{font-weight:700}
+.dt .btn{justify-self:start}
+/* deals */
+.stg{border:1px solid var(--border);border-radius:15px;background:var(--card);padding:10px;min-width:0}
+.stg .sh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.stg .sh b{font-size:13.5px}
+.stg .sh .xs{display:block}
+.stg .none{font-size:12px;color:var(--muted);padding:2px 0}
+.deal{border-top:1px solid var(--border);padding:9px 0 2px;min-width:0}
+.deal[hidden]{display:none!important}
+.deal .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.deal .top b{font-size:13.5px;min-width:0}
+.deal .meta{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.deal .nx{font-size:12.5px}
+.deal .dd{font-size:11.5px;color:var(--muted);margin-top:2px}
+.deal.late .dd{color:var(--ro);font-weight:700}
+.roce{margin-top:7px}
+.roce .rt{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:3px;gap:8px}
+.roce .rt b{color:var(--text)}
+.rb{position:relative;height:7px;border-radius:99px;background:#ffffff12}
+.rb i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.rb u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text);left:60%;text-decoration:none}
+.flow{display:flex;flex-wrap:wrap;gap:4px;font-size:11px;color:var(--muted);align-items:center}
+.flow span{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:2px 8px}
+.hbar{display:grid;grid-template-columns:128px minmax(0,1fr) 36px;gap:8px;align-items:center;font-size:12px}
+.hbar .prog{height:9px}
+.hbar b{text-align:right;font-variant-numeric:tabular-nums}
+.dec{display:grid;gap:8px}
+.dec .item .btns{margin-top:8px}
+.upd{color:var(--em);font-weight:700}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:380px){h1{font-size:28px}.stat .big{min-width:96px;font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover" id="top">
+  <div class="logo"><i>F</i><div>Fenix Energy<span>международный трейдинг нефти и нефтепродуктов, Дубай</span></div></div>
+  <h1>ИИ-помощник для отдела продаж: <em>нафта и мазут</em> в Китае и Азии</h1>
+  <p class="lead">Менеджеру по продажам нужно быстро выйти на покупателей нафты и мазута. Помощник ищет адресатов, пишет первые письма, ведёт переписку, следит за сроками и ROCE. Решение и отправка остаются за человеком.</p>
+  <div class="stats">
+    <div class="stat"><div class="big"><small>2025 год</small>5,1 млн т</div><div class="sm"><b>Торговый объём</b> нефти и нефтепродуктов</div></div>
+    <div class="stat"><div class="big"><small>география</small>13+</div><div class="sm"><b>Рынков:</b> ОАЭ, Турция, Узбекистан, Грузия, Индия, Китай, Египет, Бразилия и другие</div></div>
+    <div class="stat"><div class="big"><small>цикл сделки</small>2-30 дн.</div><div class="sm"><b>Короткие, средние и длинные</b> сделки на одном потоке</div></div>
+    <div class="stat"><div class="big"><small>порог</small>&gt;15%</div><div class="sm"><b>ROCE на сделку,</b> согласование до исполнения, хеджирование 100%</div></div>
+  </div>
+  <div class="mix">
+    <div class="sm"><b style="color:var(--text)">Структура торговли.</b> Фокус: нафта и мазут, 25% потока</div>
+    <div class="bar2"><i style="width:35%"></i><i style="width:20%"></i><i class="f" style="width:13%"></i><i class="f" style="width:12%"></i><i style="width:12%"></i><i style="width:8%"></i></div>
+    <div class="leg"><span>Сырая нефть <b>35%</b></span><span>Газойль <b>20%</b></span><span class="f">Мазут <b>13%</b></span><span class="f">Нафта <b>12%</b></span><span>ULSD <b>12%</b></span><span>ВГО, бензин, битум <b>8%</b></span></div>
+  </div>
+  <div class="disc"><b>Это иллюстрация, а не обещание.</b> Реальные результаты замерим на ваших живых лидах.</div>
+  <span class="demo">Демо: контрагенты, объёмы и цены вымышлены</span>
+</header>
+
+<div class="chips" id="chips">
+  <a href="#find">01 Покупатели</a><a href="#offer">02 Предложение</a><a href="#talk">03 Переписка</a><a href="#deals">04 Сделки</a><a href="#sum">05 Сводка</a><a href="#pilot">06 Пилот</a>
+</div>
+
+<section class="f" id="find">
+  <div class="kicker">01 · Поиск покупателей</div>
+  <h2>Кому писать про <em>нафту и мазут</em></h2>
+  <div class="pain"><b>Как сейчас:</b> список адресатов собирается вручную из разных источников, а повод для письма приходится искать самому. Помощник даёт карточку: кто, сколько берёт, почему сейчас и к кому идти.</div>
+  <div class="frame">
+    <div class="bar"><span class="dot"></span><span>Целевые покупатели · Китай и Азия</span></div>
+    <div class="body">
+      <div><div class="flab">Продукт</div><div class="filters" id="fP"><button type="button" data-v="all" class="on">Все</button><button type="button" data-v="n">Нафта</button><button type="button" data-v="f">Мазут</button></div></div>
+      <div><div class="flab">Страна</div><div class="filters" id="fC"><button type="button" data-v="all" class="on">Все</button><button type="button" data-v="cn">Китай</button><button type="button" data-v="sg">Сингапур</button><button type="button" data-v="in">Индия</button><button type="button" data-v="ot">Другие</button></div></div>
+      <div class="sm" id="byCnt"></div>
+      <div class="cards" id="buyers"></div>
+      <div class="btns" style="margin-top:0"><button class="btn p" id="moreBy" type="button">Найти ещё</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="f" id="offer">
+  <div class="kicker">02 · Личное предложение</div>
+  <h2>Первое письмо <em>под покупателя</em></h2>
+  <div class="pain"><b>Как сейчас:</b> шаблонное письмо игнорируют. Помощник берёт потребность и спецификацию конкретного покупателя и пишет на английском, плюс короткий вариант на китайском с переводом.</div>
+  <div class="frame">
+    <div class="bar"><span class="dot"></span><span>Черновик первого сообщения</span></div>
+    <div class="body">
+      <div><div class="flab">Покупатель</div><div class="pick" id="pk"></div></div>
+      <div class="btns" style="margin-top:0"><button class="btn p" id="gen" type="button">Написать предложение</button></div>
+      <div class="reveal" id="offOut">
+        <div class="src-note" id="offNote"></div>
+        <div class="box"><h3 style="margin-top:0">Письмо, English</h3><div class="msg" id="offEn"></div></div>
+        <div class="box"><h3 style="margin-top:0">Вариант в WeChat, 中文</h3><div class="msg zh" id="offZh"></div><div class="gloss show" id="offGl"></div></div>
+        <div class="box"><h3 style="margin-top:0">Что использовал помощник</h3><ul class="l" id="offUse"></ul></div>
+        <div class="sign"><b>Дмитрий читает, правит и нажимает отправку.</b> Без одобрения ничего не уходит покупателю.</div>
+        <div class="btns" style="margin-top:0"><button class="btn p" id="appr" type="button">Одобрить и отправить</button><button class="btn" id="edit" type="button">Правки</button></div>
+        <div class="src-note" id="apprNote" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="f" id="talk">
+  <div class="kicker">03 · Переписка и follow-up</div>
+  <h2>Один ящик для <em>WeChat, почты и WhatsApp</em></h2>
+  <div class="pain"><b>Как сейчас:</b> ответы приходят в трёх мессенджерах, китайские сообщения читаются через переводчик, а условия приходится выписывать руками.</div>
+  <div class="frame">
+    <div class="bar"><span class="dot"></span><span>Входящие, 04.12.2026</span></div>
+    <div class="body">
+      <div class="filters" id="fCh"><button type="button" data-v="all" class="on">Все</button><button type="button" data-v="WeChat">WeChat</button><button type="button" data-v="Email">Email</button><button type="button" data-v="WhatsApp">WhatsApp</button></div>
+      <div class="bo" id="feed"></div>
+      <h3>Напоминания</h3>
+      <div class="bo" id="rem"></div>
+    </div>
+  </div>
+</section>
+
+<section class="f" id="deals">
+  <div class="kicker">04 · Сделки 2-30 дней</div>
+  <h2>Каждая сделка на <em>своём этапе</em></h2>
+  <div class="pain"><b>Как сейчас:</b> статусы живут в чатах и таблицах. Помощник собирает их по этапам, подсвечивает просрочку и считает ROCE против порога 15%.</div>
+  <div class="frame">
+    <div class="bar"><span class="dot"></span><span>Воронка отдела на 04.12.2026</span></div>
+    <div class="body">
+      <div class="flow"><span>Поиск</span>→<span>Структурирование</span>→<span>Согласование</span>→<span>Хеджирование</span>→<span>Логистика</span>→<span>Поставка и расчёт</span></div>
+      <div class="filters" id="fD"><button type="button" data-v="all" class="on">Все</button><button type="button" data-v="late">Просрочка</button><button type="button" data-v="low">ROCE ниже 15%</button></div>
+      <div class="sm" id="dCnt"></div>
+      <div id="board" style="display:grid;gap:9px"></div>
+      <div class="sign"><b>Метка ROCE на шкале.</b> Белая черта: порог 15%. Сделка ниже порога не идёт в исполнение без решения руководителя. Цифры в демо вымышлены.</div>
+    </div>
+  </div>
+</section>
+
+<section class="f" id="sum">
+  <div class="kicker">05 · Сводка руководителю</div>
+  <h2>Утренняя сводка <em>без звонков</em></h2>
+  <p class="lead2">Каждое утро помощник собирает цифры по отделу и выносит только то, что требует решения.</p>
+  <div class="frame">
+    <div class="bar"><span class="dot"></span><span>Сводка за сутки, 04.12.2026, 08:30</span></div>
+    <div class="body">
+      <div class="qstats">
+        <div><div class="big" style="color:var(--sk)" id="sLd">9</div><div class="xs">новых лидов</div></div>
+        <div><div class="big" style="color:var(--em)" id="sRp">5</div><div class="xs">ответов</div></div>
+        <div><div class="big" style="color:var(--brand)" id="sOf">6</div><div class="xs">предложений</div></div>
+        <div><div class="big" style="color:var(--ro)" id="sDc">3</div><div class="xs">ждут решения</div></div>
+      </div>
+      <div class="box"><h3 style="margin-top:0">Сделки по этапам</h3><div style="display:grid;gap:7px" id="sStages"></div>
+        <div class="row" style="margin-top:10px;justify-content:space-between"><span class="sm">В работе сейчас</span><b id="sKt"></b></div>
+        <div class="sm" id="sSplit"></div></div>
+      <div class="flab" style="margin-top:4px">Нужно решение</div>
+      <div class="dec" id="dec"></div>
+      <div class="sign" id="decDone" hidden><b>Всё решено.</b> Помощник обновил сделки и передал решения в работу.</div>
+    </div>
+  </div>
+</section>
+
+<section class="f" id="pilot">
+  <div class="kicker">06 · Пилот и созвон</div>
+  <h2>Три шага, <em>живые лиды</em></h2>
+  <p class="lead2">Начинаем с малого: нафта и мазут по Китаю и Азии, один менеджер, реальные покупатели.</p>
+  <div class="frame">
+    <div class="body">
+      <div class="tl"><div class="b">1</div><div class="grow"><div class="when">1 НЕДЕЛЯ</div><b>Подключаем каналы и базу</b><span class="sm">Почта, WeChat, WhatsApp и CRM. Собираем базу покупателей нафты и мазута по Китаю и Азии.</span></div></div>
+      <div class="tl"><div class="b">2</div><div class="grow"><div class="when">2-4 НЕДЕЛИ</div><b>Работаем на живых лидах</b><span class="sm">Помощник готовит письма и сводки, Дмитрий проверяет и отправляет.</span></div></div>
+      <div class="tl"><div class="b">3</div><div class="grow"><div class="when">ИТОГ</div><b>Замеряем результат</b><span class="sm">Ответы, предложения, сделки, часы менеджера до и после. Решаем вместе, расширять ли.</span></div></div>
+    </div>
+  </div>
+  <div class="safe" style="margin-top:10px">
+    <div class="box"><div class="ic">✓</div><div><b>Решает человек.</b> Ни одно письмо и ни одна цена не уходят покупателю без одобрения менеджера.</div></div>
+    <div class="box"><div class="ic">⌂</div><div><b>Данные внутри компании.</b> Помощника можно развернуть на вашем собственном сервере.</div></div>
+    <div class="box"><div class="ic">K</div><div><b>Compliance и KYC не обходятся.</b> Проверка контрагента остаётся обязательным шагом перед сделкой.</div></div>
+  </div>
+  <div class="cta">
+    <div class="kicker">Следующий шаг</div>
+    <h2>Короткий созвон на <em>20 минут</em></h2>
+    <p class="lead2">Обсудим, на каких покупателях начать и какие часы менеджера вы хотите освободить в первую очередь.</p>
+    <div class="btns"><button class="btn p" id="wantPilot" type="button">Обсудить пилот</button></div>
+    <div class="ok" id="okMsg">Спасибо. На созвоне выберем сегмент покупателей и договоримся, что замерять до и после.</div>
+  </div>
+  <footer>Демо: контрагенты, объёмы и цены вымышлены.</footer>
+</section>
+
+</div>
+<script>
+(function(){
+  var TODAY="2026-12-04";
+  var chips=[].slice.call(document.querySelectorAll("#chips a"));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){chips.forEach(function(c){var on=c.getAttribute("href")==="#"+e.target.id;c.classList.toggle("on",on);if(on){var box=c.parentNode;box.scrollTo({left:c.offsetLeft-box.clientWidth/2+c.clientWidth/2,behavior:"smooth"});}});}});},{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("section.f").forEach(function(s){io.observe(s);});
+  function $(i){return document.getElementById(i);}
+  function fd(iso){var a=iso.split("-");return a[2]+"."+a[1];}
+  function group(box,cb){var bs=[].slice.call(box.querySelectorAll("button"));bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b);});cb(b.dataset.v);});});}
+
+  /* 01 buyers */
+  var CN={cn:"Китай",sg:"Сингапур",in:"Индия",ot:"Другие"};
+  var B=[
+   {n:"Hengrui Refining",loc:"Шаньдун",c:"cn",p:"f",type:"независимый НПЗ (teapot)",dem:"50-90 kt мазута в месяц как сырьё",sig:"расширяет вторичную переработку, ищет контракт на декабрь-январь",role:"директор по закупкам сырья",ch:"WeChat",st:["Контакт найден","sk"]},
+   {n:"Haiyuan Petrochemical",loc:"Чжэцзян",c:"cn",p:"n",type:"нефтехимия, крекер",dem:"25-40 kt нафты за рейс, привязка к MOPJ",sig:"плановый останов у соседа, нужна спотовая партия на вторую половину декабря",role:"Head of Feedstock Trading",ch:"Email",st:["Ответил","em"]},
+   {n:"Lion City Bunkers",loc:"Сингапур",c:"sg",p:"f",type:"бункерный поставщик",dem:"20-30 kt HSFO 380 cSt за партию",sig:"склад ниже сезонной нормы, спрос на бункер растёт",role:"Trading Manager",ch:"WhatsApp",st:["Ответил","em"]},
+   {n:"Kandla Gujarat Petrochem",loc:"Гуджарат",c:"in",p:"n",type:"нефтехимия, крекер",dem:"30-40 kt нафты в месяц",sig:"запуск второй очереди, закупки растут",role:"VP Procurement",ch:"LinkedIn",st:["Написали","am"]},
+   {n:"Dongying Luqing Energy",loc:"Шаньдун",c:"cn",p:"f",type:"независимый НПЗ (teapot)",dem:"60-90 kt мазута за рейс",sig:"уже берёт у нас, нужна повторная партия",role:"начальник отдела импорта",ch:"WeChat",st:["В сделке","br"]},
+   {n:"Jurong Feeds Pte",loc:"Сингапур",c:"sg",p:"n",type:"трейдер сырья для нефтехимии",dem:"25-30 kt нафты, FOB",sig:"ищет второго поставщика к основному",role:"Head of Naphtha",ch:"Email",st:["Новый","sl"]},
+   {n:"Kuantan Feeds Sdn",loc:"Малайзия",c:"ot",p:"n",type:"нефтехимия, крекер",dem:"30 kt нафты за рейс",sig:"закрыл партию на декабрь, ищет январь",role:"Feedstock Manager",ch:"Email",st:["Новый","sl"],more:1},
+   {n:"Vung Tau Marine Fuels",loc:"Вьетнам",c:"ot",p:"f",type:"бункерный поставщик",dem:"20-25 kt мазута в месяц",sig:"открыл новый терминал хранения",role:"Commercial Director",ch:"WhatsApp",st:["Новый","sl"],more:1},
+   {n:"Bohai Gulf Power",loc:"Шаньдун",c:"cn",p:"f",type:"электростанция",dem:"до 40 kt мазута на зимний пик",sig:"зимний пик нагрузки, нужен запас топлива",role:"Fuel Procurement Lead",ch:"LinkedIn",st:["Новый","sl"],more:1}
+  ];
+  var shown=6,fp="all",fc="all";
+  function card(b,i){return '<div class="by" data-p="'+b.p+'" data-c="'+b.c+'"><div class="hd2"><b>'+b.n+'</b><span class="pill '+b.st[1]+'">'+b.st[0]+'</span></div><div class="tags"><span class="pill br">'+(b.p==="n"?"Нафта":"Мазут")+'</span><span class="pill sl">'+CN[b.c]+', '+b.loc+'</span><span class="pill sl">'+b.type+'</span></div><div class="kv"><span>Спрос</span><span>'+b.dem+'</span><span>Почему сейчас</span><span class="sig">'+b.sig+'</span><span>Кто решает</span><span>'+b.role+'</span><span>Канал</span><span><b>'+b.ch+'</b></span></div></div>';}
+  function renderBy(){
+    var h="";B.slice(0,shown).forEach(function(b,i){h+=card(b,i);});$("buyers").innerHTML=h;applyBy();
+    $("moreBy").disabled=shown>=B.length;if(shown>=B.length)$("moreBy").textContent="Список полный";
+  }
+  function applyBy(){var n=0;document.querySelectorAll(".by").forEach(function(e){var ok=(fp==="all"||e.dataset.p===fp)&&(fc==="all"||e.dataset.c===fc);e.hidden=!ok;if(ok)n++;});$("byCnt").textContent="Показано "+n+" из "+shown+" найденных";}
+  group($("fP"),function(v){fp=v;applyBy();});group($("fC"),function(v){fc=v;applyBy();});
+  $("moreBy").addEventListener("click",function(){shown=B.length;renderBy();});
+  renderBy();
+
+  /* 02 offers */
+  var O={
+   0:{n:"Hengrui Refining",note:"Покупатель: Hengrui Refining, Шаньдун. Мазут, 50 kt, CFR Циндао.",
+     en:"Subject: Fuel oil, 50 kt, Dec-Jan, direct from refinery\n\nDear Mr. Li,\n\nI am Dmitry from Fenix Energy, Dubai. We understand Hengrui is expanding secondary processing and looking for fuel oil feedstock for December and January.\n\nWe can offer straight-run fuel oil, 50 kt per cargo, supplied directly from the refinery, FOB or CFR Qingdao. Pricing is a differential to Platts and fully hedged on our side, so the formula stays stable until loading. From signing to loading takes 2 to 30 days, depending on the structure.\n\nCould you share your preferred spec (sulfur, viscosity) and laycan? I can send an indication today.\n\nBest regards,\nDmitry",
+     zh:"李总您好,我是迪拜 Fenix Energy 的 Dmitry。我们可直接从炼厂供应燃料油,单船约5万吨,FOB 或 CFR 青岛均可,价格按 Platts 升贴水并已套保。请告知您需要的规格和船期,我们今天即可给出参考报价。",
+     gl:"Перевод: Здравствуйте, г-н Ли, я Dmitry из Fenix Energy, Дубай. Поставляем мазут напрямую с НПЗ, около 50 тыс. т за рейс, FOB или CFR Циндао, цена как дифференциал к Platts, хеджировано. Сообщите спецификацию и лейкан, сегодня дадим индикативную цену.",
+     use:["Потребность из карточки: мазут как сырьё, декабрь-январь","Партия 50 kt в их типовом диапазоне 50-90 kt","Сильные стороны: прямой доступ к НПЗ, хедж, гибкие FOB и CFR, цикл 2-30 дней"]},
+   1:{n:"Haiyuan Petrochemical",note:"Покупатель: Haiyuan Petrochemical, Чжэцзян. Нафта, 30 kt, CFR Нинбо.",
+     en:"Subject: Naphtha 30 kt CFR Ningbo, loading 18-22 Dec\n\nDear Ms. Chen,\n\nI am Dmitry from Fenix Energy, Dubai. We understand you may need a spot naphtha cargo for the second half of December.\n\nWe can offer 30 kt of naphtha CFR Ningbo, laycan 18-22 Dec, indication MOPJ +$12/t. Supply comes directly from the refinery and pricing is fully hedged, so the premium holds through loading. We can also work FOB if that suits you better.\n\nCould you send your spec and COA requirements? I will prepare a draft contract the same day.\n\nBest regards,\nDmitry",
+     zh:"陈女士您好,我是迪拜 Fenix Energy 的 Dmitry。我们可供石脑油3万吨,CFR 宁波,装期12月18至22日,价格 MOPJ 升水12美元/吨。货源直接来自炼厂,价格已套保。方便告知规格和 COA 要求吗?",
+     gl:"Перевод: Здравствуйте, г-жа Чэнь, я Dmitry из Fenix Energy. Можем поставить 30 тыс. т нафты CFR Нинбо, лейкан 18-22 декабря, цена MOPJ +$12/т. Груз с НПЗ, цена захеджирована. Подскажите спецификацию и требования к COA.",
+     use:["Сигнал: останов соседнего крекера, нужна спотовая партия","Партия 30 kt внутри их диапазона 25-40 kt","Цена как дифференциал к Platts MOPJ, хедж, цикл до 2 недель"]},
+   2:{n:"Lion City Bunkers",note:"Покупатель: Lion City Bunkers, Сингапур. Мазут HSFO, 25 kt, FOB Фуджейра.",
+     en:"Subject: HSFO 380 cSt, 25 kt FOB Fujairah, 15-20 Dec\n\nDear Mr. Tan,\n\nI am Dmitry from Fenix Energy, Dubai. With bunker demand in Singapore picking up, we can offer a quick cargo of HSFO 380 cSt.\n\nVolume 25 kt, FOB Fujairah, laycan 15-20 Dec, indication Platts 380 cSt +$4/t. Short cycle: 2 to 3 days from agreement to nomination. Pricing is hedged and the product comes directly from the refinery.\n\nIf useful, I can send the spec sheet and a draft contract today. What sulfur and density limits do you need?\n\nBest regards,\nDmitry",
+     zh:"陈先生您好,我是迪拜 Fenix Energy 的 Dmitry。我们可供380 cSt 高硫燃料油2.5万吨,FOB 富查伊拉,装期12月15至20日,价格 Platts 升水4美元/吨。从确认到指港仅需2到3天。请告知硫含量和密度要求。",
+     gl:"Перевод: Здравствуйте, г-н Тан, я Dmitry из Fenix Energy. Можем поставить 25 тыс. т HSFO 380 cSt, FOB Фуджейра, лейкан 15-20 декабря, Platts +$4/т. От согласования до номинации 2-3 дня. Какие требования по сере и плотности?",
+     use:["Сигнал: склад ниже нормы, спрос на бункер растёт","Партия 25 kt внутри их диапазона 20-30 kt","Короткий цикл 2-3 дня, FOB, дифференциал к Platts, хедж"]}
+  };
+  var cur=0;
+  $("pk").innerHTML=[0,1,2].map(function(i){return '<button type="button" data-v="'+i+'"'+(i===0?' class="on"':'')+'>'+O[i].n.split(" ")[0]+'</button>';}).join("");
+  group($("pk"),function(v){cur=+v;$("offOut").classList.remove("show");$("gen").disabled=false;$("gen").textContent="Написать предложение";});
+  $("gen").addEventListener("click",function(){
+    var g=$("gen"),o=O[cur];g.disabled=true;g.textContent="Пишу…";
+    setTimeout(function(){
+      $("offNote").textContent=o.note;$("offEn").textContent=o.en;$("offZh").textContent=o.zh;$("offGl").textContent=o.gl;
+      $("offUse").innerHTML=o.use.map(function(u){return "<li>"+u+"</li>";}).join("");
+      var a=$("appr");a.disabled=false;a.textContent="Одобрить и отправить";$("apprNote").hidden=true;
+      $("offOut").classList.add("show");g.textContent="Черновик готов";
+    },500);
+  });
+  $("appr").addEventListener("click",function(){var a=$("appr");a.disabled=true;a.textContent="Отправлено ✓";var n=$("apprNote");n.hidden=false;n.textContent="Дмитрий одобрил. Письмо ушло, напоминание поставлено на +3 дня.";});
+  $("edit").addEventListener("click",function(){$("apprNote").hidden=false;$("apprNote").textContent="Дмитрий поправил текст. Помощник учтёт правки в следующих письмах.";});
+
+  /* 03 feed */
+  var CH={WeChat:"em",Email:"sk",WhatsApp:"br"};
+  var F=[
+   {ch:"WeChat",who:"Hengrui Refining, Li Wei",t:"Просит спецификацию, хочет 50 kt",zh:"你好,可以发一下380的规格吗?我们想要5万吨,12月底船期,卸港青岛。",tr:"Здравствуйте, пришлите, пожалуйста, спецификацию 380. Нам нужно 50 тыс. т, судно в конце декабря, порт выгрузки Циндао.",terms:[["Объём","50 kt"],["Спецификация","HSFO 380 cSt, запрошена"],["Порт","Циндао"],["Incoterms","CFR"],["Окно","20-31.12"],["Цена-индикатив","не названа, запрос к Platts"]]},
+   {ch:"Email",who:"Haiyuan Petrochemical, Chen",t:"Согласны по объёму, торгуются по цене",en:"Naphtha 30 kt CFR Ningbo is fine in principle. Our target is MOPJ +$9. Please send COA and confirm the loading window 18-22 Dec.",tr:"Нафта 30 kt CFR Нинбо в принципе подходит. Наша цель MOPJ +$9. Пришлите COA и подтвердите окно загрузки 18-22 декабря.",terms:[["Объём","30 kt"],["Порт","Нинбо"],["Incoterms","CFR"],["Окно","18-22.12"],["Цена-индикатив","покупатель MOPJ +$9, мы +$12"],["Разрыв","$3/т, нужна позиция трейдера"]],warn:1},
+   {ch:"WhatsApp",who:"Lion City Bunkers, Tan",t:"Хотят 25 kt FOB Фуджейра",en:"Can you do 25 kt HSFO FOB Fujairah? Laycan 15-20 Dec. Please quote vs Platts 380.",tr:"Сможете 25 kt HSFO FOB Фуджейра? Лейкан 15-20 декабря. Дайте цену к Platts 380.",terms:[["Объём","25 kt"],["Спецификация","HSFO 380 cSt"],["Порт","Фуджейра"],["Incoterms","FOB"],["Окно","15-20.12"],["Цена-индикатив","Platts 380 +$4/т, к согласованию"]]},
+   {ch:"WeChat",who:"Dongying Luqing, Zhang",t:"Просят подтвердить судно и время захода",zh:"请确认船名和到青岛的预计时间。",tr:"Подтвердите, пожалуйста, название судна и расчётное время прихода в Циндао.",terms:[["Объём","60 kt"],["Порт","Циндао"],["Incoterms","CFR"],["Окно","06-10.12"],["Действие","подтвердить номинацию, срок 03.12 прошёл"]],warn:1},
+   {ch:"Email",who:"Jurong Feeds, Lim",t:"Возвращаются после внутренней проверки",en:"Thanks for the offer. We will revert after internal review next week.",tr:"Спасибо за предложение. Вернёмся после внутренней проверки на следующей неделе.",terms:[["Объём","не назван"],["Следующий шаг","напомнить 09.12"]]}
+  ];
+  function ev(f,i){
+    var orig=f.zh?'<div class="msg zh">'+f.zh+'</div>':'<div class="msg">'+f.en+'</div>';
+    var tr='<div class="gloss" id="tr'+i+'">Перевод: '+f.tr+'</div>';
+    var tb='<button class="btn" type="button" data-tr="'+i+'">Показать перевод</button>';
+    var th='<div class="terms">'+f.terms.map(function(t){return "<span>"+t[0]+"</span><b>"+t[1]+"</b>";}).join("")+'</div>';
+    return '<div class="it" data-ch="'+f.ch+'"><button class="hd" type="button"><span class="ic pill '+CH[f.ch]+'">'+f.ch+'</span><span class="grow"><span class="t">'+f.who+'</span><span class="s">'+f.t+'</span></span><span class="ch">▾</span></button><div class="dt">'+orig+tb+tr+'<div class="flab" style="margin:2px 0 -4px">Условия, извлечённые помощником</div>'+th+(f.warn?'<div class="risk"><b>Требует внимания.</b> Помощник пометил для менеджера.</div>':'')+'</div></div>';
+  }
+  $("feed").innerHTML=F.map(ev).join("");
+  $("feed").querySelectorAll(".hd").forEach(function(h){h.addEventListener("click",function(){h.parentNode.classList.toggle("open");});});
+  $("feed").querySelectorAll("[data-tr]").forEach(function(b){b.addEventListener("click",function(){var g=$("tr"+b.dataset.tr);var s=g.classList.toggle("show");b.textContent=s?"Скрыть перевод":"Показать перевод";});});
+  group($("fCh"),function(v){$("feed").querySelectorAll(".it").forEach(function(e){e.hidden=v!=="all"&&e.dataset.ch!==v;});});
+  var R=[
+   {w:"Kandla Gujarat Petrochem",s:"LinkedIn, ответа нет 3 дня",d:"Dear Mr. Rao, following up on my note of 1 Dec on naphtha for your second unit. Would a 35 kt CFR Sikka cargo for late December be of interest? Happy to share the spec.",p:"напомнить"},
+   {w:"Jurong Feeds",s:"Email, вернутся 09.12",d:"Dear Mr. Lim, a short reminder on our naphtha offer. If helpful, I can adjust the laycan or the Incoterms to fit your schedule.",p:"09.12"}
+  ];
+  $("rem").innerHTML=R.map(function(r,i){return '<div class="it"><button class="hd" type="button"><span class="ic pill am">'+r.p+'</span><span class="grow"><span class="t">'+r.w+'</span><span class="s">'+r.s+'</span></span><span class="ch">▾</span></button><div class="dt"><div class="msg">'+r.d+'</div><button class="btn p" type="button" data-rm="'+i+'">Одобрить напоминание</button></div></div>';}).join("");
+  $("rem").querySelectorAll(".hd").forEach(function(h){h.addEventListener("click",function(){h.parentNode.classList.toggle("open");});});
+  $("rem").querySelectorAll("[data-rm]").forEach(function(b){b.addEventListener("click",function(){b.disabled=true;b.textContent="Отправлено ✓";});});
+
+  /* 04 deals */
+  var ST=[["Поиск","Sourcing"],["Структурирование","Structuring"],["Согласование","Approvals"],["Хеджирование","Hedging"],["Логистика","Logistics"],["Поставка и расчёт","Delivery"]];
+  var CY={s:["Короткий 2-3 дня","sk"],m:["Средний 1-2 нед.","br"],l:["Длинный до 30 дн.","am"]};
+  var KY={ok:["KYC пройден","em"],wait:["KYC на проверке","am"],stop:["KYC стоп","ro"]};
+  var D=[
+   {b:"Hengrui Refining",p:"f",kt:50,cy:"l",tm:"CFR Циндао",lc:"20-31.12",st:0,nx:"Получить спецификацию, дать индикатив",due:"2026-12-08",ow:"Дмитрий",ky:"wait",ro:17.4},
+   {b:"Haiyuan Petrochemical",p:"n",kt:30,cy:"m",tm:"CFR Нинбо",lc:"18-22.12",st:1,nx:"Согласовать цену, разрыв $3/т",due:"2026-12-05",ow:"Айшат",ky:"ok",ro:16.8},
+   {b:"Lion City Bunkers",p:"f",kt:25,cy:"s",tm:"FOB Фуджейра",lc:"15-20.12",st:1,nx:"Отправить проект контракта",due:"2026-12-05",ow:"Дмитрий",ky:"ok",ro:15.4},
+   {b:"Kandla Gujarat Petrochem",p:"n",kt:35,cy:"m",tm:"CFR Сикка",lc:"22-26.12",st:2,nx:"Решение по марже",due:"2026-12-02",ow:"Айшат",ky:"wait",ro:13.2},
+   {b:"Tuas Energy Trading",p:"n",kt:25,cy:"s",tm:"FOB Рувайс",lc:"08-12.12",st:3,nx:"Закрыть хедж по MOPJ",due:"2026-12-05",ow:"Айшат",ky:"ok",ro:18.1},
+   {b:"Dongying Luqing Energy",p:"f",kt:60,cy:"m",tm:"CFR Циндао",lc:"06-10.12",st:4,nx:"Подтвердить номинацию судна",due:"2026-12-03",ow:"Рашид",ky:"ok",ro:16.2},
+   {b:"Johor Aromatics",p:"n",kt:30,cy:"s",tm:"CFR Пасир-Гуданг",lc:"28.11-02.12",st:5,nx:"Получить оплату по аккредитиву",due:"2026-12-06",ow:"Рашид",ky:"ok",ro:17.0}
+  ];
+  function dealH(d){
+    var late=d.due<TODAY,low=d.ro<15,col=low?"var(--ro)":(d.ro<16?"var(--am)":"var(--em)");
+    return '<div class="deal'+(late?' late':'')+'" data-late="'+(late?1:0)+'" data-low="'+(low?1:0)+'"><div class="top"><b>'+d.b+'</b><span class="pill '+KY[d.ky][1]+'">'+KY[d.ky][0]+'</span></div><div class="meta"><span class="pill br">'+(d.p==="n"?"Нафта":"Мазут")+' '+d.kt+' kt</span><span class="pill '+CY[d.cy][1]+'">'+CY[d.cy][0]+'</span><span class="pill sl">'+d.tm+'</span><span class="pill sl">лейкан '+d.lc+'</span></div><div class="nx"><b>Дальше:</b> '+d.nx+' · '+d.ow+'</div><div class="dd">'+(late?'Просрочено, срок ':'Срок ')+fd(d.due)+'</div><div class="roce"><div class="rt"><span>ROCE <b>'+d.ro.toFixed(1)+'%</b></span><span>'+(low?'ниже порога 15%':'порог 15%')+'</span></div><div class="rb"><i style="width:'+(d.ro/25*100)+'%;background:'+col+'"></i><u></u></div></div></div>';
+  }
+  $("board").innerHTML=ST.map(function(s,i){
+    var ds=D.filter(function(d){return d.st===i;}),kt=ds.reduce(function(a,d){return a+d.kt;},0);
+    return '<div class="stg" data-st="'+i+'"><div class="sh"><div><b>'+(i+1)+'. '+s[0]+'</b><span class="xs">'+s[1]+'</span></div><span class="pill '+(ds.length?'br':'sl')+'">'+ds.length+' сд. · '+kt+' kt</span></div>'+(ds.length?ds.map(dealH).join(""):'<div class="none">Сделок нет</div>')+'</div>';
+  }).join("");
+  function applyD(v){
+    var n=0;document.querySelectorAll("#board .deal").forEach(function(e){var ok=v==="all"||(v==="late"&&e.dataset.late==="1")||(v==="low"&&e.dataset.low==="1");e.hidden=!ok;if(ok)n++;});
+    document.querySelectorAll("#board .stg").forEach(function(s){var vis=s.querySelectorAll(".deal:not([hidden])").length;var no=s.querySelector(".none");if(no)no.hidden=v!=="all";s.hidden=v!=="all"?vis===0:false;});
+    $("dCnt").textContent="Показано сделок: "+n+" из "+D.length;
+  }
+  group($("fD"),applyD);applyD("all");
+
+  /* 05 summary */
+  var tot=D.reduce(function(a,d){return a+d.kt;},0),nk=D.filter(function(d){return d.p==="n";}).reduce(function(a,d){return a+d.kt;},0);
+  $("sKt").textContent=D.length+" сделок, "+tot+" kt";
+  $("sSplit").textContent="Нафта "+nk+" kt, мазут "+(tot-nk)+" kt";
+  $("sStages").innerHTML=ST.map(function(s,i){var ds=D.filter(function(d){return d.st===i;}),kt=ds.reduce(function(a,d){return a+d.kt;},0);return '<div class="hbar"><span>'+s[0]+'</span><div class="prog"><i style="width:'+(kt/60*100)+'%"></i></div><b>'+kt+'</b></div>';}).join("");
+  var DC=[
+   {t:"Kandla: ROCE 13.2%, ниже порога 15%",x:"Сделка 35 kt CFR Сикка не проходит порог. Согласование просрочено с 02.12.",a:["Пересчитать условия","Отказаться"],r:["Запрошен пересчёт у трейдера","Сделка снята с согласования"]},
+   {t:"Haiyuan: разрыв по цене $3/т",x:"Покупатель MOPJ +$9, мы +$12. При +$10 ROCE остаётся 15.8%, выше порога.",a:["Уступить до +$10","Держать +$12"],r:["Ответ покупателю подготовлен, ждёт одобрения","Остаёмся на +$12"]},
+   {t:"Dongying: номинация судна просрочена",x:"Покупатель ждёт название судна с 03.12. Лейкан 06-10.12.",a:["Подтвердить судно","Запросить замену"],r:["Подтверждение отправлено в очередь","Запрос на замену судна создан"]}
+  ];
+  var left=DC.length;
+  $("dec").innerHTML=DC.map(function(d,i){return '<div class="item warn" id="dc'+i+'"><div class="nm">'+d.t+'</div><div class="xs" style="margin-top:3px">'+d.x+'</div><div class="btns"><button class="btn p" type="button" data-d="'+i+'" data-k="0">'+d.a[0]+'</button><button class="btn" type="button" data-d="'+i+'" data-k="1">'+d.a[1]+'</button></div></div>';}).join("");
+  $("dec").querySelectorAll("[data-d]").forEach(function(b){b.addEventListener("click",function(){
+    var i=+b.dataset.d,it=$("dc"+i);it.classList.remove("warn");it.querySelector(".btns").innerHTML='<span class="pill em">решено</span><span class="xs">'+DC[i].r[+b.dataset.k]+'</span>';
+    left--;$("sDc").textContent=left;if(!left){$("decDone").hidden=false;$("sDc").style.color="var(--em)";}
+  });});
+
+  var w=$("wantPilot");
+  w.addEventListener("click",function(){$("okMsg").classList.add("show");w.disabled=true;w.textContent="Принято";});
+})();
+</script>
+</body>
+</html>
