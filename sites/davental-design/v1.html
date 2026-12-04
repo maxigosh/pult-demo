@@ -1,0 +1,71 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Давенталь: вариант дизайна 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}img,svg{max-width:100%;display:block}a{color:inherit}html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased;overflow-x:hidden}h1,h2,h3{text-wrap:balance}
+
+:root{--k:#0e0f11;--y:#ffd21f;--g:#1b1d21;--m:#9aa0a8}
+body{font-family:"Roboto",system-ui,sans-serif;background:var(--k);color:#fff;line-height:1.5;font-size:16px}
+h1,h2,h3,.logo,.btn,.num,.tag,nav a{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.w{width:min(1180px,100% - 40px);margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:var(--k);border-bottom:1px solid #2a2d33}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;text-decoration:none}
+.logo i{width:26px;height:26px;background:var(--y);display:block;clip-path:polygon(0 0,100% 0,100% 62%,62% 100%,0 100%)}
+nav{display:none;gap:28px}nav a{text-decoration:none;font-size:15px;color:#cfd3d8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--y);color:var(--k);font-weight:700;font-size:17px;padding:16px 24px;text-decoration:none;border:0;cursor:pointer}
+.btn.sm{padding:10px 14px;font-size:15px}.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:0 0 36px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,17,.35),rgba(14,15,17,.6) 40%,var(--k) 96%)}
+.hero .w{position:relative;z-index:1}
+.tag{display:inline-block;background:var(--y);color:var(--k);font-weight:600;font-size:13px;padding:6px 10px;margin-bottom:18px}
+h1{font-size:clamp(40px,11.5vw,92px);line-height:1.05;font-weight:700}
+h1 b{color:var(--y);font-weight:700}
+.lead{margin:20px 0 26px;color:#d5d8dc;font-size:17px;max-width:54ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}.acts .btn{flex:1 1 auto}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--y) 0 18px,var(--k) 18px 36px)}
+section{padding:56px 0}
+h2{font-size:clamp(32px,8vw,56px);line-height:1;font-weight:700;margin-bottom:28px}
+h2 span{color:var(--y)}
+.svc a{display:grid;grid-template-columns:54px 1fr 28px;gap:14px;align-items:center;padding:20px 0;border-top:1px solid #2a2d33;text-decoration:none}
+.svc a:last-child{border-bottom:1px solid #2a2d33}
+.num{font-size:34px;font-weight:700;color:var(--y);line-height:1}
+.svc h3{font-size:22px;font-weight:600;line-height:1.1}.svc p{color:var(--m);font-size:14.5px;margin-top:6px}
+.svc em{font-style:normal;font-size:24px;color:var(--y)}
+.svc img{display:none}
+.who{background:var(--y);color:var(--k)}.who h2 span{color:var(--k);-webkit-text-stroke:0;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:6px}
+.who .g{display:grid;gap:12px}
+.who .c{background:var(--k);color:#fff;padding:22px}
+.who .c .tag{margin-bottom:12px}.who h3{font-size:24px;line-height:1.1;margin-bottom:8px}.who p{color:#c3c7cd;font-size:15px}
+.why{display:grid;gap:28px}.why img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.why li{list-style:none;padding:14px 0 14px 34px;border-top:1px solid #2a2d33;position:relative;color:#dfe2e6}
+.why li::before{content:"";position:absolute;left:0;top:20px;width:16px;height:16px;background:var(--y)}
+.steps{background:var(--g)}.steps .g{display:grid;gap:0}
+.st{display:grid;grid-template-columns:54px 1fr;gap:14px;padding:18px 0;border-top:1px solid #33373e}
+.st h3{font-size:20px;font-weight:600}.st p{color:var(--m);font-size:14.5px;margin-top:4px}
+details{border-top:1px solid #2a2d33;padding:18px 0}summary{font-family:"Oswald";text-transform:uppercase;font-size:20px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::after{content:"+";color:var(--y);font-size:26px;line-height:.8}details[open] summary::after{content:"−"}details p{color:var(--m);margin-top:10px}
+.cta{background:var(--y);color:var(--k)}.cta h2 span{color:var(--k);text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:6px}.cta p{margin-bottom:22px;font-size:17px}
+.form{display:grid;gap:12px}.form label{font-family:"Oswald";text-transform:uppercase;font-size:13px;display:grid;gap:6px}
+.form input{height:54px;border:2px solid var(--k);background:#fff;padding:0 14px;font:inherit;font-size:16px;font-family:"Roboto"}
+.form button{height:60px;background:var(--k);color:var(--y);border:0;font-family:"Oswald";text-transform:uppercase;font-weight:700;font-size:19px;cursor:pointer}
+.form small{font-size:12px;opacity:.7}
+footer{padding:28px 0;color:var(--m);font-size:14px}footer b{color:#fff;font-family:"Oswald";font-size:22px;display:block;margin-bottom:4px}
+@media(min-width:900px){nav{display:flex}.hero{padding-bottom:64px}.acts .btn{flex:0 0 auto}
+.svc a{grid-template-columns:90px 1fr 180px 40px;padding:26px 0}.svc img{display:block;width:180px;height:100px;object-fit:cover;filter:grayscale(1);transition:.2s}.svc a:hover img{filter:none}.num{font-size:52px}.svc h3{font-size:30px}
+.who .g{grid-template-columns:repeat(3,1fr)}.why{grid-template-columns:1fr 1fr;align-items:center}
+.steps .g{grid-template-columns:repeat(5,1fr);gap:24px}.st{grid-template-columns:1fr;border-top:3px solid var(--y)}
+.cta .w{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}section{padding:88px 0}}
+</style></head><body><header><div class="w"><a class="logo" href="#"><i></i>Давенталь</a><nav><a href="#u">Услуги</a><a href="#k">Как работаем</a><a href="#v">Вопросы</a></nav><a class="btn sm" href="tel:+79624409640">Позвонить</a></div></header>
+<div class="hero"><img src="assets/snt-aerial.jpg" alt=""><div class="w"><span class="tag">СНТ · ДНТ · коттеджные посёлки</span><h1>Вода, дороги <b>и сети</b> для вашего посёлка</h1><p class="lead">Проектируем и строим инженерные сети для СНТ, ДНТ и коттеджных посёлков. Один подрядчик от изысканий до сдачи.</p><div class="acts"><a class="btn" href="#z">Рассчитать объект →</a><a class="btn line" href="#u">Услуги</a></div></div></div>
+<div class="stripe"></div>
+<section id="u"><div class="w"><h2>Что <span>делаем</span></h2><div class="svc"><a href="#z"><span class="num">01</span><div><h3>Проектирование сетей</h3><p>Изыскания, схема сетей, расчёты, рабочие чертежи и смета.</p></div><img src="assets/engineers-sm.jpg" alt="" loading="lazy"><em>→</em></a><a href="#z"><span class="num">02</span><div><h3>Водоснабжение</h3><p>Скважины, насосные, магистраль из ПЭ-труб, вводы на участки.</p></div><img src="assets/pe-pipe-trench-sm.jpg" alt="" loading="lazy"><em>→</em></a><a href="#z"><span class="num">03</span><div><h3>Канализация</h3><p>Самотечные и напорные сети, КНС, очистные и септики.</p></div><img src="assets/septic-rings-sm.jpg" alt="" loading="lazy"><em>→</em></a><a href="#z"><span class="num">04</span><div><h3>Дренаж и ливнёвка</h3><p>Осушение участков, кюветы, водоотвод с дорог.</p></div><img src="assets/drainage-sm.jpg" alt="" loading="lazy"><em>→</em></a><a href="#z"><span class="num">05</span><div><h3>Дороги и проезды</h3><p>Щебёночные и асфальтовые дороги, отсыпка, площадки.</p></div><img src="assets/road-roller-sm.jpg" alt="" loading="lazy"><em>→</em></a><a href="#z"><span class="num">06</span><div><h3>Фундаменты на сваях</h3><p>Пробное завинчивание, расчёт по нагрузке, монтаж.</p></div><img src="assets/screw-piles-sm.jpg" alt="" loading="lazy"><em>→</em></a></div></div></section>
+<section class="who"><div class="w"><h2>Для кого <span>работаем</span></h2><div class="g"><div class="c"><span class="tag">СНТ и ДНТ</span><h3>Председателям и правлениям</h3><p>Проект, смета по очередям и понятные материалы для общего собрания.</p></div><div class="c"><span class="tag">Посёлки</span><h3>Застройщикам</h3><p>Сети на весь посёлок, стройка очередями под темп продаж участков.</p></div><div class="c"><span class="tag">Частные объекты</span><h3>Владельцам домов и баз</h3><p>Скважина, септик, дренаж участка, фундамент на винтовых сваях.</p></div></div></div></section>
+<section><div class="w why"><img src="assets/well-rings-sm.jpg" alt="" loading="lazy"><div><h2>Один <span>подрядчик</span></h2><ul><li>Один проект на все сети: трассы и глубины согласованы заранее</li><li>Дорогу не вскрывают: сначала всё, что под землёй, потом покрытие</li><li>Смета по очередям: товарищество платит по этапам</li><li>Исполнительная документация на каждую сеть</li></ul></div></div></section>
+<section class="steps" id="k"><div class="w"><h2>Пять <span>шагов</span></h2><div class="g"><div class="st"><span class="num">01</span><div><h3>Заявка и выезд</h3><p>Обсуждаем задачу, инженер смотрит рельеф и существующие сети.</p></div></div><div class="st"><span class="num">02</span><div><h3>Изыскания и проект</h3><p>Геодезия, геология, схема сетей и рабочие чертежи.</p></div></div><div class="st"><span class="num">03</span><div><h3>Смета и договор</h3><p>Смета по очередям, график и оплата по этапам.</p></div></div><div class="st"><span class="num">04</span><div><h3>Строительство</h3><p>Земляные работы, монтаж, испытания, дороги.</p></div></div><div class="st"><span class="num">05</span><div><h3>Сдача</h3><p>Приёмка, исполнительные схемы и акты скрытых работ.</p></div></div></div></div></section>
+<section id="v"><div class="w"><h2>Частые <span>вопросы</span></h2><details open><summary>Сколько стоит водопровод в СНТ?</summary><p>Зависит от источника воды, длины магистрали, числа участков и грунта. Цену называем после выезда и проекта, смету делим на очереди.</p></details><details><summary>Можно ли делать по частям?</summary><p>Да. Сначала общий проект, затем стройка очередями: магистраль, улицы, вводы на участки.</p></details><details><summary>Берёте небольшие объекты?</summary><p>Да: скважина и водопровод для дома, септик, дренаж, фундамент под дом или баню.</p></details></div></section>
+<div class="stripe"></div>
+<section class="cta" id="z"><div class="w"><div><h2>Расчёт <span>объекта</span></h2><p>Перезвоним в рабочее время в день заявки и скажем, с чего начать.</p></div><form class="form"><label>Имя<input type="text" placeholder="Как к вам обращаться"></label><label>Телефон<input type="tel" placeholder="+7"></label><label>Объект<input type="text" placeholder="Название СНТ или посёлка"></label><button type="submit">Получить расчёт</button><small>Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</small></form></div></section>
+<footer><div class="w"><b>+7 (962) 440-96-40</b>Давенталь, Ставрополь. Инженерные сети для СНТ и посёлков.</div></footer><div class="vsw"><a href="v4.html" aria-label="Предыдущий">←</a><a class="all" href="index.html">Вариант 1 из 4 · Стройка</a><a href="v2.html" aria-label="Следующий">→</a></div>
+<style>.vsw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;display:flex;align-items:center;gap:2px;background:rgba(15,17,21,.92);color:#fff;border-radius:999px;padding:5px;font:600 13px/1 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);white-space:nowrap}.vsw a{color:#fff;text-decoration:none;padding:10px 13px;border-radius:999px}.vsw a.all{background:rgba(255,255,255,.14)}body{padding-bottom:70px}</style>
+<script>document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('button').textContent='Это макет дизайна'}))</script></body></html>

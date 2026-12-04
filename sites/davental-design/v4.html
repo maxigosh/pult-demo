@@ -1,0 +1,64 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Давенталь: вариант дизайна 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}img,svg{max-width:100%;display:block}a{color:inherit}html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased;overflow-x:hidden}h1,h2,h3{text-wrap:balance}
+
+:root{--bg:#e9ebee;--k:#17191d;--o:#ff5a1f;--m:#646b75;--r:26px}
+body{font-family:"Onest",system-ui,sans-serif;background:var(--bg);color:var(--k);line-height:1.5;font-size:16px}
+h1,h2,h3,.logo,.big{font-family:"Montserrat",sans-serif;font-weight:800;letter-spacing:-.035em}
+.w{width:min(1200px,100% - 24px);margin:0 auto}
+header{padding:12px 0 0}header .w{display:flex;align-items:center;justify-content:space-between;height:60px;background:#fff;border-radius:999px;padding:0 8px 0 20px}
+.logo{font-size:19px;text-decoration:none;display:flex;align-items:center;gap:8px}.logo i{width:22px;height:22px;border-radius:7px;background:var(--o)}
+nav{display:none;gap:26px;font-size:15px;font-weight:500}nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--k);color:#fff;font-weight:600;font-size:15px;padding:13px 18px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 0}
+.t{border-radius:var(--r);padding:22px;position:relative;overflow:hidden;text-decoration:none;display:block}
+.t.dark{background:var(--k);color:#fff}.t.white{background:#fff}.t.or{background:var(--o);color:#fff}
+.full{grid-column:1/-1}
+.t.h{padding:26px 22px 28px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);margin-bottom:18px}
+h1{font-size:clamp(32px,8.8vw,64px);line-height:1.03}h1 b{color:var(--o)}
+.lead{color:#b4bac3;margin-top:16px;font-size:16.5px;max-width:50ch}
+.t.ph{padding:0;min-height:210px}.t.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t.or .big{font-size:23px;line-height:1.1}.t.or span{position:absolute;right:16px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--o);display:grid;place-items:center;font-size:22px;font-weight:700}
+.t.or{min-height:150px}.t.tel{min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.t.tel small{color:var(--m);font-size:13px}.t.tel .big{font-size:clamp(14px,4.15vw,22px);line-height:1.15;letter-spacing:-.03em;white-space:nowrap}
+section{padding:34px 0 0}
+h2{font-size:clamp(28px,7.4vw,48px);line-height:1.05;margin:0 8px 16px}h2 span{color:var(--m)}
+.s{min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;padding:16px}
+.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.s::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,25,29,.1) 10%,rgba(23,25,29,.55) 50%,rgba(23,25,29,.94))}
+.s>*{position:relative;z-index:1}.s h3{font-size:17px;line-height:1.12;letter-spacing:-.02em}.s p{font-size:13px;line-height:1.35;opacity:.86;margin-top:5px;display:none}
+.s.full{min-height:220px}.s.full h3{font-size:24px}.s.full p{display:block;font-size:14.5px;max-width:34ch}
+.s b{position:absolute;top:14px;left:14px;z-index:1;font-family:"Montserrat";font-size:12px;background:#fff;color:var(--k);border-radius:999px;padding:5px 10px}
+.wc small{font-size:12.5px;font-weight:600;color:var(--o);text-transform:uppercase;letter-spacing:.05em}.wc h3{font-size:21px;margin:8px 0 6px;line-height:1.1}.wc p{color:var(--m);font-size:15px}
+.t.dark li{list-style:none;padding:12px 0;border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:30px 1fr;color:#dfe2e6}.t.dark li::before{content:"✓";color:var(--o);font-weight:700}
+.t.dark h3.x{font-size:26px;line-height:1.08;margin-bottom:16px}
+.stp{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -12px;padding:0 12px 6px;scrollbar-width:none}.stp::-webkit-scrollbar{display:none}
+.stp .t{flex:0 0 62%;scroll-snap-align:start;min-height:190px}.stp .n{font-family:"Montserrat";font-weight:800;font-size:54px;line-height:1;color:var(--o);letter-spacing:-.05em}
+.stp h3{font-size:19px;margin:12px 0 6px;line-height:1.1}.stp p{font-size:14px;color:var(--m)}
+details{background:#fff;border-radius:20px;padding:18px 20px;margin-bottom:8px}summary{font-family:"Montserrat";font-weight:700;font-size:17px;letter-spacing:-.02em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}summary::after{content:"+";flex:0 0 32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:20px;font-weight:500}details[open] summary::after{content:"−";background:var(--o);color:#fff}details p{color:var(--m);margin-top:10px;font-size:15px}
+.cta h2{margin:0 0 10px;color:#fff}.cta p{color:#ffe3d6;margin-bottom:20px}
+.form{display:grid;gap:10px}.form label{font-size:13px;font-weight:500;display:grid;gap:6px;color:#ffe3d6}
+.form input{height:54px;border:0;border-radius:16px;padding:0 16px;font:inherit;background:#fff}
+.form button{height:60px;background:var(--k);color:#fff;border:0;border-radius:999px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;margin-top:4px}.form small{font-size:12px;color:#ffe3d6}
+footer{padding:22px 8px;color:var(--m);font-size:14px}footer b{font-family:"Montserrat";font-size:22px;color:var(--k);display:block;letter-spacing:-.03em}
+@media(min-width:900px){nav{display:flex}.w{width:min(1200px,100% - 48px)}.bento{grid-template-columns:repeat(4,1fr);gap:14px}
+.hero .t.h{grid-column:span 3;grid-row:span 2;padding:52px}.hero .t.ph{grid-column:span 1;grid-row:span 1;min-height:240px}.hero .t.or,.hero .t.tel{grid-column:span 1}.hero .t.tel{display:none}.hero .t.or{min-height:200px}
+.sv{grid-template-columns:repeat(4,1fr)}.sv .s{min-height:260px}.sv .s.full{grid-column:span 2}.sv .s p{display:block}.s h3{font-size:22px}
+.wh{grid-template-columns:repeat(3,1fr)}.wh .full{grid-column:span 3}
+.stp{overflow:visible;margin:0;padding:0}.stp .t{flex:1}
+.cta.t{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:52px;align-items:center}section{padding-top:64px}}
+</style></head><body><header><div class="w"><a class="logo" href="#"><i></i>Давенталь</a><nav><a href="#u">Услуги</a><a href="#k">Как работаем</a><a href="#v">Вопросы</a></nav><a class="btn" href="tel:+79624409640">Позвонить</a></div></header>
+<div class="w"><div class="bento hero"><div class="t dark h full"><span class="pill">СНТ · ДНТ · коттеджные посёлки</span><h1>Вода, дороги и сети <b>для вашего посёлка</b></h1><p class="lead">Проектируем и строим инженерные сети для СНТ, ДНТ и коттеджных посёлков. Один подрядчик от изысканий до сдачи.</p></div>
+<div class="t ph full"><img src="assets/snt-aerial-sm.jpg" alt=""></div>
+<a class="t or" href="#z"><div class="big">Рассчитать объект</div><span>→</span></a>
+<a class="t white tel" href="tel:+79624409640"><small>Звоните: пн-пт, с 9 до 18</small><div class="big">+7 (962) 440-96-40</div></a></div>
+<section id="u"><h2>Что делаем <span>для посёлка</span></h2><div class="bento sv"><a class="t s full" href="#z"><img src="assets/engineers-sm.jpg" alt="" loading="lazy"><b>01</b><h3>Проектирование сетей</h3><p>Изыскания, схема сетей, расчёты, рабочие чертежи и смета.</p></a><a class="t s" href="#z"><img src="assets/pe-pipe-trench-sm.jpg" alt="" loading="lazy"><b>02</b><h3>Водоснабжение</h3><p>Скважины, насосные, магистраль из ПЭ-труб, вводы на участки.</p></a><a class="t s" href="#z"><img src="assets/septic-rings-sm.jpg" alt="" loading="lazy"><b>03</b><h3>Канализация</h3><p>Самотечные и напорные сети, КНС, очистные и септики.</p></a><a class="t s" href="#z"><img src="assets/drainage-sm.jpg" alt="" loading="lazy"><b>04</b><h3>Дренаж и ливнёвка</h3><p>Осушение участков, кюветы, водоотвод с дорог.</p></a><a class="t s" href="#z"><img src="assets/road-roller-sm.jpg" alt="" loading="lazy"><b>05</b><h3>Дороги и проезды</h3><p>Щебёночные и асфальтовые дороги, отсыпка, площадки.</p></a><a class="t s full" href="#z"><img src="assets/screw-piles-sm.jpg" alt="" loading="lazy"><b>06</b><h3>Фундаменты на сваях</h3><p>Пробное завинчивание, расчёт по нагрузке, монтаж.</p></a></div></section>
+<section><h2>Для кого <span>работаем</span></h2><div class="bento wh"><div class="t white wc full"><small>СНТ и ДНТ</small><h3>Председателям и правлениям</h3><p>Проект, смета по очередям и понятные материалы для общего собрания.</p></div><div class="t white wc full"><small>Посёлки</small><h3>Застройщикам</h3><p>Сети на весь посёлок, стройка очередями под темп продаж участков.</p></div><div class="t white wc full"><small>Частные объекты</small><h3>Владельцам домов и баз</h3><p>Скважина, септик, дренаж участка, фундамент на винтовых сваях.</p></div><div class="t dark full"><h3 class="x">Один подрядчик на все сети</h3><ul><li>Один проект на все сети: трассы и глубины согласованы заранее</li><li>Дорогу не вскрывают: сначала всё, что под землёй, потом покрытие</li><li>Смета по очередям: товарищество платит по этапам</li><li>Исполнительная документация на каждую сеть</li></ul></div></div></section>
+<section id="k"><h2>Пять шагов <span>до сдачи</span></h2><div class="stp"><div class="t white"><div class="n">1</div><h3>Заявка и выезд</h3><p>Обсуждаем задачу, инженер смотрит рельеф и существующие сети.</p></div><div class="t white"><div class="n">2</div><h3>Изыскания и проект</h3><p>Геодезия, геология, схема сетей и рабочие чертежи.</p></div><div class="t white"><div class="n">3</div><h3>Смета и договор</h3><p>Смета по очередям, график и оплата по этапам.</p></div><div class="t white"><div class="n">4</div><h3>Строительство</h3><p>Земляные работы, монтаж, испытания, дороги.</p></div><div class="t white"><div class="n">5</div><h3>Сдача</h3><p>Приёмка, исполнительные схемы и акты скрытых работ.</p></div></div></section>
+<section id="v"><h2>Частые <span>вопросы</span></h2><details open><summary>Сколько стоит водопровод в СНТ?</summary><p>Зависит от источника воды, длины магистрали, числа участков и грунта. Цену называем после выезда и проекта, смету делим на очереди.</p></details><details><summary>Можно ли делать по частям?</summary><p>Да. Сначала общий проект, затем стройка очередями: магистраль, улицы, вводы на участки.</p></details><details><summary>Берёте небольшие объекты?</summary><p>Да: скважина и водопровод для дома, септик, дренаж, фундамент под дом или баню.</p></details></section>
+<section id="z"><div class="t or cta"><div><h2>Расскажите про ваш объект</h2><p>Перезвоним в рабочее время в день заявки и скажем, с чего начать.</p></div><form class="form"><label>Имя<input type="text" placeholder="Как к вам обращаться"></label><label>Телефон<input type="tel" placeholder="+7"></label><label>Объект<input type="text" placeholder="Название СНТ или посёлка"></label><button type="submit">Получить расчёт</button><small>Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</small></form></div></section>
+<footer><b>+7 (962) 440-96-40</b>Давенталь, Ставрополь. Инженерные сети для СНТ и посёлков.</footer></div><div class="vsw"><a href="v3.html" aria-label="Предыдущий">←</a><a class="all" href="index.html">Вариант 4 из 4 · Бетон</a><a href="v1.html" aria-label="Следующий">→</a></div>
+<style>.vsw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;display:flex;align-items:center;gap:2px;background:rgba(15,17,21,.92);color:#fff;border-radius:999px;padding:5px;font:600 13px/1 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);white-space:nowrap}.vsw a{color:#fff;text-decoration:none;padding:10px 13px;border-radius:999px}.vsw a.all{background:rgba(255,255,255,.14)}body{padding-bottom:70px}</style>
+<script>document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('button').textContent='Это макет дизайна'}))</script></body></html>
