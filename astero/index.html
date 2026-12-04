@@ -130,6 +130,22 @@ ul.l.sch li::before{display:none}
 .cta .ok{display:none;margin-top:10px;border-radius:12px;background:var(--em-soft);color:var(--em);padding:10px;font-size:13.5px;font-weight:600}
 .cta .ok.show{display:block;animation:up .4s both}
 footer{margin-top:26px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--border);font-size:12px;color:var(--muted)}
+.bo{display:grid;gap:7px}
+.bo .it{border:1px solid var(--border);border-radius:14px;background:var(--card);min-width:0;overflow:hidden}
+.bo .hd{display:flex;align-items:center;gap:10px;padding:10px 11px;cursor:pointer;-webkit-tap-highlight-color:transparent;width:100%;font:inherit;color:inherit;background:none;border:0;text-align:left}
+.bo .ic{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--brand-soft)}
+.bo .t{font-weight:700;font-size:13.5px;display:block}
+.bo .s{font-size:11.5px;color:var(--muted);display:block;margin-top:1px}
+.bo .ch{flex:none;color:var(--muted);transition:transform .2s;font-size:12px}
+.bo .it.open .ch{transform:rotate(180deg)}
+.bo .dt{display:none;padding:0 11px 11px;font-size:13px}
+.bo .it.open .dt{display:grid;gap:6px;animation:up .3s both}
+.bo .ln{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border-top:1px solid var(--border);padding-top:6px;min-width:0}
+.bo .ln span:first-child{min-width:0}
+.bo .ln b{font-weight:700}
+.bo .ln .pill{margin-top:1px}
+.bo .msg{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 11px 11px 0;padding:8px 10px;font-size:12.5px;color:#cfe9e6}
+.bo .btn{justify-self:start;margin-top:2px}
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:380px){h1{font-size:30px}.stat .big{min-width:80px;font-size:19px}}
 </style>
@@ -140,18 +156,19 @@ footer{margin-top:26px;padding:14px 16px;border-radius:16px;background:var(--car
 <header class="cover" id="top">
   <div class="logo"><i>А</i><div>АСТЕРО<span>инжиниринг для пищевых и фарма производств</span></div></div>
   <h1>ИИ-помощник для АСТЕРО: <em>КП за полчаса</em> и ИД без задержек</h1>
-  <p class="lead">Две задачи, которые сейчас забирают больше всего времени у руководителей проектов: коммерческие предложения и исполнительная документация. Помощник готовит черновик и исходные данные, а решение и подпись остаются за специалистом.</p>
+  <p class="lead">Две задачи, которые сейчас забирают больше всего времени у руководителей проектов: коммерческие предложения и исполнительная документация. Плюс шесть рутинных задач бэк-офиса. Помощник готовит черновик и проверяет данные, а решение и подпись остаются за специалистом.</p>
   <div class="stats">
     <div class="stat"><div class="big"><small>цель пилота</small>20-30 мин</div><div class="sm"><b>КП: проверка</b> вместо 2-3 часов на сбор с нуля</div></div>
     <div class="stat"><div class="big"><small>цель пилота</small>минуты</div><div class="sm"><b>Разбор ТЗ и РД</b> вместо нескольких дней чтения</div></div>
     <div class="stat"><div class="big"><small>цель пилота</small>20 схем</div><div class="sm"><b>Очередь ИД:</b> 4 проекта, все схемы видны в одном месте</div></div>
+    <div class="stat"><div class="big"><small>каждое утро</small>6 задач</div><div class="sm"><b>Бэк-офис:</b> СКУД, табель, сверки, отчётность и оплаты в одной сводке</div></div>
   </div>
   <div class="disc"><b>Это цели пилота, а не гарантия.</b> Реальные цифры мы измерим вместе на вашем проекте: часы до и после.</div>
   <span class="demo">Демо: имена, объекты и цифры вымышлены</span>
 </header>
 
 <div class="chips" id="chips">
-  <a href="#kp">01 КП</a><a href="#tz">02 ТЗ и РД</a><a href="#queue">03 Очередь схем</a><a href="#pilot">04 Пилот</a><a href="#call">05 Созвон</a>
+  <a href="#kp">01 КП</a><a href="#tz">02 ТЗ и РД</a><a href="#queue">03 Очередь схем</a><a href="#back">04 Бэк-офис</a><a href="#pilot">05 Пилот</a><a href="#call">06 Созвон</a>
 </div>
 
 <section class="f" id="kp">
@@ -295,8 +312,67 @@ footer{margin-top:26px;padding:14px 16px;border-radius:16px;background:var(--car
   </div>
 </section>
 
+<section class="f" id="back">
+  <div class="kicker">04 · Бэк-офис</div>
+  <h2>Утренняя сводка <em>генеральному</em></h2>
+  <p class="lead2">Шесть рутинных проверок, которые сейчас делают люди вручную. Помощник проходит их каждое утро и показывает только то, что требует решения.</p>
+  <div class="frame">
+    <div class="bar"><span class="dot"></span><span>Сводка на 04.12.2026, 08:30</span></div>
+    <div class="body">
+      <div class="qstats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div><div class="big" style="color:var(--ro)">2</div><div class="xs">нужно ваше решение</div></div>
+        <div><div class="big" style="color:var(--am)">5</div><div class="xs">напоминаний ушло</div></div>
+        <div><div class="big" style="color:var(--em)">47</div><div class="xs">проверок без замечаний</div></div>
+      </div>
+      <div class="bo" id="bo">
+        <div class="it open"><button class="hd" type="button"><span class="ic">📄</span><span class="grow"><span class="t">Отчёты субподрядчиков</span><span class="s">2 отчёта переоформлены, в 1 не хватает данных</span></span><span class="ch">▾</span></button>
+          <div class="dt">
+            <div class="ln"><span><b>ТеплоМонтаж</b>, отчёт за ноябрь<br><span class="xs">приведён к шаблону АСТЕРО, объёмы сверены с договором</span></span><span class="pill em">готов</span></div>
+            <div class="ln"><span><b>ВентСервис</b>, отчёт за ноябрь<br><span class="xs">нет акта скрытых работ по воздуховодам и фото этапа</span></span><span class="pill am">не хватает</span></div>
+            <div class="msg">Черновик запроса субподрядчику: «Добрый день! Для отчёта за ноябрь не хватает акта скрытых работ по воздуховодам и фото этапа. Пришлите, пожалуйста, до 08.12.»</div>
+            <button class="btn p" type="button" data-send>Отправить запрос</button>
+          </div></div>
+        <div class="it"><button class="hd" type="button"><span class="ic">🪪</span><span class="grow"><span class="t">Подбивка СКУД</span><span class="s">42 сотрудника за неделю: часы, опоздания, проходы вне графика</span></span><span class="ch">▾</span></button>
+          <div class="dt">
+            <div class="ln"><span>Отработано по СКУД за неделю<br><span class="xs">в среднем 8 ч 12 мин в день на человека</span></span><span class="pill sl">1 722 ч</span></div>
+            <div class="ln"><span>Опоздания больше 15 минут<br><span class="xs">Кузнецов 3 раза, Белова 2 раза</span></span><span class="pill am">5</span></div>
+            <div class="ln"><span>Проход в выходной без заявки<br><span class="xs">Морозов, суббота 28.11, 4 ч 10 мин</span></span><span class="pill am">1</span></div>
+          </div></div>
+        <div class="it"><button class="hd" type="button"><span class="ic">🗓</span><span class="grow"><span class="t">Табель рабочего времени</span><span class="s">сверка с СКУД: 3 расхождения из 42</span></span><span class="ch">▾</span></button>
+          <div class="dt">
+            <div class="ln"><span><b>Иванов</b>, 03.12<br><span class="xs">в табеле 8 ч, по СКУД 5 ч 40 мин</span></span><span class="pill ro">−2 ч 20 мин</span></div>
+            <div class="ln"><span><b>Петрова</b>, 02.12<br><span class="xs">в табеле отпуск, по СКУД был проход в офис</span></span><span class="pill am">уточнить</span></div>
+            <div class="ln"><span><b>Сидоров</b>, 01-04.12<br><span class="xs">в табеле офис, в СКУД нет проходов: вероятно, на объекте</span></span><span class="pill am">уточнить</span></div>
+            <button class="btn p" type="button" data-send>Отправить руководителям на уточнение</button>
+          </div></div>
+        <div class="it"><button class="hd" type="button"><span class="ic">⚖️</span><span class="grow"><span class="t">Сверка с контрагентами</span><span class="s">акты на 30.11: 12 контрагентов, 2 расхождения</span></span><span class="ch">▾</span></button>
+          <div class="dt">
+            <div class="ln"><span><b>ПромСнаб</b><br><span class="xs">у них есть счёт №418, у нас не проведён</span></span><span class="pill ro">48 600 ₽</span></div>
+            <div class="ln"><span><b>ЭлектроКомплект</b><br><span class="xs">оплата 27.11 у них не отражена</span></span><span class="pill ro">112 300 ₽</span></div>
+            <div class="ln"><span>Остальные 10 контрагентов<br><span class="xs">акты сверки сошлись, готовы к подписи</span></span><span class="pill em">сошлось</span></div>
+          </div></div>
+        <div class="it"><button class="hd" type="button"><span class="ic">⏰</span><span class="grow"><span class="t">Сдача отчётности</span><span class="s">ближайшие сроки и кто ещё не сдал</span></span><span class="ch">▾</span></button>
+          <div class="dt">
+            <div class="ln"><span>Отчёт руководителей проектов за ноябрь<br><span class="xs">срок 05.12, сдали 3 из 4, Смирнову напомнили вчера</span></span><span class="pill am">завтра</span></div>
+            <div class="ln"><span>ИД по фарм-цеху заказчику<br><span class="xs">срок 10.12, ответственный Орлов, напоминание за 3 дня</span></span><span class="pill sk">6 дней</span></div>
+            <div class="ln"><span>Отчёт по охране труда<br><span class="xs">срок 15.12, ответственная Белова</span></span><span class="pill sl">11 дней</span></div>
+            <div class="xs">Не сдали в срок: помощник сообщает руководителю, а не ждёт.</div>
+          </div></div>
+        <div class="it"><button class="hd" type="button"><span class="ic">💳</span><span class="grow"><span class="t">Оплаты от заказчиков</span><span class="s">ждём 4 оплаты, 1 просрочена на 6 дней</span></span><span class="ch">▾</span></button>
+          <div class="dt">
+            <div class="ln"><span><b>Молокозавод</b>, счёт №112<br><span class="xs">срок был 28.11, оплаты нет</span></span><span class="pill ro">1 240 000 ₽</span></div>
+            <div class="ln"><span>Ещё 3 счёта<br><span class="xs">сроки 07.12-18.12, напомним заказчику за 2 дня</span></span><span class="pill sk">2 870 000 ₽</span></div>
+            <div class="msg">Черновик заказчику: «Добрый день! Напоминаем о счёте №112 на 1 240 000 ₽, срок оплаты был 28.11. Подскажите, пожалуйста, когда планируете оплату?»</div>
+            <button class="btn p" type="button" data-send>Отправить напоминание</button>
+          </div></div>
+      </div>
+      <div class="sign"><b>Кто что делает.</b> Помощник собирает данные из СКУД, табеля, учёта и почты и готовит сообщения. Отправка заказчикам и субподрядчикам только после вашего одобрения.</div>
+    </div>
+  </div>
+</section>
+
 <section class="f" id="pilot">
-  <div class="kicker">04 · Как запускаем пилот</div>
+  <div class="kicker">05 · Как запускаем пилот</div>
   <h2>Три шага, <em>один проект</em></h2>
   <p class="lead2">Начинаем с малого, чтобы вы увидели результат на своих задачах, а не на примерах.</p>
   <div class="frame">
@@ -315,7 +391,7 @@ footer{margin-top:26px;padding:14px 16px;border-radius:16px;background:var(--car
 
 <section class="f" id="call">
   <div class="cta">
-    <div class="kicker">05 · Следующий шаг</div>
+    <div class="kicker">06 · Следующий шаг</div>
     <h2>Короткий созвон на <em>20 минут</em></h2>
     <p class="lead2">Обсудим, на каком проекте начать, и какие часы вы хотите сэкономить в первую очередь. Дальше решение за вами.</p>
     <div class="btns"><button class="btn p" id="wantPilot" type="button">Хочу пилот на одном проекте</button></div>
@@ -373,6 +449,9 @@ footer{margin-top:26px;padding:14px 16px;border-radius:16px;background:var(--car
     document.querySelectorAll(".proj").forEach(function(p){p.hidden=onlyLate&&p.dataset.late==="0";});
     document.querySelectorAll(".sc").forEach(function(s){s.hidden=onlyLate&&s.dataset.late==="0";});
   });});
+
+  document.querySelectorAll("#bo .hd").forEach(function(h){h.addEventListener("click",function(){h.parentNode.classList.toggle("open");});});
+  document.querySelectorAll("#bo [data-send]").forEach(function(b){b.addEventListener("click",function(){b.disabled=true;b.textContent="Отправлено ✓";});});
 
   var w=document.getElementById("wantPilot");
   w.addEventListener("click",function(){document.getElementById("okMsg").classList.add("show");w.disabled=true;w.textContent="Принято";});
