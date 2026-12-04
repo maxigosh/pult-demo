@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a111a">
+<title>ИИ-помощник для АСТЕРО: КП за полчаса и ИД без задержек · демо</title>
+<meta name="description" content="Демо: как ИИ-помощник снимает две задачи инжиниринговой компании АСТЕРО: коммерческие предложения и исполнительную документацию">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a111a;--card:#111b27;--card2:#16232f;--text:#eaf0f5;--muted:#93a4b5;--border:#ffffff14;--brand:#2dd4bf;--brand2:#1fa6c9;--brand-soft:#2dd4bf1a;--am:#f5b942;--am-soft:#f5b9421c;--em:#5fdc9a;--em-soft:#5fdc9a1c;--sk:#6cb6ff;--sk-soft:#6cb6ff1c;--ro:#ff8a7a;--ro-soft:#ff8a7a1c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:radial-gradient(900px 600px at 90% -8%,#1fa6c922,transparent 60%),radial-gradient(800px 600px at -20% 30%,#2dd4bf14,transparent 60%),var(--bg);background-attachment:fixed;color:var(--text);font:15px/1.5 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+h1,h2,.big{letter-spacing:-.025em}
+.demo{display:inline-block;background:var(--am-soft);color:var(--am);border:1px solid #f5b94233;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600}
+header.cover{padding:26px 2px 6px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}
+.logo i{font-style:normal;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#06222a;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;box-shadow:0 8px 30px #2dd4bf33}
+.logo span{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em;display:block}
+h1{font-size:33px;line-height:1.08;margin:22px 0 10px}
+h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--brand),#8fe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:25px;line-height:1.14;margin:5px 0 8px}
+.lead{color:var(--muted);margin:0 0 8px}
+.stats{display:grid;gap:8px;margin:16px 0 8px}
+.stat{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:15px;padding:12px 13px}
+.stat .big{font-size:21px;font-weight:800;line-height:1.1;color:var(--brand);min-width:92px}
+.stat .big small{display:block;font-size:10.5px;color:var(--am);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.stat .sm{line-height:1.35}
+.disc{border:1px solid #f5b94244;background:var(--am-soft);border-radius:14px;padding:10px 12px;font-size:13px;color:#f1dcae;margin:6px 0 12px}
+.disc b{color:var(--am)}
+.chips{position:sticky;top:0;z-index:8;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;margin:14px -16px 0;background:#0a111ad9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);scrollbar-width:none;border-bottom:1px solid var(--border)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);text-decoration:none;white-space:nowrap}
+.chips a.on{background:var(--brand);border-color:var(--brand);color:#06222a;font-weight:700}
+section.f{padding-top:30px;scroll-margin-top:54px}
+.kicker{font-size:11.5px;font-weight:800;color:var(--brand);letter-spacing:.13em;text-transform:uppercase}
+.lead2{color:#c4d0db;font-size:14.5px;margin:0 0 10px}
+.pain{border-left:2px solid var(--am);padding:2px 0 2px 10px;font-size:13px;color:#d9dfe5;margin:0 0 12px}
+.pain b{color:var(--am)}
+.frame{background:#0d1620d9;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px #0008,inset 0 1px 0 #ffffff0d;min-width:0}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--border);background:#ffffff05;font-size:12px;color:var(--muted);font-weight:600;min-width:0}
+.bar span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--brand)}
+.body{padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;font-size:14px}
+.box{border:1px solid var(--border);border-radius:15px;padding:11px;background:var(--card);min-width:0}
+.row{display:flex;align-items:center;gap:9px;min-width:0}
+.grow{flex:1;min-width:0}
+.sm{font-size:12px;color:var(--muted)}
+.xs{font-size:11px;color:var(--muted);line-height:1.45}
+.pill{flex:none;display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+.em{background:var(--em-soft);color:var(--em)}.am{background:var(--am-soft);color:var(--am)}.sk{background:var(--sk-soft);color:var(--sk)}.ro{background:var(--ro-soft);color:var(--ro)}.br{background:var(--brand-soft);color:var(--brand)}.sl{background:#ffffff0d;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:8px 14px;border:1px solid var(--border);background:#ffffff08;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,opacity .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.btn.p{background:linear-gradient(135deg,var(--brand),#7fe9dc);border-color:transparent;color:#06222a}
+.btn:active{transform:scale(.95)}
+.btn[disabled]{opacity:.6;cursor:default}
+.reveal{display:none;min-width:0}
+.reveal.show{display:grid;gap:9px;animation:up .4s both}
+.item{border:1px solid var(--border);border-radius:13px;padding:10px;background:#ffffff06;min-width:0}
+.item.warn{border-color:#f5b94255;background:var(--am-soft)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item .nm{font-weight:700;font-size:13.5px;min-width:0}
+.item .pr{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13.5px}
+.src{font-size:11.5px;color:var(--muted);margin-top:3px}
+.src b{color:var(--brand);font-weight:600}
+.chk{display:inline-flex;gap:6px;align-items:center;margin-top:7px}
+.total{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:10px 11px;border-radius:13px;background:var(--brand-soft);border:1px solid #2dd4bf40;font-weight:800}
+.total span:last-child{font-variant-numeric:tabular-nums}
+.terms{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:13px}
+.terms b{font-weight:700}
+.sign{border:1px dashed #2dd4bf66;border-radius:13px;padding:10px;font-size:12.5px;color:#cfe9e6;background:#2dd4bf0d}
+.src-note{font-size:12px;color:var(--muted)}
+.req{border-left:3px solid var(--sk);background:var(--sk-soft);border-radius:0 12px 12px 0;padding:10px 11px;font-size:13.5px}
+.req .xs{margin-bottom:4px}
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.docs>div{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:9px 10px;min-width:0}
+.docs .big{font-size:20px;font-weight:800;color:var(--sk);line-height:1.1}
+h3{font-size:13px;margin:4px 0 6px;color:var(--brand);letter-spacing:.06em;text-transform:uppercase}
+ul.l{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px}
+ul.l li{display:flex;gap:9px;min-width:0}
+ul.l li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--brand)}
+ul.l.sch li::before{display:none}
+.sch li{border:1px solid var(--border);border-radius:11px;padding:7px 9px;background:#ffffff05;align-items:center}
+.sch .n{flex:none;font-weight:800;color:var(--brand);font-size:12px;min-width:20px}
+.risk{border:1px solid #ff8a7a44;background:var(--ro-soft);border-radius:13px;padding:10px;font-size:13px}
+.risk b{color:var(--ro)}
+.risk .xs{margin-top:4px;color:#e8c4be}
+.cl label{display:flex;gap:10px;align-items:flex-start;padding:8px 9px;border:1px solid var(--border);border-radius:11px;background:#ffffff05;font-size:13.5px;cursor:pointer;min-width:0}
+.cl label+label{margin-top:6px}
+.cl input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid #ffffff44;margin:1px 0 0;background:transparent;display:grid;place-content:center;cursor:pointer}
+.cl input::after{content:"";width:10px;height:10px;transform:scale(0);transition:transform .15s;background:#06222a;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+.cl input:checked{background:var(--brand);border-color:var(--brand)}
+.cl input:checked::after{transform:scale(1)}
+.cl input:checked+span{color:var(--muted)}
+.cl span{min-width:0}
+.prog{height:8px;border-radius:99px;background:#ffffff12;overflow:hidden}
+.prog>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .3s}
+.qstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.qstats>div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 4px;text-align:center;min-width:0}
+.qstats .big{font-size:20px;font-weight:800;line-height:1.1}
+.qstats .xs{font-size:10px;line-height:1.25;margin-top:2px}
+.filters{display:flex;gap:6px}
+.filters button{flex:none;font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:6px 11px;background:#ffffff08;color:var(--muted);border:1px solid var(--border);cursor:pointer}
+.filters button.on{background:var(--text);color:#0a111a;border-color:var(--text)}
+.proj .ph{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.proj .ph b{font-size:14px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:8px 0;border-top:1px solid var(--border);align-items:center}
+.sc .t{font-size:13px;min-width:0}
+.sc .d{font-size:11.5px;color:var(--muted);grid-column:1/2}
+.sc .pill{grid-column:2/3;grid-row:1/3;align-self:center}
+.sc.late .d{color:var(--ro);font-weight:700}
+.sc.late{background:linear-gradient(90deg,var(--ro-soft),transparent);margin:0 -11px;padding-left:11px;padding-right:11px}
+.sc[hidden],.proj[hidden]{display:none!important}
+.tl{display:flex;gap:11px;position:relative;padding-bottom:14px;min-width:0}
+.tl:last-child{padding-bottom:0}
+.tl .b{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:var(--brand-soft);color:var(--brand);border:1px solid #2dd4bf44}
+.tl:not(:last-child)::after{content:"";position:absolute;left:13.5px;top:30px;bottom:2px;width:1px;background:var(--border)}
+.tl b{display:block;font-size:14px}
+.tl .when{font-size:11.5px;color:var(--am);font-weight:700;letter-spacing:.04em}
+.safe{display:grid;gap:8px}
+.safe .box{display:flex;gap:11px;align-items:flex-start;font-size:13.5px}
+.safe .ic{flex:none;width:32px;height:32px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.cta{margin-top:30px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#2dd4bf26,#1fa6c926);border:1px solid #2dd4bf45}
+.cta h2{margin-top:0}
+.cta .ok{display:none;margin-top:10px;border-radius:12px;background:var(--em-soft);color:var(--em);padding:10px;font-size:13.5px;font-weight:600}
+.cta .ok.show{display:block;animation:up .4s both}
+footer{margin-top:26px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--border);font-size:12px;color:var(--muted)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:380px){h1{font-size:30px}.stat .big{min-width:80px;font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover" id="top">
+  <div class="logo"><i>А</i><div>АСТЕРО<span>инжиниринг для пищевых и фарма производств</span></div></div>
+  <h1>ИИ-помощник для АСТЕРО: <em>КП за полчаса</em> и ИД без задержек</h1>
+  <p class="lead">Две задачи, которые сейчас забирают больше всего времени у руководителей проектов: коммерческие предложения и исполнительная документация. Помощник готовит черновик и исходные данные, а решение и подпись остаются за специалистом.</p>
+  <div class="stats">
+    <div class="stat"><div class="big"><small>цель пилота</small>20-30 мин</div><div class="sm"><b>КП: проверка</b> вместо 2-3 часов на сбор с нуля</div></div>
+    <div class="stat"><div class="big"><small>цель пилота</small>минуты</div><div class="sm"><b>Разбор ТЗ и РД</b> вместо нескольких дней чтения</div></div>
+    <div class="stat"><div class="big"><small>цель пилота</small>20 схем</div><div class="sm"><b>Очередь ИД:</b> 4 проекта, все схемы видны в одном месте</div></div>
+  </div>
+  <div class="disc"><b>Это цели пилота, а не гарантия.</b> Реальные цифры мы измерим вместе на вашем проекте: часы до и после.</div>
+  <span class="demo">Демо: имена, объекты и цифры вымышлены</span>
+</header>
+
+<div class="chips" id="chips">
+  <a href="#kp">01 КП</a><a href="#tz">02 ТЗ и РД</a><a href="#queue">03 Очередь схем</a><a href="#pilot">04 Пилот</a><a href="#call">05 Созвон</a>
+</div>
+
+<section class="f" id="kp">
+  <div class="kicker">01 · Помощник КП</div>
+  <h2>Из запроса заказчика в <em>черновик КП</em></h2>
+  <div class="pain"><b>Как сейчас:</b> КП собирает руководитель проекта сам, а не 2-3 человека. Больше всего времени уходит на поиск материалов и цен. Одно КП: от 2-3 часов, а срочные нужны за 0,5-1 час.</div>
+  <div class="frame">
+    <div class="bar"><span class="dot"></span><span>Входящий запрос · письмо заказчика</span></div>
+    <div class="body">
+      <div class="req">
+        <div class="xs">ООО «Северный молочник» (вымышлено) · сегодня, 10:12</div>
+        Просим КП на реконструкцию CIP-мойки линии пастеризации: 2 контура, нержавеющая сталь AISI 316L, монтаж и пусконаладка. Ответ нужен сегодня до 16:00.
+      </div>
+      <div class="btns" style="margin-top:0"><button class="btn p" id="buildKp" type="button">Собрать КП</button></div>
+
+      <div class="reveal" id="kpOut">
+        <div class="src-note">Помощник нашёл в базе 14 похожих КП и 6 актуальных прайсов. Время сборки черновика: 4 минуты.</div>
+
+        <div class="item">
+          <div class="top"><div class="nm">Станция CIP, 2 контура, 3000 л</div><div class="pr">4 850 000 ₽</div></div>
+          <div class="src">Источник: <b>из КП №118 от 14.03.2026</b> (молочный завод, похожая линия)</div>
+        </div>
+        <div class="item">
+          <div class="top"><div class="nm">Пластинчатый теплообменник</div><div class="pr">1 120 000 ₽</div></div>
+          <div class="src">Источник: <b>прайс поставщика «ТермоПлат»</b> от 02.11.2026</div>
+        </div>
+        <div class="item warn" id="w1">
+          <div class="top"><div class="nm">Трубы AISI 316L, 120 м.п.</div><div class="pr">410 000 ₽</div></div>
+          <div class="src">Источник: <b>из КП №97 от 21.01.2026</b></div>
+          <div class="chk"><span class="pill am">проверить</span><span class="xs">цена устарела: ей почти 11 месяцев, металл мог подорожать</span></div>
+          <div class="btns"><button class="btn" type="button" data-ok="w1">Цена проверена</button></div>
+        </div>
+        <div class="item">
+          <div class="top"><div class="nm">Санитарная арматура: клапаны, краны</div><div class="pr">760 000 ₽</div></div>
+          <div class="src">Источник: <b>прайс поставщика «СанФит»</b> от 18.11.2026</div>
+        </div>
+        <div class="item warn" id="w2">
+          <div class="top"><div class="nm">Автоматика и датчики</div><div class="pr">1 340 000 ₽</div></div>
+          <div class="src">Источник: <b>из КП №131 от 05.09.2026</b></div>
+          <div class="chk"><span class="pill am">проверить</span><span class="xs">цена в евро, курс с сентября изменился</span></div>
+          <div class="btns"><button class="btn" type="button" data-ok="w2">Цена проверена</button></div>
+        </div>
+        <div class="item">
+          <div class="top"><div class="nm">Монтаж и пусконаладка</div><div class="pr">1 900 000 ₽</div></div>
+          <div class="src">Источник: <b>расчёт по нормо-часам</b> из КП №131</div>
+        </div>
+        <div class="total"><span>Итого без НДС</span><span>10 380 000 ₽</span></div>
+
+        <div class="box">
+          <h3>Сроки и условия</h3>
+          <div class="terms">
+            <span class="sm">Поставка</span><b>10-12 недель</b>
+            <span class="sm">Монтаж</span><b>6 недель</b>
+            <span class="sm">Пусконаладка</span><b>2 недели</b>
+            <span class="sm">Оплата</span><b>аванс 30%, остальное по этапам</b>
+            <span class="sm">Гарантия</span><b>12 месяцев</b>
+            <span class="sm">КП действует</span><b>14 дней</b>
+          </div>
+        </div>
+        <div class="sign"><b>Руководитель проекта проверяет и отправляет.</b> Заказчику ничего не уходит само: помощник собрал позиции, нашёл цены и показал, где сомневается.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="f" id="tz">
+  <div class="kicker">02 · Разбор ТЗ и РД</div>
+  <h2>Выжимка из <em>ТЗ и РД</em> за минуты</h2>
+  <div class="pain"><b>Как сейчас:</b> чтобы начать готовить ИД, нужно изучить ТЗ и рабочую документацию (РД). Они всегда большие, на чтение уходит много времени.</div>
+  <div class="frame">
+    <div class="bar"><span class="dot"></span><span>Проект: фарм-цех, чистые помещения</span></div>
+    <div class="body">
+      <div class="docs">
+        <div><div class="big">180 стр.</div><div class="xs">Техническое задание</div></div>
+        <div><div class="big">6 томов</div><div class="xs">Рабочая документация (РД)</div></div>
+      </div>
+      <div class="btns" style="margin-top:0"><button class="btn p" id="buildTz" type="button">Разобрать ТЗ и РД</button></div>
+
+      <div class="reveal" id="tzOut">
+        <div class="src-note">Разбор занял 6 минут. Каждый пункт выжимки со ссылкой на страницу или том, откуда он взят.</div>
+
+        <div class="box">
+          <h3>Требования к ИД</h3>
+          <ul class="l">
+            <li>Сдача по этапам, не реже раза в месяц, в бумажном и электронном виде.</li>
+            <li>Журналы работ и акты скрытых работ по каждому виду работ.</li>
+            <li>Для GxP-зон: протоколы квалификации и записи контроля чистоты.</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>Нужные исполнительные схемы</h3>
+          <ul class="l sch">
+            <li><span class="n">1</span><span>План чистых помещений и зонирование</span></li>
+            <li><span class="n">2</span><span>Схема приточных воздуховодов</span></li>
+            <li><span class="n">3</span><span>Схема вытяжных воздуховодов</span></li>
+            <li><span class="n">4</span><span>Размещение фильтров HEPA</span></li>
+            <li><span class="n">5</span><span>Схема перепадов давления между зонами</span></li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>Нормативы и сроки</h3>
+          <ul class="l">
+            <li>СП 48.13330: организация строительства.</li>
+            <li>Приказ Минстроя № 344/пр: состав и порядок ведения исполнительной документации.</li>
+            <li>Сроки: ИД по этапам ежемесячно, итоговый комплект до приёмки.</li>
+          </ul>
+        </div>
+
+        <div class="risk"><b>Противоречие 1.</b> ТЗ требует контроль всех сварных швов, а в одном из томов РД указан выборочный контроль.<div class="xs">Нужно уточнить у заказчика до начала работ, иначе придётся переделывать журналы.</div></div>
+        <div class="risk"><b>Противоречие 2.</b> ТЗ: сдача ИД по этапам каждый месяц. В графике РД: одним комплектом после пусконаладки.<div class="xs">Разный график сдачи влияет на загрузку специалистов и на оплату этапов.</div></div>
+
+        <div class="box cl">
+          <h3>Чек-лист ИД: отметьте, что подготовлено</h3>
+          <label><input type="checkbox" checked><span>Реестр исполнительных схем (5 шт.)</span></label>
+          <label><input type="checkbox" checked><span>Перечень актов скрытых работ</span></label>
+          <label><input type="checkbox"><span>Шаблоны журналов работ</span></label>
+          <label><input type="checkbox"><span>Запрос заказчику по двум противоречиям</span></label>
+          <label><input type="checkbox"><span>График сдачи ИД согласован</span></label>
+          <div style="margin-top:10px"><div class="row"><span class="sm grow" id="clText">Готово 2 из 5</span></div><div class="prog" style="margin-top:6px"><i id="clBar" style="width:40%"></i></div></div>
+        </div>
+        <div class="sign">Выжимку проверяет специалист по ИД: помощник показывает, где искать, и не заменяет чтение ключевых разделов.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="f" id="queue">
+  <div class="kicker">03 · Очередь исполнительных схем</div>
+  <h2>Все схемы <em>в одном месте</em></h2>
+  <div class="pain"><b>Как сейчас:</b> 4 действующих проекта, на каждый минимум 5 схем, делает один сотрудник. ИД задерживается до месяца.</div>
+  <div class="frame">
+    <div class="bar"><span class="dot"></span><span>Очередь на сегодня, 04.12.2026</span></div>
+    <div class="body">
+      <div class="qstats" id="qstats"></div>
+      <div class="filters"><button type="button" data-f="late">Отстают</button><button type="button" data-f="all" class="on">Все схемы</button></div>
+      <div id="projects" style="display:grid;gap:9px"></div>
+      <div class="sign"><b>Кто что делает.</b> ИИ готовит исходные данные для схем: объёмы и привязки из РД. Чертит и подписывает специалист. Помощник сам схемы не чертит.</div>
+    </div>
+  </div>
+</section>
+
+<section class="f" id="pilot">
+  <div class="kicker">04 · Как запускаем пилот</div>
+  <h2>Три шага, <em>один проект</em></h2>
+  <p class="lead2">Начинаем с малого, чтобы вы увидели результат на своих задачах, а не на примерах.</p>
+  <div class="frame">
+    <div class="body">
+      <div class="tl"><div class="b">1</div><div class="grow"><div class="when">1 НЕДЕЛЯ</div><b>Подключаем данные</b><span class="sm">Загружаем базу прошлых КП и прайсы поставщиков. Берём один проект с ТЗ и РД.</span></div></div>
+      <div class="tl"><div class="b">2</div><div class="grow"><div class="when">2-3 НЕДЕЛИ</div><b>Работаем на живых задачах</b><span class="sm">Помощник готовит черновики настоящих КП и выжимки по проекту. Люди проверяют и правят.</span></div></div>
+      <div class="tl"><div class="b">3</div><div class="grow"><div class="when">ИТОГ</div><b>Замеряем часы до и после</b><span class="sm">Сравниваем время на КП, разбор ТЗ и РД, подготовку данных для схем. Решаем вместе, расширять ли.</span></div></div>
+    </div>
+  </div>
+  <div class="safe" style="margin-top:10px">
+    <div class="box"><div class="ic">⌂</div><div><b>Данные остаются внутри компании.</b> Помощник можно развернуть на вашем собственном сервере.</div></div>
+    <div class="box"><div class="ic">✓</div><div><b>Решает человек.</b> Ни КП, ни документ не уходят заказчику без проверки вашего специалиста.</div></div>
+    <div class="box"><div class="ic">₽</div><div><b>Условия обсудим на созвоне.</b> Стоимость и состав пилота подберём под ваш проект.</div></div>
+  </div>
+</section>
+
+<section class="f" id="call">
+  <div class="cta">
+    <div class="kicker">05 · Следующий шаг</div>
+    <h2>Короткий созвон на <em>20 минут</em></h2>
+    <p class="lead2">Обсудим, на каком проекте начать, и какие часы вы хотите сэкономить в первую очередь. Дальше решение за вами.</p>
+    <div class="btns"><button class="btn p" id="wantPilot" type="button">Хочу пилот на одном проекте</button></div>
+    <div class="ok" id="okMsg">Отлично. На созвоне выберем проект для пилота и договоримся, какие часы замерять до и после.</div>
+  </div>
+  <footer>Демо: имена, объекты и цифры вымышлены.</footer>
+</section>
+
+</div>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll("#chips a"));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){chips.forEach(function(c){var on=c.getAttribute("href")==="#"+e.target.id;c.classList.toggle("on",on);if(on){var box=c.parentNode;box.scrollTo({left:c.offsetLeft-box.clientWidth/2+c.clientWidth/2,behavior:"smooth"});}});}});},{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("section.f").forEach(function(s){io.observe(s);});
+
+  function reveal(btnId,outId,label){var b=document.getElementById(btnId);b.addEventListener("click",function(){document.getElementById(outId).classList.add("show");b.disabled=true;b.textContent=label;});}
+  reveal("buildKp","kpOut","Черновик готов");
+  reveal("buildTz","tzOut","Разбор готов");
+
+  document.querySelectorAll("[data-ok]").forEach(function(b){b.addEventListener("click",function(){var it=document.getElementById(b.dataset.ok);it.classList.remove("warn");var p=it.querySelector(".pill");p.className="pill em";p.textContent="проверено";it.querySelector(".chk .xs").textContent="цена подтверждена руководителем проекта";b.remove();});});
+
+  var cbs=[].slice.call(document.querySelectorAll(".cl input"));
+  function upd(){var n=cbs.filter(function(c){return c.checked;}).length;document.getElementById("clText").textContent="Готово "+n+" из "+cbs.length;document.getElementById("clBar").style.width=(n/cbs.length*100)+"%";}
+  cbs.forEach(function(c){c.addEventListener("change",upd);});
+
+  var TODAY="2026-12-04";
+  var ST={ready:["Данные готовы","sk"],work:["В работе","am"],check:["На проверке","br"],done:["Сдано","em"]};
+  var P=[
+   {n:"Молокозавод: CIP-мойка",s:[["Схема трубопроводов, контур 1","done","2026-11-27"],["Схема трубопроводов, контур 2","check","2026-12-02"],["Схема расстановки оборудования","work","2026-12-03"],["Схема разводки КИПиА","ready","2026-12-10"],["Схема обвязки теплообменника","ready","2026-12-15"]]},
+   {n:"Фарм-цех: чистые помещения",s:[["План помещений и зонирование","done","2026-11-20"],["Схема приточных воздуховодов","check","2026-12-06"],["Схема вытяжных воздуховодов","work","2026-12-08"],["Размещение фильтров HEPA","ready","2026-12-12"],["Схема перепадов давления","ready","2026-12-18"]]},
+   {n:"Сыроварня: холодильные трассы",s:[["Схема холодильных трасс","done","2026-11-25"],["Схема изоляции трубопроводов","done","2026-12-01"],["Схема монтажа испарителей","work","2026-12-07"],["Схема дренажа","ready","2026-12-09"],["Схема электроподключений","work","2026-11-30"]]},
+   {n:"Склад ингредиентов: инженерия",s:[["Схема вентиляции","check","2026-12-05"],["Схема пожарной сигнализации","work","2026-12-11"],["Схема стеллажного оборудования","ready","2026-12-14"],["Схема заземления","ready","2026-12-16"],["Схема сжатого воздуха","ready","2026-12-22"]]}
+  ];
+  function fd(iso){var a=iso.split("-");return a[2]+"."+a[1];}
+  var cnt={ready:0,work:0,check:0,done:0},late=0,html="";
+  P.forEach(function(p){
+    var d=0,l=0,rows="";
+    p.s.forEach(function(x){
+      cnt[x[1]]++;if(x[1]==="done")d++;
+      var isLate=x[1]!=="done"&&x[2]<TODAY;if(isLate){late++;l++;}
+      rows+='<div class="sc'+(isLate?' late':'')+'" data-late="'+(isLate?1:0)+'"><div class="t">'+x[0]+'</div><span class="pill '+ST[x[1]][1]+'">'+ST[x[1]][0]+'</span><div class="d">'+(isLate?'Просрочено, срок ':'Срок ')+fd(x[2])+'</div></div>';
+    });
+    html+='<div class="box proj" data-late="'+(l?1:0)+'"><div class="ph"><b>'+p.n+'</b>'+(l?'<span class="pill ro">отстаёт: '+l+'</span>':'<span class="pill em">по графику</span>')+'</div><div class="prog"><i style="width:'+(d/p.s.length*100)+'%"></i></div>'+rows+'</div>';
+  });
+  document.getElementById("projects").innerHTML=html;
+  document.getElementById("qstats").innerHTML=
+    '<div><div class="big" style="color:var(--sk)">'+cnt.ready+'</div><div class="xs">данные готовы</div></div>'+
+    '<div><div class="big" style="color:var(--am)">'+cnt.work+'</div><div class="xs">в работе</div></div>'+
+    '<div><div class="big" style="color:var(--brand)">'+cnt.check+'</div><div class="xs">на проверке</div></div>'+
+    '<div><div class="big" style="color:var(--em)">'+cnt.done+'</div><div class="xs">сдано</div></div>';
+  var fb=[].slice.call(document.querySelectorAll(".filters button"));
+  fb.forEach(function(b){b.addEventListener("click",function(){
+    fb.forEach(function(x){x.classList.toggle("on",x===b);});
+    var onlyLate=b.dataset.f==="late";
+    document.querySelectorAll(".proj").forEach(function(p){p.hidden=onlyLate&&p.dataset.late==="0";});
+    document.querySelectorAll(".sc").forEach(function(s){s.hidden=onlyLate&&s.dataset.late==="0";});
+  });});
+
+  var w=document.getElementById("wantPilot");
+  w.addEventListener("click",function(){document.getElementById("okMsg").classList.add("show");w.disabled=true;w.textContent="Принято";});
+})();
+</script>
+</body>
+</html>
