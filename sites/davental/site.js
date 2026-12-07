@@ -1,5 +1,12 @@
 // Давенталь — общие скрипты: мобильное меню, табы, формы заявки
 document.addEventListener('DOMContentLoaded', () => {
+  // подсказка «листайте» под каруселями услуг и статей (видна только на телефоне)
+  document.querySelectorAll('.grid.cols-3:not(.list)').forEach(g => {
+    if (g.children.length > 1 && g.querySelector(':scope > .svc, :scope > .post')) {
+      const h = document.createElement('p'); h.className = 'swipe-hint'; h.textContent = 'Листайте вбок →'; g.after(h);
+    }
+  });
+
   const mm = document.querySelector('.mobile-menu');
   document.querySelector('.burger')?.addEventListener('click', () => mm.classList.add('open'));
   mm?.querySelector('.close')?.addEventListener('click', () => mm.classList.remove('open'));
