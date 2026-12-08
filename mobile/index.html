@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pult AI Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#0A84FF; --wc:#07C160; --wa:#25D366; --tg:#229ED9; --ml:#8E8E93;
+  --bg:#F2F2F7; --card:#fff; --text:#111114; --sub:#6B6B73; --line:rgba(60,60,67,.12);
+  --sh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:var(--font);color:var(--text);background:#fff}
+body{display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.phone{position:relative;width:390px;max-width:100%;height:100dvh;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:500px) and (min-height:700px){
+  body{background:#dfe3ea}
+  .phone{height:min(844px,calc(100dvh - 40px));border-radius:44px;box-shadow:0 0 0 10px #15161a,0 30px 80px rgba(0,0,0,.35)}
+}
+.status{height:44px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:15px;font-weight:600;background:#fff}
+.status .r{display:flex;gap:6px;align-items:center}
+.screen{outline:0;border:0;display:none;flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 120px;background:#fff;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{display:block}
+.brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--sub);letter-spacing:.02em;padding-top:4px}
+.logo{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#0A84FF,#5E5CE6);display:grid;place-items:center}
+.brand .sp{flex:1}
+.pill-ai{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--accent);background:rgba(10,132,255,.1);padding:4px 9px;border-radius:99px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--wa)}
+h1{font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.02em;margin:6px 0 14px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line)}
+.aicard{background:linear-gradient(135deg,#0A84FF 0%,#5E5CE6 100%);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 10px 24px rgba(10,132,255,.28);margin-bottom:14px}
+.aicard .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;opacity:.9;margin-bottom:6px}
+.aicard .m{font-size:15px;line-height:21px;font-weight:600}
+.aicard .m b{font-weight:800}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;background:#F2F2F7;font-size:14px;font-weight:600;color:#3a3a3f;display:flex;align-items:center;gap:6px}
+.chip i{width:8px;height:8px;border-radius:50%;display:block}
+.chip.on{background:var(--accent);color:#fff}
+.conv{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.conv:last-child{border-bottom:0}
+.av{position:relative;flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px}
+.badge{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}
+.badge svg{width:11px;height:11px}
+.cb{flex:1;min-width:0}
+.row1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nm{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{font-weight:500;color:var(--sub);font-size:13px}
+.tm{font-size:12px;color:var(--sub);flex:none}
+.row2{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:3px}
+.pv{font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.un{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.tabbar{position:absolute;left:0;right:0;bottom:0;padding:8px 8px 22px;display:flex;background:rgba(255,255,255,.97);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);z-index:5}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#8E8E93;padding:4px 0}
+.tab svg{width:25px;height:25px}
+.tab.on{color:var(--accent)}
+.fab{position:absolute;right:16px;bottom:96px;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#0A84FF,#5E5CE6);display:grid;place-items:center;box-shadow:0 10px 24px rgba(10,132,255,.4);z-index:6}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(10,132,255,.25)}
+/* contact */
+.back{display:flex;align-items:center;gap:2px;color:var(--accent);font-size:16px;font-weight:500;padding:6px 0 0}
+.chead{display:flex;gap:12px;align-items:center;margin:6px 0 10px}
+.chead .av{width:56px;height:56px;font-size:20px;background:#E8433B}
+.chead .av .badge{width:22px;height:22px}
+.chead h2{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:26px}
+.chead p{font-size:13px;color:var(--sub);margin-top:2px}
+.chrow{display:flex;gap:8px;margin-bottom:10px}
+.chn{flex:1;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:14px;background:#F2F2F7;font-size:13px;font-weight:600;min-width:0}
+.chn .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
+.chn .ic svg{width:15px;height:15px}
+.chn>div{min-width:0;overflow:hidden}.chn>div>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chn small{display:block;font-size:11px;color:var(--sub);font-weight:500}
+.deal{padding:12px 14px;margin-bottom:10px}
+.deal .top{display:flex;justify-content:space-between;align-items:center}
+.stage{font-size:12px;font-weight:700;color:#B45309;background:#FFF3D6;padding:4px 10px;border-radius:99px}
+.amt{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.deal .nx{display:flex;gap:8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:#3a3a3f}
+.deal .nx svg{flex:none}
+.thread{background:#EDEDED;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.dsep{align-self:center;font-size:11px;color:#8a8a8f;margin:2px 0}
+.msg{max-width:84%;padding:8px 11px;border-radius:8px;font-size:14px;line-height:19px;position:relative}
+.msg.in{align-self:flex-start;background:#fff}
+.msg.out{align-self:flex-end;background:#95EC69}
+.msg em{display:block;font-style:normal;font-size:12.5px;color:#6b6b73;margin-top:3px}
+.draft{border-radius:20px;padding:12px;background:linear-gradient(180deg,#EAF3FF,#F4F8FF);border:1.5px solid rgba(10,132,255,.45);box-shadow:0 8px 24px rgba(10,132,255,.14);margin-bottom:12px}
+.draft .h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.draft .tx{font-size:14px;line-height:19px;background:#fff;border-radius:14px;padding:9px 11px;border:1px solid var(--line)}
+.draft .tx small{display:block;color:var(--sub);font-size:12.5px;margin-top:5px}
+.seg{display:flex;background:rgba(118,118,128,.14);border-radius:10px;padding:2px;margin:6px 0 2px}
+.seg button{flex:1;padding:7px 4px;border-radius:8px;font-size:13px;font-weight:600;color:#333;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button i{width:7px;height:7px;border-radius:50%}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.lbl{font-size:12px;color:var(--sub);font-weight:600;margin-top:4px}
+.btns{display:flex;gap:8px;margin-top:8px}
+.btn{flex:1;padding:12px 10px;border-radius:14px;font-size:15px;font-weight:700;text-align:center}
+.btn.p{background:var(--wc);color:#fff;flex:1.7}
+.btn.s{background:#fff;color:var(--accent);border:1px solid rgba(10,132,255,.35)}
+/* today */
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 6px}
+.sec h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.sec span{font-size:13px;color:var(--sub);font-weight:500}
+.task{display:flex;gap:12px;align-items:flex-start;padding:9px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.task:last-child{border-bottom:0}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #C7C7CC;display:grid;place-items:center;margin-top:1px;transition:.15s}
+.ck svg{opacity:0;width:14px;height:14px}
+.task.done .ck{background:var(--accent);border-color:var(--accent)}
+.task.done .ck svg{opacity:1}
+.task .tt{font-size:15px;font-weight:600;line-height:20px}
+.task.done .tt{text-decoration:line-through;color:#a0a0a8}
+.task .ts{display:flex;gap:6px;align-items:center;margin-top:3px;font-size:12.5px;color:var(--sub)}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;color:#fff}
+.pipe{padding:12px 14px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}
+.bar div{min-width:6px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:10px}
+.lg{display:flex;align-items:center;gap:7px;font-size:12.5px}
+.lg i{width:10px;height:10px;border-radius:3px;flex:none}
+.lg b{margin-left:auto;font-weight:700}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sum b{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.sum span{font-size:13px;color:var(--sub)}
+.rem{padding:12px 14px;margin-bottom:10px}
+.rem .q{display:flex;gap:10px;font-size:15px;line-height:21px;font-weight:600}
+.rem .q .ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+.rem .btn{margin-top:10px;display:block;width:100%;padding:11px}
+.rem .btn.wa{background:var(--wa);color:#fff}
+.rem .btn.ac{background:rgba(10,132,255,.1);color:var(--accent)}
+.rem .btn.done{background:#E8F7EE;color:#1a8a46}
+/* tools */
+.coll{padding:14px;margin-bottom:10px;display:block;width:100%;text-align:left;transition:.2s}
+.coll.act{border:1.5px solid var(--accent);box-shadow:0 8px 24px rgba(10,132,255,.16)}
+.coll .h{display:flex;gap:12px;align-items:center}
+.coll .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none}
+.coll h4{font-size:16px;font-weight:700;line-height:20px}
+.coll p{font-size:13px;color:var(--sub);margin-top:2px;line-height:17px}
+.coll .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.coll .tags span{font-size:12px;font-weight:600;background:#F2F2F7;color:#3a3a3f;padding:4px 9px;border-radius:99px;display:flex;align-items:center;gap:5px}
+.coll .tags span i{width:6px;height:6px;border-radius:50%}
+.coll .ft{display:flex;justify-content:space-between;align-items:center}
+.coll .ft small{font-size:12.5px;color:var(--sub);font-weight:500}
+.apply{padding:8px 16px;border-radius:99px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.coll.act .apply{background:#E6F1FF;color:var(--accent)}
+.tool{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.tool:last-child{border-bottom:0}
+.tool .ti{width:32px;height:32px;border-radius:9px;background:#F2F2F7;display:grid;place-items:center;flex:none;color:var(--accent)}
+.tool .ti svg{width:18px;height:18px}
+.tool .tn{flex:1;min-width:0}
+.tool b{font-size:15px;font-weight:600;display:block}
+.tool small{font-size:12.5px;color:var(--sub)}
+.sw{flex:none;width:51px;height:31px;border-radius:16px;background:#E5E5EA;position:relative;transition:.2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:.2s}
+.sw.on{background:#34C759}
+.sw.on::after{left:22px}
+.toast{position:absolute;left:16px;right:16px;bottom:100px;z-index:20;background:rgba(28,28,30,.92);color:#fff;padding:13px 16px;border-radius:16px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateY(40px);opacity:0;transition:.3s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.toast.show{transform:none;opacity:1}
+.toast .ok{width:22px;height:22px;border-radius:50%;background:var(--wc);display:grid;place-items:center;flex:none}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="status"><span>9:41</span><span class="r">
+    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#111"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#111"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#111" opacity=".4"/></svg>
+  </span></div>
+  <div class="toast" id="toast"><span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span id="toastTx"></span></div>
+
+  <section class="screen" id="inbox"></section>
+  <section class="screen" id="contact"></section>
+  <section class="screen" id="today"></section>
+  <section class="screen" id="tools"></section>
+
+  <button class="fab" aria-label="Голосовой ИИ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+
+<script>
+const C={wechat:'#07C160',whatsapp:'#25D366',telegram:'#229ED9',mail:'#8E8E93'};
+const CN={wechat:'WeChat',whatsapp:'WhatsApp',telegram:'Telegram',mail:'Почта'};
+const ICON={
+ wechat:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M9.5 4C5.4 4 2 6.8 2 10.3c0 2 1.1 3.7 2.8 4.9l-.7 2.2 2.6-1.3c.9.3 1.8.4 2.8.4h.5a5.6 5.6 0 0 1-.2-1.5c0-3.3 3.1-6 7-6h.4C16.600 5.800 13.400 4 9.500 4zm-2.800 3.300a.9.9 0 1 1 0 1.800.9.9 0 0 1 0-1.800zm5.600 0a.9.9 0 1 1 0 1.800.9.9 0 0 1 0-1.800zM22 14.500c0-2.800-2.700-5-6-5s-6 2.200-6 5 2.700 5 6 5c.7 0 1.400-.1 2-.3l2 1-.5-1.800c1.500-.9 2.500-2.400 2.500-3.900z"/></svg>',
+ whatsapp:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm5.200 13.800c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .200-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.300 0 .5l-.3.500-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l2 1c.3.100.5.200.5.300.100.100.100.700-.100 1.300z"/></svg>',
+ telegram:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M21.500 3.500 2.700 10.800c-1.300.5-1.200 1.200-.2 1.500l4.800 1.500 1.800 5.700c.2.600.4.800.9.800s.7-.2 1-.5l2.300-2.300 4.800 3.500c.9.500 1.500.2 1.700-.8L22.800 5c.3-1.200-.5-1.800-1.300-1.500zM9.400 13.500l9-5.700c.4-.3.800-.1.500.2l-7.400 6.700-.3 3.200z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m3.500 7 8.500 6 8.500-6"/></svg>'
+};
+const logo='<span class="logo"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/></svg></span>';
+const ic=(p,s=24,sw=2,col='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const P={
+ inbox:'<path d="M3 13l2.500-7.500A2 2 0 0 1 7.400 4h9.200a2 2 0 0 1 1.900 1.500L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13h5l1 2.500h6l1-2.500h5"/>',
+ contact:'<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.500-6 8-6s8 2 8 6"/>',
+ today:'<rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M8 3v4M16 3v4M3.500 10h17M8.500 15l2.500 2.500 4.500-5"/>',
+ tools:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ spark:'<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/>'
+};
+const TABS=[['inbox','Входящие'],['contact','Контакт'],['today','Сегодня'],['tools','Инструменты']];
+document.getElementById('tabbar').innerHTML=TABS.map(([k,l])=>`<button class="tab" data-t="${k}">${ic(P[k],25,1.9)}<span>${l}</span></button>`).join('');
+
+const head=(right)=>`<div class="brand">${logo}<span>Pult AI Agent</span><span class="sp"></span>${right||''}</div>`;
+const badge=(ch)=>`<span class="badge" style="background:${C[ch]}">${ICON[ch]}</span>`;
+
+/* INBOX */
+const CONV=[
+ {n:'Ли Вэй',s:'Shandong Petro',ch:'wechat',col:'#E8433B',i:'ЛВ',p:'请确认 laycan 12-15 января, FOB Находка',t:'9:32',u:2},
+ {n:'Ахмед',s:'Gulf Trading',ch:'whatsapp',col:'#FF9F0A',i:'А',p:'Can you share the price for 5,000 MT diesel EN590?',t:'9:05',u:1},
+ {n:'Omar',s:'Delta Marine',ch:'whatsapp',col:'#AF52DE',i:'O',p:'Laycan moved to 20-22, is it ok for you?',t:'8:47',u:3},
+ {n:'Анна',s:'логистика',ch:'telegram',col:'#5E5CE6',i:'А',p:'Коносамент готов, отправляю на проверку',t:'8:20',u:0},
+ {n:'Sarah Kim',s:'Han River Energy',ch:'mail',col:'#30B0C7',i:'SK',p:'Re: Sample request. COA attached, please confirm',t:'Вчера',u:1},
+ {n:'陈明',s:'Ningbo Fuel',ch:'wechat',col:'#34C759',i:'陈',p:'样品已经寄出，单号稍后发您',t:'Вчера',u:0},
+ {n:'Игорь',s:'склад Восток',ch:'telegram',col:'#0A84FF',i:'И',p:'Цистерны под погрузку с 8:00, нужен допуск',t:'Вт',u:0},
+ {n:'Procurement',s:'Baltic Bunker',ch:'mail',col:'#FF6482',i:'BB',p:'RFQ: 3,000 MT VLSFO CIF, offer needed by Friday',t:'Пн',u:0}
+];
+let flt='all';
+function renderInbox(){
+ const list=CONV.filter(c=>flt==='all'||c.ch===flt);
+ const chips=[['all','Все'],['wechat','WeChat'],['whatsapp','WhatsApp'],['telegram','Telegram'],['mail','Почта']];
+ document.getElementById('inbox').innerHTML=`${head('<span class="pill-ai"><span class="dot"></span>ИИ онлайн</span>')}
+ <h1>Входящие</h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} Сводка за ночь</div><div class="m">ИИ разобрал <b>23 сообщения</b>: <b>3</b> ждут ответа, <b>1 горячий лид</b></div></div>
+ <div class="chips">${chips.map(([k,l])=>`<button class="chip ${flt===k?'on':''}" data-f="${k}">${k!=='all'?`<i style="background:${flt===k?'#fff':C[k]}"></i>`:''}${l}</button>`).join('')}</div>
+ <div>${list.map(c=>`<button class="conv" data-go="contact"><div class="av" style="background:${c.col}">${c.i}${badge(c.ch)}</div><div class="cb"><div class="row1"><div class="nm">${c.n} <small>${c.s}</small></div><div class="tm" style="${c.u?'color:var(--accent);font-weight:600':''}">${c.t}</div></div><div class="row2"><div class="pv">${c.p}</div>${c.u?`<div class="un">${c.u}</div>`:''}</div></div></button>`).join('')}</div>`;
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;renderInbox()});
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+}
+
+/* CONTACT */
+let touch='wechat';
+const DRAFT={
+ wechat:['李伟您好！确认装期 1月12-15日，价格 612 美元/吨。今天发送发票。','Перевод: laycan 12-15 янв, 612 USD/MT, инвойс сегодня'],
+ whatsapp:['Hi Li Wei! Confirming laycan Jan 12-15, FOB Nakhodka. Price 612 USD/MT, 5,000 MT. Invoice today.','ИИ перевел: на английском, коротко для WhatsApp'],
+ mail:['Dear Li Wei, we confirm laycan January 12-15, FOB Nakhodka: 612 USD/MT, 5,000 MT. Proforma invoice attached.','ИИ перевел: на английском, деловой тон, с темой письма']
+};
+function renderContact(){
+ const d=DRAFT[touch];
+ document.getElementById('contact').innerHTML=`<button class="back" data-go="inbox">${ic(P.back,22,2.4)}Входящие</button>
+ <div class="chead"><div class="av">ЛВ${badge('wechat')}</div><div><h2>Ли Вэй</h2><p>Закупки, Shandong Petro <span class="pill-ai" style="margin-left:4px"><span class="dot"></span>Горячий</span></p></div></div>
+ <div class="chrow"><div class="chn"><span class="ic" style="background:${C.wechat}">${ICON.wechat}</span><div style="min-width:0"><span>WeChat</span><small>основной</small></div></div><div class="chn"><span class="ic" style="background:${C.mail}">${ICON.mail}</span><div style="min-width:0"><span>liwei@shpetro.cn</span><small>почта</small></div></div></div>
+ <div class="card deal"><div class="top"><span class="stage">КП отправлено</span><span class="tm">2 дня назад</span></div>
+  <div class="amt" style="margin-top:6px;font-size:20px">$ 3 060 000 <small style="font-size:13px;color:var(--sub);font-weight:500">5 000 MT дизель</small></div>
+  <div class="nx">${ic(P.clock,18,2,'#0A84FF')}<span>Следующий шаг: <b>laycan до 12 янв</b></span></div></div>
+ <div class="thread">
+  <div class="msg in">你好，收到报价了。请确认 laycan。<em>Подтвердите laycan 12-15 января, FOB Находка</em></div>
+  <div class="msg out">Проверяем слот в порту, ответим сегодня.</div>
+ </div>
+ <div class="draft"><div class="h">${ic(P.spark,15,2.2)} ИИ предлагает ответ</div>
+  <div class="tx">${d[0]}<small>${d[1]}</small></div>
+  <div class="lbl" style="margin-top:10px">Касание: канал отправки</div>
+  <div class="seg">${['wechat','whatsapp','mail'].map(k=>`<button data-tc="${k}" class="${touch===k?'on':''}"><i style="background:${C[k]}"></i>${CN[k]}</button>`).join('')}</div>
+  <div class="btns"><button class="btn p" id="sendBtn">Отправить в ${CN[touch]}</button><button class="btn s">Изменить</button></div></div>`;
+ document.querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{touch=b.dataset.tc;renderContact()});
+ document.getElementById('sendBtn').style.background=C[touch];
+ document.getElementById('sendBtn').onclick=()=>toast('Отправлено в '+CN[touch]);
+ document.querySelectorAll('#contact [data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+}
+
+/* TODAY */
+const TASKS=[
+ {t:'Подтвердить laycan Ли Вэю',s:'Shandong Petro, до 12:00',ch:'wechat',d:false},
+ {t:'Отправить КП Omar (Delta Marine)',s:'VLSFO 3 000 MT, сегодня',ch:'whatsapp',d:false},
+ {t:'Проверить коносамент с Анной',s:'логистика, 14:30',ch:'telegram',d:false},
+ {t:'Выслать COA Sarah Kim',s:'Han River Energy',ch:'mail',d:true},
+];
+const STAGES=[['Новые',12,'#8E8E93'],['Переговоры',8,'#0A84FF'],['КП отправлено',5,'#FF9F0A'],['Договор',3,'#5E5CE6'],['Оплачено',2,'#34C759']];
+let remDone=false;
+function renderToday(){
+ const tot=STAGES.reduce((a,s)=>a+s[1],0);
+ const left=TASKS.filter(t=>!t.d).length;
+ document.getElementById('today').innerHTML=`${head('<span class="pill-ai">8 дек</span>')}
+ <h1>Сегодня</h1>
+ <div class="card pipe" style="margin-bottom:0"><div class="sum"><b>${tot} сделок в воронке</b><span>$ 11,4 млн</span></div>
+  <div class="bar">${STAGES.map(s=>`<div style="flex:${s[1]};background:${s[2]}"></div>`).join('')}</div>
+  <div class="legend">${STAGES.map(s=>`<div class="lg"><i style="background:${s[2]}"></i>${s[0]}<b>${s[1]}</b></div>`).join('')}</div></div>
+ <div class="sec"><h3>Задачи</h3><span>осталось ${left}</span></div>
+ <div class="card" style="overflow:hidden">${TASKS.map((t,i)=>`<button class="task ${t.d?'done':''}" data-k="${i}"><span class="ck">${ic(P.check,14,3.5,'#fff')}</span><div><div class="tt">${t.t}</div><div class="ts"><span class="tag" style="background:${C[t.ch]}">${CN[t.ch]}</span>${t.s}</div></div></button>`).join('')}</div>
+ <div class="sec"><h3>Напоминания</h3><span>2</span></div>
+ <div class="card rem"><div class="q"><span class="ic" style="background:rgba(37,211,102,.15)">${ic(P.bell,18,2,'#1a9c4f')}</span><span>Ахмед не отвечает 3 дня, напомнить в WhatsApp?</span></div>
+  <button class="btn ${remDone?'done':'wa'}" id="remBtn">${remDone?'Напоминание отправлено':'Напомнить в WhatsApp'}</button></div>
+ <div class="card rem"><div class="q"><span class="ic" style="background:rgba(10,132,255,.12)">${ic(P.clock,18,2,'#0A84FF')}</span><span>Sarah Kim: счёт без ответа 2 дня, написать на почту?</span></div>
+  <button class="btn ac">Написать на почту</button></div>`;
+ document.querySelectorAll('.task').forEach(b=>b.onclick=()=>{const t=TASKS[b.dataset.k];t.d=!t.d;renderToday()});
+ document.getElementById('remBtn').onclick=()=>{remDone=true;renderToday();toast('Напоминание ушло Ахмеду в WhatsApp')};
+}
+
+/* TOOLS */
+const COLL=[
+ {n:'Трейдинг: нефтепродукты',d:'Для сделок FOB и CIF с покупателями из Азии и Залива',col:'#0A84FF',tags:[['WeChat',C.wechat],['WhatsApp',C.wa||C.whatsapp],['Поиск покупателей','#0A84FF'],['KYC','#FF9F0A'],['Laycan','#5E5CE6'],['КП','#34C759']],c:6,p:'<path d="M12 3c3 4 5 6.500 5 10a5 5 0 0 1-10 0c0-3.500 2-6 5-10z"/>'},
+ {n:'Стройка: КП и ИД',d:'Сметы, коммерческие предложения, исполнительная документация',col:'#FF9F0A',tags:[['КП','#34C759'],['Сметы','#0A84FF'],['ИД','#5E5CE6'],['Почта',C.mail]],c:5,p:'<path d="M3 20h18M5 20V9l7-5 7 5v11M10 20v-6h4v6"/>'},
+ {n:'Розница и маркетплейсы',d:'Заказы, отзывы и остатки в одном окне',col:'#AF52DE',tags:[['Telegram',C.telegram],['Отзывы','#FF9F0A'],['Остатки','#0A84FF']],c:4,p:'<path d="M6 7h13l-1.500 9H8zM6 7 5 4H3M9 20h.01M17 20h.01"/>'},
+ {n:'Агентство недвижимости',d:'Объекты, показы и воронка клиентов',col:'#34C759',tags:[['WhatsApp',C.whatsapp],['Показы','#5E5CE6'],['Объекты','#0A84FF']],c:5,p:'<path d="M4 20V8l8-5 8 5v12zM9 20v-6h6v6"/>'}
+];
+const TOOLS=[
+ ['Поиск покупателей','Находит компании по запросу и сигналам',true,P.spark],
+ ['KYC проверка','Контрагент, санкции, регистрация',true,'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>'],
+ ['Laycan планировщик','Окна погрузки и слоты порта',true,'<rect x="3.500" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.500 10h17"/>'],
+ ['Перевод чатов','Китайский, английский, русский',false,'<path d="M4 5h9M8.500 3v2M6 5c0 4 3 7 6 8M11 5c0 3-3 6-7 8M13 20l4-9 4 9M14.500 17h5"/>'],
+ ['Генератор КП','Предложение за 1 минуту',false,'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>']
+];
+let applied=-1;
+let tsw=TOOLS.map(t=>t[2]);
+function renderTools(){
+ document.getElementById('tools').innerHTML=`${head('<span class="pill-ai">'+tsw.filter(Boolean).length+' активно</span>')}
+ <h1>Инструменты</h1>
+ <div class="sec" style="margin-top:0"><h3>Коллекции</h3><span>готовые наборы</span></div>
+ ${COLL.map((c,i)=>`<div class="card coll ${applied===i?'act':''}" data-c="${i}"><div class="h"><span class="ico" style="background:${c.col}1f;color:${c.col}">${ic(c.p,24,2)}</span><div style="flex:1;min-width:0"><h4>${c.n}</h4><p>${c.d}</p></div></div>
+  <div class="tags">${c.tags.map(t=>`<span><i style="background:${t[1]}"></i>${t[0]}</span>`).join('')}</div>
+  <div class="ft"><small>${c.c} ${pl(c.c)}</small><button class="apply">${applied===i?ic(P.check,14,3.2)+' Применено':'Применить'}</button></div></div>`).join('')}
+ <div class="sec"><h3>Отдельные инструменты</h3></div>
+ <div class="card" style="overflow:hidden">${TOOLS.map((t,i)=>`<div class="tool"><span class="ti">${ic(t[3],18,2)}</span><div class="tn"><b>${t[0]}</b><small>${t[1]}</small></div><button class="sw ${tsw[i]?'on':''}" data-s="${i}" aria-label="${t[0]}"></button></div>`).join('')}</div>`;
+ document.querySelectorAll('.coll').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;applied=i;tsw=tsw.map((_,k)=>k<3||i===0&&k<4);renderTools();toast('Конфигурация применена: '+COLL[i].c+' '+pl(COLL[i].c))});
+ document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{tsw[b.dataset.s]=!tsw[b.dataset.s];renderTools()});
+}
+
+const pl=n=>n%10===1&&n!==11?'инструмент':(n%10>=2&&n%10<=4&&(n<10||n>20))?'инструмента':'инструментов';
+let tt;
+function toast(m){const t=document.getElementById('toast');document.getElementById('toastTx').textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+function show(k){
+ if(!document.getElementById(k))k='inbox';
+ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===k));
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
+ document.getElementById(k).scrollTop=0;
+ document.querySelector('.fab').style.display=k==='contact'?'none':'';
+ if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+renderInbox();renderContact();renderToday();renderTools();
+show(location.hash.slice(1)||'inbox');
+</script>
+</body>
+</html>
