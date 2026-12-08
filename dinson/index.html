@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pult AI Agent for Dinson (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#0A84FF; --wc:#07C160; --wa:#25D366; --tg:#229ED9; --ml:#8E8E93; --li:#0A66C2;
+  --bg:#F2F2F7; --card:#fff; --text:#111114; --sub:#6B6B73; --line:rgba(60,60,67,.12);
+  --sh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","PingFang SC","Noto Sans SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:var(--font);color:var(--text);background:#fff}
+body{display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.phone{position:relative;width:390px;max-width:100%;height:100dvh;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:500px) and (min-height:700px){
+  body{background:#dfe3ea}
+  .phone{height:min(844px,calc(100dvh - 40px));border-radius:44px;box-shadow:0 0 0 10px #15161a,0 30px 80px rgba(0,0,0,.35)}
+}
+.status{height:44px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:15px;font-weight:600;background:#fff}
+.status .r{display:flex;gap:6px;align-items:center}
+.screen{outline:0;border:0;display:none;flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 120px;background:#fff;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{display:block}
+.brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--sub);letter-spacing:.02em;padding-top:4px}
+.logo{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#0A84FF,#5E5CE6);display:grid;place-items:center}
+.brand .sp{flex:1}
+.brand>span:nth-child(2){white-space:nowrap}
+.pill-ai{white-space:nowrap}
+.lsw{display:inline-flex;background:rgba(118,118,128,.14);border-radius:8px;padding:2px;margin-right:6px;flex:none}
+.lsw button{font-size:10.5px;font-weight:700;padding:3px 6px;border-radius:6px;color:#6b6b73;line-height:12px;letter-spacing:0}
+.lsw button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.back{white-space:nowrap}
+.brand small{font-size:11px;font-weight:600;color:#9a9aa2;white-space:nowrap}
+.demo{text-align:center;font-size:11px;color:#a0a0a8;margin:14px 0 0;letter-spacing:.02em}
+.svc{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;padding:12px 14px}
+.svc div{min-width:0}.svc b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:28px}.svc span{font-size:12px;color:var(--sub);line-height:15px;display:block}
+.svn{padding:0 14px 12px;font-size:12.5px;color:#3a3a3f;display:flex;gap:8px;align-items:center}
+.dealsub{font-size:12.5px;color:var(--sub);margin-top:2px}
+.pill-ai{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--accent);background:rgba(10,132,255,.1);padding:4px 9px;border-radius:99px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--wa)}
+h1{font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.02em;margin:6px 0 14px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line)}
+.aicard{background:linear-gradient(135deg,#0A84FF 0%,#5E5CE6 100%);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 10px 24px rgba(10,132,255,.28);margin-bottom:14px}
+.aicard .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;opacity:.9;margin-bottom:6px}
+.aicard .m{font-size:15px;line-height:21px;font-weight:600}
+.aicard .m b{font-weight:800}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;background:#F2F2F7;font-size:14px;font-weight:600;color:#3a3a3f;display:flex;align-items:center;gap:6px}
+.chip i{width:8px;height:8px;border-radius:50%;display:block}
+.chip.on{background:var(--accent);color:#fff}
+.conv{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.conv:last-child{border-bottom:0}
+.av{position:relative;flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px}
+.badge{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}
+.badge svg{width:11px;height:11px}
+.cb{flex:1;min-width:0}
+.row1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nm{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{font-weight:500;color:var(--sub);font-size:13px}
+.tm{font-size:12px;color:var(--sub);flex:none}
+.row2{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:3px}
+.pv{font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.un{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.tabbar{position:absolute;left:0;right:0;bottom:0;padding:8px 8px 22px;display:flex;background:rgba(255,255,255,.97);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);z-index:5}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#8E8E93;padding:4px 0}
+.tab svg{width:25px;height:25px}
+.tab.on{color:var(--accent)}
+.fab{position:absolute;right:16px;bottom:96px;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#0A84FF,#5E5CE6);display:grid;place-items:center;box-shadow:0 10px 24px rgba(10,132,255,.4);z-index:6}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(10,132,255,.25)}
+/* contact */
+.back{display:flex;align-items:center;gap:2px;color:var(--accent);font-size:16px;font-weight:500;padding:6px 0 0}
+.chead{display:flex;gap:12px;align-items:center;margin:6px 0 10px}
+.chead .av{width:56px;height:56px;font-size:20px;background:#E8433B}
+.chead .av .badge{width:22px;height:22px}
+.chead h2{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:26px}
+.chead p{font-size:13px;color:var(--sub);margin-top:2px}
+.chrow{display:flex;gap:8px;margin-bottom:10px}
+.chn{flex:1;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:14px;background:#F2F2F7;font-size:13px;font-weight:600;min-width:0}
+.chn .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
+.chn .ic svg{width:15px;height:15px}
+.chn>div{min-width:0;overflow:hidden}.chn>div>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chn small{display:block;font-size:11px;color:var(--sub);font-weight:500}
+.deal{padding:12px 14px;margin-bottom:10px}
+.deal .top{display:flex;justify-content:space-between;align-items:center}
+.stage{font-size:12px;font-weight:700;color:#B45309;background:#FFF3D6;padding:4px 10px;border-radius:99px}
+.amt{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.deal .nx{display:flex;gap:8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:#3a3a3f}
+.deal .nx svg{flex:none}
+.thread{background:#EDEDED;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.dsep{align-self:center;font-size:11px;color:#8a8a8f;margin:2px 0}
+.msg{max-width:84%;padding:8px 11px;border-radius:8px;font-size:14px;line-height:19px;position:relative}
+.msg.in{align-self:flex-start;background:#fff}
+.msg.out{align-self:flex-end;background:#95EC69}
+.msg em{display:block;font-style:normal;font-size:12.5px;color:#6b6b73;margin-top:3px}
+.draft{border-radius:20px;padding:12px;background:linear-gradient(180deg,#EAF3FF,#F4F8FF);border:1.5px solid rgba(10,132,255,.45);box-shadow:0 8px 24px rgba(10,132,255,.14);margin-bottom:12px}
+.draft .h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.draft .tx{font-size:14px;line-height:19px;background:#fff;border-radius:14px;padding:9px 11px;border:1px solid var(--line)}
+.draft .tx small{display:block;color:var(--sub);font-size:12.5px;margin-top:5px}
+.seg{display:flex;background:rgba(118,118,128,.14);border-radius:10px;padding:2px;margin:6px 0 2px}
+.seg button{flex:1;padding:7px 4px;border-radius:8px;font-size:13px;font-weight:600;color:#333;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button i{width:7px;height:7px;border-radius:50%}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.lbl{font-size:12px;color:var(--sub);font-weight:600;margin-top:4px}
+.btns{display:flex;gap:8px;margin-top:8px}
+.btn{flex:1;padding:12px 10px;border-radius:14px;font-size:15px;font-weight:700;text-align:center}
+.btn.p{background:var(--wc);color:#fff;flex:1.7}
+.btn.s{background:#fff;color:var(--accent);border:1px solid rgba(10,132,255,.35)}
+/* today */
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 6px}
+.sec h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.sec span{font-size:13px;color:var(--sub);font-weight:500}
+.task{display:flex;gap:12px;align-items:flex-start;padding:9px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.task:last-child{border-bottom:0}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #C7C7CC;display:grid;place-items:center;margin-top:1px;transition:.15s}
+.ck svg{opacity:0;width:14px;height:14px}
+.task.done .ck{background:var(--accent);border-color:var(--accent)}
+.task.done .ck svg{opacity:1}
+.task .tt{font-size:15px;font-weight:600;line-height:20px}
+.task.done .tt{text-decoration:line-through;color:#a0a0a8}
+.task .ts{display:flex;gap:6px;align-items:center;margin-top:3px;font-size:12.5px;color:var(--sub)}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;color:#fff}
+.pipe{padding:12px 14px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}
+.bar div{min-width:6px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:10px}
+.lg{display:flex;align-items:center;gap:7px;font-size:12.5px}
+.lg i{width:10px;height:10px;border-radius:3px;flex:none}
+.lg b{margin-left:auto;font-weight:700}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sum b{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.sum span{font-size:13px;color:var(--sub)}
+.rem{padding:12px 14px;margin-bottom:10px}
+.rem .q{display:flex;gap:10px;font-size:15px;line-height:21px;font-weight:600}
+.rem .q .ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+.rem .btn{margin-top:10px;display:block;width:100%;padding:11px}
+.rem .btn.wa{background:var(--wa);color:#fff}
+.rem .btn.ac{background:rgba(10,132,255,.1);color:var(--accent)}
+.rem .btn.done{background:#E8F7EE;color:#1a8a46}
+/* tools */
+.coll{padding:14px;margin-bottom:10px;display:block;width:100%;text-align:left;transition:.2s}
+.coll.act{border:1.5px solid var(--accent);box-shadow:0 8px 24px rgba(10,132,255,.16)}
+.coll .h{display:flex;gap:12px;align-items:center}
+.coll .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none}
+.coll h4{font-size:16px;font-weight:700;line-height:20px}
+.coll p{font-size:13px;color:var(--sub);margin-top:2px;line-height:17px}
+.coll .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.coll .tags span{font-size:12px;font-weight:600;background:#F2F2F7;color:#3a3a3f;padding:4px 9px;border-radius:99px;display:flex;align-items:center;gap:5px}
+.coll .tags span i{width:6px;height:6px;border-radius:50%}
+.coll .ft{display:flex;justify-content:space-between;align-items:center}
+.coll .ft small{font-size:12.5px;color:var(--sub);font-weight:500}
+.apply{padding:8px 16px;border-radius:99px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.coll.act .apply{background:#E6F1FF;color:var(--accent)}
+.tool{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.tool:last-child{border-bottom:0}
+.tool .ti{width:32px;height:32px;border-radius:9px;background:#F2F2F7;display:grid;place-items:center;flex:none;color:var(--accent)}
+.tool .ti svg{width:18px;height:18px}
+.tool .tn{flex:1;min-width:0}
+.tool b{font-size:15px;font-weight:600;display:block}
+.tool small{font-size:12.5px;color:var(--sub)}
+.sw{flex:none;width:51px;height:31px;border-radius:16px;background:#E5E5EA;position:relative;transition:.2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:.2s}
+.sw.on{background:#34C759}
+.sw.on::after{left:22px}
+.toast{position:absolute;left:16px;right:16px;bottom:100px;z-index:20;background:rgba(28,28,30,.92);color:#fff;padding:13px 16px;border-radius:16px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateY(40px);opacity:0;transition:.3s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.toast.show{transform:none;opacity:1}
+.toast .ok{width:22px;height:22px;border-radius:50%;background:var(--wc);display:grid;place-items:center;flex:none}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="status"><span>9:41</span><span class="r">
+    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#111"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#111"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#111" opacity=".4"/></svg>
+  </span></div>
+  <div class="toast" id="toast"><span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span id="toastTx"></span></div>
+
+  <section class="screen" id="inbox"></section>
+  <section class="screen" id="contact"></section>
+  <section class="screen" id="today"></section>
+  <section class="screen" id="tools"></section>
+
+  <button class="fab" aria-label="Voice AI"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+
+<script>
+const C={linkedin:'#0A66C2',wechat:'#07C160',whatsapp:'#25D366',telegram:'#229ED9',mail:'#8E8E93'};
+const ICON={
+ linkedin:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M5.2 9.5h3v9.800h-3zM6.700 4.700a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600zM10.300 9.500h2.900v1.400c.5-.9 1.600-1.600 3.100-1.600 3 0 3.700 2 3.700 4.600v5.400h-3v-4.800c0-1.200 0-2.600-1.600-2.600s-1.800 1.200-1.800 2.500v4.900h-3z"/></svg>',
+ wechat:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M9.5 4C5.4 4 2 6.8 2 10.3c0 2 1.1 3.7 2.8 4.9l-.7 2.2 2.6-1.3c.9.3 1.8.4 2.8.4h.5a5.6 5.6 0 0 1-.2-1.5c0-3.3 3.1-6 7-6h.4C16.600 5.800 13.400 4 9.500 4zm-2.800 3.300a.9.9 0 1 1 0 1.800.9.9 0 0 1 0-1.800zm5.600 0a.9.9 0 1 1 0 1.800.9.9 0 0 1 0-1.800zM22 14.500c0-2.800-2.700-5-6-5s-6 2.200-6 5 2.700 5 6 5c.7 0 1.400-.1 2-.3l2 1-.5-1.800c1.500-.9 2.500-2.400 2.500-3.900z"/></svg>',
+ whatsapp:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm5.200 13.800c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .200-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.300 0 .5l-.3.500-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l2 1c.3.100.5.200.5.300.100.100.100.700-.100 1.300z"/></svg>',
+ telegram:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M21.500 3.500 2.700 10.800c-1.300.5-1.200 1.200-.2 1.500l4.800 1.500 1.800 5.700c.2.600.4.800.9.800s.7-.2 1-.5l2.300-2.300 4.800 3.500c.9.500 1.500.2 1.700-.8L22.800 5c.3-1.200-.5-1.800-1.300-1.500zM9.400 13.500l9-5.700c.4-.3.800-.1.500.2l-7.400 6.700-.3 3.200z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m3.500 7 8.500 6 8.500-6"/></svg>'
+};
+const logo='<span class="logo"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/></svg></span>';
+const ic=(p,s=24,sw=2,col='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const P={
+ inbox:'<path d="M3 13l2.500-7.500A2 2 0 0 1 7.400 4h9.200a2 2 0 0 1 1.900 1.500L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13h5l1 2.500h6l1-2.500h5"/>',
+ contact:'<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.500-6 8-6s8 2 8 6"/>',
+ today:'<rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M8 3v4M16 3v4M3.500 10h17M8.500 15l2.500 2.500 4.500-5"/>',
+ tools:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ spark:'<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/>'
+};
+
+/* ============ i18n ============ */
+const LANGS=['en','zh'];
+const D={
+en:{
+ tabs:['Inbox','Contact','Today','Tools'], fab:'Voice AI', demo:'Demo data',
+ chName:{wechat:'WeChat',whatsapp:'WhatsApp',telegram:'Telegram',mail:'Email',linkedin:'LinkedIn'}, all:'All',
+ online:'AI online', inbox:'Inbox', sumT:'Overnight summary',
+ sumM:'AI sorted <b>31 messages</b> overnight: <b>2 new tenders</b>, <b>4 service requests</b>, <b>1 deadline tomorrow</b>',
+ conv:[
+  ['Tran Quoc Bao','Northbay Gateway Terminal','TB','RFQ: 2 STS cranes, please confirm outreach and delivery terms','9:32 AM'],
+  ['Budi Santoso','Nusantara Bulk Terminal','BS','Looking for a ship unloader, 1,500 t/h. Budgetary price?','9:05 AM'],
+  ['Khalid Al-Mansoori','Gulf Gateway Terminal','KM','Urgent: RTG spare parts, hoist gearbox and spreader, 6 sets','8:47 AM'],
+  ['Rafael Costa','Porto Atlântico','RC','Modernization of our 1998 STS crane: drive and control upgrade','8:20 AM'],
+  ['陈建国','East Sea Shipyard','陈','上周的吊机安装方案请再发一份，明天开会要用','Yesterday'],
+  ['Marco Bianchi','Blue Meridian Logistics','MB','Heavy-lift vessel slot, Zhenjiang to Haiphong, Q1?','Yesterday'],
+  ['Ahmad Fauzi','Surabaya terminal service','AF','RTG-07 hoist brake alarm, engineer needed on site','Tue'],
+  ['Tender desk','West Coast Ports Group','LP','Tender notice: 2 mobile harbour cranes, bid due Jan 15','Mon']],
+ back:'Inbox', cName:'Tran Quoc Bao', cInit:'TB', cRole:'Procurement Head', hot:'Tender', emailL:'email',
+ stage:'Tender', ago:'bid due Dec 19', amt:'$18.6M', vol:'2 x STS cranes',
+ next:'Next step: <b>technical clarification by Dec 12</b>',
+ inMsg:'Dear Dinson team, please confirm outreach, lifting capacity and delivery terms for the 2 STS cranes before the bid closes.', inHint:'',
+ aiH:'AI drafted a reply in English', lbl:'Send via', send:n=>'Send via '+n, edit:'Edit', sent:n=>'Sent via '+n,
+ draft:{
+  mail:['Dear Mr. Tran, thank you for the RFQ. For the 2 STS cranes we offer:<br>• Outreach 65 m<br>• SWL 65 t, twin-lift<br>• Delivered fully erected by heavy-lift vessel','AI adapted: formal tone, with subject line and datasheet'],
+  whatsapp:['Hi Mr. Tran! 2 STS cranes: outreach 65 m, SWL 65 t twin-lift, delivered fully erected by heavy-lift vessel. Datasheet by email.','AI adapted: short version for WhatsApp'],
+  linkedin:['Dear Mr. Tran, thank you for your RFQ. Outreach 65 m, SWL 65 t twin-lift, delivered fully erected by heavy-lift vessel. Details by email.','AI adapted: brief professional note']},
+ date:'Dec 9', todayH:'Today', pipe:n=>n+' deals in pipeline', pipeV:'$202.9M',
+ stages:['Inquiry','Tender','Clarification','Negotiation','Contract'],
+ tasksH:'Tasks', left:n=>n+' left',
+ tasks:[['Send technical clarification to Northbay Gateway','2 STS cranes, by 5:00 PM'],['Schedule FAT video call, Zhenjiang yard','RTG batch, Gulf Gateway'],['Confirm heavy-lift vessel slot','Blue Meridian, Q1 sailing'],['Dispatch service engineer to Indonesia','Surabaya, RTG-07 hoist brake'],['Send datasheet to Porto Atlântico','STS modernization, sent']],
+ remH:'Reminders', rem1:'Nusantara Bulk Terminal has been silent for 5 days on the unloader quote. Nudge on WhatsApp?', rem1b:'Nudge on WhatsApp', rem1d:'Reminder sent', rem1t:'Nudge sent to Budi Santoso on WhatsApp',
+ rem2:'Porto Atlântico has not answered the survey questions for 2 days. Email them?', rem2b:'Send email',
+ svcH:'Service', svcS:'example data', svc:[['140','cranes installed'],['23','countries'],['6','open requests']], svcN:'12 planned maintenance visits in the next 30 days',
+ active:n=>n+' active', toolsH:'Tools', collH:'Collections', collS:'ready-made sets',
+ coll:[['Tenders and export sales','RFQ intake, bid tracking and replies in the buyer’s language',['Email','WeChat','Tender tracker','Quotes','Translation','Deadlines']],
+  ['After-sales service and spare parts','Service requests, parts quotes and engineer dispatch',['Telegram','WhatsApp','Installed base','Spare parts','Dispatch']],
+  ['Project delivery: FAT, shipping, erection','Factory tests, vessel slots, erection plans and documents',['FAT calendar','Vessel slots','Erection plan','Customs','Documents']],
+  ['Market scan: new ports and terminals','Expansion news, tender alerts and decision makers',['LinkedIn','Port news','Tender alerts','Buyer search']]],
+ cnt:n=>n+' tools',
+ apply:'Apply', applied:'Applied', cfg:(n,c)=>'Collection applied: '+c,
+ oneH:'Individual tools',
+ tools:[['Tender tracker','Deadlines, addenda and bid status'],['Spare parts lookup','Part numbers by crane model and serial'],['Vessel slot planner','Heavy-lift sailings and port windows'],['Chat translation','English, Chinese, Vietnamese, Portuguese'],['Quote generator','Technical and commercial offer in minutes']]
+},
+zh:{
+ tabs:['收件箱','联系人','今天','工具'], fab:'语音 AI', demo:'演示数据',
+ chName:{wechat:'微信',whatsapp:'WhatsApp',telegram:'Telegram',mail:'邮件',linkedin:'领英'}, all:'全部',
+ online:'AI 在线', inbox:'收件箱', sumT:'夜间摘要',
+ sumM:'AI 夜间已处理 <b>31 条消息</b>：<b>2 个新招标</b>，<b>4 个售后需求</b>，<b>1 个明日截止</b>',
+ conv:[
+  ['Tran Quoc Bao','Northbay Gateway Terminal','TB','询价：2 台岸桥，请确认外伸距和交付条款','9:32'],
+  ['Budi Santoso','Nusantara Bulk Terminal','BS','寻求 1,500 吨/小时卸船机，能否提供预算价？','9:05'],
+  ['Khalid Al-Mansoori','Gulf Gateway Terminal','KM','紧急：轮胎吊备件，起升减速箱和吊具，共 6 套','8:47'],
+  ['Rafael Costa','Porto Atlântico','RC','1998 年岸桥改造：驱动与控制系统升级','8:20'],
+  ['陈建国','东海船厂','陈','上周的吊机安装方案请再发一份，明天开会要用','昨天'],
+  ['Marco Bianchi','Blue Meridian Logistics','MB','重吊船舱位，镇江到海防，第一季度有吗？','昨天'],
+  ['Ahmad Fauzi','泗水码头服务组','AF','RTG-07 起升制动报警，需要工程师到现场','周二'],
+  ['招标办','West Coast Ports Group','LP','招标公告：2 台门座起重机，1月15日截标','周一']],
+ back:'收件箱', cName:'Tran Quoc Bao', cInit:'TB', cRole:'采购负责人', hot:'招标', emailL:'邮箱',
+ stage:'招标中', ago:'12月19日截标', amt:'1,860万美元', vol:'2 台岸桥',
+ next:'下一步：<b>12月12日前完成技术澄清</b>',
+ inMsg:'Dear Dinson team, please confirm outreach, lifting capacity and delivery terms for the 2 STS cranes before the bid closes.', inHint:'译文：请确认 2 台岸桥的外伸距、起重量和交付条款',
+ aiH:'AI 已用英文起草回复', lbl:'发送渠道', send:n=>'通过'+n+'发送', edit:'修改', sent:n=>'已通过'+n+'发送',
+ draft:{
+  mail:['Dear Mr. Tran, thank you for the RFQ. For the 2 STS cranes we offer:<br>• Outreach 65 m<br>• SWL 65 t, twin-lift<br>• Delivered fully erected by heavy-lift vessel','AI 已适配：正式语气，含邮件主题和技术参数表'],
+  whatsapp:['Hi Mr. Tran! 2 STS cranes: outreach 65 m, SWL 65 t twin-lift, delivered fully erected by heavy-lift vessel. Datasheet by email.','AI 已适配：WhatsApp 精简版'],
+  linkedin:['Dear Mr. Tran, thank you for your RFQ. Outreach 65 m, SWL 65 t twin-lift, delivered fully erected by heavy-lift vessel. Details by email.','AI 已适配：简短商务留言']},
+ date:'12月9日', todayH:'今天', pipe:n=>'漏斗中 '+n+' 个项目', pipeV:'2.03亿美元',
+ stages:['询价','招标','技术澄清','商务谈判','合同'],
+ tasksH:'任务', left:n=>'剩余 '+n+' 项',
+ tasks:[['向 Northbay Gateway 发送技术澄清','2 台岸桥，17:00 前'],['安排镇江基地 FAT 视频会议','轮胎吊批次，Gulf Gateway'],['确认重吊船舱位','Blue Meridian，第一季度'],['派遣服务工程师赴印尼','泗水，RTG-07 起升制动'],['向 Porto Atlântico 发送技术参数表','岸桥改造，已发送']],
+ remH:'提醒', rem1:'Nusantara Bulk Terminal 的卸船机报价已 5 天无回复，用 WhatsApp 跟进？', rem1b:'WhatsApp 跟进', rem1d:'提醒已发送', rem1t:'已通过 WhatsApp 提醒 Budi Santoso',
+ rem2:'Porto Atlântico 的调研问题 2 天未回复，发邮件跟进？', rem2b:'发送邮件',
+ svcH:'售后服务', svcS:'示例数据', svc:[['140','台已装机'],['23','个国家'],['6','个待办需求']], svcN:'未来 30 天有 12 次计划性维保',
+ active:n=>n+' 个启用', toolsH:'工具', collH:'工具集', collS:'预设组合',
+ coll:[['招标与出口销售','询价接收、投标跟踪，按客户语言回复',['邮件','微信','招标跟踪','报价','翻译','截止提醒']],
+  ['售后服务与备件','服务需求、备件报价与工程师派遣',['Telegram','WhatsApp','装机台账','备件','派遣']],
+  ['项目交付：FAT、运输、安装','出厂验收、船期、安装方案与文件',['FAT 日历','船期','安装方案','清关','文件']],
+  ['市场扫描：新港口与码头','扩建动态、招标预警与决策人',['领英','港口新闻','招标预警','买家搜索']]],
+ cnt:n=>n+' 个工具',
+ apply:'应用', applied:'已应用', cfg:(n,c)=>'工具集已应用：'+c,
+ oneH:'单项工具',
+ tools:[['招标跟踪','截止日期、补遗与投标状态'],['备件查询','按机型和序列号查备件号'],['船期规划','重吊船航次与港口窗口'],['聊天翻译','英文、中文、越南语、葡萄牙语'],['报价生成器','几分钟生成技术商务报价']]
+}};
+let lang=(()=>{const l=new URLSearchParams(location.search).get('lang');return LANGS.includes(l)?l:'en'})();
+const T=()=>D[lang];
+
+/* shared (language independent) data */
+const CONVM=[['mail','#E8433B',2],['whatsapp','#FF9F0A',1],['mail','#AF52DE',1],['mail','#5E5CE6',0],['wechat','#30B0C7',0],['linkedin','#0A66C2',0],['telegram','#0A84FF',0],['mail','#FF6482',0]];
+const STAGEV=[31.5,64.8,47.2,38.0,21.4], STAGEN=[7,5,4,3,2], STAGEC=['#8E8E93','#0A84FF','#FF9F0A','#5E5CE6','#34C759'];
+const TASKM=[['mail',false],['wechat',false],['linkedin',false],['telegram',false],['mail',true]];
+const COLLM=[
+ {col:'#0A84FF',tc:[C.mail,C.wechat,'#0A84FF','#FF9F0A','#5E5CE6','#FF3B30'],c:6,p:'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>'},
+ {col:'#FF9F0A',tc:[C.telegram,C.whatsapp,'#5E5CE6','#0A84FF','#34C759'],c:5,p:'<path d="M14.500 6.500a4 4 0 0 0-5 5L4 17l3 3 5.500-5.500a4 4 0 0 0 5-5l-2.500 2.500-2.500-.5-.5-2.500z"/>'},
+ {col:'#AF52DE',tc:['#0A84FF','#5E5CE6','#FF9F0A','#FF3B30','#34C759'],c:5,p:'<path d="M2 17h20M4 17l1.500 3h13l1.500-3M7 17V9h6v8M13 9l5 3v5M10 5v4"/>'},
+ {col:'#34C759',tc:[C.linkedin,'#8E8E93','#FF3B30','#0A84FF'],c:4,p:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'}];
+const TOOLM=[[true,'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>'],[true,'<path d="M14.500 6.500a4 4 0 0 0-5 5L4 17l3 3 5.500-5.500a4 4 0 0 0 5-5l-2.500 2.500-2.500-.5-.5-2.500z"/>'],[true,'<path d="M2 17h20M4 17l1.500 3h13l1.500-3M7 17V9h6v8"/>'],[false,'<path d="M4 5h9M8.500 3v2M6 5c0 4 3 7 6 8M11 5c0 3-3 6-7 8M13 20l4-9 4 9M14.500 17h5"/>'],[false,P.spark]];
+const fm=v=>lang==='zh'?Math.round(v*100).toLocaleString('en-US')+'万美元':'$'+v.toFixed(1)+'M';
+
+const CNm=ch=>T().chName[ch];
+const lsw=()=>`<span class="lsw" role="group" aria-label="Language">${[['en','EN'],['zh','中文']].map(([k,l])=>`<button data-lang="${k}" class="${lang===k?'on':''}">${l}</button>`).join('')}</span>`;
+const head=(right)=>`<div class="brand">${logo}<span>Pult AI Agent</span><small>${lang==='zh'?'为鼎盛':'for Dinson'}</small><span class="sp"></span>${lsw()}${right||''}</div>`;
+const badge=(ch)=>`<span class="badge" style="background:${C[ch]}">${ICON[ch]}</span>`;
+const demo=()=>`<div class="demo">${T().demo}</div>`;
+function bindLang(){document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+
+function renderTabs(){
+ document.getElementById('tabbar').innerHTML=['inbox','contact','today','tools'].map((k,i)=>`<button class="tab" data-t="${k}">${ic(P[k],25,1.9)}<span>${T().tabs[i]}</span></button>`).join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
+ document.querySelector('.fab').setAttribute('aria-label',T().fab);
+}
+
+/* INBOX */
+let flt='all';
+function renderInbox(){
+ const t=T();
+ const list=t.conv.map((c,i)=>({n:c[0],s:c[1],i:c[2],p:c[3],t:c[4],ch:CONVM[i][0],col:CONVM[i][1],u:CONVM[i][2]})).filter(c=>flt==='all'||c.ch===flt);
+ const chips=[['all',t.all],['mail',t.chName.mail],['wechat',t.chName.wechat],['whatsapp','WhatsApp'],['linkedin',t.chName.linkedin],['telegram','Telegram']];
+ document.getElementById('inbox').innerHTML=`${head('<span class="pill-ai"><span class="dot"></span>'+t.online+'</span>')}
+ <h1>${t.inbox}</h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${t.sumT}</div><div class="m">${t.sumM}</div></div>
+ <div class="chips">${chips.map(([k,l])=>`<button class="chip ${flt===k?'on':''}" data-f="${k}">${k!=='all'?`<i style="background:${flt===k?'#fff':C[k]}"></i>`:''}${l}</button>`).join('')}</div>
+ <div>${list.map(c=>`<button class="conv" data-go="contact"><div class="av" style="background:${c.col}">${c.i}${badge(c.ch)}</div><div class="cb"><div class="row1"><div class="nm">${c.n} <small>${c.s}</small></div><div class="tm" style="${c.u?'color:var(--accent);font-weight:600':''}">${c.t}</div></div><div class="row2"><div class="pv">${c.p}</div>${c.u?`<div class="un">${c.u}</div>`:''}</div></div></button>`).join('')}</div>${demo()}`;
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;renderInbox()});
+ document.querySelectorAll('#inbox [data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+ bindLang();
+}
+
+/* CONTACT */
+let touch='mail';
+function renderContact(){
+ const t=T(), d=t.draft[touch];
+ document.getElementById('contact').innerHTML=`<div class="brand" style="padding-top:6px"><button class="back" data-go="inbox" style="padding:0">${ic(P.back,22,2.4)}${t.back}</button><small style="margin-left:6px">${t.demo}</small><span class="sp"></span>${lsw()}</div>
+ <div class="chead"><div class="av">${t.cInit}${badge('mail')}</div><div style="min-width:0"><h2>${t.cName}</h2><p>${t.cRole} <span class="pill-ai" style="margin-left:2px"><span class="dot"></span>${t.hot}</span></p><p>Northbay Gateway Terminal</p></div></div>
+ <div class="card deal"><div class="top"><span class="stage">${t.stage}</span><span class="tm">${t.ago}</span></div>
+  <div class="amt" style="margin-top:6px;font-size:20px">${t.amt} <small style="font-size:13px;color:var(--sub);font-weight:500">${t.vol}</small></div>
+  <div class="nx">${ic(P.clock,18,2,'#0A84FF')}<span>${t.next}</span></div></div>
+ <div class="thread">
+  <div class="msg in" style="max-width:92%">${t.inMsg}${t.inHint?`<em>${t.inHint}</em>`:''}</div>
+ </div>
+ <div class="draft"><div class="h">${ic(P.spark,15,2.2)} ${t.aiH}</div>
+  <div class="tx">${d[0]}${d[1]?`<small>${d[1]}</small>`:''}</div>
+  <div class="lbl" style="margin-top:8px">${t.lbl}</div>
+  <div class="seg">${['mail','whatsapp','linkedin'].map(k=>`<button data-tc="${k}" class="${touch===k?'on':''}"><i style="background:${C[k]}"></i>${CNm(k)}</button>`).join('')}</div>
+  <div class="btns"><button class="btn p" id="sendBtn">${t.send(CNm(touch))}</button><button class="btn s">${t.edit}</button></div></div>`;
+ document.querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{touch=b.dataset.tc;renderContact()});
+ document.getElementById('sendBtn').style.background=C[touch]==='#8E8E93'?'#0A84FF':C[touch];
+ document.getElementById('sendBtn').onclick=()=>toast(t.sent(CNm(touch)));
+ document.querySelectorAll('#contact [data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+ bindLang();
+}
+
+/* TODAY */
+let remDone=false;
+const tdone=TASKM.map(x=>x[1]);
+function renderToday(){
+ const t=T();
+ const tot=STAGEN.reduce((a,s)=>a+s,0);
+ const left=tdone.filter(x=>!x).length;
+ document.getElementById('today').innerHTML=`${head('<span class="pill-ai">'+t.date+'</span>')}
+ <h1>${t.todayH}</h1>
+ <div class="card pipe" style="margin-bottom:0"><div class="sum"><b>${t.pipe(tot)}</b><span>${t.pipeV}</span></div>
+  <div class="bar">${STAGEV.map((n,i)=>`<div style="flex:${n};background:${STAGEC[i]}"></div>`).join('')}</div>
+  <div class="legend">${STAGEV.map((n,i)=>`<div class="lg"><i style="background:${STAGEC[i]}"></i>${t.stages[i]}<b>${fm(n)}</b></div>`).join('')}</div></div>
+ <div class="sec"><h3>${t.tasksH}</h3><span>${t.left(left)}</span></div>
+ <div class="card" style="overflow:hidden">${t.tasks.map((k,i)=>`<button class="task ${tdone[i]?'done':''}" data-k="${i}"><span class="ck">${ic(P.check,14,3.5,'#fff')}</span><div><div class="tt">${k[0]}</div><div class="ts"><span class="tag" style="background:${C[TASKM[i][0]]}">${CNm(TASKM[i][0])}</span>${k[1]}</div></div></button>`).join('')}</div>
+ <div class="sec"><h3>${t.remH}</h3><span>2</span></div>
+ <div class="card rem"><div class="q"><span class="ic" style="background:rgba(37,211,102,.15)">${ic(P.bell,18,2,'#1a9c4f')}</span><span>${t.rem1}</span></div>
+  <button class="btn ${remDone?'done':'wa'}" id="remBtn">${remDone?t.rem1d:t.rem1b}</button></div>
+ <div class="card rem"><div class="q"><span class="ic" style="background:rgba(10,132,255,.12)">${ic(P.clock,18,2,'#0A84FF')}</span><span>${t.rem2}</span></div>
+  <button class="btn ac">${t.rem2b}</button></div>
+ <div class="sec"><h3>${t.svcH}</h3><span>${t.svcS}</span></div>
+ <div class="card" style="overflow:hidden"><div class="svc">${t.svc.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><div class="svn">${ic(P.clock,16,2,'#0A84FF')}<span>${t.svcN}</span></div></div>${demo()}`;
+ document.querySelectorAll('.task').forEach(b=>b.onclick=()=>{tdone[b.dataset.k]=!tdone[b.dataset.k];renderToday()});
+ document.getElementById('remBtn').onclick=()=>{remDone=true;renderToday();toast(T().rem1t)};
+ bindLang();
+}
+
+/* TOOLS */
+let applied=-1;
+let tsw=TOOLM.map(t=>t[0]);
+function renderTools(){
+ const t=T();
+ document.getElementById('tools').innerHTML=`${head('<span class="pill-ai">'+t.active(tsw.filter(Boolean).length)+'</span>')}
+ <h1>${t.toolsH}</h1>
+ <div class="sec" style="margin-top:0"><h3>${t.collH}</h3><span>${t.collS}</span></div>
+ ${COLLM.map((c,i)=>`<div class="card coll ${applied===i?'act':''}" data-c="${i}"><div class="h"><span class="ico" style="background:${c.col}1f;color:${c.col}">${ic(c.p,24,2)}</span><div style="flex:1;min-width:0"><h4>${t.coll[i][0]}</h4><p>${t.coll[i][1]}</p></div></div>
+  <div class="tags">${t.coll[i][2].map((l,k)=>`<span><i style="background:${c.tc[k]}"></i>${l}</span>`).join('')}</div>
+  <div class="ft"><small>${t.cnt(c.c)}</small><button class="apply">${applied===i?ic(P.check,14,3.2)+' '+t.applied:t.apply}</button></div></div>`).join('')}
+ <div class="sec"><h3>${t.oneH}</h3></div>
+ <div class="card" style="overflow:hidden">${TOOLM.map((m,i)=>`<div class="tool"><span class="ti">${ic(m[1],18,2)}</span><div class="tn"><b>${t.tools[i][0]}</b><small>${t.tools[i][1]}</small></div><button class="sw ${tsw[i]?'on':''}" data-s="${i}" aria-label="${t.tools[i][0]}"></button></div>`).join('')}</div>${demo()}`;
+ document.querySelectorAll('.coll').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;applied=i;tsw=tsw.map((_,k)=>k<3||i===0&&k<4);renderTools();toast(T().cfg(COLLM[i].c,T().coll[i][0]))});
+ document.querySelectorAll('.sw').forEach(b=>b.onclick=e=>{e.stopPropagation();tsw[b.dataset.s]=!tsw[b.dataset.s];renderTools()});
+ bindLang();
+}
+
+let tt;
+function toast(m){const t=document.getElementById('toast');document.getElementById('toastTx').textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+function show(k){
+ if(!document.getElementById(k))k='inbox';
+ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===k));
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
+ document.getElementById(k).scrollTop=0;
+ document.querySelector('.fab').style.display=k==='contact'?'none':'';
+ if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
+}
+function renderAll(){document.documentElement.lang=lang==='zh'?'zh-CN':lang;renderTabs();renderInbox();renderContact();renderToday();renderTools()}
+function setLang(l){
+ if(!LANGS.includes(l))return;
+ const cur=(document.querySelector('.screen.on')||{}).id||'inbox';
+ const sc=document.getElementById(cur).scrollTop;
+ lang=l;
+ const u=new URL(location.href);u.searchParams.set('lang',l);u.hash='#'+cur;
+ history.replaceState(null,'',u.pathname+u.search+u.hash);
+ renderAll();
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===cur));
+ document.getElementById(cur).scrollTop=sc;
+ document.getElementById('toast').classList.remove('show');
+}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+renderAll();
+show(location.hash.slice(1)||'inbox');
+</script>
+</body>
+</html>
