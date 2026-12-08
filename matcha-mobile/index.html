@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pult AI Agent for Matcha Vibes (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#5A8F3C; --wc:#4C8A2F; --wa:#25D366; --tg:#229ED9; --ml:#8E8E93; --li:#0A66C2;
+  --bg:#F2F2F7; --card:#fff; --text:#111114; --sub:#6B6B73; --line:rgba(60,60,67,.12);
+  --sh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","PingFang SC","Noto Sans SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:var(--font);color:var(--text);background:#fff}
+body{display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.phone{position:relative;width:390px;max-width:100%;height:100dvh;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:500px) and (min-height:700px){
+  body{background:#dfe3ea}
+  .phone{height:min(844px,calc(100dvh - 40px));border-radius:44px;box-shadow:0 0 0 10px #15161a,0 30px 80px rgba(0,0,0,.35)}
+}
+.status{height:44px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:15px;font-weight:600;background:#fff}
+.status .r{display:flex;gap:6px;align-items:center}
+.screen{outline:0;border:0;display:none;flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 120px;background:#fff;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{display:block}
+.brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--sub);letter-spacing:.02em;padding-top:4px}
+.logo{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#5A8F3C,#3F6B2B);display:grid;place-items:center}
+.brand .sp{flex:1}
+.brand>span:nth-child(2){white-space:nowrap}
+.pill-ai{white-space:nowrap}
+.lsw{display:inline-flex;background:rgba(118,118,128,.14);border-radius:8px;padding:2px;margin-right:6px;flex:none}
+.lsw button{font-size:10.5px;font-weight:700;padding:3px 6px;border-radius:6px;color:#6b6b73;line-height:12px;letter-spacing:0}
+.lsw button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.back{white-space:nowrap}
+.brand small{font-size:11px;font-weight:600;color:#9a9aa2;white-space:nowrap}
+.demo{text-align:center;font-size:11px;color:#a0a0a8;margin:14px 0 0;letter-spacing:.02em}
+.svc{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;padding:12px 14px}
+.svc div{min-width:0}.svc b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:28px}.svc span{font-size:12px;color:var(--sub);line-height:15px;display:block}
+.svn{padding:0 14px 12px;font-size:12.5px;color:#3a3a3f;display:flex;gap:8px;align-items:center}
+.dealsub{font-size:12.5px;color:var(--sub);margin-top:2px}
+.pill-ai{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--accent);background:rgba(90,143,60,.1);padding:4px 9px;border-radius:99px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--wa)}
+h1{font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.02em;margin:6px 0 14px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line)}
+.aicard{background:linear-gradient(135deg,#5A8F3C 0%,#3F6B2B 100%);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 10px 24px rgba(90,143,60,.28);margin-bottom:14px}
+.aicard .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;opacity:.9;margin-bottom:6px}
+.aicard .m{font-size:15px;line-height:21px;font-weight:600}
+.aicard .m b{font-weight:800}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;background:#F2F2F7;font-size:14px;font-weight:600;color:#3a3a3f;display:flex;align-items:center;gap:6px}
+.chip i{width:8px;height:8px;border-radius:50%;display:block}
+.chip.on{background:var(--accent);color:#fff}
+.conv{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.conv:last-child{border-bottom:0}
+.av{position:relative;flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px}
+.badge{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}
+.badge svg{width:11px;height:11px}
+.cb{flex:1;min-width:0}
+.row1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nm{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{font-weight:500;color:var(--sub);font-size:13px}
+.tm{font-size:12px;color:var(--sub);flex:none}
+.row2{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:3px}
+.pv{font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.un{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.tabbar{position:absolute;left:0;right:0;bottom:0;padding:8px 8px 22px;display:flex;background:rgba(255,255,255,.97);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);z-index:5}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:#8E8E93;padding:4px 0}
+.tab svg{width:25px;height:25px}
+.tab.on{color:var(--accent)}
+.fab{position:absolute;right:10px;bottom:84px;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#5A8F3C,#3F6B2B);display:grid;place-items:center;box-shadow:0 10px 24px rgba(90,143,60,.4);z-index:6}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(90,143,60,.25)}
+/* contact */
+.back{display:flex;align-items:center;gap:2px;color:var(--accent);font-size:16px;font-weight:500;padding:6px 0 0}
+.chead{display:flex;gap:12px;align-items:center;margin:6px 0 10px}
+.chead .av{width:56px;height:56px;font-size:20px;background:#E8433B}
+.chead .av .badge{width:22px;height:22px}
+.chead h2{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:26px}
+.chead p{font-size:13px;color:var(--sub);margin-top:2px}
+.chrow{display:flex;gap:8px;margin-bottom:10px}
+.chn{flex:1;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:14px;background:#F2F2F7;font-size:13px;font-weight:600;min-width:0}
+.chn .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
+.chn .ic svg{width:15px;height:15px}
+.chn>div{min-width:0;overflow:hidden}.chn>div>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chn small{display:block;font-size:11px;color:var(--sub);font-weight:500}
+.deal{padding:12px 14px;margin-bottom:10px}
+.deal .top{display:flex;justify-content:space-between;align-items:center}
+.stage{font-size:12px;font-weight:700;color:#B45309;background:#FFF3D6;padding:4px 10px;border-radius:99px}
+.amt{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.deal .nx{display:flex;gap:8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:#3a3a3f}
+.deal .nx svg{flex:none}
+.thread{background:#EDEDED;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.dsep{align-self:center;font-size:11px;color:#8a8a8f;margin:2px 0}
+.msg{max-width:84%;padding:8px 11px;border-radius:8px;font-size:14px;line-height:19px;position:relative}
+.msg.in{align-self:flex-start;background:#fff}
+.msg.out{align-self:flex-end;background:#95EC69}
+.msg em{display:block;font-style:normal;font-size:12.5px;color:#6b6b73;margin-top:3px}
+.draft{border-radius:20px;padding:12px;background:linear-gradient(180deg,#EDF5E6,#F6FAF2);border:1.5px solid rgba(90,143,60,.45);box-shadow:0 8px 24px rgba(90,143,60,.14);margin-bottom:12px}
+.draft .h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.draft .tx{font-size:14px;line-height:19px;background:#fff;border-radius:14px;padding:9px 11px;border:1px solid var(--line)}
+.draft .tx small{display:block;color:var(--sub);font-size:12.5px;margin-top:5px}
+.seg{display:flex;background:rgba(118,118,128,.14);border-radius:10px;padding:2px;margin:6px 0 2px}
+.seg button{flex:1;padding:7px 4px;border-radius:8px;font-size:13px;font-weight:600;color:#333;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button i{width:7px;height:7px;border-radius:50%}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.lbl{font-size:12px;color:var(--sub);font-weight:600;margin-top:4px}
+.btns{display:flex;gap:8px;margin-top:8px}
+.btn{flex:1;padding:12px 10px;border-radius:14px;font-size:15px;font-weight:700;text-align:center}
+.btn.p{background:var(--wc);color:#fff;flex:1.7}
+.btn.s{background:#fff;color:var(--accent);border:1px solid rgba(90,143,60,.35)}
+/* today */
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 6px}
+.sec h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.sec span{font-size:13px;color:var(--sub);font-weight:500}
+.task{display:flex;gap:12px;align-items:flex-start;padding:9px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.task:last-child{border-bottom:0}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #C7C7CC;display:grid;place-items:center;margin-top:1px;transition:.15s}
+.ck svg{opacity:0;width:14px;height:14px}
+.task.done .ck{background:var(--accent);border-color:var(--accent)}
+.task.done .ck svg{opacity:1}
+.task .tt{font-size:15px;font-weight:600;line-height:20px}
+.task.done .tt{text-decoration:line-through;color:#a0a0a8}
+.task .ts{display:flex;gap:6px;align-items:center;margin-top:3px;font-size:12.5px;color:var(--sub)}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;color:#fff}
+.pipe{padding:12px 14px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}
+.bar div{min-width:6px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:10px}
+.lg{display:flex;align-items:center;gap:7px;font-size:12.5px}
+.lg i{width:10px;height:10px;border-radius:3px;flex:none}
+.lg b{margin-left:auto;font-weight:700}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sum b{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.sum span{font-size:13px;color:var(--sub)}
+.rem{padding:12px 14px;margin-bottom:10px}
+.rem .q{display:flex;gap:10px;font-size:15px;line-height:21px;font-weight:600}
+.rem .q .ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+.rem .btn{margin-top:10px;display:block;width:100%;padding:11px}
+.rem .btn.wa{background:var(--wa);color:#fff}
+.rem .btn.ac{background:rgba(90,143,60,.1);color:var(--accent)}
+.rem .btn.done{background:#E8F7EE;color:#1a8a46}
+/* tools */
+.coll{padding:14px;margin-bottom:10px;display:block;width:100%;text-align:left;transition:.2s}
+.coll.act{border:1.5px solid var(--accent);box-shadow:0 8px 24px rgba(90,143,60,.16)}
+.coll .h{display:flex;gap:12px;align-items:center}
+.coll .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none}
+.coll h4{font-size:16px;font-weight:700;line-height:20px}
+.coll p{font-size:13px;color:var(--sub);margin-top:2px;line-height:17px}
+.coll .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.coll .tags span{font-size:12px;font-weight:600;background:#F2F2F7;color:#3a3a3f;padding:4px 9px;border-radius:99px;display:flex;align-items:center;gap:5px}
+.coll .tags span i{width:6px;height:6px;border-radius:50%}
+.coll .ft{display:flex;justify-content:space-between;align-items:center}
+.coll .ft small{font-size:12.5px;color:var(--sub);font-weight:500}
+.apply{padding:8px 16px;border-radius:99px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.coll.act .apply{background:#E8F3E0;color:var(--accent)}
+.tool{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.tool:last-child{border-bottom:0}
+.tool .ti{width:32px;height:32px;border-radius:9px;background:#F2F2F7;display:grid;place-items:center;flex:none;color:var(--accent)}
+.tool .ti svg{width:18px;height:18px}
+.tool .tn{flex:1;min-width:0}
+.tool b{font-size:15px;font-weight:600;display:block}
+.tool small{font-size:12.5px;color:var(--sub)}
+.sw{flex:none;width:51px;height:31px;border-radius:16px;background:#E5E5EA;position:relative;transition:.2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:.2s}
+.sw.on{background:#34C759}
+.sw.on::after{left:22px}
+.toast{position:absolute;left:16px;right:16px;bottom:100px;z-index:20;background:rgba(28,28,30,.92);color:#fff;padding:13px 16px;border-radius:16px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateY(40px);opacity:0;transition:.3s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.toast.show{transform:none;opacity:1}
+.toast .ok{width:22px;height:22px;border-radius:50%;background:var(--wc);display:grid;place-items:center;flex:none}
+.pad{padding:12px 14px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.kpis b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:24px}
+.kpis span{font-size:12px;color:var(--sub);display:block;line-height:15px}
+.big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:34px}
+.pct{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;background:#FFF3D6;color:#B45309;white-space:nowrap}
+.pct.g{background:#E8F3E0;color:#3F6B2B}.pct.r{background:#FFE5E3;color:#C62A21}
+.hb{margin-top:10px}.hb .l{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:600}
+.hb .l span{color:var(--sub);font-weight:500;font-size:12.5px;text-align:right}
+.hb .tr{height:9px;border-radius:5px;background:#EEF0EC;margin-top:5px;position:relative;overflow:hidden}
+.hb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.alert{padding:13px 14px;margin-bottom:10px;border:1.5px solid rgba(255,59,48,.4);background:#FFF6F5}
+.alert.good{border-color:rgba(90,143,60,.45);background:#F4FAF0}
+.alert .h{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:#C62A21;margin-bottom:6px}
+.alert.good .h{color:#3F6B2B}
+.alert .tx{font-size:14.5px;line-height:20px;font-weight:600}
+.alert .tx small{display:block;font-size:13px;line-height:18px;font-weight:500;color:#4a4a50;margin-top:6px}
+.alert .btn.p{background:#E5483D}.alert.good .btn.p{background:var(--accent)}
+.alert .btn{padding:11px 8px;font-size:14.5px}
+.deps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 8px}
+.deps div{text-align:center;min-width:0}
+.deps b{display:block;font-size:22px;font-weight:800;line-height:26px;color:#3F6B2B}
+.deps em{display:block;font-style:normal;font-size:12px;font-weight:700;color:#C62A21;line-height:16px}
+.deps em.z{color:#9a9aa2;font-weight:600}
+.deps span{display:block;font-size:11.5px;color:var(--sub);margin-top:2px;white-space:nowrap}
+.dec{padding:12px 14px;border-bottom:1px solid var(--line)}
+.dec:last-child{border-bottom:0}
+.dec .q{font-size:14.5px;font-weight:600;line-height:20px}
+.dec .q small{display:block;font-size:12.5px;color:var(--sub);font-weight:500;margin-top:2px}
+.dec .go{margin-top:9px;display:block;width:100%;padding:10px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;font-size:14.5px}
+.dec .go.done{background:#E8F3E0;color:#3F6B2B}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.li:last-child{border-bottom:0}
+.li b{font-weight:700;white-space:nowrap}.li small{display:block;font-size:12px;color:var(--sub);margin-top:1px}
+.li>div{min-width:0}
+.li .r{color:#C62A21}
+.flag{font-size:11px;font-weight:700;background:#FFE5E3;color:#C62A21;padding:2px 7px;border-radius:99px;margin-left:4px;white-space:nowrap}
+.fc{position:relative;display:flex;gap:6px;height:150px;align-items:stretch;margin-top:22px}
+.fc .c{flex:1;position:relative;min-width:0}
+.fc .c i{position:absolute;left:3px;right:3px;border-radius:5px 5px 0 0;background:var(--accent)}
+.fc .c i.n{border-radius:0 0 5px 5px;background:#E5483D}
+.fc .c em{position:absolute;left:0;right:0;bottom:0;text-align:center;font-style:normal;font-size:10.5px;color:var(--sub);line-height:14px}
+.fc .c u{position:absolute;left:0;right:0;text-align:center;text-decoration:none;font-size:10.5px;font-weight:700;color:#3a3a3f}
+.fc .z{position:absolute;left:0;right:0;top:112px;border-top:1px dashed #C7C7CC}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp>div{border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0}
+.cmp>div.best{border-color:rgba(90,143,60,.55);background:#F4FAF0}
+.cmp h5{font-size:13.5px;font-weight:700}.cmp b{display:block;font-size:19px;font-weight:800;margin-top:4px}
+.cmp span{display:block;font-size:12px;color:var(--sub);line-height:16px;margin-top:2px}
+.seg2{display:flex;gap:2px;height:14px;margin-top:4px}
+.geo{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;background:#F4FAF0;color:#3F6B2B;border-radius:12px;padding:9px 12px}
+.clock{margin-top:10px;width:100%;padding:18px 10px;border-radius:20px;background:linear-gradient(135deg,#5A8F3C,#3F6B2B);color:#fff;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 22px rgba(90,143,60,.32)}
+.clock.out{background:linear-gradient(135deg,#FF9F0A,#E5780A);box-shadow:0 10px 22px rgba(229,120,10,.3)}
+.clock.off{background:#E5E5EA;color:#8E8E93;box-shadow:none}.clock.off svg{stroke:#8E8E93}
+.av2{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.thumb{width:34px;height:26px;border-radius:7px;background:linear-gradient(135deg,#DDEBD2,#B9D6A5);display:grid;place-items:center}
+.ti2{flex:none;width:32px;height:32px;border-radius:9px;background:#E8F3E0;color:#3F6B2B;display:grid;place-items:center}
+.cm{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;font-size:13.5px;line-height:18px}.cm b{display:block;font-size:13px}.cm span:not(.av2){display:block;color:#3a3a3f}
+.sumai{display:flex;gap:7px;align-items:flex-start;background:#F4FAF0;border-radius:12px;padding:9px 11px;font-size:13px;line-height:18px;color:#3F6B2B;font-weight:600}.sumai svg{flex:none;margin-top:2px}
+button.flag{border:0;cursor:pointer;background:#FFE5E3;color:#C62A21}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="status"><span>9:41</span><span class="r">
+    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#111"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#111"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#111" opacity=".4"/></svg>
+  </span></div>
+  <div class="toast" id="toast"><span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span id="toastTx"></span></div>
+
+  <section class="screen" id="center"></section>
+  <section class="screen" id="team"></section>
+  <section class="screen" id="money"></section>
+  <section class="screen" id="stock"></section>
+  <section class="screen" id="tools"></section>
+
+  <button class="fab" aria-label="Voice AI"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+
+<script>
+const LANGS=['ru','en'];
+let lang=(()=>{const l=new URLSearchParams(location.search).get('lang');return LANGS.includes(l)?l:'ru'})();
+const X=a=>a[lang==='en'?1:0];
+const N=v=>{const s=String(Math.abs(Math.round(v))).replace(/\B(?=(\d{3})+(?!\d))/g,lang==='en'?',':' ');return (v<0?'-':'')+s};
+const A=v=>N(v)+' AED';
+const logo='<span class="logo"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>';
+const ic=(p,s=24,sw=2,col='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const P={
+ center:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M14 17.5h6.5M17.2 14.200v6.600"/>',
+ money:'<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.600"/><path d="M6.500 9.500v.1M17.500 14.500v.1"/>',
+ stock:'<path d="M3.500 8 12 4l8.500 4v8L12 20l-8.500-4z"/><path d="M3.500 8 12 12l8.500-4M12 12v8"/>',
+ tools:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ warn:'<path d="M12 4 2.500 20h19z"/><path d="M12 10v4.500M12 17.500v.1"/>',
+ up:'<path d="M4 16l6-6 4 4 6-7M15 7h5v5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>',
+ cup:'<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 9h2a2.500 2.500 0 0 1 0 5h-2M8 3v2M12 3v2"/>',
+ bars:'<path d="M5 20V11M12 20V5M19 20v-7"/>',
+ leaf:'<path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l8-8"/>',
+ mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ box:'<path d="M3.500 8 12 4l8.500 4v8L12 20l-8.500-4z"/><path d="M3.500 8 12 12l8.500-4M12 12v8"/>',
+ bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+ team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c0-3.800 3-5.500 6.500-5.500s6.500 1.700 6.500 5.500M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.800c2 .7 3.500 2.200 3.500 5.200"/>',
+ cam:'<path d="M4 8h3l1.500-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.200"/>',
+ tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/>'
+};
+const G='#5A8F3C',R='#E5483D',O='#FF9F0A';
+const TX={
+ tabs:[['Центр','Control center'],['Команда','Team'],['Деньги','Money'],['Склад','Stock'],['Инструменты','Tools']],
+ tabsS:[['Центр','Center'],['Команда','Team'],['Деньги','Money'],['Склад','Stock'],['Инструменты','Tools']],
+ fab:['Голосовой AI','Voice AI'], demo:['Демо-данные','Demo data'], for:['для Matcha Vibes','for Matcha Vibes']
+};
+const lsw=()=>`<span class="lsw" role="group" aria-label="Language">${[['ru','RU'],['en','EN']].map(([k,l])=>`<button data-lang="${k}" class="${lang===k?'on':''}">${l}</button>`).join('')}</span>`;
+const head=right=>`<div class="brand">${logo}<span>Pult AI Agent</span><small>${X(TX.for)}</small><span class="sp"></span>${lsw()}${right||''}</div>`;
+const demo=()=>`<div class="demo">${X(TX.demo)}</div>`;
+const sec=(h,s)=>`<div class="sec"><h3>${h}</h3>${s?`<span>${s}</span>`:''}</div>`;
+const hb=(l,r,pct,col)=>`<div class="hb"><div class="l"><div>${l}</div><span>${r}</span></div><div class="tr"><i style="width:${Math.min(pct,100)}%;background:${col}"></i></div></div>`;
+function bindLang(){document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+function renderTabs(){
+ const k=['center','team','money','stock','tools'];
+ document.getElementById('tabbar').innerHTML=k.map((id,i)=>`<button class="tab" data-t="${id}">${ic(P[id],25,1.9)}<span>${X(TX.tabsS[i])}</span></button>`).join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
+ document.querySelector('.fab').setAttribute('aria-label',X(TX.fab));
+}
+
+/* ===== CENTER ===== */
+const DECM=[false,false,false];
+let sent=false,handed=false;
+function renderCenter(){
+ const outs=[[['Jumeirah','Jumeirah'],38500,34000],[['Business Bay','Business Bay'],30400,38000],[['Доставка','Delivery'],18500,23000]];
+ const dep=[[['Кафе','Cafe'],18,2],[['Маркетинг','Marketing'],7,1],[['B2B','B2B'],5,3],[['Студия','Studio'],4,0]];
+ const decs=[
+  [['Закупить 10 кг матча у японского поставщика сейчас','Order 10 kg of matcha from the Japanese supplier now'],['Остаток на 2 дня, доставка идёт 9 дней','Stock for 2 days, delivery takes 9 days'],['Одобрить','Approve'],['Одобрено','Approved'],['Закупка матчи одобрена, заказ ушёл поставщику','Matcha purchase approved, order sent to the supplier']],
+  [['Промо на айс-матча в Business Bay до 18:00','Iced matcha promo in Business Bay until 6 PM'],['-20% к десерту, бюджет 600 AED','20% off a dessert, budget 600 AED'],['Запустить','Launch'],['Запущено','Launched'],['Промо запущено, маркетинг и бариста получили задачу','Promo launched, marketing and baristas got the task']],
+  [['Перенести платёж за аренду на 3 дня','Move the rent payment by 3 days'],['Закрывает кассовый разрыв 22 декабря','Closes the Dec 22 cash gap'],['Согласовать','Confirm'],['Согласовано','Confirmed'],['Просьба об отсрочке отправлена арендодателю','Deferral request sent to the landlord']]];
+ const tot=outs.reduce((a,o)=>a+o[1],0), plan=outs.reduce((a,o)=>a+o[2],0);
+ document.getElementById('center').innerHTML=`${head('<span class="pill-ai">'+X(['10 дек','Dec 10'])+'</span>')}
+ <h1>${X(TX.tabs[0])}</h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${X(['Итоги вчера, данные Syrve','Yesterday recap, Syrve data'])}</div><div class="m">${X(['Вчера: выручка <b>92% плана</b>, <b>3 решения</b> ждут тебя. Просело Business Bay после 15:00, хорошо выросла Jumeirah.','Yesterday: revenue <b>92% of plan</b>, <b>3 decisions</b> are waiting for you. Business Bay dipped after 3 PM, Jumeirah grew well.'])}</div></div>
+ <div class="card pad"><div class="sum" style="margin-bottom:2px"><span>${X(['Выручка: план и факт','Revenue: plan vs actual'])}</span><span class="pct">92%</span></div>
+  <div class="big">${N(tot)} <small style="font-size:14px;color:var(--sub);font-weight:600">/ ${A(plan)}</small></div>
+  ${outs.map(o=>hb(X(o[0]),`${A(o[1])} · ${Math.round(o[1]/o[2]*100)}%`,o[1]/o[2]*100,o[1]>=o[2]?G:(o[1]/o[2]<.85?R:O))).join('')}
+  <div class="kpis" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div><b>${A(48)}</b><span>${X(['средний чек, план 51','avg check, plan 51'])}</span></div><div><b>${N(2050)}</b><span>${X(['гостей, 1 820 чеков','guests, 1,820 orders'])}</span></div></div></div>
+ <div class="card alert" style="margin-top:14px"><div class="h">${ic(P.warn,16,2.4,'#C62A21')} ${X(['СРОЧНО СЕГОДНЯ','URGENT TODAY'])}</div>
+  <div class="tx">${X(['Недобор 4 200 AED в Business Bay после 15:00: просели холодные напитки.','Shortfall of 4,200 AED in Business Bay after 3 PM: cold drinks dropped.'])}<small>${X(['Причина: жара спала до 27°, промо не было. AI предлагает промо -20% к десерту до 18:00 и пуш гостям рядом.','Reason: temperature fell to 27°, no promo ran. AI suggests a 20% dessert promo until 6 PM and a push to nearby guests.'])}</small></div>
+  <div class="btns"><button class="btn p" id="alertBtn">${sent?X(['Отправлено команде','Sent to the team']):X(['Отправить команде','Send to the team'])}</button></div></div>
+ <div class="card alert good"><div class="h">${ic(P.up,16,2.4,'#3F6B2B')} ${X(['ПЕРЕВЫПОЛНЕНИЕ','BEAT THE PLAN'])}</div>
+  <div class="tx">${X(['Jumeirah: +18% на матча-латте после поста в Instagram.','Jumeirah: +18% on matcha latte after the Instagram post.'])}<small>${X(['Пост вышел в 11:20, пик заказов в 12:00-14:00. Передать маркетингу, чтобы повторили формат на других точках.','The post went live at 11:20, orders peaked at 12-2 PM. Pass it to marketing to repeat the format at other outlets.'])}</small></div>
+  <div class="btns"><button class="btn p" id="goodBtn">${handed?X(['Передано маркетингу','Passed to marketing']):X(['Отдать маркетингу','Pass to marketing'])}</button></div></div>
+ ${sec(X(['Отделы: сделано и просрочено','Departments: done and overdue']),X(['вчера','yesterday']))}
+ <div class="card deps">${dep.map(d=>`<div><b>${d[1]}</b><em class="${d[2]?'':'z'}">${d[2]?d[2]+' '+X(['проср.','late']):X(['нет','none'])}</em><span>${X(d[0])}</span></div>`).join('')}</div>
+ ${sec(X(['Проекты и план','Projects vs plan']))}
+ <div class="card pad">${hb(X(['Точка Dubai Marina','Dubai Marina outlet'])+` <span class="pct" style="font-size:11px;padding:1px 7px">${X(['отстаём 6%','6% behind'])}</span>`,'64% / 70%',64,O)}${hb(X(['Подкаст, сезон 2','Podcast season 2'])+` <span class="pct g" style="font-size:11px;padding:1px 7px">${X(['впереди 8%','8% ahead'])}</span>`,'80% / 72%',80,G)}${hb(X(['B2B: 5 новых кафе','B2B: 5 new cafes']),'3 / 5',60,G)}</div>
+ ${sec(X(['Решения ждут тебя','Decisions waiting for you']),DECM.filter(x=>!x).length)}
+ <div class="card" style="overflow:hidden">${decs.map((d,i)=>`<div class="dec"><div class="q">${X(d[0])}<small>${X(d[1])}</small></div><button class="go ${DECM[i]?'done':''}" data-d="${i}">${DECM[i]?ic(P.check,14,3.2)+' '+X(d[3]):X(d[2])}</button></div>`).join('')}</div>
+ <div class="card pad" style="margin-top:10px;display:flex;gap:10px;align-items:flex-start">${ic(P.check,20,2.6,G)}<div style="font-size:13.5px;line-height:19px"><b>${X(['Эффект прошлых решений','Effect of earlier decisions'])}</b><br><span style="color:var(--sub)">${X(['Скидка 15% на B2B от 5 кг: +3 заказа, +9 800 AED за неделю.','15% B2B discount from 5 kg: +3 orders, +9,800 AED in a week.'])}</span></div></div>
+ ${demo()}`;
+ document.querySelectorAll('.go').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(!DECM[i]){DECM[i]=true;renderCenter();toast(X(decs[i][4]))}});
+ document.getElementById('alertBtn').onclick=()=>{sent=true;renderCenter();toast(X(['Отправлено менеджерам, маркетингу и продажам: действия на сегодня','Sent to managers, marketing and sales: actions for today']))};
+ document.getElementById('goodBtn').onclick=()=>{handed=true;renderCenter();toast(X(['Маркетинг получил разбор: что сработало и как повторить','Marketing received the breakdown: what worked and how to repeat it']))};
+ bindLang();
+}
+
+
+/* ===== TEAM ===== */
+let clk=0,extra=false,assigned=false,reminded=false;
+const CSS_TEAM=1;
+function renderTeam(){
+ const board=[[['Мариам','Mariam'],['Бариста','Barista'],['пришла 08:52, вовремя','in at 08:52, on time'],G,'#E8F3E0','#3F6B2B'],
+  [['Айша','Aisha'],['Бариста','Barista'],['опоздала на 12 мин','12 min late'],O,'#FFF3D6','#B45309'],
+  [['Омар','Omar'],['Кассир','Cashier'],['ещё не пришёл, смена с 11:00','not in yet, shift from 11:00'],'#8E8E93','#F2F2F7','#6b6b73'],
+  [['Салем','Salem'],['Бариста','Barista'],['ушёл в 16:00','left at 4 PM'],'#0A84FF','#E6F0FF','#0A64C8']];
+ const tasks=[[['Айша','Aisha'],['Чистка кофемашины, фотоотчёт','Clean the coffee machine, photo report'],['до 10:00','by 10 AM'],'done'],
+  [['Мариам','Mariam'],['Инвентаризация матчи, фотоотчёт','Matcha stock count, photo report'],['до 12:00, просрочено','by 12 PM, overdue'],'late'],
+  [['Омар','Omar'],['Протереть холодильники, фотоотчёт','Wipe the fridges, photo report'],['до 15:00','by 3 PM'],'work']];
+ if(assigned)tasks.push([['Салем','Salem'],['Выставить промо-стойку, фотоотчёт','Set up the promo stand, photo report'],['до 17:00','by 5 PM'],'work']);
+ const dn=tasks.filter(t=>t[3]==='done').length, pc=Math.round(dn/tasks.length*100);
+ const stl={done:['#E8F3E0','#3F6B2B',['сделано','done']],late:['#FFE5E3','#C62A21',['просрочено','overdue']],work:['#F2F2F7','#6b6b73',['в работе','in progress']]};
+ const btnTx=clk===0?X(['Отметить приход','Clock in']):clk===1?X(['Отметить уход','Clock out']):X(['Смена закрыта','Shift closed']);
+ document.getElementById('team').innerHTML=`${head('<span class="pill-ai">'+X(['10 дек','Dec 10'])+'</span>')}
+ <h1>${X(TX.tabs[1])}</h1>
+ <div class="card pad"><div class="sum" style="margin-bottom:8px"><span>${X(['Моя смена, Jumeirah, 09:00-18:00','My shift, Jumeirah, 9 AM-6 PM'])}</span></div>
+  <div class="geo"><span class="dot" style="background:var(--accent)"></span>${X(['Вы у точки Jumeirah, 40 м','You are at Jumeirah, 40 m'])}</div>
+  <button class="clock ${clk===2?'off':clk===1?'out':''}" id="clkBtn">${ic(P.clock,26,2.2,'#fff')}${btnTx}</button></div>
+ ${sec(X(['Смена сейчас','Shift board']),'Jumeirah')}
+ <div class="card" style="overflow:hidden">${board.map(b=>`<div class="li"><div style="display:flex;gap:10px;align-items:center"><span class="av2" style="background:${b[3]}">${X(b[0])[0]}</span><div>${X(b[0])} <small style="display:inline">${X(b[1])}</small><small>${X(b[2])}</small></div></div></div>`).join('')}</div>
+ ${sec(X(['Задачи','Tasks']),`${pc}% ${X(['выполнено','done'])}`)}
+ <div class="card pad" style="padding-bottom:4px">${hb(X(['Выполнение за день','Completion today']),`${dn} / ${tasks.length}`,pc,pc>=60?G:O)}
+  <div style="margin:6px -14px 0">${tasks.map(t=>{const c=stl[t[3]];return `<div class="li" style="border-top:1px solid var(--line);border-bottom:0;align-items:flex-start"><div><b style="font-weight:600;white-space:normal">${X(t[1])}</b><small>${X(t[0])} · <span style="color:${t[3]==='late'?'#C62A21':'inherit'};font-weight:${t[3]==='late'?700:500}">${X(t[2])}</span></small></div><div style="display:flex;align-items:center;gap:6px;flex:none">${t[3]==='done'?`<span class="thumb">${ic(P.cam,16,2,'#3F6B2B')}</span>`:''}<span class="flag" style="margin:0;background:${c[0]};color:${c[1]}">${X(c[2])}</span></div></div>`}).join('')}</div>
+  <div class="btns" style="margin:8px 0 10px"><button class="btn p" id="taskBtn">${assigned?X(['Задача поставлена','Task assigned']):X(['Поставить задачу','Assign a task'])}</button></div></div>
+ ${sec(X(['Чат команды','Team chat']),X(['2 новых','2 new']))}
+ <div class="card pad"><div class="cm"><span class="av2" style="background:${O}">А</span><div><b>${X(['Айша','Aisha'])}</b><span>${X(['Как делать новый рецепт со спирулиной?','How do we make the new spirulina recipe?'])}</span></div></div>
+  <div class="cm"><span class="av2" style="background:${G}">${ic(P.spark,13,2.4,'#fff')}</span><div><b>Pult AI</b><span>${X(['Рецепт: 2 г матчи, 60 мл воды 80°, 180 мл овсяного молока.','Recipe: 2 g matcha, 60 ml water at 80°, 180 ml oat milk.'])}</span></div></div>
+  <div class="sumai">${ic(P.spark,14,2.2,G)}<span>${X(['Бариста спрашивают про новый рецепт, AI ответил по инструкции.','Baristas asked about the new recipe, AI answered from the instruction.'])}</span></div></div>
+ ${sec(X(['Отчёты смен','Shift reports']),X(['авто-сбор','auto-collected']))}
+ <div class="card" style="overflow:hidden"><div class="li"><div>${X(['Отчёт смены Business Bay','Business Bay shift report'])}<small>${X(['выручка 30 400, списания 310, проблем: 1 (кран)','revenue 30,400, write-offs 310, issues: 1 (tap)'])}</small></div><span class="flag" style="background:#E8F3E0;color:#3F6B2B;margin:0">${X(['собран','ready'])}</span></div>
+  <div class="li" style="background:#FFF6F5"><div>${X(['Отчёт вечерней смены Jumeirah','Jumeirah evening shift report'])}<small style="color:#C62A21">${X(['не сдан, смена закрыта 40 мин назад','missing, shift closed 40 min ago'])}</small></div><button class="flag" id="remBtn" style="margin:0;font-size:12px;padding:5px 10px">${reminded?X(['Отправлено','Sent']):X(['Напомнить','Remind'])}</button></div></div>
+ ${sec(X(['Инструкции и обучение','Instructions and training']))}
+ <div class="card" style="overflow:hidden">
+  ${[[P.cup,['Рецепт матча-латте (видео 2 мин)','Matcha latte recipe (2 min video)'],['12 из 14 просмотрели','12 of 14 watched']],[P.check,['Стандарт открытия смены','Shift opening standard'],['чек-лист, 9 пунктов','checklist, 9 steps']],[P.leaf,['Новый сотрудник: курс 5 уроков','New hire: 5 lesson course'],['пройдено 3/5','3/5 completed']]].map(c=>`<div class="li"><div style="display:flex;gap:10px;align-items:center"><span class="ti2">${ic(c[0],18,2)}</span><div>${X(c[1])}<small>${X(c[2])}</small></div></div></div>`).join('')}
+  <div class="li"><div>${X(['Тест по рецептам','Recipe quiz'])}<small>${X(['средний результат команды','team average'])}</small></div><span class="pct g">8/10</span></div></div>
+ <div class="btns" style="margin-top:10px"><button class="btn p" id="trBtn" style="background:var(--accent)">${trained?X(['Обучение назначено','Training assigned']):X(['Назначить обучение','Assign training'])}</button></div>
+ ${demo()}`;
+ document.getElementById('clkBtn').onclick=()=>{if(clk===0){clk=1;renderTeam();toast(X(['Приход отмечен 08:57','Clock in recorded 08:57']))}else if(clk===1){clk=2;renderTeam();toast(X(['Уход отмечен 18:02','Clock out recorded 6:02 PM']))}};
+ document.getElementById('taskBtn').onclick=()=>{if(!assigned){assigned=true;renderTeam();toast(X(['Задача поставлена: Салем, до 17:00, нужен фотоотчёт','Task assigned: Salem, by 5 PM, photo report required']))}};
+ document.getElementById('remBtn').onclick=()=>{reminded=true;renderTeam();toast(X(['Напоминание о сдаче отчёта отправлено менеджеру Jumeirah','Reminder sent to the Jumeirah manager']))};
+ document.getElementById('trBtn').onclick=()=>{trained=true;renderTeam();toast(X(['Курс и тест назначены 4 сотрудникам','Course and quiz assigned to 4 staff']))};
+ bindLang();
+}
+let trained=false;
+
+/* ===== MONEY ===== */
+let gapDone=false,unplDone=false;
+function renderMoney(){
+ const pay=[[['Аренда Jumeirah','Jumeirah rent'],['10 дек','Dec 10'],38000],[['Матча, Япония','Matcha, Japan'],['12 дек','Dec 12'],46500],[['Молоко и сиропы','Milk and syrups'],['14 дек','Dec 14'],12800],[['Зарплаты','Payroll'],['15 дек','Dec 15'],112000]];
+ const fc=[['10',152],['12',118],['15',41],['17',36],['19',19],['22',-11],['24',14]];
+ const prof=[[['Jumeirah','Jumeirah'],21,G],[['Business Bay','Business Bay'],9,O],[['Доставка','Delivery'],12,G]];
+ const dirs=[[['Кафе','Cafe'],14,'62 800',G],[['B2B матча','B2B matcha'],26,'31 400',G],[['Подкаст-студия','Podcast studio'],7,'2 900',O],[['Ивенты','Events'],18,'18 600',G]];
+ document.getElementById('money').innerHTML=`${head('<span class="pill-ai">'+'Syrve'+'</span>')}
+ <h1>${X(TX.tabs[2])}</h1>
+ <div class="card pad"><div class="sum" style="margin-bottom:2px"><span>${X(['Деньги сейчас','Cash now'])}</span><span class="pct g">${X(['+12 400 за неделю','+12,400 this week'])}</span></div>
+  <div class="big">${A(184300)}</div>
+  <div class="kpis" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><div><b>${A(612000)}</b><span>${X(['выручка с 1 дек','revenue since Dec 1'])}</span></div><div><b>${X(['31,4%','31.4%'])}</b><span>${X(['себестоимость, план 29%','COGS, plan 29%'])}</span></div><div><b>${A(419800)}</b><span>${X(['валовая прибыль','gross profit'])}</span></div><div><b>${A(73400)}</b><span>${X(['чистая прибыль, 12%','net profit, 12%'])}</span></div></div></div>
+ ${sec(X(['Прогноз остатка денег','Cash balance forecast']),X(['тыс. AED','AED, thousands']))}
+ <div class="card alert" style="margin-bottom:0"><div class="h">${ic(P.warn,16,2.4,'#C62A21')} ${X(['РИСК КАССОВОГО РАЗРЫВА','CASH GAP RISK'])}</div>
+  <div class="fc"><div class="z"></div>${fc.map(f=>{const v=f[1],h=Math.abs(v)*0.68;return `<div class="c">${v>=0?`<i style="bottom:${150-112}px;height:${h}px"></i><u style="bottom:${150-112+h+2}px">${v}</u>`:`<i class="n" style="top:112px;height:${h}px"></i><u style="top:${112+h+2}px;color:#C62A21">${N(v)}</u>`}<em>${f[0]}</em></div>`}).join('')}</div>
+  <div class="tx" style="margin-top:8px">${X(['22 дек: минус 11 000 AED.','Dec 22: minus 11,000 AED.'])}<small>${X(['Зарплаты и платёж Японии идут раньше выручки B2B. AI предлагает сдвинуть аренду на 3 дня и взять предоплату 30 000 AED у двух B2B клиентов.','Payroll and the Japan payment land before B2B revenue. AI suggests moving the rent by 3 days and asking two B2B clients for a 30,000 AED prepayment.'])}</small></div>
+  <div class="btns"><button class="btn p" id="gapBtn">${gapDone?X(['План закрытия запущен','Fix plan started']):X(['Закрыть разрыв','Close the gap'])}</button></div></div>
+ ${sec(X(['Платежи на 7 дней','Payments, next 7 days']),A(209300))}
+ <div class="card" style="overflow:hidden">${pay.map(p=>`<div class="li"><div>${X(p[0])}<small>${X(p[1])}</small></div><b>${A(p[2])}</b></div>`).join('')}</div>
+ ${sec(X(['Прибыльность по точкам','Profit by outlet']),X(['чистая маржа','net margin']))}
+ <div class="card pad" style="padding-top:2px">${prof.map(p=>hb(X(p[0]),p[1]+'%',p[1]*3,p[2])).join('')}</div>
+ ${sec(X(['Прибыльность по направлениям','Profit by business line']),X(['за месяц','monthly']))}
+ <div class="card pad" style="padding-top:2px">${dirs.map(p=>hb(X(p[0]),p[1]+'% · '+p[2].replace(/\s/,lang==='en'?',':'\u00a0'),p[1]*3,p[3])).join('')}</div>
+ ${sec(X(['Внеплановые расходы','Unplanned expenses']),'1')}
+ <div class="card alert" style="margin-bottom:10px"><div class="h">${ic(P.warn,16,2.4,'#C62A21')} ${X(['ВНЕ БЮДЖЕТА','OFF BUDGET'])}</div>
+  <div class="tx">${X(['Ремонт кофемашины в Business Bay: 6 400 AED.','Coffee machine repair in Business Bay: 6,400 AED.'])}<small>${X(['Опекс за месяц: 412 000 из 400 000 AED (103%). Рекомендую сервисный контракт: дешевле на 40% в год.','Opex this month: 412,000 of 400,000 AED (103%). A service contract is 40% cheaper per year.'])}</small></div>
+  <div class="btns"><button class="btn p" id="unBtn">${unplDone?X(['Запрос отправлен','Request sent']):X(['Запросить контракт','Request a contract'])}</button></div></div>
+ <div class="card pad kpis"><div><b>${A(48200)}</b><span>${X(['нам должны (B2B)','owed to us (B2B)'])}</span></div><div><b>${A(71500)}</b><span>${X(['мы должны','we owe'])}</span></div></div>
+ ${demo()}`;
+ document.getElementById('gapBtn').onclick=()=>{gapDone=true;renderMoney();toast(X(['Запросы на предоплату и перенос аренды отправлены','Prepayment and rent deferral requests sent']))};
+ document.getElementById('unBtn').onclick=()=>{unplDone=true;renderMoney();toast(X(['Запросили предложение у сервисной компании','Requested an offer from the service company']))};
+ bindLang();
+}
+
+/* ===== STOCK ===== */
+let ordered=false;
+function renderStock(){
+ const low=[[['Матча церемониальная','Ceremonial matcha'],'3,1 кг','3.1 kg',['хватит на 2,4 дня','2.4 days left'],R,20],[['Овсяное молоко','Oat milk'],'18 л','18 L',['хватит на 1,5 дня','1.5 days left'],R,14],[['Стаканы 12 oz','12 oz cups'],'1 400 шт','1,400 pcs',['хватит на 6 дней','6 days left'],O,45]];
+ const exp=[[['Клубничное пюре','Strawberry puree'],['до 11 дек, 6 л','until Dec 11, 6 L']],[['Сливки для айс-латте','Cream for iced latte'],['до 12 дек, 9 л','until Dec 12, 9 L']]];
+ document.getElementById('stock').innerHTML=`${head('<span class="pill-ai">'+'Syrve'+'</span>')}
+ <h1>${X(TX.tabs[3])}</h1>
+ <div class="card alert"><div class="h">${ic(P.warn,16,2.4,'#C62A21')} ${X(['СКОРО ЗАКОНЧИТСЯ','RUNNING LOW'])}</div>
+  ${low.map(l=>hb(X(l[0]),`${X([l[1],l[2]])} · ${X(l[3])}`,l[5],l[4])).join('')}
+  <div class="tx" style="margin-top:10px"><small style="margin-top:0">${X(['Поставка матчи из Японии идёт 9 дней, значит до пополнения будет дыра. AI предлагает 10 кг из Японии и 3 кг срочно у дубайского дистрибьютора.','Matcha from Japan takes 9 days, so there will be a gap. AI suggests 10 kg from Japan and 3 kg urgently from a Dubai distributor.'])}</small></div>
+  <div class="btns"><button class="btn p" id="ordBtn">${ordered?ic(P.check,14,3.2)+' '+X(['Заказ создан','Order created']):X(['Создать заказ','Create order'])}</button></div></div>
+ ${sec(X(['Факт и расчёт','Actual vs calculated']),X(['вчера','yesterday']))}
+ <div class="card pad"><div class="sum" style="margin-bottom:2px"><span>${X(['Матча церемониальная','Ceremonial matcha'])}</span><span class="pct r">${X(['минус 3,2 кг','minus 3.2 kg'])}</span></div>
+  <div class="kpis"><div><b>${X(['14,6 кг','14.6 kg'])}</b><span>${X(['по расчёту Syrve','calculated, Syrve'])}</span></div><div><b>${X(['11,4 кг','11.4 kg'])}</b><span>${X(['по факту','actual'])}</span></div></div>
+  <div style="font-size:13px;line-height:18px;color:var(--sub);margin-top:10px">${X(['Потеря около 1 920 AED. Чаще всего в смены после 20:00: AI предлагает мерные ложки и сверку остатка при закрытии.','Loss of about 1,920 AED. Mostly after 8 PM shifts: AI suggests measuring scoops and a stock check at closing.'])}</div></div>
+ ${sec(X(['Скоро истекает срок','Expiring soon']),exp.length)}
+ <div class="card" style="overflow:hidden">${exp.map(e=>`<div class="li"><div>${X(e[0])}<small>${X(e[1])}</small></div><span class="flag" style="background:#FFF3D6;color:#B45309">${X(['использовать','use soon'])}</span></div>`).join('')}</div>
+ ${sec(X(['Списания за неделю','Write-offs this week']),A(1840))}
+ <div class="card pad"><div class="bar" style="height:12px"><div style="flex:720;background:${G}"></div><div style="flex:640;background:${O}"></div><div style="flex:480;background:#8E8E93"></div></div>
+  <div class="legend" style="grid-template-columns:1fr"><div class="lg"><i style="background:${G}"></i>${X(['Молочное, 21 позиция','Dairy, 21 items'])}<b>${A(720)}</b></div><div class="lg"><i style="background:${O}"></i>${X(['Выпечка, 28 позиций','Pastry, 28 items'])}<b>${A(640)}</b></div><div class="lg"><i style="background:#8E8E93"></i>${X(['Прочее, 13 позиций','Other, 13 items'])}<b>${A(480)}</b></div></div></div>
+ ${sec(X(['Цена закупки','Purchase price']),X(['сравнение поставщиков','supplier comparison']))}
+ <div class="card alert" style="margin-bottom:10px"><div class="h">${ic(P.tag,16,2.4,'#C62A21')} ${X(['ЦЕНА ВЫРОСЛА','PRICE UP'])}</div>
+  <div class="tx">${X(['Японский поставщик: матча +7%, с 600 до 642 AED за кг.','Japanese supplier: matcha +7%, from 600 to 642 AED per kg.'])}</div>
+  <div class="cmp" style="margin-top:10px"><div class="best"><h5>Uji Tea Kyoto</h5><b>642</b><span>${X(['AED/кг, доставка 9 дней','AED/kg, 9 days delivery'])}</span></div><div><h5>Dubai Tea Trade</h5><b>668</b><span>${X(['AED/кг, доставка 2 дня','AED/kg, 2 days delivery'])}</span></div></div>
+  <div class="tx"><small>${X(['Выгоднее Япония на 26 AED/кг. Итог: основной объём из Японии, страховой запас в Дубае.','Japan is 26 AED/kg cheaper. Result: main volume from Japan, safety stock in Dubai.'])}</small></div></div>
+ ${demo()}`;
+ document.getElementById('ordBtn').onclick=()=>{ordered=true;renderStock();toast(X(['Заказ создан: 10 кг в Японии и 3 кг в Дубае, на подтверждении','Order created: 10 kg in Japan and 3 kg in Dubai, awaiting confirmation']))};
+ bindLang();
+}
+
+/* ===== TOOLS ===== */
+let applied=-1;
+const COLL=[
+ {col:'#5A8F3C',c:6,p:P.cup,n:['Кафе: операционка и Syrve','Cafe: operations and Syrve'],d:['Продажи, смены, чеки и остатки в одном месте','Sales, shifts, orders and stock in one place'],t:[['Syrve','Syrve'],['Выручка','Revenue'],['Средний чек','Avg check'],['Смены','Shifts'],['Склад','Stock'],['Алерты','Alerts']]},
+ {col:'#FF9F0A',c:5,p:P.money,n:['Финансы и кассовые разрывы','Finance and cash gaps'],d:['Деньги, платежи, бюджет и прогноз остатка','Cash, payments, budget and balance forecast'],t:[['Банк','Bank'],['Платежи','Payments'],['Бюджет','Budget'],['Прогноз','Forecast'],['Долги','Receivables']]},
+ {col:'#AF52DE',c:5,p:P.leaf,n:['B2B продажи матчи','B2B matcha sales'],d:['Кафе-покупатели, заказы, цены и дозвоны','Cafe buyers, orders, prices and follow-ups'],t:[['CRM','CRM'],['Заказы','Orders'],['Прайс','Price list'],['Напоминания','Reminders'],['Счета','Invoices']]},
+ {col:'#0A84FF',c:4,p:P.mic,n:['Подкаст-студия и ивенты','Podcast studio and events'],d:['Брони студии, съёмки, сметы и подрядчики','Studio bookings, shoots, quotes and vendors'],t:[['Брони','Bookings'],['Сметы','Quotes'],['Подрядчики','Vendors'],['Календарь','Calendar']]},
+ {col:'#30B0C7',c:6,p:P.team,n:['Команда: смены, задачи, обучение','Team: shifts, tasks, training'],d:['Приход и уход, задачи с фото, чат и курсы','Clock in and out, photo tasks, chat and courses'],t:[['Смены','Shifts'],['Задачи','Tasks'],['Фото-отчёты','Photo reports'],['Чат','Chat'],['Обучение','Training'],['Тесты','Quizzes']]}];
+const TOOLM=[[true,P.bars,['Контроль выручки','Revenue control'],['План, факт и алерты по точкам','Plan, actual and alerts per outlet']],[true,P.money,['Прогноз кассовых разрывов','Cash gap forecast'],['Остаток денег на 30 дней вперёд','Cash balance 30 days ahead']],[true,P.box,['Склад и сроки годности','Stock and expiry'],['Остатки, списания и расхождения','Levels, write-offs and discrepancies']],[false,P.tag,['Цены поставщиков','Supplier prices'],['Сравнение и рост цен закупки','Comparison and purchase price changes']],[false,P.bell,['Алерты команде','Team alerts'],['Сообщения менеджерам и маркетингу','Messages to managers and marketing']]];
+let tsw=TOOLM.map(t=>t[0]);
+function renderTools(){
+ document.getElementById('tools').innerHTML=`${head('<span class="pill-ai">'+tsw.filter(Boolean).length+X([' вкл.',' on'])+'</span>')}
+ <h1>${X(TX.tabs[4])}</h1>
+ ${sec(X(['Наборы','Collections']),X(['готовые связки','ready-made sets']))}
+ ${COLL.map((c,i)=>`<div class="card coll ${applied===i?'act':''}" data-c="${i}"><div class="h"><span class="ico" style="background:${c.col}1f;color:${c.col}">${ic(c.p,24,2)}</span><div style="flex:1;min-width:0"><h4>${X(c.n)}</h4><p>${X(c.d)}</p></div></div>
+  <div class="tags">${c.t.map(l=>`<span><i style="background:${c.col}"></i>${X(l)}</span>`).join('')}</div>
+  <div class="ft"><small>${c.c} ${X(['инструментов','tools'])}</small><button class="apply">${applied===i?ic(P.check,14,3.2)+' '+X(['Применено','Applied']):X(['Применить','Apply'])}</button></div></div>`).join('')}
+ ${sec(X(['Отдельные инструменты','Individual tools']))}
+ <div class="card" style="overflow:hidden">${TOOLM.map((m,i)=>`<div class="tool"><span class="ti">${ic(m[1],18,2)}</span><div class="tn"><b>${X(m[2])}</b><small>${X(m[3])}</small></div><button class="sw ${tsw[i]?'on':''}" data-s="${i}" aria-label="${X(m[2])}"></button></div>`).join('')}</div>${demo()}`;
+ document.querySelectorAll('.coll').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;applied=i;tsw=tsw.map((_,k)=>k<3||(i===1&&k<4)||(i===0&&k===4)||(i===4&&k===4));renderTools();toast(X(['Набор применён: ','Collection applied: '])+X(COLL[i].n))});
+ document.querySelectorAll('.sw').forEach(b=>b.onclick=e=>{e.stopPropagation();tsw[b.dataset.s]=!tsw[b.dataset.s];renderTools()});
+ bindLang();
+}
+
+let tt;
+function toast(m){const t=document.getElementById('toast');document.getElementById('toastTx').textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+function show(k){
+ if(!document.getElementById(k))k='center';
+ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===k));
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
+ document.getElementById(k).scrollTop=0;
+ if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
+}
+function renderAll(){document.documentElement.lang=lang;renderTabs();renderCenter();renderTeam();renderMoney();renderStock();renderTools()}
+function setLang(l){
+ if(!LANGS.includes(l))return;
+ const cur=(document.querySelector('.screen.on')||{}).id||'center';
+ const sc=document.getElementById(cur).scrollTop;
+ lang=l;
+ const u=new URL(location.href);u.searchParams.set('lang',l);u.hash='#'+cur;
+ history.replaceState(null,'',u.pathname+u.search+u.hash);
+ renderAll();
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===cur));
+ document.getElementById(cur).scrollTop=sc;
+ document.getElementById('toast').classList.remove('show');
+}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+renderAll();
+show(location.hash.slice(1)||'center');
+</script>
+</body>
+</html>
