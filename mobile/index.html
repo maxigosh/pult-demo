@@ -6,13 +6,13 @@
 <title>Pult AI Agent</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --accent:#0A84FF; --wc:#07C160; --wa:#25D366; --tg:#229ED9; --ml:#8E8E93;
   --bg:#F2F2F7; --card:#fff; --text:#111114; --sub:#6B6B73; --line:rgba(60,60,67,.12);
   --sh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","PingFang SC","Noto Sans SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;font-family:var(--font);color:var(--text);background:#fff}
@@ -31,6 +31,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--sub);letter-spacing:.02em;padding-top:4px}
 .logo{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#0A84FF,#5E5CE6);display:grid;place-items:center}
 .brand .sp{flex:1}
+.brand>span:nth-child(2){white-space:nowrap}
+.pill-ai{white-space:nowrap}
+.lsw{display:inline-flex;background:rgba(118,118,128,.14);border-radius:8px;padding:2px;margin-right:6px;flex:none}
+.lsw button{font-size:10.5px;font-weight:700;padding:3px 6px;border-radius:6px;color:#6b6b73;line-height:12px;letter-spacing:0}
+.lsw button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.back{white-space:nowrap}
 .pill-ai{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--accent);background:rgba(10,132,255,.1);padding:4px 9px;border-radius:99px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--wa)}
 h1{font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.02em;margin:6px 0 14px}
@@ -175,14 +181,13 @@ h1{font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.02em;margin:
   <section class="screen" id="today"></section>
   <section class="screen" id="tools"></section>
 
-  <button class="fab" aria-label="Голосовой ИИ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  <button class="fab" aria-label="Voice AI"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
 
   <nav class="tabbar" id="tabbar"></nav>
 </div>
 
 <script>
 const C={wechat:'#07C160',whatsapp:'#25D366',telegram:'#229ED9',mail:'#8E8E93'};
-const CN={wechat:'WeChat',whatsapp:'WhatsApp',telegram:'Telegram',mail:'Почта'};
 const ICON={
  wechat:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M9.5 4C5.4 4 2 6.8 2 10.3c0 2 1.1 3.7 2.8 4.9l-.7 2.2 2.6-1.3c.9.3 1.8.4 2.8.4h.5a5.6 5.6 0 0 1-.2-1.5c0-3.3 3.1-6 7-6h.4C16.600 5.800 13.400 4 9.500 4zm-2.800 3.300a.9.9 0 1 1 0 1.800.9.9 0 0 1 0-1.800zm5.600 0a.9.9 0 1 1 0 1.800.9.9 0 0 1 0-1.800zM22 14.500c0-2.800-2.700-5-6-5s-6 2.200-6 5 2.700 5 6 5c.7 0 1.400-.1 2-.3l2 1-.5-1.800c1.500-.9 2.500-2.400 2.500-3.900z"/></svg>',
  whatsapp:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm5.200 13.800c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .200-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.300 0 .5l-.3.500-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l2 1c.3.100.5.200.5.300.100.100.100.700-.100 1.300z"/></svg>',
@@ -202,124 +207,240 @@ const P={
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/>'
 };
-const TABS=[['inbox','Входящие'],['contact','Контакт'],['today','Сегодня'],['tools','Инструменты']];
-document.getElementById('tabbar').innerHTML=TABS.map(([k,l])=>`<button class="tab" data-t="${k}">${ic(P[k],25,1.9)}<span>${l}</span></button>`).join('');
 
-const head=(right)=>`<div class="brand">${logo}<span>Pult AI Agent</span><span class="sp"></span>${right||''}</div>`;
+/* ============ i18n ============ */
+const LANGS=['ru','en','zh'];
+const D={
+ru:{
+ tabs:['Входящие','Контакт','Сегодня','Инструменты'], fab:'Голосовой ИИ',
+ chName:{wechat:'WeChat',whatsapp:'WhatsApp',telegram:'Telegram',mail:'Почта'}, all:'Все',
+ online:'ИИ онлайн', inbox:'Входящие', sumT:'Сводка за ночь',
+ sumM:'ИИ разобрал <b>23 сообщения</b>: <b>3</b> ждут ответа, <b>1 горячий лид</b>',
+ conv:[
+  ['Ли Вэй','Shandong Petro','ЛВ','请确认 laycan 1月12-15日，FOB 纳霍德卡','9:32'],
+  ['Ахмед','Gulf Trading','А','Can you share the price for 5,000 MT diesel EN590?','9:05'],
+  ['Omar','Delta Marine','O','Laycan moved to 20-22, is it ok for you?','8:47'],
+  ['Анна','логистика','А','Коносамент готов, отправляю на проверку','8:20'],
+  ['Sarah Kim','Han River Energy','SK','Re: Sample request. COA attached, please confirm','Вчера'],
+  ['陈明','Ningbo Fuel','陈','样品已经寄出，单号稍后发您','Вчера'],
+  ['Игорь','склад Восток','И','Цистерны под погрузку с 8:00, нужен допуск','Вт'],
+  ['Procurement','Baltic Bunker','BB','RFQ: 3,000 MT VLSFO CIF, offer needed by Friday','Пн']],
+ back:'Входящие', cName:'Ли Вэй', cInit:'ЛВ', cRole:'Закупки, Shandong Petro', hot:'Горячий', prim:'основной', emailL:'почта',
+ stage:'КП отправлено', ago:'2 дня назад', amt:'$ 3 060 000', vol:'5 000 MT дизель',
+ next:'Следующий шаг: <b>laycan до 12 янв</b>',
+ inMsg:'你好，收到报价了。请确认 laycan。', inHint:'Подтвердите laycan 12-15 января, FOB Находка',
+ outMsg:'Проверяем слот в порту, ответим сегодня.',
+ aiH:'ИИ предлагает ответ', lbl:'Касание: канал отправки', send:n=>'Отправить в '+n, edit:'Изменить', sent:n=>'Отправлено в '+n,
+ draft:{
+  wechat:['李伟您好！确认装期 1月12-15日，价格 612 美元/吨。今天发送发票。','Перевод: laycan 12-15 янв, 612 USD/MT, инвойс сегодня'],
+  whatsapp:['Hi Li Wei! Confirming laycan Jan 12-15, FOB Nakhodka. Price 612 USD/MT, 5,000 MT. Invoice today.','ИИ перевел: на английском, коротко для WhatsApp'],
+  mail:['Dear Li Wei, we confirm laycan January 12-15, FOB Nakhodka: 612 USD/MT, 5,000 MT. Proforma invoice attached.','ИИ перевел: на английском, деловой тон, с темой письма']},
+ date:'8 дек', todayH:'Сегодня', pipe:n=>n+' сделок в воронке', pipeV:'$ 11,4 млн',
+ stages:['Новые','Переговоры','КП отправлено','Договор','Оплачено'],
+ tasksH:'Задачи', left:n=>'осталось '+n,
+ tasks:[['Подтвердить laycan Ли Вэю','Shandong Petro, до 12:00'],['Отправить КП Omar (Delta Marine)','VLSFO 3 000 MT, сегодня'],['Проверить коносамент с Анной','логистика, 14:30'],['Выслать COA Sarah Kim','Han River Energy']],
+ remH:'Напоминания', rem1:'Ахмед не отвечает 3 дня, напомнить в WhatsApp?', rem1b:'Напомнить в WhatsApp', rem1d:'Напоминание отправлено', rem1t:'Напоминание ушло Ахмеду в WhatsApp',
+ rem2:'Sarah Kim: счёт без ответа 2 дня, написать на почту?', rem2b:'Написать на почту',
+ active:n=>n+' активно', toolsH:'Инструменты', collH:'Коллекции', collS:'готовые наборы',
+ coll:[['Трейдинг: нефтепродукты','Для сделок FOB и CIF с покупателями из Азии и Залива',['WeChat','WhatsApp','Поиск покупателей','KYC','Laycan','КП']],
+  ['Стройка: КП и ИД','Сметы, коммерческие предложения, исполнительная документация',['КП','Сметы','ИД','Почта']],
+  ['Розница и маркетплейсы','Заказы, отзывы и остатки в одном окне',['Telegram','Отзывы','Остатки']],
+  ['Агентство недвижимости','Объекты, показы и воронка клиентов',['WhatsApp','Показы','Объекты']]],
+ cnt:n=>n+' '+(n%10===1&&n!==11?'инструмент':(n%10>=2&&n%10<=4&&(n<10||n>20))?'инструмента':'инструментов'),
+ apply:'Применить', applied:'Применено', cfg:(n,c)=>'Конфигурация применена: '+c,
+ oneH:'Отдельные инструменты',
+ tools:[['Поиск покупателей','Находит компании по запросу и сигналам'],['KYC проверка','Контрагент, санкции, регистрация'],['Laycan планировщик','Окна погрузки и слоты порта'],['Перевод чатов','Китайский, английский, русский'],['Генератор КП','Предложение за 1 минуту']]
+},
+en:{
+ tabs:['Inbox','Contact','Today','Tools'], fab:'Voice AI',
+ chName:{wechat:'WeChat',whatsapp:'WhatsApp',telegram:'Telegram',mail:'Email'}, all:'All',
+ online:'AI online', inbox:'Inbox', sumT:'Overnight summary',
+ sumM:'AI sorted <b>23 messages</b>: <b>3</b> need a reply, <b>1 hot lead</b>',
+ conv:[
+  ['Li Wei','Shandong Petro','LW','请确认 laycan 1月12-15日，FOB 纳霍德卡','9:32 AM'],
+  ['Ahmed','Gulf Trading','A','Can you share the price for 5,000 MT diesel EN590?','9:05 AM'],
+  ['Omar','Delta Marine','O','Laycan moved to 20-22, is it ok for you?','8:47 AM'],
+  ['Anna','logistics','A','B/L is ready, sending it over for your review','8:20 AM'],
+  ['Sarah Kim','Han River Energy','SK','Re: Sample request. COA attached, please confirm','Yesterday'],
+  ['Chen Ming','Ningbo Fuel','CM','样品已经寄出，单号稍后发您','Yesterday'],
+  ['Igor','Vostok warehouse','I','Tank trucks ready to load from 8:00, pass needed','Tue'],
+  ['Procurement','Baltic Bunker','BB','RFQ: 3,000 MT VLSFO CIF, offer needed by Friday','Mon']],
+ back:'Inbox', cName:'Li Wei', cInit:'LW', cRole:'Procurement, Shandong Petro', hot:'Hot', prim:'primary', emailL:'email',
+ stage:'Offer sent', ago:'2 days ago', amt:'$3,060,000', vol:'5,000 MT diesel',
+ next:'Next step: <b>laycan by Jan 12</b>',
+ inMsg:'你好，收到报价了。请确认 laycan。', inHint:'Translation: confirm laycan <span style="white-space:nowrap">Jan 12-15</span>, FOB Nakhodka',
+ outMsg:'Checking the port slot, we will reply today.',
+ aiH:'AI suggests a reply', lbl:'Send via', send:n=>'Send via '+n, edit:'Edit', sent:n=>'Sent via '+n,
+ draft:{
+  wechat:['李伟您好！确认装期 1月12-15日，价格 612 美元/吨。今天发送发票。','Translation: laycan Jan 12-15, 612 USD/MT, invoice today'],
+  whatsapp:['Hi Li Wei! Confirming laycan Jan 12-15, FOB Nakhodka. Price 612 USD/MT, 5,000 MT. Invoice today.','AI adapted: short version for WhatsApp'],
+  mail:['Dear Li Wei, we confirm laycan January 12-15, FOB Nakhodka: 612 USD/MT, 5,000 MT. Proforma invoice attached.','AI adapted: formal tone, with subject line']},
+ date:'Dec 8', todayH:'Today', pipe:n=>n+' deals in pipeline', pipeV:'$11.4M',
+ stages:['New','Negotiation','Offer sent','Contract','Paid'],
+ tasksH:'Tasks', left:n=>n+' left',
+ tasks:[['Confirm laycan with Li Wei','Shandong Petro, by 12:00 PM'],['Send offer to Omar (Delta Marine)','VLSFO 3,000 MT, today'],['Review the B/L with Anna','logistics, 2:30 PM'],['Send COA to Sarah Kim','Han River Energy']],
+ remH:'Reminders', rem1:'Ahmed has been silent for 3 days. Nudge him on WhatsApp?', rem1b:'Nudge on WhatsApp', rem1d:'Reminder sent', rem1t:'Reminder sent to Ahmed on WhatsApp',
+ rem2:'Sarah Kim has not answered the invoice for 2 days. Email her?', rem2b:'Send email',
+ active:n=>n+' active', toolsH:'Tools', collH:'Collections', collS:'ready-made sets',
+ coll:[['Trading: petroleum products','For FOB and CIF deals with buyers in Asia and the Gulf',['WeChat','WhatsApp','Buyer search','KYC','Laycan','Offers']],
+  ['Construction: bids and as-builts','Estimates, commercial bids, as-built documentation',['Bids','Estimates','As-builts','Email']],
+  ['Retail and marketplaces','Orders, reviews and stock in one window',['Telegram','Reviews','Stock']],
+  ['Real estate agency','Listings, viewings and client pipeline',['WhatsApp','Viewings','Listings']]],
+ cnt:n=>n+' tools',
+ apply:'Apply', applied:'Applied', cfg:(n,c)=>'Configuration applied: '+c,
+ oneH:'Individual tools',
+ tools:[['Buyer search','Finds companies by query and signals'],['KYC check','Counterparty, sanctions, registration'],['Laycan planner','Loading windows and port slots'],['Chat translation','Chinese, English, Russian'],['Offer generator','A proposal in 1 minute']]
+},
+zh:{
+ tabs:['收件箱','联系人','今天','工具'], fab:'语音 AI',
+ chName:{wechat:'WeChat',whatsapp:'WhatsApp',telegram:'Telegram',mail:'邮件'}, all:'全部',
+ online:'AI 在线', inbox:'收件箱', sumT:'夜间摘要',
+ sumM:'AI 已处理 <b>23 条消息</b>：<b>3</b> 条待回复，<b>1</b> 个高意向',
+ conv:[
+  ['李伟','山东石化','李','请确认 laycan 1月12-15日，FOB 纳霍德卡','9:32'],
+  ['艾哈迈德','海湾贸易','艾','Can you share the price for 5,000 MT diesel EN590?','9:05'],
+  ['奥马尔','德尔塔海运','奥','Laycan moved to 20-22, is it ok for you?','8:47'],
+  ['安娜','物流','安','提单已备好，发给您核对','8:20'],
+  ['莎拉·金','汉江能源','莎','Re: Sample request. COA attached, please confirm','昨天'],
+  ['陈明','宁波燃油','陈','样品已经寄出，单号稍后发您','昨天'],
+  ['伊戈尔','东方仓库','伊','槽车 8:00 起可装车，需要通行证','周二'],
+  ['采购部','波罗的海船燃','采','RFQ: 3,000 MT VLSFO CIF, offer needed by Friday','周一']],
+ back:'收件箱', cName:'李伟', cInit:'李', cRole:'山东石化 采购', hot:'高意向', prim:'主要', emailL:'邮箱',
+ stage:'已报价', ago:'2天前', amt:'$3,060,000', vol:'5,000 吨柴油',
+ next:'下一步：<b>1月12日前确认 laycan</b>',
+ inMsg:'你好，收到报价了。请确认 laycan。', inHint:'',
+ outMsg:'正在核实港口档期，今天答复您。',
+ aiH:'AI 建议回复', lbl:'发送渠道', send:n=>'发送到 '+n, edit:'修改', sent:n=>'已发送到 '+n,
+ draft:{
+  wechat:['李伟您好！确认装期 1月12-15日，价格 612 美元/吨。今天发送发票。',''],
+  whatsapp:['Hi Li Wei! Confirming laycan Jan 12-15, FOB Nakhodka. Price 612 USD/MT, 5,000 MT. Invoice today.','AI 已译为英文，WhatsApp 精简版'],
+  mail:['Dear Li Wei, we confirm laycan January 12-15, FOB Nakhodka: 612 USD/MT, 5,000 MT. Proforma invoice attached.','AI 已译为英文，商务语气，含邮件主题']},
+ date:'12月8日', todayH:'今天', pipe:n=>'漏斗中 '+n+' 笔交易', pipeV:'1,140万美元',
+ stages:['新线索','谈判中','已报价','合同','已付款'],
+ tasksH:'任务', left:n=>'剩余 '+n+' 项',
+ tasks:[['向李伟确认 laycan','山东石化，12:00 前'],['向奥马尔（德尔塔海运）发送报价','VLSFO 3,000 吨，今天'],['与安娜核对提单','物流，14:30'],['向莎拉·金发送 COA','汉江能源']],
+ remH:'提醒', rem1:'艾哈迈德 3 天未回复，WhatsApp 跟进？', rem1b:'WhatsApp 跟进', rem1d:'提醒已发送', rem1t:'已通过 WhatsApp 提醒艾哈迈德',
+ rem2:'莎拉·金 2 天未回复发票，发邮件跟进？', rem2b:'发送邮件',
+ active:n=>n+' 个启用', toolsH:'工具', collH:'工具集', collS:'预设组合',
+ coll:[['贸易：成品油','适用于亚洲和海湾买家的 FOB、CIF 交易',['WeChat','WhatsApp','买家搜索','KYC','Laycan','报价']],
+  ['建筑：报价与竣工资料','预算、商务报价、竣工文档',['报价','预算','竣工资料','邮件']],
+  ['零售与电商平台','订单、评价和库存一站管理',['Telegram','评价','库存']],
+  ['房产中介','房源、看房与客户漏斗',['WhatsApp','看房','房源']]],
+ cnt:n=>n+' 个工具',
+ apply:'应用', applied:'已应用', cfg:(n,c)=>'配置已应用：'+c,
+ oneH:'单项工具',
+ tools:[['买家搜索','按需求和信号查找企业'],['KYC 核查','交易对手、制裁、注册信息'],['Laycan 排期','装货窗口与港口档期'],['聊天翻译','中文、英文、俄文'],['报价生成器','1 分钟生成报价']]
+}};
+let lang=(()=>{const l=new URLSearchParams(location.search).get('lang');return LANGS.includes(l)?l:'ru'})();
+const T=()=>D[lang];
+
+/* shared (language independent) data */
+const CONVM=[['wechat','#E8433B',2],['whatsapp','#FF9F0A',1],['whatsapp','#AF52DE',3],['telegram','#5E5CE6',0],['mail','#30B0C7',1],['wechat','#34C759',0],['telegram','#0A84FF',0],['mail','#FF6482',0]];
+const STAGEM=[12,8,5,3,2], STAGEC=['#8E8E93','#0A84FF','#FF9F0A','#5E5CE6','#34C759'];
+const TASKM=[['wechat',false],['whatsapp',false],['telegram',false],['mail',true]];
+const COLLM=[
+ {col:'#0A84FF',tc:[C.wechat,C.whatsapp,'#0A84FF','#FF9F0A','#5E5CE6','#34C759'],c:6,p:'<path d="M12 3c3 4 5 6.500 5 10a5 5 0 0 1-10 0c0-3.500 2-6 5-10z"/>'},
+ {col:'#FF9F0A',tc:['#34C759','#0A84FF','#5E5CE6',C.mail],c:5,p:'<path d="M3 20h18M5 20V9l7-5 7 5v11M10 20v-6h4v6"/>'},
+ {col:'#AF52DE',tc:[C.telegram,'#FF9F0A','#0A84FF'],c:4,p:'<path d="M6 7h13l-1.500 9H8zM6 7 5 4H3M9 20h.01M17 20h.01"/>'},
+ {col:'#34C759',tc:[C.whatsapp,'#5E5CE6','#0A84FF'],c:5,p:'<path d="M4 20V8l8-5 8 5v12zM9 20v-6h6v6"/>'}];
+const TOOLM=[[true,P.spark],[true,'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>'],[true,'<rect x="3.500" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.500 10h17"/>'],[false,'<path d="M4 5h9M8.500 3v2M6 5c0 4 3 7 6 8M11 5c0 3-3 6-7 8M13 20l4-9 4 9M14.500 17h5"/>'],[false,'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>']];
+
+const CNm=ch=>T().chName[ch];
+const lsw=()=>`<span class="lsw" role="group" aria-label="Language">${[['ru','RU'],['en','EN'],['zh','中文']].map(([k,l])=>`<button data-lang="${k}" class="${lang===k?'on':''}">${l}</button>`).join('')}</span>`;
+const head=(right)=>`<div class="brand">${logo}<span>Pult AI Agent</span><span class="sp"></span>${lsw()}${right||''}</div>`;
 const badge=(ch)=>`<span class="badge" style="background:${C[ch]}">${ICON[ch]}</span>`;
+function bindLang(){document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+
+function renderTabs(){
+ document.getElementById('tabbar').innerHTML=['inbox','contact','today','tools'].map((k,i)=>`<button class="tab" data-t="${k}">${ic(P[k],25,1.9)}<span>${T().tabs[i]}</span></button>`).join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
+ document.querySelector('.fab').setAttribute('aria-label',T().fab);
+}
 
 /* INBOX */
-const CONV=[
- {n:'Ли Вэй',s:'Shandong Petro',ch:'wechat',col:'#E8433B',i:'ЛВ',p:'请确认 laycan 12-15 января, FOB Находка',t:'9:32',u:2},
- {n:'Ахмед',s:'Gulf Trading',ch:'whatsapp',col:'#FF9F0A',i:'А',p:'Can you share the price for 5,000 MT diesel EN590?',t:'9:05',u:1},
- {n:'Omar',s:'Delta Marine',ch:'whatsapp',col:'#AF52DE',i:'O',p:'Laycan moved to 20-22, is it ok for you?',t:'8:47',u:3},
- {n:'Анна',s:'логистика',ch:'telegram',col:'#5E5CE6',i:'А',p:'Коносамент готов, отправляю на проверку',t:'8:20',u:0},
- {n:'Sarah Kim',s:'Han River Energy',ch:'mail',col:'#30B0C7',i:'SK',p:'Re: Sample request. COA attached, please confirm',t:'Вчера',u:1},
- {n:'陈明',s:'Ningbo Fuel',ch:'wechat',col:'#34C759',i:'陈',p:'样品已经寄出，单号稍后发您',t:'Вчера',u:0},
- {n:'Игорь',s:'склад Восток',ch:'telegram',col:'#0A84FF',i:'И',p:'Цистерны под погрузку с 8:00, нужен допуск',t:'Вт',u:0},
- {n:'Procurement',s:'Baltic Bunker',ch:'mail',col:'#FF6482',i:'BB',p:'RFQ: 3,000 MT VLSFO CIF, offer needed by Friday',t:'Пн',u:0}
-];
 let flt='all';
 function renderInbox(){
- const list=CONV.filter(c=>flt==='all'||c.ch===flt);
- const chips=[['all','Все'],['wechat','WeChat'],['whatsapp','WhatsApp'],['telegram','Telegram'],['mail','Почта']];
- document.getElementById('inbox').innerHTML=`${head('<span class="pill-ai"><span class="dot"></span>ИИ онлайн</span>')}
- <h1>Входящие</h1>
- <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} Сводка за ночь</div><div class="m">ИИ разобрал <b>23 сообщения</b>: <b>3</b> ждут ответа, <b>1 горячий лид</b></div></div>
+ const t=T();
+ const list=t.conv.map((c,i)=>({n:c[0],s:c[1],i:c[2],p:c[3],t:c[4],ch:CONVM[i][0],col:CONVM[i][1],u:CONVM[i][2]})).filter(c=>flt==='all'||c.ch===flt);
+ const chips=[['all',t.all],['wechat','WeChat'],['whatsapp','WhatsApp'],['telegram','Telegram'],['mail',t.chName.mail]];
+ document.getElementById('inbox').innerHTML=`${head('<span class="pill-ai"><span class="dot"></span>'+t.online+'</span>')}
+ <h1>${t.inbox}</h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${t.sumT}</div><div class="m">${t.sumM}</div></div>
  <div class="chips">${chips.map(([k,l])=>`<button class="chip ${flt===k?'on':''}" data-f="${k}">${k!=='all'?`<i style="background:${flt===k?'#fff':C[k]}"></i>`:''}${l}</button>`).join('')}</div>
  <div>${list.map(c=>`<button class="conv" data-go="contact"><div class="av" style="background:${c.col}">${c.i}${badge(c.ch)}</div><div class="cb"><div class="row1"><div class="nm">${c.n} <small>${c.s}</small></div><div class="tm" style="${c.u?'color:var(--accent);font-weight:600':''}">${c.t}</div></div><div class="row2"><div class="pv">${c.p}</div>${c.u?`<div class="un">${c.u}</div>`:''}</div></div></button>`).join('')}</div>`;
  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;renderInbox()});
- document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+ document.querySelectorAll('#inbox [data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+ bindLang();
 }
 
 /* CONTACT */
 let touch='wechat';
-const DRAFT={
- wechat:['李伟您好！确认装期 1月12-15日，价格 612 美元/吨。今天发送发票。','Перевод: laycan 12-15 янв, 612 USD/MT, инвойс сегодня'],
- whatsapp:['Hi Li Wei! Confirming laycan Jan 12-15, FOB Nakhodka. Price 612 USD/MT, 5,000 MT. Invoice today.','ИИ перевел: на английском, коротко для WhatsApp'],
- mail:['Dear Li Wei, we confirm laycan January 12-15, FOB Nakhodka: 612 USD/MT, 5,000 MT. Proforma invoice attached.','ИИ перевел: на английском, деловой тон, с темой письма']
-};
 function renderContact(){
- const d=DRAFT[touch];
- document.getElementById('contact').innerHTML=`<button class="back" data-go="inbox">${ic(P.back,22,2.4)}Входящие</button>
- <div class="chead"><div class="av">ЛВ${badge('wechat')}</div><div><h2>Ли Вэй</h2><p>Закупки, Shandong Petro <span class="pill-ai" style="margin-left:4px"><span class="dot"></span>Горячий</span></p></div></div>
- <div class="chrow"><div class="chn"><span class="ic" style="background:${C.wechat}">${ICON.wechat}</span><div style="min-width:0"><span>WeChat</span><small>основной</small></div></div><div class="chn"><span class="ic" style="background:${C.mail}">${ICON.mail}</span><div style="min-width:0"><span>liwei@shpetro.cn</span><small>почта</small></div></div></div>
- <div class="card deal"><div class="top"><span class="stage">КП отправлено</span><span class="tm">2 дня назад</span></div>
-  <div class="amt" style="margin-top:6px;font-size:20px">$ 3 060 000 <small style="font-size:13px;color:var(--sub);font-weight:500">5 000 MT дизель</small></div>
-  <div class="nx">${ic(P.clock,18,2,'#0A84FF')}<span>Следующий шаг: <b>laycan до 12 янв</b></span></div></div>
+ const t=T(), d=t.draft[touch];
+ document.getElementById('contact').innerHTML=`<div class="brand" style="padding-top:6px"><button class="back" data-go="inbox" style="padding:0">${ic(P.back,22,2.4)}${t.back}</button><span class="sp"></span>${lsw()}</div>
+ <div class="chead"><div class="av">${t.cInit}${badge('wechat')}</div><div><h2>${t.cName}</h2><p>${t.cRole} <span class="pill-ai" style="margin-left:4px"><span class="dot"></span>${t.hot}</span></p></div></div>
+ <div class="chrow"><div class="chn"><span class="ic" style="background:${C.wechat}">${ICON.wechat}</span><div style="min-width:0"><span>WeChat</span><small>${t.prim}</small></div></div><div class="chn"><span class="ic" style="background:${C.mail}">${ICON.mail}</span><div style="min-width:0"><span>liwei@shpetro.cn</span><small>${t.emailL}</small></div></div></div>
+ <div class="card deal"><div class="top"><span class="stage">${t.stage}</span><span class="tm">${t.ago}</span></div>
+  <div class="amt" style="margin-top:6px;font-size:20px">${t.amt} <small style="font-size:13px;color:var(--sub);font-weight:500">${t.vol}</small></div>
+  <div class="nx">${ic(P.clock,18,2,'#0A84FF')}<span>${t.next}</span></div></div>
  <div class="thread">
-  <div class="msg in">你好，收到报价了。请确认 laycan。<em>Подтвердите laycan 12-15 января, FOB Находка</em></div>
-  <div class="msg out">Проверяем слот в порту, ответим сегодня.</div>
+  <div class="msg in">${t.inMsg}${t.inHint?`<em>${t.inHint}</em>`:''}</div>
+  <div class="msg out">${t.outMsg}</div>
  </div>
- <div class="draft"><div class="h">${ic(P.spark,15,2.2)} ИИ предлагает ответ</div>
-  <div class="tx">${d[0]}<small>${d[1]}</small></div>
-  <div class="lbl" style="margin-top:10px">Касание: канал отправки</div>
-  <div class="seg">${['wechat','whatsapp','mail'].map(k=>`<button data-tc="${k}" class="${touch===k?'on':''}"><i style="background:${C[k]}"></i>${CN[k]}</button>`).join('')}</div>
-  <div class="btns"><button class="btn p" id="sendBtn">Отправить в ${CN[touch]}</button><button class="btn s">Изменить</button></div></div>`;
+ <div class="draft"><div class="h">${ic(P.spark,15,2.2)} ${t.aiH}</div>
+  <div class="tx">${d[0]}${d[1]?`<small>${d[1]}</small>`:''}</div>
+  <div class="lbl" style="margin-top:10px">${t.lbl}</div>
+  <div class="seg">${['wechat','whatsapp','mail'].map(k=>`<button data-tc="${k}" class="${touch===k?'on':''}"><i style="background:${C[k]}"></i>${CNm(k)}</button>`).join('')}</div>
+  <div class="btns"><button class="btn p" id="sendBtn">${t.send(CNm(touch))}</button><button class="btn s">${t.edit}</button></div></div>`;
  document.querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{touch=b.dataset.tc;renderContact()});
  document.getElementById('sendBtn').style.background=C[touch];
- document.getElementById('sendBtn').onclick=()=>toast('Отправлено в '+CN[touch]);
+ document.getElementById('sendBtn').onclick=()=>toast(t.sent(CNm(touch)));
  document.querySelectorAll('#contact [data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+ bindLang();
 }
 
 /* TODAY */
-const TASKS=[
- {t:'Подтвердить laycan Ли Вэю',s:'Shandong Petro, до 12:00',ch:'wechat',d:false},
- {t:'Отправить КП Omar (Delta Marine)',s:'VLSFO 3 000 MT, сегодня',ch:'whatsapp',d:false},
- {t:'Проверить коносамент с Анной',s:'логистика, 14:30',ch:'telegram',d:false},
- {t:'Выслать COA Sarah Kim',s:'Han River Energy',ch:'mail',d:true},
-];
-const STAGES=[['Новые',12,'#8E8E93'],['Переговоры',8,'#0A84FF'],['КП отправлено',5,'#FF9F0A'],['Договор',3,'#5E5CE6'],['Оплачено',2,'#34C759']];
 let remDone=false;
+const tdone=TASKM.map(x=>x[1]);
 function renderToday(){
- const tot=STAGES.reduce((a,s)=>a+s[1],0);
- const left=TASKS.filter(t=>!t.d).length;
- document.getElementById('today').innerHTML=`${head('<span class="pill-ai">8 дек</span>')}
- <h1>Сегодня</h1>
- <div class="card pipe" style="margin-bottom:0"><div class="sum"><b>${tot} сделок в воронке</b><span>$ 11,4 млн</span></div>
-  <div class="bar">${STAGES.map(s=>`<div style="flex:${s[1]};background:${s[2]}"></div>`).join('')}</div>
-  <div class="legend">${STAGES.map(s=>`<div class="lg"><i style="background:${s[2]}"></i>${s[0]}<b>${s[1]}</b></div>`).join('')}</div></div>
- <div class="sec"><h3>Задачи</h3><span>осталось ${left}</span></div>
- <div class="card" style="overflow:hidden">${TASKS.map((t,i)=>`<button class="task ${t.d?'done':''}" data-k="${i}"><span class="ck">${ic(P.check,14,3.5,'#fff')}</span><div><div class="tt">${t.t}</div><div class="ts"><span class="tag" style="background:${C[t.ch]}">${CN[t.ch]}</span>${t.s}</div></div></button>`).join('')}</div>
- <div class="sec"><h3>Напоминания</h3><span>2</span></div>
- <div class="card rem"><div class="q"><span class="ic" style="background:rgba(37,211,102,.15)">${ic(P.bell,18,2,'#1a9c4f')}</span><span>Ахмед не отвечает 3 дня, напомнить в WhatsApp?</span></div>
-  <button class="btn ${remDone?'done':'wa'}" id="remBtn">${remDone?'Напоминание отправлено':'Напомнить в WhatsApp'}</button></div>
- <div class="card rem"><div class="q"><span class="ic" style="background:rgba(10,132,255,.12)">${ic(P.clock,18,2,'#0A84FF')}</span><span>Sarah Kim: счёт без ответа 2 дня, написать на почту?</span></div>
-  <button class="btn ac">Написать на почту</button></div>`;
- document.querySelectorAll('.task').forEach(b=>b.onclick=()=>{const t=TASKS[b.dataset.k];t.d=!t.d;renderToday()});
- document.getElementById('remBtn').onclick=()=>{remDone=true;renderToday();toast('Напоминание ушло Ахмеду в WhatsApp')};
+ const t=T();
+ const tot=STAGEM.reduce((a,s)=>a+s,0);
+ const left=tdone.filter(x=>!x).length;
+ document.getElementById('today').innerHTML=`${head('<span class="pill-ai">'+t.date+'</span>')}
+ <h1>${t.todayH}</h1>
+ <div class="card pipe" style="margin-bottom:0"><div class="sum"><b>${t.pipe(tot)}</b><span>${t.pipeV}</span></div>
+  <div class="bar">${STAGEM.map((n,i)=>`<div style="flex:${n};background:${STAGEC[i]}"></div>`).join('')}</div>
+  <div class="legend">${STAGEM.map((n,i)=>`<div class="lg"><i style="background:${STAGEC[i]}"></i>${t.stages[i]}<b>${n}</b></div>`).join('')}</div></div>
+ <div class="sec"><h3>${t.tasksH}</h3><span>${t.left(left)}</span></div>
+ <div class="card" style="overflow:hidden">${t.tasks.map((k,i)=>`<button class="task ${tdone[i]?'done':''}" data-k="${i}"><span class="ck">${ic(P.check,14,3.5,'#fff')}</span><div><div class="tt">${k[0]}</div><div class="ts"><span class="tag" style="background:${C[TASKM[i][0]]}">${CNm(TASKM[i][0])}</span>${k[1]}</div></div></button>`).join('')}</div>
+ <div class="sec"><h3>${t.remH}</h3><span>2</span></div>
+ <div class="card rem"><div class="q"><span class="ic" style="background:rgba(37,211,102,.15)">${ic(P.bell,18,2,'#1a9c4f')}</span><span>${t.rem1}</span></div>
+  <button class="btn ${remDone?'done':'wa'}" id="remBtn">${remDone?t.rem1d:t.rem1b}</button></div>
+ <div class="card rem"><div class="q"><span class="ic" style="background:rgba(10,132,255,.12)">${ic(P.clock,18,2,'#0A84FF')}</span><span>${t.rem2}</span></div>
+  <button class="btn ac">${t.rem2b}</button></div>`;
+ document.querySelectorAll('.task').forEach(b=>b.onclick=()=>{tdone[b.dataset.k]=!tdone[b.dataset.k];renderToday()});
+ document.getElementById('remBtn').onclick=()=>{remDone=true;renderToday();toast(T().rem1t)};
+ bindLang();
 }
 
 /* TOOLS */
-const COLL=[
- {n:'Трейдинг: нефтепродукты',d:'Для сделок FOB и CIF с покупателями из Азии и Залива',col:'#0A84FF',tags:[['WeChat',C.wechat],['WhatsApp',C.wa||C.whatsapp],['Поиск покупателей','#0A84FF'],['KYC','#FF9F0A'],['Laycan','#5E5CE6'],['КП','#34C759']],c:6,p:'<path d="M12 3c3 4 5 6.500 5 10a5 5 0 0 1-10 0c0-3.500 2-6 5-10z"/>'},
- {n:'Стройка: КП и ИД',d:'Сметы, коммерческие предложения, исполнительная документация',col:'#FF9F0A',tags:[['КП','#34C759'],['Сметы','#0A84FF'],['ИД','#5E5CE6'],['Почта',C.mail]],c:5,p:'<path d="M3 20h18M5 20V9l7-5 7 5v11M10 20v-6h4v6"/>'},
- {n:'Розница и маркетплейсы',d:'Заказы, отзывы и остатки в одном окне',col:'#AF52DE',tags:[['Telegram',C.telegram],['Отзывы','#FF9F0A'],['Остатки','#0A84FF']],c:4,p:'<path d="M6 7h13l-1.500 9H8zM6 7 5 4H3M9 20h.01M17 20h.01"/>'},
- {n:'Агентство недвижимости',d:'Объекты, показы и воронка клиентов',col:'#34C759',tags:[['WhatsApp',C.whatsapp],['Показы','#5E5CE6'],['Объекты','#0A84FF']],c:5,p:'<path d="M4 20V8l8-5 8 5v12zM9 20v-6h6v6"/>'}
-];
-const TOOLS=[
- ['Поиск покупателей','Находит компании по запросу и сигналам',true,P.spark],
- ['KYC проверка','Контрагент, санкции, регистрация',true,'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>'],
- ['Laycan планировщик','Окна погрузки и слоты порта',true,'<rect x="3.500" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.500 10h17"/>'],
- ['Перевод чатов','Китайский, английский, русский',false,'<path d="M4 5h9M8.500 3v2M6 5c0 4 3 7 6 8M11 5c0 3-3 6-7 8M13 20l4-9 4 9M14.500 17h5"/>'],
- ['Генератор КП','Предложение за 1 минуту',false,'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>']
-];
 let applied=-1;
-let tsw=TOOLS.map(t=>t[2]);
+let tsw=TOOLM.map(t=>t[0]);
 function renderTools(){
- document.getElementById('tools').innerHTML=`${head('<span class="pill-ai">'+tsw.filter(Boolean).length+' активно</span>')}
- <h1>Инструменты</h1>
- <div class="sec" style="margin-top:0"><h3>Коллекции</h3><span>готовые наборы</span></div>
- ${COLL.map((c,i)=>`<div class="card coll ${applied===i?'act':''}" data-c="${i}"><div class="h"><span class="ico" style="background:${c.col}1f;color:${c.col}">${ic(c.p,24,2)}</span><div style="flex:1;min-width:0"><h4>${c.n}</h4><p>${c.d}</p></div></div>
-  <div class="tags">${c.tags.map(t=>`<span><i style="background:${t[1]}"></i>${t[0]}</span>`).join('')}</div>
-  <div class="ft"><small>${c.c} ${pl(c.c)}</small><button class="apply">${applied===i?ic(P.check,14,3.2)+' Применено':'Применить'}</button></div></div>`).join('')}
- <div class="sec"><h3>Отдельные инструменты</h3></div>
- <div class="card" style="overflow:hidden">${TOOLS.map((t,i)=>`<div class="tool"><span class="ti">${ic(t[3],18,2)}</span><div class="tn"><b>${t[0]}</b><small>${t[1]}</small></div><button class="sw ${tsw[i]?'on':''}" data-s="${i}" aria-label="${t[0]}"></button></div>`).join('')}</div>`;
- document.querySelectorAll('.coll').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;applied=i;tsw=tsw.map((_,k)=>k<3||i===0&&k<4);renderTools();toast('Конфигурация применена: '+COLL[i].c+' '+pl(COLL[i].c))});
- document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{tsw[b.dataset.s]=!tsw[b.dataset.s];renderTools()});
+ const t=T();
+ document.getElementById('tools').innerHTML=`${head('<span class="pill-ai">'+t.active(tsw.filter(Boolean).length)+'</span>')}
+ <h1>${t.toolsH}</h1>
+ <div class="sec" style="margin-top:0"><h3>${t.collH}</h3><span>${t.collS}</span></div>
+ ${COLLM.map((c,i)=>`<div class="card coll ${applied===i?'act':''}" data-c="${i}"><div class="h"><span class="ico" style="background:${c.col}1f;color:${c.col}">${ic(c.p,24,2)}</span><div style="flex:1;min-width:0"><h4>${t.coll[i][0]}</h4><p>${t.coll[i][1]}</p></div></div>
+  <div class="tags">${t.coll[i][2].map((l,k)=>`<span><i style="background:${c.tc[k]}"></i>${l}</span>`).join('')}</div>
+  <div class="ft"><small>${t.cnt(c.c)}</small><button class="apply">${applied===i?ic(P.check,14,3.2)+' '+t.applied:t.apply}</button></div></div>`).join('')}
+ <div class="sec"><h3>${t.oneH}</h3></div>
+ <div class="card" style="overflow:hidden">${TOOLM.map((m,i)=>`<div class="tool"><span class="ti">${ic(m[1],18,2)}</span><div class="tn"><b>${t.tools[i][0]}</b><small>${t.tools[i][1]}</small></div><button class="sw ${tsw[i]?'on':''}" data-s="${i}" aria-label="${t.tools[i][0]}"></button></div>`).join('')}</div>`;
+ document.querySelectorAll('.coll').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;applied=i;tsw=tsw.map((_,k)=>k<3||i===0&&k<4);renderTools();toast(T().cfg(COLLM[i].c,T().cnt(COLLM[i].c)))});
+ document.querySelectorAll('.sw').forEach(b=>b.onclick=e=>{e.stopPropagation();tsw[b.dataset.s]=!tsw[b.dataset.s];renderTools()});
+ bindLang();
 }
 
-const pl=n=>n%10===1&&n!==11?'инструмент':(n%10>=2&&n%10<=4&&(n<10||n>20))?'инструмента':'инструментов';
 let tt;
 function toast(m){const t=document.getElementById('toast');document.getElementById('toastTx').textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
 function show(k){
@@ -330,9 +451,21 @@ function show(k){
  document.querySelector('.fab').style.display=k==='contact'?'none':'';
  if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
 }
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
+function renderAll(){document.documentElement.lang=lang==='zh'?'zh-CN':lang;renderTabs();renderInbox();renderContact();renderToday();renderTools()}
+function setLang(l){
+ if(!LANGS.includes(l))return;
+ const cur=(document.querySelector('.screen.on')||{}).id||'inbox';
+ const sc=document.getElementById(cur).scrollTop;
+ lang=l;
+ const u=new URL(location.href);u.searchParams.set('lang',l);u.hash='#'+cur;
+ history.replaceState(null,'',u.pathname+u.search+u.hash);
+ renderAll();
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===cur));
+ document.getElementById(cur).scrollTop=sc;
+ document.getElementById('toast').classList.remove('show');
+}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
-renderInbox();renderContact();renderToday();renderTools();
+renderAll();
 show(location.hash.slice(1)||'inbox');
 </script>
 </body>
