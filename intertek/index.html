@@ -2,182 +2,358 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#122720">
-<title>Пульт · Продажи услуг Intertek</title>
-<meta name="description" content="Интерактивное демо поиска трейдеров и ведения B2B-продаж на учебных данных.">
+<meta name="theme-color" content="#172922">
+<title>Pult AI Agent · Продажи Intertek</title>
+<meta name="description" content="Интерактивное демо рабочего дня менеджера Intertek: поиск трейдеров, переписка, сделки и следующие касания.">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--forest:#122720;--green:#22684c;--ink:#152b23;--muted:#52655c;--line:#d5e0d9;--paper:#f0f4ee;--white:#fff}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-.hero{background:var(--forest);color:#fff;padding:22px max(20px,calc((100vw - 1060px)/2)) 32px}
-.brand{font-weight:750;display:flex;align-items:center;gap:12px}
-.brand span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#b9edaa;color:var(--forest);font-size:20px}
-h1{font-size:clamp(34px,6vw,57px);font-weight:720;letter-spacing:-.05em;line-height:1.04;margin:25px 0 12px;max-width:660px}
-.hero p{color:#d2e3da;margin:0;max-width:670px}
-main{max-width:1100px;margin:auto;padding:20px}
-.tabs,.filters{display:flex;gap:6px;flex-wrap:wrap}
-.tabs{margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:10px}
-button,input{font:inherit}
-button{color:inherit;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 13px;min-height:44px;font-size:14px;font-weight:650}
-button:hover{border-color:var(--green)}
-button:focus-visible,input:focus-visible{outline:3px solid #2d8259;outline-offset:3px}
-button[aria-pressed=true],.primary{background:var(--green);border-color:var(--green);color:white}
-.panel,.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px}
-h2{font-size:23px;margin:0 0 8px;letter-spacing:-.03em}
-h3{margin:0;font-size:17px}
-p{margin:8px 0}
+:root{color-scheme:light;--text:#172c24;--muted:#52665e;--hint:#6c7d76;--green:#1f624a;--lime:#d9f09b;--bg:#edf1eb;--paper:#fff;--line:#dce4dc;--soft:#eef5ea;--warm:#f6efd9;--amber:#725313;--radius:17px}
+body{margin:0;color:var(--text);background:var(--bg);font:15px/1.48 system-ui,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;min-height:44px;color:inherit}
+button,a,input,textarea,select{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #347758;outline-offset:3px}
+a{color:var(--green)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,5vw,47px);letter-spacing:-.055em;line-height:1.04}
+h2{font-size:20px;letter-spacing:-.035em}
+h3{font-size:16px;letter-spacing:-.02em}
 small,.muted{color:var(--muted)}
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}
-.card{display:flex;align-items:flex-start;flex-direction:column;gap:6px}
-.card p{margin:0}
-.card button{margin-top:auto}
-label{display:block;font-weight:630;margin:12px 0 5px}
-input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--ink)}
-.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start}
-.draft{background:var(--paper);padding:12px;border-radius:8px;margin:10px 0;white-space:pre-line}
-.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-footer{color:var(--muted);margin:18px 0 0;font-size:13px}
-footer a{color:var(--green)}
-.status{color:var(--green);font-weight:650}
-@media(max-width:650px){main{padding:14px}.layout{grid-template-columns:1fr}.hero{padding-bottom:24px}}
+.top{background:#172922;color:#fff}
+.top .inner{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.inner,main{max-width:1070px;margin:auto}
+.brand,.row,.actions{display:flex;align-items:center;gap:10px}
+.brand{font-weight:750;line-height:1.15}
+.brand small{display:block;color:#b8cbbc;font-size:11px;font-weight:560;margin-top:3px}
+.mark{background:var(--lime);border-radius:11px;color:#172922;display:grid;place-items:center;width:37px;height:37px;font-size:20px}
+.demo{background:#ffffff16;border-radius:20px;padding:5px 10px;color:#e3eddf;font-size:12px;white-space:nowrap}
+main{padding:20px 20px 27px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+nav button,.chip,.button{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:13px;font-weight:680}
+nav button[aria-current=page],.button.primary{color:#fff;background:var(--green);border-color:var(--green)}
+button:disabled{opacity:.55;cursor:default}
+.chip[aria-pressed=true]{background:var(--soft);border-color:#90b49c;color:#214b38}
+.hero{background:#1b3c2d;color:white;border-radius:var(--radius);padding:24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:19px;align-items:end}
+.hero p{color:#dbe8dd;margin-top:9px;max-width:580px}
+.eyebrow{display:block;color:#4f6c5a;font-size:12px;font-weight:750;margin-bottom:6px;letter-spacing:.025em}
+.hero .eyebrow{color:var(--lime)}
+.hero .button{background:var(--lime);border-color:var(--lime);color:#182d20;justify-self:start}
+.stats,.cards,.split,.pipeline{display:grid;gap:12px}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 18px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.split{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:start}
+.pipeline{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;align-items:start}
+.panel,.card,.stat,.column{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px}
+.stat b{display:block;font-size:27px;line-height:1.1;margin-bottom:5px}
+.stat span{font-size:12px;color:var(--muted);display:block}
+.column{background:#e5ebe3;padding:11px}
+.column h2{font-size:15px;margin-bottom:8px}
+.column .card+.card,.panel+.panel,.message+.message{margin-top:9px}
+.card{min-width:0;overflow-wrap:anywhere}
+.card p,.panel p{margin-top:7px}
+.card .actions,.panel .actions{margin-top:11px}
+.head{margin-bottom:13px}
+.head p{margin-top:6px;color:var(--muted)}
+.head .button{margin-bottom:8px}
+.actions,.filters{display:flex;gap:7px;flex-wrap:wrap}
+.between{justify-content:space-between;align-items:center}
+.tag{display:inline-block;background:var(--soft);border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700;color:#285740}
+.tag.warm{background:var(--warm);color:var(--amber)}
+.meta{font-size:12px;color:var(--muted)}
+.filters{margin:8px 0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+label{display:block;font-weight:650;font-size:13px;margin:9px 0 4px}
+input:not([type=checkbox]),textarea,select{width:100%;border:1px solid #b9cbbf;border-radius:8px;background:#fff;color:var(--text);padding:9px 10px;min-height:44px}
+textarea{min-height:150px;resize:vertical}
+.choice{display:flex;gap:8px;align-items:flex-start;margin:0;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line)}
+.choice input{accent-color:var(--green);height:18px;width:18px}
+dl{margin:8px 0 0}
+dt{font-size:12px;color:var(--muted);margin-top:8px}
+dd{margin:1px 0 0;font-weight:620;overflow-wrap:anywhere}
+.message{background:#f0f3ef;border-radius:11px;padding:11px;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.out{background:#e7f2e7}
+.message .meta{display:block;margin-bottom:5px}
+.task{padding:11px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task .button{margin-top:6px}
+.status{color:var(--green);font-weight:650;margin-top:11px}
+footer{margin-top:20px;font-size:12px;color:var(--muted)}
+footer p{margin:5px 0}
+footer button{border:0;background:transparent;text-decoration:underline;color:var(--green);padding:0}
+[hidden]{display:none!important}
+@media(max-width:680px){
+ .top .inner{padding:12px 14px}
+ main{padding:12px 12px 77px}
+ nav{position:fixed;z-index:2;left:0;right:0;bottom:0;background:#f8faf6;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:0;padding:5px 5px max(5px,env(safe-area-inset-bottom))}
+ nav button{border:0;padding:6px 0;background:none;font-size:11px;white-space:nowrap}
+ .hero{grid-template-columns:1fr;padding:16px;gap:13px}
+ .stats,.cards,.split,.pipeline{gap:8px}
+ .stat{padding:10px 7px}
+ .split,.cards,.pipeline{grid-template-columns:1fr}
+ .hero p{font-size:14px}
+}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="brand"><span aria-hidden="true">П</span> Пульт AI Agent</div>
-  <h1>Поиск трейдеров для Intertek</h1>
-  <p>От сигнала об отгрузке до следующего касания. Попробуйте сценарий на учебных компаниях.</p>
-</header>
+<header class="top"><div class="inner">
+ <div class="brand"><span class="mark" aria-hidden="true">П</span><div>Pult AI Agent<small>Рабочее место продаж · Intertek</small></div></div>
+ <span class="demo">Учебные данные</span>
+</div></header>
 <main>
-  <nav class="tabs" aria-label="Разделы демо">
-    <button data-view="search" aria-pressed="true">Поиск</button>
-    <button data-view="pipeline" aria-pressed="false">Воронка <span id="count">0</span></button>
-  </nav>
-  <section id="screen" aria-label="Рабочая область"></section>
-  <p id="status" class="status" role="status"></p>
-  <footer>Демо использует вымышленные компании, сигналы и переписку. Действия выполняются внутри страницы. <a href="https://www.intertek.com/agriculture/" target="_blank" rel="noopener">Услуги Intertek для агрорынка</a></footer>
+ <nav id="nav" aria-label="Разделы Пульта"></nav>
+ <section id="screen" aria-label="Рабочая область"></section>
+ <div id="status" class="status" role="status"></div>
+ <footer>
+  <p>Компании, заявки, суммы и переписка вымышлены. Отправка и ответы имитируются. Изменения хранятся в этом браузере.</p>
+  <p><a href="https://www.intertek.com/agriculture/" target="_blank" rel="noopener">Агроуслуги Intertek</a> · <button type="button" data-action="reset">Начать демо заново</button></p>
+ </footer>
 </main>
 <script>
 const leads = [
-  {id:'grain', name:'Пример · трейдер зерна', category:'Зерно', route:'Росток → Александрия', signal:'Готовит экспортную партию пшеницы. Покупатель просит независимую проверку партии.', service:'Отбор проб и анализ качества перед погрузкой.', question:'Из какого порта и в какие даты планируется отгрузка пшеницы?'},
-  {id:'oil', name:'Пример · трейдер масел', category:'Масла', route:'Роттердам → Антверпен', signal:'Покупатель запросил подтверждение спецификации партии растительного масла.', service:'Отбор проб и лабораторный анализ по согласованной спецификации.', question:'Какие показатели масла и метод отбора проб указаны в контракте?'},
-  {id:'fertilizer', name:'Пример · трейдер удобрений', category:'Удобрения', route:'Гамбург → Гданьск', signal:'Новая партия удобрений. Покупатель хочет сверить количество и состояние груза при погрузке.', service:'Инспекция погрузки, отбор проб и проверка количества.', question:'Когда планируется погрузка и какие документы нужны покупателю?'}
+  {id:'grain',name:'Elbmark Grain',category:'Зерно',country:'Германия',route:'Росток → Александрия',product:'Пшеница, 24 000 т',priority:'Высокий',source:'Учебный сигнал · объявление о закупке',fresh:'Сегодня',signal:'Покупатель просит независимый контроль качества перед погрузкой экспортной партии.',service:'Отбор проб и анализ качества перед погрузкой.',person:'Менеджер по экспортным операциям',amount:4200,fields:['Порт и окно погрузки','Показатели качества по контракту','Требуемый отчёт и срок'],question:'Could you share the loading dates and the quality parameters in the contract?',reply:'Loading is planned for 22–24 December in Rostock. We need moisture, protein and a signed report before departure.'},
+  {id:'oil',name:'Lowbank Oils',category:'Масла',country:'Нидерланды',route:'Роттердам → Антверпен',product:'Подсолнечное масло, 1 800 т',priority:'Высокий',source:'Учебный сигнал · закупочный запрос',fresh:'Сегодня',signal:'Импортёр требует подтвердить спецификацию партии до её приёмки.',service:'Отбор проб и лабораторный анализ по согласованной спецификации.',person:'Руководитель закупок и качества',amount:3100,fields:['Продукт и объём партии','Методы отбора проб и показатели','Срок получения результатов'],question:'Which parameters and sampling method are specified in the contract?',reply:'The shipment is 1,800 tonnes. Our buyer needs FFA and peroxide value results before acceptance.'},
+  {id:'fertilizer',name:'Nordhafen Crop Supply',category:'Удобрения',country:'Германия',route:'Гамбург → Гданьск',product:'Гранулированные удобрения, 8 000 т',priority:'Высокий',source:'Учебный сигнал · график отгрузок',fresh:'Сегодня',signal:'Новая партия. Покупатель хочет сверить количество и состояние груза при погрузке.',service:'Инспекция погрузки, отбор проб и проверка количества.',person:'Менеджер по логистике',amount:5800,fields:['Порт, окно и темп погрузки','Способ проверки количества','Объём отбора проб и формат отчёта'],question:'When is loading scheduled, and which inspection documents does the buyer require?',reply:'Loading in Hamburg starts on 21 December. The buyer needs a quantity report and retained samples.'},
+  {id:'pulse',name:'Kronfeld Commodities',category:'Зерно',country:'Польша',route:'Гдыня → Измир',product:'Кормовой ячмень, 12 000 т',priority:'Обычный',source:'Учебный сигнал · отраслевой каталог',fresh:'Вчера',signal:'Трейдер изучает новый маршрут. Условия контроля партии пока не известны.',service:'Уточнить условия контракта и предложить контроль качества перед отгрузкой.',person:'Менеджер по торговым операциям',amount:2800,fields:['Порт погрузки','Спецификация партии','Сторона, заказывающая инспекцию'],question:'Do you already have the loading port and an inspection requirement for the first shipment?',reply:'We are considering Gdynia. Our contract quality requirements are still being drafted.'},
+  {id:'rape',name:'Veldhaven Ingredients',category:'Масла',country:'Бельгия',route:'Гент → Бремен',product:'Рапсовое масло, 900 т',priority:'Обычный',source:'Учебный сигнал · заявка поставщика',fresh:'Вчера',signal:'Партия готовится к перевозке. Покупатель обсуждает подтверждение параметров перед приёмкой.',service:'Согласовать отбор контрольных проб в пункте погрузки.',person:'Координатор качества',amount:1900,fields:['Точка отбора проб','Запрашиваемые параметры','Срок выдачи протокола'],question:'At what point should the samples be taken, and which parameters need to be tested?',reply:'The buyer prefers samples at Gent. We can share the parameter list tomorrow.'},
+  {id:'potash',name:'Weichsel Agro Bulk',category:'Удобрения',country:'Польша',route:'Щецин → Клайпеда',product:'Калийные удобрения, 5 000 т',priority:'Обычный',source:'Учебный сигнал · отраслевой бюллетень',fresh:'Вчера',signal:'Трейдер сравнивает предложения по независимому контролю партии.',service:'Подготовить объём инспекции после уточнения места и графика.',person:'Менеджер по снабжению',amount:3600,fields:['Окно отгрузки','Запрашиваемые операции','Срок для оценки стоимости'],question:'What is the loading window, and which inspection operations should the quote include?',reply:'We need an estimate for verification at loading. The tentative window is 27–29 December.'}
 ];
+const stages = [['new','К первому касанию'],['contact','В диалоге'],['qualified','Бриф согласован']];
+const tabs = [['today','Сегодня'],['radar','Радар'],['inbox','Входящие'],['pipeline','Воронка'],['tasks','Задачи']];
+const categories = ['Все','Удобрения','Зерно','Масла'];
+const storageKey = 'pult-intertek-workflow-v2';
+const getLead = id => leads.find(lead => lead.id === id);
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const money = value => new Intl.NumberFormat('ru-RU',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
+const day = value => value ? new Intl.DateTimeFormat('ru-RU',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(value + 'T12:00Z')) : 'Без даты';
+const initial = () => ({
+  deals:{
+    oil:{stage:'contact',checks:[false,false,false],notes:'',sent:['Hello, could you share the specification required for the upcoming sunflower oil shipment?'],received:true,seen:false},
+    potash:{stage:'new',checks:[false,false,false],notes:'',sent:[],received:false,seen:false}
+  },
+  tasks:{oil:{due:'2026-12-11',title:'Уточнить спецификацию партии',done:false},potash:{due:'2026-12-14',title:'Подготовить первое касание',done:false}}
+});
+function readState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved?.deals && saved?.tasks) return saved;
+  } catch {}
+  return initial();
+}
+let state = readState();
+let tab = 'today';
+let selected = '';
+let segment = 'Все';
+let channel = 'all';
+let taskFilter = 'open';
+let draft = null;
 const screen = document.querySelector('#screen');
+const nav = document.querySelector('#nav');
 const status = document.querySelector('#status');
-const count = document.querySelector('#count');
-const categories = ['Все', 'Удобрения', 'Зерно', 'Масла'];
-const saved = new Map();
-let view = 'search';
-let category = 'Все';
-let active = '';
-let draft = false;
+const save = () => { try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {} };
+const navigate = (next,id='') => { tab = next; selected = id; draft = null; };
+const action = (id,label,attributes='') => `<button class="button" data-action="${id}" ${attributes}>${label}</button>`;
+const primary = (id,label,attributes='') => `<button class="button primary" data-action="${id}" ${attributes}>${label}</button>`;
+const link = (next,label,id='') => `<button class="button" data-tab="${next}" data-id="${id}">${label}</button>`;
+const head = (title,description='') => `<header class="head"><h1 tabindex="-1">${title}</h1>${description ? `<p>${description}</p>` : ''}</header>`;
+const badge = lead => `<span class="tag${lead.priority === 'Высокий' ? ' warm' : ''}">${lead.category}</span>`;
+const empty = text => `<p class="muted">${text}</p>`;
+const stat = (number,label) => `<div class="stat"><b>${number}</b><span>${label}</span></div>`;
+const filters = (type,options,value) => `<div class="filters">${options.map(([id,label]) => `<button class="chip" data-${type}="${id}" aria-pressed="${id === value}">${label}</button>`).join('')}</div>`;
+const unread = () => Object.values(state.deals).filter(deal => deal.received && !deal.seen).length;
 
-function card(lead, inPipeline) {
-  const followup = saved.get(lead.id);
+function leadCard(lead) {
   return `<article class="card">
-    <small>${lead.category} · ${lead.route}</small>
-    <h3>${lead.name}</h3>
-    <p>${inPipeline && followup ? 'Следующее касание: ' + new Intl.DateTimeFormat('ru-RU', {dateStyle:'long', timeZone:'UTC'}).format(new Date(followup)) : lead.signal}</p>
-    <button data-open="${lead.id}">Открыть карточку</button>
+   <div class="row between">${badge(lead)}<span class="meta">${lead.fresh}</span></div>
+   <h3>${lead.name}</h3><div class="meta">${lead.product} · ${lead.route}</div>
+   <p>${lead.signal}</p><div class="actions">${link('radar','Открыть сигнал',lead.id)}</div>
   </article>`;
 }
-
-function render() {
-  count.textContent = saved.size;
-  document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
-  const lead = leads.find(item => item.id === active);
-  if (lead) {
-    screen.innerHTML = `<div class="layout">
-      <article class="panel">
-        <small>${lead.category} · ${lead.route}</small>
-        <h2 tabindex="-1">${lead.name}</h2>
-        <p><strong>Сигнал</strong> · ${lead.signal}</p>
-        <p><strong>Что предложить</strong> · ${lead.service}</p>
-        <div class="actions">
-          <button data-action="back">Назад</button>
-          <button class="primary" data-action="draft" aria-expanded="${draft}">${draft ? 'Свернуть черновик' : 'Показать черновик'}</button>
-        </div>
-        ${draft ? `<div class="draft">Добрый день! Можем обсудить проверку этой партии перед отгрузкой. ${lead.question}</div>` : ''}
-      </article>
-      <article class="panel">
-        <h3>Следующее касание</h3>
-        <form id="followup">
-          <label for="date">Дата, Гамбург</label>
-          <input id="date" name="date" type="date" required value="${saved.get(lead.id) || ''}">
-          <div class="actions">
-            <button type="submit" class="primary">${saved.has(lead.id) ? 'Обновить дату' : 'Добавить в воронку'}</button>
-            ${saved.has(lead.id) ? '<button type="button" data-action="remove">Убрать из воронки</button>' : ''}
-          </div>
-        </form>
-      </article>
-    </div>`;
-    return;
-  }
-  if (view === 'pipeline') {
-    screen.innerHTML = `<h2 tabindex="-1">Воронка продаж</h2>${saved.size
-      ? '<div class="results">' + leads.filter(item => saved.has(item.id)).map(item => card(item, true)).join('') + '</div>'
-      : '<p class="muted">Откройте трейдера в поиске, чтобы запланировать первое касание.</p>'}`;
-    return;
-  }
-  screen.innerHTML = `<h2 tabindex="-1">Трейдеры по категориям</h2>
-    <div class="filters" aria-label="Категории">${categories.map(item => `<button data-category="${item}" aria-pressed="${item === category}">${item}</button>`).join('')}</div>
-    <div class="results">${leads.filter(item => category === 'Все' || item.category === category).map(item => card(item, false)).join('')}</div>`;
+function today() {
+  const active = Object.values(state.tasks).filter(task => !task.done).length;
+  const newSignals = leads.filter(lead => lead.fresh === 'Сегодня' && !state.deals[lead.id]).length;
+  const priority = leads.find(lead => state.deals[lead.id]?.received && !state.deals[lead.id].seen);
+  return `<section class="hero">
+   <div><span class="eyebrow">11 декабря · Гамбург</span><h1 tabindex="-1">Продажи агроуслуг</h1><p>Найдите повод для разговора, соберите данные по партии и передайте согласованный бриф на оценку.</p></div>
+   ${primary('start','Начать с отгрузки пшеницы')}
+  </section>
+  <div class="stats">${stat(newSignals,'Новые сигналы сегодня')}${stat(unread(),'Непрочитанные ответы')}${stat(active,'Касания в работе')}</div>
+  <div class="split">
+   <section class="panel"><div class="row between"><h2>Приоритет дня</h2>${priority ? '<span class="tag warm">Есть ответ</span>' : ''}</div>
+    <p>${priority ? priority.name + ' · ' + priority.product + '. Проверьте ответ трейдера и уточните данные для брифа.' : 'Новые ответы разобраны. Проверьте запланированные касания.'}</p>
+    <div class="actions">${priority ? link('inbox','Открыть переписку',priority.id) : ''}${link('tasks','Смотреть задачи')}</div></section>
+   <section class="panel"><h2>Новый груз в работе</h2><p>Elbmark Grain готовит отгрузку 24 000 т пшеницы из Ростока. Для покупателя важен отчёт до отхода судна.</p><div class="actions">${link('radar','Смотреть все сигналы')}</div></section>
+  </div>`;
 }
-
-document.querySelector('.tabs').addEventListener('click', event => {
-  const button = event.target.closest('[data-view]');
-  if (!button) return;
-  view = button.dataset.view;
-  active = '';
-  status.textContent = '';
-  render();
-  screen.querySelector('h2').focus();
-});
-
-screen.addEventListener('click', event => {
+function radar() {
+  const lead = getLead(selected);
+  if (!lead) {
+    const rows = leads.filter(item => segment === 'Все' || item.category === segment);
+    return `${head('Радар трейдеров','Сигналы по зерну, маслам и удобрениям. Откройте сигнал, чтобы оценить повод для контакта.')}${filters('segment',categories.map(item => [item,item]),segment)}<div class="cards">${rows.map(leadCard).join('')}</div>`;
+  }
+  return `${link('radar','← К сигналам')}${head(lead.name,lead.product + ' · ' + lead.route)}
+   <div class="split">
+    <article class="panel"><div class="row between">${badge(lead)}<span class="meta">${lead.source}</span></div><h2>Что произошло</h2><p>${lead.signal}</p>
+     <dl><dt>Кому написать</dt><dd>${lead.person} · ${lead.country}</dd><dt>Что предложить</dt><dd>${lead.service}</dd><dt>Предварительная оценка услуги</dt><dd>${money(lead.amount)} · учебная оценка</dd></dl>
+     <div class="actions">${state.deals[lead.id] ? link('pipeline','Открыть сделку',lead.id) : primary('add','Добавить в воронку')}${link('inbox','Открыть переписку',lead.id)}</div></article>
+    <div><article class="panel"><h2>Что уточнить</h2><ul>${lead.fields.map(field => `<li>${field}</li>`).join('')}</ul><p class="muted">Эти поля попадут в бриф для оценки работ.</p></article>
+    <article class="panel"><h2>Требования при ввозе</h2><p>Если нужен сертификат соответствия для ввоза, уточните у клиента код товара, страну назначения и требуемые документы. Перед оценкой проверьте применимость программы Intertek Government and Trade Services к этой партии.</p></article></div>
+   </div>`;
+}
+function messages(lead,deal) {
+  const out = (deal?.sent || []).map(text => `<div class="message out"><span class="meta">Вы · Email · учебная отправка</span>${escape(text)}</div>`).join('');
+  const incoming = deal?.received ? `<div class="message"><span class="meta">${lead.name} · Email · учебный ответ</span>${lead.reply}</div>` : '';
+  return out + incoming || empty('Переписка ещё не началась.');
+}
+function inbox() {
+  const lead = getLead(selected);
+  if (!lead) {
+    const rows = leads.filter(item => state.deals[item.id] && (channel === 'all' || (state.deals[item.id].received && !state.deals[item.id].seen)));
+    return `${head('Входящие','Переписка с трейдерами и черновики для следующего контакта.')}${filters('channel',[['all','Все'],['unread','Непрочитанные']],channel)}
+     <div class="cards">${rows.map(item => `<article class="card"><div class="row between"><h3>${item.name}</h3>${state.deals[item.id].received && !state.deals[item.id].seen ? '<span class="tag warm">Новый ответ</span>' : '<span class="tag">Email</span>'}</div><p>${state.deals[item.id].received ? item.reply : item.product}</p><div class="actions">${link('inbox','Открыть переписку',item.id)}</div></article>`).join('') || empty('В этом фильтре нет переписок.')}</div>`;
+  }
+  const deal = state.deals[lead.id];
+  return `${link('inbox','← К перепискам')}${head(lead.name,lead.person + ' · Email')}
+   <div class="split">
+    <article class="panel"><h2>Переписка</h2><div style="margin-top:10px">${messages(lead,deal)}</div>
+     <div class="actions">${deal?.sent.length && !deal.received ? action('reply','Смоделировать ответ трейдера') : ''}${deal?.received ? action('unread','Отметить непрочитанным') : ''}</div>
+    </article>
+    <article class="panel"><h2>Черновик письма на английском</h2>
+     ${draft === null ? `<p class="muted">Агент учитывает товар, причину контакта и последний ответ.</p><div class="actions">${primary('draft','Подготовить черновик')}</div>`
+       : `<form data-form="draft"><label for="draft">Текст письма</label><textarea id="draft" name="draft" required maxlength="2500">${escape(draft)}</textarea><div class="actions"><button class="button primary" type="submit">Подтвердить учебную отправку</button>${action('discard','Отменить','type="button"')}</div></form>`}
+     <div class="actions">${deal ? link('pipeline','К карточке сделки',lead.id) : link('radar','К сигналу',lead.id)}</div>
+    </article>
+   </div>`;
+}
+function pipeline() {
+  const lead = getLead(selected);
+  if (!lead) {
+    const amount = leads.filter(item => state.deals[item.id]).reduce((sum,item) => sum + item.amount,0);
+    return `${head('Воронка услуг',money(amount) + ' · суммарная учебная оценка услуг по открытым сделкам')}
+      <div class="pipeline">${stages.map(([id,label]) => {
+        const rows = leads.filter(item => state.deals[item.id]?.stage === id);
+        return `<section class="column"><h2>${label} · ${rows.length}</h2>${rows.map(item => `<article class="card"><h3>${item.name}</h3><p class="meta">${item.product}</p><p><strong>${money(item.amount)}</strong></p><div class="actions">${link('pipeline','Открыть сделку',item.id)}</div></article>`).join('') || empty('Пока пусто.')}</section>`;
+      }).join('')}</div>`;
+  }
+  const deal = state.deals[lead.id];
+  if (!deal) return head('Сделка ещё не добавлена') + link('radar','Открыть сигнал',lead.id);
+  const task = state.tasks[lead.id];
+  return `${link('pipeline','← К воронке')}${head(lead.name,lead.product + ' · ' + lead.route)}
+   <div class="split">
+    <article class="panel"><h2>Бриф на инспекцию</h2><p class="meta">${lead.service}</p>
+    <form data-form="brief">
+     <fieldset>${lead.fields.map((field,index) => `<label class="choice"><input type="checkbox" name="check" value="${index}" ${deal.checks[index] ? 'checked' : ''}>${field}</label>`).join('')}</fieldset>
+     <label for="brief-notes">Данные из переписки</label><textarea id="brief-notes" name="notes" maxlength="1600" placeholder="Например, Росток, 22–24 декабря, показатели качества и срок отчёта">${escape(deal.notes)}</textarea>
+     <div class="actions"><button class="button primary" type="submit" name="intent" value="save">Сохранить бриф</button>
+     ${deal.stage !== 'qualified' ? '<button class="button" type="submit" name="intent" value="qualify">Согласовать бриф</button>' : action('unqualify','Вернуть в работу','type="button"')}</div>
+    </form></article>
+    <div><article class="panel"><h2>Сделка</h2><dl><dt>Этап</dt><dd>${stages.find(([id]) => id === deal.stage)[1]}</dd><dt>Учебная оценка</dt><dd>${money(lead.amount)}</dd><dt>Согласовано полей</dt><dd>${deal.checks.filter(Boolean).length} из ${lead.fields.length}</dd></dl><div class="actions">${link('inbox','Переписка',lead.id)}${action('remove','Убрать из воронки')}</div></article>
+    <article class="panel"><h2>Следующее касание</h2>${task?.done ? '<p class="tag">Выполнено</p>' : ''}
+     <form data-form="task"><label for="task-title">Что сделать</label><input id="task-title" name="title" value="${escape(task?.title || 'Уточнить детали партии у трейдера')}" maxlength="160" required>
+     <label for="task-date">Дата, Гамбург</label><input id="task-date" name="due" type="date" value="${task?.due || ''}" min="2026-12-11" max="2099-12-31" required>
+     <div class="actions"><button class="button primary" type="submit">${task ? 'Обновить касание' : 'Запланировать касание'}</button>${link('tasks','К задачам')}</div></form></article></div>
+   </div>`;
+}
+function tasks() {
+  const rows = Object.entries(state.tasks).filter(([,task]) => taskFilter === 'done' ? task.done : !task.done).sort((a,b) => a[1].due.localeCompare(b[1].due));
+  return `${head('Следующие касания','Задачи по сохранённым сделкам. Сроки показаны по Гамбургу.')}${filters('task-filter',[['open','В работе'],['done','Выполнены']],taskFilter)}
+   <section class="panel">${rows.map(([id,task]) => `<article class="task"><div class="row between"><h3>${escape(task.title)}</h3><span class="tag${task.due === '2026-12-11' && !task.done ? ' warm' : ''}">${day(task.due)}</span></div><div class="meta">${getLead(id).name}</div><div class="actions">${action('toggle-task',task.done ? 'Вернуть в работу' : 'Отметить выполненным',`data-id="${id}"`)}${link('pipeline','Перенести дату',id)}</div></article>`).join('') || empty('В этом разделе пока нет касаний.')}</section>`;
+}
+const screens = {today,radar,inbox,pipeline,tasks};
+function render(message='',focus=true) {
+  nav.innerHTML = tabs.map(([id,label]) => `<button data-tab="${id}" ${id === tab ? 'aria-current="page"' : ''}>${label}${id === 'inbox' && unread() ? ` <span aria-label="непрочитанные">${unread()}</span>` : ''}</button>`).join('');
+  screen.innerHTML = screens[tab]();
+  status.textContent = message;
+  if (focus) screen.querySelector('h1')?.focus();
+}
+function ensureDeal() {
+  state.deals[selected] ||= {stage:'new',checks:[false,false,false],notes:'',sent:[],received:false,seen:false};
+  return state.deals[selected];
+}
+const initialDraft = lead => 'Hello, I’m reaching out about your upcoming shipment. We can discuss an independent inspection before loading. ' + lead.question;
+const replyDraft = lead => 'Thank you for the details on the upcoming shipment. I’ll check the scope with our inspection team. Could you share the relevant contract specification and the deadline for the report?';
+function runAction(button) {
+  const lead = getLead(selected);
+  switch (button.dataset.action) {
+    case 'start': navigate('radar','grain'); break;
+    case 'add': ensureDeal(); save(); navigate('pipeline',selected); return 'Сделка добавлена в воронку.';
+    case 'draft': draft = state.deals[selected]?.received ? replyDraft(lead) : initialDraft(lead); break;
+    case 'discard': draft = null; return 'Черновик закрыт.';
+    case 'reply': {
+      const deal = state.deals[selected]; deal.received = true; deal.seen = true; save(); return 'Появился учебный ответ трейдера.';
+    }
+    case 'unread': state.deals[selected].seen = false; save(); navigate('inbox'); return 'Переписка отмечена непрочитанной.';
+    case 'unqualify': state.deals[selected].stage = 'contact'; save(); return 'Бриф возвращён в работу.';
+    case 'remove':
+      if (!confirm('Убрать учебную сделку, её переписку и касание?')) return null;
+      delete state.deals[selected]; delete state.tasks[selected]; save(); navigate('pipeline'); return 'Сделка удалена из демо.';
+    case 'toggle-task': {
+      const task = state.tasks[button.dataset.id]; task.done = !task.done; save(); return task.done ? 'Касание отмечено выполненным.' : 'Касание возвращено в работу.';
+    }
+    case 'reset':
+      if (!confirm('Сбросить изменения и начать демо заново?')) return null;
+      state = initial(); segment = 'Все'; channel = 'all'; taskFilter = 'open'; save(); navigate('today'); return 'Демо сброшено.';
+  }
+  return '';
+}
+document.addEventListener('click', event => {
   const button = event.target.closest('button');
-  if (!button || button.type === 'submit' && button.form) return;
-  status.textContent = '';
-  if (button.dataset.category) {
-    category = button.dataset.category;
+  if (!button) return;
+  const {tab:next,id,segment:nextSegment,channel:nextChannel,taskFilter:nextFilter,action:verb} = button.dataset;
+  if (next) {
+    navigate(next,id);
+    if (next === 'inbox' && state.deals[selected]?.received) { state.deals[selected].seen = true; save(); }
     render();
-    screen.querySelector('[aria-pressed="true"]').focus();
-    return;
+  } else if (nextSegment || nextChannel || nextFilter) {
+    if (nextSegment) segment = nextSegment;
+    if (nextChannel) channel = nextChannel;
+    if (nextFilter) taskFilter = nextFilter;
+    render('',false);
+    screen.querySelector('.chip[aria-pressed=true]')?.focus();
+  } else if (verb) {
+    const message = runAction(button);
+    if (message !== null) render(message);
+    if (verb === 'draft') screen.querySelector('#draft')?.focus();
   }
-  if (button.dataset.open) {
-    active = button.dataset.open;
-    draft = false;
-  }
-  if (button.dataset.action === 'back') active = '';
-  if (button.dataset.action === 'draft') {
-    const date = screen.querySelector('#date').value;
-    draft = !draft;
-    render();
-    screen.querySelector('#date').value = date;
-    screen.querySelector('[data-action="draft"]').focus();
-    return;
-  }
-  if (button.dataset.action === 'remove') {
-    saved.delete(active);
-    status.textContent = 'Карточка убрана из воронки.';
-  }
-  render();
-  screen.querySelector('h2').focus();
 });
-
 screen.addEventListener('submit', event => {
   event.preventDefault();
-  saved.set(active, new FormData(event.target).get('date'));
-  view = 'pipeline';
-  active = '';
-  status.textContent = 'Следующее касание сохранено в демо.';
-  render();
-  screen.querySelector('h2').focus();
+  const form = event.target;
+  const data = new FormData(form);
+  if (form.dataset.form === 'draft') {
+    const text = data.get('draft').trim();
+    if (!text) { status.textContent = 'Добавьте текст учебного письма.'; return; }
+    const deal = ensureDeal();
+    deal.sent.push(text);
+    if (deal.stage === 'new') deal.stage = 'contact';
+    draft = null;
+    save(); render('Учебное письмо добавлено в переписку.');
+  }
+  if (form.dataset.form === 'brief') {
+    const deal = state.deals[selected];
+    const checks = getLead(selected).fields.map((_,index) => data.getAll('check').includes(String(index)));
+    const notes = data.get('notes').trim();
+    const complete = checks.every(Boolean) && notes;
+    if (event.submitter?.value === 'qualify' && !complete) {
+      status.textContent = 'Для согласования отметьте все поля и внесите данные в бриф.';
+      return;
+    }
+    deal.checks = checks;
+    deal.notes = notes;
+    if (event.submitter?.value === 'qualify') deal.stage = 'qualified';
+    if (deal.stage === 'qualified' && !complete) deal.stage = 'contact';
+    save(); render(deal.stage === 'qualified' ? 'Бриф согласован.' : 'Бриф сохранён.');
+  }
+  if (form.dataset.form === 'task') {
+    const title = data.get('title').trim();
+    if (!title) { status.textContent = 'Введите название касания.'; return; }
+    state.tasks[selected] = {title,due:data.get('due'),done:false};
+    taskFilter = 'open';
+    save(); navigate('tasks'); render('Касание запланировано.');
+  }
 });
-render();
+render('',false);
 </script>
 </body>
 </html>
