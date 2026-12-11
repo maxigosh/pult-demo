@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#172922">
-<title>Pult AI Agent · Продажи Intertek</title>
+<title data-i18n>Pult AI Agent · Продажи Intertek</title>
 <meta name="description" content="Интерактивное демо рабочего дня менеджера Intertek: поиск трейдеров, переписка, сделки и следующие касания.">
 <style>
 *{box-sizing:border-box}
@@ -94,45 +94,250 @@ footer button{border:0;background:transparent;text-decoration:underline;color:va
  .split,.cards,.pipeline{grid-template-columns:1fr}
  .hero p{font-size:14px}
 }
+.languages{display:flex;gap:2px;background:#ffffff20;border-radius:8px;padding:2px}
+.languages a{display:grid;place-items:center;min-height:40px;padding:4px 7px;border-radius:6px;color:#e3eddf;font-size:12px;font-weight:720;text-decoration:none}
+.languages a[aria-current=true]{background:var(--lime);color:var(--text)}
+@media(max-width:425px){.top .row>.demo{display:none}.top .inner{gap:6px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="inner">
- <div class="brand"><span class="mark" aria-hidden="true">П</span><div>Pult AI Agent<small>Рабочее место продаж · Intertek</small></div></div>
- <span class="demo">Учебные данные</span>
+ <div class="brand"><span class="mark" aria-hidden="true" data-i18n>П</span><div>Pult AI Agent<small data-i18n>Рабочее место продаж · Intertek</small></div></div>
+ <div class="row"><span class="demo" data-i18n>Учебные данные</span><div class="languages" role="group" aria-label="Language"><a href="?lang=ru" data-lang="ru" lang="ru">RU</a><a href="?lang=en" data-lang="en" lang="en">EN</a></div></div>
 </div></header>
 <main>
- <nav id="nav" aria-label="Разделы Пульта"></nav>
- <section id="screen" aria-label="Рабочая область"></section>
+ <nav id="nav" aria-label="Разделы Пульта" data-label></nav>
+ <section id="screen" aria-label="Рабочая область" data-label></section>
  <div id="status" class="status" role="status"></div>
  <footer>
-  <p>Компании, заявки, суммы и переписка вымышлены. Отправка и ответы имитируются. Изменения хранятся в этом браузере.</p>
-  <p><a href="https://www.intertek.com/agriculture/" target="_blank" rel="noopener">Агроуслуги Intertek</a> · <button type="button" data-action="reset">Начать демо заново</button></p>
+  <p data-i18n>Компании, заявки, суммы и переписка вымышлены. Отправка и ответы имитируются. Изменения хранятся в этом браузере.</p>
+  <p><a href="https://www.intertek.com/agriculture/" target="_blank" rel="noopener" data-i18n>Агроуслуги Intertek</a> · <button type="button" data-action="reset" data-i18n>Начать демо заново</button></p>
  </footer>
 </main>
 <script>
+const params = new URLSearchParams(location.search);
+const language = params.get('lang') === 'en' ? 'en' : 'ru';
+const locale = language === 'en' ? 'en-GB' : 'ru-RU';
+const english = {
+  "П": "P",
+  "Продажи Intertek": "Intertek sales",
+  "Интерактивное демо рабочего дня менеджера Intertek: поиск трейдеров, переписка, сделки и следующие касания.": "An interactive Intertek sales demo covering lead discovery, correspondence, deals and follow-ups.",
+  "Рабочее место продаж · Intertek": "Intertek sales workspace",
+  "Учебные данные": "Sample data",
+  "Разделы Пульта": "Pult sections",
+  "Рабочая область": "Workspace",
+  "Компании, заявки, суммы и переписка вымышлены. Отправка и ответы имитируются. Изменения хранятся в этом браузере.": "Companies, enquiries, amounts and conversations are fictional. Sending and replies are simulated. Changes are saved in this browser.",
+  "Агроуслуги Intertek": "Intertek Agriculture Services",
+  "Начать демо заново": "Reset demo",
+  "Зерно": "Grain",
+  "Германия": "Germany",
+  "Росток → Александрия": "Rostock → Alexandria",
+  "Пшеница, 24 000 т": "Wheat, 24,000 t",
+  "Высокий": "High",
+  "Учебный сигнал · объявление о закупке": "Sample signal · procurement notice",
+  "Сегодня": "Today",
+  "Покупатель просит независимый контроль качества перед погрузкой экспортной партии.": "The buyer requires an independent quality check before the export cargo is loaded.",
+  "Отбор проб и анализ качества перед погрузкой.": "Sampling and quality testing before loading.",
+  "Менеджер по экспортным операциям": "Export operations manager",
+  "Порт и окно погрузки": "Loading port and window",
+  "Показатели качества по контракту": "Contract quality parameters",
+  "Требуемый отчёт и срок": "Required report and deadline",
+  "Масла": "Oils",
+  "Нидерланды": "Netherlands",
+  "Роттердам → Антверпен": "Rotterdam → Antwerp",
+  "Подсолнечное масло, 1 800 т": "Sunflower oil, 1,800 t",
+  "Учебный сигнал · закупочный запрос": "Sample signal · purchase enquiry",
+  "Импортёр требует подтвердить спецификацию партии до её приёмки.": "The importer requires confirmation of the shipment specification before acceptance.",
+  "Отбор проб и лабораторный анализ по согласованной спецификации.": "Sampling and lab testing against the agreed specification.",
+  "Руководитель закупок и качества": "Procurement and quality lead",
+  "Продукт и объём партии": "Product and shipment volume",
+  "Методы отбора проб и показатели": "Sampling method and test parameters",
+  "Срок получения результатов": "Deadline for results",
+  "Удобрения": "Fertilisers",
+  "Гамбург → Гданьск": "Hamburg → Gdańsk",
+  "Гранулированные удобрения, 8 000 т": "Granular fertiliser, 8,000 t",
+  "Учебный сигнал · график отгрузок": "Sample signal · shipping schedule",
+  "Новая партия. Покупатель хочет сверить количество и состояние груза при погрузке.": "The buyer wants to verify the quantity and condition of the new cargo at loading.",
+  "Инспекция погрузки, отбор проб и проверка количества.": "Loading inspection, sampling and quantity verification.",
+  "Менеджер по логистике": "Logistics manager",
+  "Порт, окно и темп погрузки": "Loading port, window and rate",
+  "Способ проверки количества": "Quantity verification method",
+  "Объём отбора проб и формат отчёта": "Sampling scope and report format",
+  "Польша": "Poland",
+  "Гдыня → Измир": "Gdynia → İzmir",
+  "Кормовой ячмень, 12 000 т": "Feed barley, 12,000 t",
+  "Обычный": "Normal",
+  "Учебный сигнал · отраслевой каталог": "Sample signal · trade directory",
+  "Вчера": "Yesterday",
+  "Трейдер изучает новый маршрут. Условия контроля партии пока не известны.": "The trader is exploring a new route. Cargo inspection requirements are still open.",
+  "Уточнить условия контракта и предложить контроль качества перед отгрузкой.": "Confirm the contract terms and propose pre-shipment quality control.",
+  "Менеджер по торговым операциям": "Trade operations manager",
+  "Порт погрузки": "Loading port",
+  "Спецификация партии": "Cargo specification",
+  "Сторона, заказывающая инспекцию": "Party commissioning the inspection",
+  "Бельгия": "Belgium",
+  "Гент → Бремен": "Ghent → Bremen",
+  "Рапсовое масло, 900 т": "Rapeseed oil, 900 t",
+  "Учебный сигнал · заявка поставщика": "Sample signal · supplier enquiry",
+  "Партия готовится к перевозке. Покупатель обсуждает подтверждение параметров перед приёмкой.": "The shipment is being prepared. The buyer is discussing how to verify the specification before acceptance.",
+  "Согласовать отбор контрольных проб в пункте погрузки.": "Agree on reference sampling at the loading point.",
+  "Координатор качества": "Quality coordinator",
+  "Точка отбора проб": "Sampling point",
+  "Запрашиваемые параметры": "Required test parameters",
+  "Срок выдачи протокола": "Laboratory report deadline",
+  "Щецин → Клайпеда": "Szczecin → Klaipėda",
+  "Калийные удобрения, 5 000 т": "Potash fertiliser, 5,000 t",
+  "Учебный сигнал · отраслевой бюллетень": "Sample signal · industry bulletin",
+  "Трейдер сравнивает предложения по независимому контролю партии.": "The trader is comparing independent inspection proposals.",
+  "Подготовить объём инспекции после уточнения места и графика.": "Define the inspection scope once the site and schedule are confirmed.",
+  "Менеджер по снабжению": "Sourcing manager",
+  "Окно отгрузки": "Shipping window",
+  "Запрашиваемые операции": "Requested services",
+  "Срок для оценки стоимости": "Quotation deadline",
+  "К первому касанию": "To contact",
+  "В диалоге": "In conversation",
+  "Бриф согласован": "Brief agreed",
+  "Радар": "Radar",
+  "Входящие": "Inbox",
+  "Воронка": "Pipeline",
+  "Задачи": "Tasks",
+  "Все": "All",
+  "Без даты": "No date",
+  "Уточнить спецификацию партии": "Confirm the shipment specification",
+  "Подготовить первое касание": "Prepare the first outreach",
+  "Открыть сигнал": "Open signal",
+  "11 декабря · Гамбург": "11 December · Hamburg",
+  "Продажи агроуслуг": "Agricultural services sales",
+  "Найдите повод для разговора, соберите данные по партии и передайте согласованный бриф на оценку.": "Find a reason to reach out, gather the shipment details and hand over the agreed scope for a quote.",
+  "Начать с отгрузки пшеницы": "Start with the wheat shipment",
+  "Новые сигналы сегодня": "New signals today",
+  "Непрочитанные ответы": "Unread replies",
+  "Касания в работе": "Open follow-ups",
+  "Приоритет дня": "Today's priority",
+  "Есть ответ": "Reply received",
+  ". Проверьте ответ трейдера и уточните данные для брифа.": ". Review the trader’s reply and confirm the details for the brief.",
+  "Новые ответы разобраны. Проверьте запланированные касания.": "All new replies are reviewed. Check your scheduled follow-ups.",
+  "Открыть переписку": "Open conversation",
+  "Смотреть задачи": "View tasks",
+  "Новый груз в работе": "Upcoming shipment",
+  "Elbmark Grain готовит отгрузку 24 000 т пшеницы из Ростока. Для покупателя важен отчёт до отхода судна.": "Elbmark Grain is preparing to ship 24,000 tonnes of wheat from Rostock. The buyer needs a report before the vessel departs.",
+  "Смотреть все сигналы": "View all signals",
+  "Радар трейдеров": "Trader radar",
+  "Сигналы по зерну, маслам и удобрениям. Откройте сигнал, чтобы оценить повод для контакта.": "Signals across grain, oils and fertilisers. Open a signal to see whether it is a good reason to reach out.",
+  "← К сигналам": "← All signals",
+  "Что произошло": "What happened",
+  "Кому написать": "Who to contact",
+  "Что предложить": "What to offer",
+  "Предварительная оценка услуги": "Indicative service value",
+  " · учебная оценка": " · sample estimate",
+  "Открыть сделку": "Open deal",
+  "Добавить в воронку": "Add to pipeline",
+  "Что уточнить": "What to confirm",
+  "Эти поля попадут в бриф для оценки работ.": "These items form the scope for the quote.",
+  "Требования при ввозе": "Import requirements",
+  "Если нужен сертификат соответствия для ввоза, уточните у клиента код товара, страну назначения и требуемые документы. Перед оценкой проверьте применимость программы Intertek Government and Trade Services к этой партии.": "If an import certificate of conformity is needed, confirm the product code, destination and required documents with the customer. Check whether an Intertek Government and Trade Services programme applies before quoting.",
+  "Вы · Email · учебная отправка": "You · Email · simulated send",
+  " · Email · учебный ответ": " · Email · simulated reply",
+  "Переписка ещё не началась.": "No messages yet.",
+  "Переписка с трейдерами и черновики для следующего контакта.": "Trader conversations and drafts for the next outreach.",
+  "Непрочитанные": "Unread",
+  "Новый ответ": "New reply",
+  "В этом фильтре нет переписок.": "No conversations in this view.",
+  "← К перепискам": "← All conversations",
+  "Переписка": "Conversation",
+  "Смоделировать ответ трейдера": "Simulate a trader reply",
+  "Отметить непрочитанным": "Mark unread",
+  "Черновик письма на английском": "Draft email in English",
+  "Агент учитывает товар, причину контакта и последний ответ.": "The agent uses the product, the reason for contact and the latest reply.",
+  "Подготовить черновик": "Prepare a draft",
+  "Текст письма": "Email body",
+  "Подтвердить учебную отправку": "Confirm simulated send",
+  "Отменить": "Discard",
+  "К карточке сделки": "Go to deal",
+  "К сигналу": "Go to signal",
+  "Воронка услуг": "Services pipeline",
+  " · суммарная учебная оценка услуг по открытым сделкам": " · total sample value of open deals",
+  "Пока пусто.": "No deals yet.",
+  "Сделка ещё не добавлена": "Deal has not been added",
+  "← К воронке": "← Back to pipeline",
+  "Бриф на инспекцию": "Inspection brief",
+  "Данные из переписки": "Details from the conversation",
+  "Например, Росток, 22–24 декабря, показатели качества и срок отчёта": "For example, Rostock, 22–24 December, quality parameters and report deadline",
+  "Сохранить бриф": "Save brief",
+  "Согласовать бриф": "Mark brief agreed",
+  "Вернуть в работу": "Reopen",
+  "Сделка": "Deal",
+  "Этап": "Stage",
+  "Учебная оценка": "Sample estimate",
+  "Согласовано полей": "Items confirmed",
+  " из ": " of ",
+  "Убрать из воронки": "Remove from pipeline",
+  "Следующее касание": "Next follow-up",
+  "Выполнено": "Done",
+  "Что сделать": "Task",
+  "Уточнить детали партии у трейдера": "Confirm shipment details with the trader",
+  "Дата, Гамбург": "Date, Hamburg",
+  "Обновить касание": "Update follow-up",
+  "Запланировать касание": "Schedule follow-up",
+  "К задачам": "Go to tasks",
+  "Следующие касания": "Follow-ups",
+  "Задачи по сохранённым сделкам. Сроки показаны по Гамбургу.": "Tasks for saved deals. Dates are shown in Hamburg local time.",
+  "В работе": "Open",
+  "Выполнены": "Completed",
+  "Отметить выполненным": "Mark complete",
+  "Перенести дату": "Reschedule",
+  "В этом разделе пока нет касаний.": "No follow-ups in this view.",
+  "непрочитанные": "unread",
+  "Сделка добавлена в воронку.": "Deal added to the pipeline.",
+  "Черновик закрыт.": "Draft discarded.",
+  "Появился учебный ответ трейдера.": "A simulated reply has arrived.",
+  "Переписка отмечена непрочитанной.": "Conversation marked unread.",
+  "Бриф возвращён в работу.": "Brief reopened.",
+  "Убрать учебную сделку, её переписку и касание?": "Remove this sample deal, its conversation and follow-up?",
+  "Сделка удалена из демо.": "Deal removed from the demo.",
+  "Касание отмечено выполненным.": "Follow-up marked complete.",
+  "Касание возвращено в работу.": "Follow-up reopened.",
+  "Сбросить изменения и начать демо заново?": "Reset your changes and restart the demo?",
+  "Демо сброшено.": "Demo reset.",
+  "Добавьте текст учебного письма.": "Enter a message for the simulated email.",
+  "Учебное письмо добавлено в переписку.": "Simulated email added to the conversation.",
+  "Для согласования отметьте все поля и внесите данные в бриф.": "Confirm all items and enter the details before marking the brief agreed.",
+  "Бриф согласован.": "Brief marked agreed.",
+  "Бриф сохранён.": "Brief saved.",
+  "Введите название касания.": "Enter a follow-up title.",
+  "Касание запланировано.": "Follow-up scheduled.",
+  "Pult AI Agent · Продажи Intertek": "Pult AI Agent · Intertek sales"
+};
+const t = text => language === 'en' ? english[text] || text : text;
+document.documentElement.lang = language;
+document.querySelectorAll('[data-i18n]').forEach(element => { element.textContent = t(element.textContent); });
+document.querySelectorAll('[data-label]').forEach(element => element.setAttribute('aria-label',t(element.getAttribute('aria-label'))));
+const description = document.querySelector('meta[name=description]');
+description.content = t(description.content);
+document.querySelector('[data-lang="' + language + '"]').setAttribute('aria-current','true');
+
 const leads = [
-  {id:'grain',name:'Elbmark Grain',category:'Зерно',country:'Германия',route:'Росток → Александрия',product:'Пшеница, 24 000 т',priority:'Высокий',source:'Учебный сигнал · объявление о закупке',fresh:'Сегодня',signal:'Покупатель просит независимый контроль качества перед погрузкой экспортной партии.',service:'Отбор проб и анализ качества перед погрузкой.',person:'Менеджер по экспортным операциям',amount:4200,fields:['Порт и окно погрузки','Показатели качества по контракту','Требуемый отчёт и срок'],question:'Could you share the loading dates and the quality parameters in the contract?',reply:'Loading is planned for 22–24 December in Rostock. We need moisture, protein and a signed report before departure.'},
-  {id:'oil',name:'Lowbank Oils',category:'Масла',country:'Нидерланды',route:'Роттердам → Антверпен',product:'Подсолнечное масло, 1 800 т',priority:'Высокий',source:'Учебный сигнал · закупочный запрос',fresh:'Сегодня',signal:'Импортёр требует подтвердить спецификацию партии до её приёмки.',service:'Отбор проб и лабораторный анализ по согласованной спецификации.',person:'Руководитель закупок и качества',amount:3100,fields:['Продукт и объём партии','Методы отбора проб и показатели','Срок получения результатов'],question:'Which parameters and sampling method are specified in the contract?',reply:'The shipment is 1,800 tonnes. Our buyer needs FFA and peroxide value results before acceptance.'},
-  {id:'fertilizer',name:'Nordhafen Crop Supply',category:'Удобрения',country:'Германия',route:'Гамбург → Гданьск',product:'Гранулированные удобрения, 8 000 т',priority:'Высокий',source:'Учебный сигнал · график отгрузок',fresh:'Сегодня',signal:'Новая партия. Покупатель хочет сверить количество и состояние груза при погрузке.',service:'Инспекция погрузки, отбор проб и проверка количества.',person:'Менеджер по логистике',amount:5800,fields:['Порт, окно и темп погрузки','Способ проверки количества','Объём отбора проб и формат отчёта'],question:'When is loading scheduled, and which inspection documents does the buyer require?',reply:'Loading in Hamburg starts on 21 December. The buyer needs a quantity report and retained samples.'},
-  {id:'pulse',name:'Kronfeld Commodities',category:'Зерно',country:'Польша',route:'Гдыня → Измир',product:'Кормовой ячмень, 12 000 т',priority:'Обычный',source:'Учебный сигнал · отраслевой каталог',fresh:'Вчера',signal:'Трейдер изучает новый маршрут. Условия контроля партии пока не известны.',service:'Уточнить условия контракта и предложить контроль качества перед отгрузкой.',person:'Менеджер по торговым операциям',amount:2800,fields:['Порт погрузки','Спецификация партии','Сторона, заказывающая инспекцию'],question:'Do you already have the loading port and an inspection requirement for the first shipment?',reply:'We are considering Gdynia. Our contract quality requirements are still being drafted.'},
-  {id:'rape',name:'Veldhaven Ingredients',category:'Масла',country:'Бельгия',route:'Гент → Бремен',product:'Рапсовое масло, 900 т',priority:'Обычный',source:'Учебный сигнал · заявка поставщика',fresh:'Вчера',signal:'Партия готовится к перевозке. Покупатель обсуждает подтверждение параметров перед приёмкой.',service:'Согласовать отбор контрольных проб в пункте погрузки.',person:'Координатор качества',amount:1900,fields:['Точка отбора проб','Запрашиваемые параметры','Срок выдачи протокола'],question:'At what point should the samples be taken, and which parameters need to be tested?',reply:'The buyer prefers samples at Gent. We can share the parameter list tomorrow.'},
-  {id:'potash',name:'Weichsel Agro Bulk',category:'Удобрения',country:'Польша',route:'Щецин → Клайпеда',product:'Калийные удобрения, 5 000 т',priority:'Обычный',source:'Учебный сигнал · отраслевой бюллетень',fresh:'Вчера',signal:'Трейдер сравнивает предложения по независимому контролю партии.',service:'Подготовить объём инспекции после уточнения места и графика.',person:'Менеджер по снабжению',amount:3600,fields:['Окно отгрузки','Запрашиваемые операции','Срок для оценки стоимости'],question:'What is the loading window, and which inspection operations should the quote include?',reply:'We need an estimate for verification at loading. The tentative window is 27–29 December.'}
+  {id:'grain',name:'Elbmark Grain',category:t('Зерно'),country:t('Германия'),route:t('Росток → Александрия'),product:t('Пшеница, 24 000 т'),priority:t('Высокий'),source:t('Учебный сигнал · объявление о закупке'),fresh:t('Сегодня'),signal:t('Покупатель просит независимый контроль качества перед погрузкой экспортной партии.'),service:t('Отбор проб и анализ качества перед погрузкой.'),person:t('Менеджер по экспортным операциям'),amount:4200,fields:[t('Порт и окно погрузки'),t('Показатели качества по контракту'),t('Требуемый отчёт и срок')],question:'Could you share the loading dates and the quality parameters in the contract?',reply:'Loading is planned for 22–24 December in Rostock. We need moisture, protein and a signed report before departure.'},
+  {id:'oil',name:'Lowbank Oils',category:t('Масла'),country:t('Нидерланды'),route:t('Роттердам → Антверпен'),product:t('Подсолнечное масло, 1 800 т'),priority:t('Высокий'),source:t('Учебный сигнал · закупочный запрос'),fresh:t('Сегодня'),signal:t('Импортёр требует подтвердить спецификацию партии до её приёмки.'),service:t('Отбор проб и лабораторный анализ по согласованной спецификации.'),person:t('Руководитель закупок и качества'),amount:3100,fields:[t('Продукт и объём партии'),t('Методы отбора проб и показатели'),t('Срок получения результатов')],question:'Which parameters and sampling method are specified in the contract?',reply:'The shipment is 1,800 tonnes. Our buyer needs FFA and peroxide value results before acceptance.'},
+  {id:'fertilizer',name:'Nordhafen Crop Supply',category:t('Удобрения'),country:t('Германия'),route:t('Гамбург → Гданьск'),product:t('Гранулированные удобрения, 8 000 т'),priority:t('Высокий'),source:t('Учебный сигнал · график отгрузок'),fresh:t('Сегодня'),signal:t('Новая партия. Покупатель хочет сверить количество и состояние груза при погрузке.'),service:t('Инспекция погрузки, отбор проб и проверка количества.'),person:t('Менеджер по логистике'),amount:5800,fields:[t('Порт, окно и темп погрузки'),t('Способ проверки количества'),t('Объём отбора проб и формат отчёта')],question:'When is loading scheduled, and which inspection documents does the buyer require?',reply:'Loading in Hamburg starts on 21 December. The buyer needs a quantity report and retained samples.'},
+  {id:'pulse',name:'Kronfeld Commodities',category:t('Зерно'),country:t('Польша'),route:t('Гдыня → Измир'),product:t('Кормовой ячмень, 12 000 т'),priority:t('Обычный'),source:t('Учебный сигнал · отраслевой каталог'),fresh:t('Вчера'),signal:t('Трейдер изучает новый маршрут. Условия контроля партии пока не известны.'),service:t('Уточнить условия контракта и предложить контроль качества перед отгрузкой.'),person:t('Менеджер по торговым операциям'),amount:2800,fields:[t('Порт погрузки'),t('Спецификация партии'),t('Сторона, заказывающая инспекцию')],question:'Do you already have the loading port and an inspection requirement for the first shipment?',reply:'We are considering Gdynia. Our contract quality requirements are still being drafted.'},
+  {id:'rape',name:'Veldhaven Ingredients',category:t('Масла'),country:t('Бельгия'),route:t('Гент → Бремен'),product:t('Рапсовое масло, 900 т'),priority:t('Обычный'),source:t('Учебный сигнал · заявка поставщика'),fresh:t('Вчера'),signal:t('Партия готовится к перевозке. Покупатель обсуждает подтверждение параметров перед приёмкой.'),service:t('Согласовать отбор контрольных проб в пункте погрузки.'),person:t('Координатор качества'),amount:1900,fields:[t('Точка отбора проб'),t('Запрашиваемые параметры'),t('Срок выдачи протокола')],question:'At what point should the samples be taken, and which parameters need to be tested?',reply:'The buyer prefers samples at Gent. We can share the parameter list tomorrow.'},
+  {id:'potash',name:'Weichsel Agro Bulk',category:t('Удобрения'),country:t('Польша'),route:t('Щецин → Клайпеда'),product:t('Калийные удобрения, 5 000 т'),priority:t('Обычный'),source:t('Учебный сигнал · отраслевой бюллетень'),fresh:t('Вчера'),signal:t('Трейдер сравнивает предложения по независимому контролю партии.'),service:t('Подготовить объём инспекции после уточнения места и графика.'),person:t('Менеджер по снабжению'),amount:3600,fields:[t('Окно отгрузки'),t('Запрашиваемые операции'),t('Срок для оценки стоимости')],question:'What is the loading window, and which inspection operations should the quote include?',reply:'We need an estimate for verification at loading. The tentative window is 27–29 December.'}
 ];
-const stages = [['new','К первому касанию'],['contact','В диалоге'],['qualified','Бриф согласован']];
-const tabs = [['today','Сегодня'],['radar','Радар'],['inbox','Входящие'],['pipeline','Воронка'],['tasks','Задачи']];
-const categories = ['Все','Удобрения','Зерно','Масла'];
+const stages = [['new',t('К первому касанию')],['contact',t('В диалоге')],['qualified',t('Бриф согласован')]];
+const tabs = [['today',t('Сегодня')],['radar',t('Радар')],['inbox',t('Входящие')],['pipeline',t('Воронка')],['tasks',t('Задачи')]];
+const categories = [t('Все'),t('Удобрения'),t('Зерно'),t('Масла')];
 const storageKey = 'pult-intertek-workflow-v2';
 const getLead = id => leads.find(lead => lead.id === id);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const money = value => new Intl.NumberFormat('ru-RU',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
-const day = value => value ? new Intl.DateTimeFormat('ru-RU',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(value + 'T12:00Z')) : 'Без даты';
+const money = value => new Intl.NumberFormat(locale,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
+const day = value => value ? new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(value + 'T12:00Z')) : t('Без даты');
 const initial = () => ({
   deals:{
     oil:{stage:'contact',checks:[false,false,false],notes:'',sent:['Hello, could you share the specification required for the upcoming sunflower oil shipment?'],received:true,seen:false},
     potash:{stage:'new',checks:[false,false,false],notes:'',sent:[],received:false,seen:false}
   },
-  tasks:{oil:{due:'2026-12-11',title:'Уточнить спецификацию партии',done:false},potash:{due:'2026-12-14',title:'Подготовить первое касание',done:false}}
+  tasks:{oil:{due:'2026-12-11',title:'Уточнить спецификацию партии',seed:true,done:false},potash:{due:'2026-12-14',title:'Подготовить первое касание',seed:true,done:false}}
 });
 function readState() {
   try {
@@ -142,9 +347,9 @@ function readState() {
   return initial();
 }
 let state = readState();
-let tab = 'today';
-let selected = '';
-let segment = 'Все';
+let tab = tabs.some(([id]) => id === params.get('view')) ? params.get('view') : 'today';
+let selected = getLead(params.get('lead'))?.id || '';
+let segment = t('Все');
 let channel = 'all';
 let taskFilter = 'open';
 let draft = null;
@@ -157,7 +362,7 @@ const action = (id,label,attributes='') => `<button class="button" data-action="
 const primary = (id,label,attributes='') => `<button class="button primary" data-action="${id}" ${attributes}>${label}</button>`;
 const link = (next,label,id='') => `<button class="button" data-tab="${next}" data-id="${id}">${label}</button>`;
 const head = (title,description='') => `<header class="head"><h1 tabindex="-1">${title}</h1>${description ? `<p>${description}</p>` : ''}</header>`;
-const badge = lead => `<span class="tag${lead.priority === 'Высокий' ? ' warm' : ''}">${lead.category}</span>`;
+const badge = lead => `<span class="tag${lead.priority === t('Высокий') ? ' warm' : ''}">${lead.category}</span>`;
 const empty = text => `<p class="muted">${text}</p>`;
 const stat = (number,label) => `<div class="stat"><b>${number}</b><span>${label}</span></div>`;
 const filters = (type,options,value) => `<div class="filters">${options.map(([id,label]) => `<button class="chip" data-${type}="${id}" aria-pressed="${id === value}">${label}</button>`).join('')}</div>`;
@@ -167,62 +372,62 @@ function leadCard(lead) {
   return `<article class="card">
    <div class="row between">${badge(lead)}<span class="meta">${lead.fresh}</span></div>
    <h3>${lead.name}</h3><div class="meta">${lead.product} · ${lead.route}</div>
-   <p>${lead.signal}</p><div class="actions">${link('radar','Открыть сигнал',lead.id)}</div>
+   <p>${lead.signal}</p><div class="actions">${link('radar',t('Открыть сигнал'),lead.id)}</div>
   </article>`;
 }
 function today() {
   const active = Object.values(state.tasks).filter(task => !task.done).length;
-  const newSignals = leads.filter(lead => lead.fresh === 'Сегодня' && !state.deals[lead.id]).length;
+  const newSignals = leads.filter(lead => lead.fresh === t('Сегодня') && !state.deals[lead.id]).length;
   const priority = leads.find(lead => state.deals[lead.id]?.received && !state.deals[lead.id].seen);
   return `<section class="hero">
-   <div><span class="eyebrow">11 декабря · Гамбург</span><h1 tabindex="-1">Продажи агроуслуг</h1><p>Найдите повод для разговора, соберите данные по партии и передайте согласованный бриф на оценку.</p></div>
-   ${primary('start','Начать с отгрузки пшеницы')}
+   <div><span class="eyebrow">${t("11 декабря · Гамбург")}</span><h1 tabindex="-1">${t("Продажи агроуслуг")}</h1><p>${t("Найдите повод для разговора, соберите данные по партии и передайте согласованный бриф на оценку.")}</p></div>
+   ${primary('start',t('Начать с отгрузки пшеницы'))}
   </section>
-  <div class="stats">${stat(newSignals,'Новые сигналы сегодня')}${stat(unread(),'Непрочитанные ответы')}${stat(active,'Касания в работе')}</div>
+  <div class="stats">${stat(newSignals,t('Новые сигналы сегодня'))}${stat(unread(),t('Непрочитанные ответы'))}${stat(active,t('Касания в работе'))}</div>
   <div class="split">
-   <section class="panel"><div class="row between"><h2>Приоритет дня</h2>${priority ? '<span class="tag warm">Есть ответ</span>' : ''}</div>
-    <p>${priority ? priority.name + ' · ' + priority.product + '. Проверьте ответ трейдера и уточните данные для брифа.' : 'Новые ответы разобраны. Проверьте запланированные касания.'}</p>
-    <div class="actions">${priority ? link('inbox','Открыть переписку',priority.id) : ''}${link('tasks','Смотреть задачи')}</div></section>
-   <section class="panel"><h2>Новый груз в работе</h2><p>Elbmark Grain готовит отгрузку 24 000 т пшеницы из Ростока. Для покупателя важен отчёт до отхода судна.</p><div class="actions">${link('radar','Смотреть все сигналы')}</div></section>
+   <section class="panel"><div class="row between"><h2>${t("Приоритет дня")}</h2>${priority ? `<span class="tag warm">${t("Есть ответ")}</span>` : ''}</div>
+    <p>${priority ? priority.name + ' · ' + priority.product + t('. Проверьте ответ трейдера и уточните данные для брифа.') : t('Новые ответы разобраны. Проверьте запланированные касания.')}</p>
+    <div class="actions">${priority ? link('inbox',t('Открыть переписку'),priority.id) : ''}${link('tasks',t('Смотреть задачи'))}</div></section>
+   <section class="panel"><h2>${t("Новый груз в работе")}</h2><p>${t("Elbmark Grain готовит отгрузку 24 000 т пшеницы из Ростока. Для покупателя важен отчёт до отхода судна.")}</p><div class="actions">${link('radar',t('Смотреть все сигналы'))}</div></section>
   </div>`;
 }
 function radar() {
   const lead = getLead(selected);
   if (!lead) {
-    const rows = leads.filter(item => segment === 'Все' || item.category === segment);
-    return `${head('Радар трейдеров','Сигналы по зерну, маслам и удобрениям. Откройте сигнал, чтобы оценить повод для контакта.')}${filters('segment',categories.map(item => [item,item]),segment)}<div class="cards">${rows.map(leadCard).join('')}</div>`;
+    const rows = leads.filter(item => segment === t('Все') || item.category === segment);
+    return `${head(t('Радар трейдеров'),t('Сигналы по зерну, маслам и удобрениям. Откройте сигнал, чтобы оценить повод для контакта.'))}${filters('segment',categories.map(item => [item,item]),segment)}<div class="cards">${rows.map(leadCard).join('')}</div>`;
   }
-  return `${link('radar','← К сигналам')}${head(lead.name,lead.product + ' · ' + lead.route)}
+  return `${link('radar',t('← К сигналам'))}${head(lead.name,lead.product + ' · ' + lead.route)}
    <div class="split">
-    <article class="panel"><div class="row between">${badge(lead)}<span class="meta">${lead.source}</span></div><h2>Что произошло</h2><p>${lead.signal}</p>
-     <dl><dt>Кому написать</dt><dd>${lead.person} · ${lead.country}</dd><dt>Что предложить</dt><dd>${lead.service}</dd><dt>Предварительная оценка услуги</dt><dd>${money(lead.amount)} · учебная оценка</dd></dl>
-     <div class="actions">${state.deals[lead.id] ? link('pipeline','Открыть сделку',lead.id) : primary('add','Добавить в воронку')}${link('inbox','Открыть переписку',lead.id)}</div></article>
-    <div><article class="panel"><h2>Что уточнить</h2><ul>${lead.fields.map(field => `<li>${field}</li>`).join('')}</ul><p class="muted">Эти поля попадут в бриф для оценки работ.</p></article>
-    <article class="panel"><h2>Требования при ввозе</h2><p>Если нужен сертификат соответствия для ввоза, уточните у клиента код товара, страну назначения и требуемые документы. Перед оценкой проверьте применимость программы Intertek Government and Trade Services к этой партии.</p></article></div>
+    <article class="panel"><div class="row between">${badge(lead)}<span class="meta">${lead.source}</span></div><h2>${t("Что произошло")}</h2><p>${lead.signal}</p>
+     <dl><dt>${t("Кому написать")}</dt><dd>${lead.person} · ${lead.country}</dd><dt>${t("Что предложить")}</dt><dd>${lead.service}</dd><dt>${t("Предварительная оценка услуги")}</dt><dd>${money(lead.amount)}${t(" · учебная оценка")}</dd></dl>
+     <div class="actions">${state.deals[lead.id] ? link('pipeline',t('Открыть сделку'),lead.id) : primary('add',t('Добавить в воронку'))}${link('inbox',t('Открыть переписку'),lead.id)}</div></article>
+    <div><article class="panel"><h2>${t("Что уточнить")}</h2><ul>${lead.fields.map(field => `<li>${field}</li>`).join('')}</ul><p class="muted">${t("Эти поля попадут в бриф для оценки работ.")}</p></article>
+    <article class="panel"><h2>${t("Требования при ввозе")}</h2><p>${t("Если нужен сертификат соответствия для ввоза, уточните у клиента код товара, страну назначения и требуемые документы. Перед оценкой проверьте применимость программы Intertek Government and Trade Services к этой партии.")}</p></article></div>
    </div>`;
 }
 function messages(lead,deal) {
-  const out = (deal?.sent || []).map(text => `<div class="message out"><span class="meta">Вы · Email · учебная отправка</span>${escape(text)}</div>`).join('');
-  const incoming = deal?.received ? `<div class="message"><span class="meta">${lead.name} · Email · учебный ответ</span>${lead.reply}</div>` : '';
-  return out + incoming || empty('Переписка ещё не началась.');
+  const out = (deal?.sent || []).map(text => `<div class="message out"><span class="meta">${t("Вы · Email · учебная отправка")}</span>${escape(text)}</div>`).join('');
+  const incoming = deal?.received ? `<div class="message"><span class="meta">${lead.name}${t(" · Email · учебный ответ")}</span>${lead.reply}</div>` : '';
+  return out + incoming || empty(t('Переписка ещё не началась.'));
 }
 function inbox() {
   const lead = getLead(selected);
   if (!lead) {
     const rows = leads.filter(item => state.deals[item.id] && (channel === 'all' || (state.deals[item.id].received && !state.deals[item.id].seen)));
-    return `${head('Входящие','Переписка с трейдерами и черновики для следующего контакта.')}${filters('channel',[['all','Все'],['unread','Непрочитанные']],channel)}
-     <div class="cards">${rows.map(item => `<article class="card"><div class="row between"><h3>${item.name}</h3>${state.deals[item.id].received && !state.deals[item.id].seen ? '<span class="tag warm">Новый ответ</span>' : '<span class="tag">Email</span>'}</div><p>${state.deals[item.id].received ? item.reply : item.product}</p><div class="actions">${link('inbox','Открыть переписку',item.id)}</div></article>`).join('') || empty('В этом фильтре нет переписок.')}</div>`;
+    return `${head(t('Входящие'),t('Переписка с трейдерами и черновики для следующего контакта.'))}${filters('channel',[['all',t('Все')],['unread',t('Непрочитанные')]],channel)}
+     <div class="cards">${rows.map(item => `<article class="card"><div class="row between"><h3>${item.name}</h3>${state.deals[item.id].received && !state.deals[item.id].seen ? `<span class="tag warm">${t("Новый ответ")}</span>` : '<span class="tag">Email</span>'}</div><p>${state.deals[item.id].received ? item.reply : item.product}</p><div class="actions">${link('inbox',t('Открыть переписку'),item.id)}</div></article>`).join('') || empty(t('В этом фильтре нет переписок.'))}</div>`;
   }
   const deal = state.deals[lead.id];
-  return `${link('inbox','← К перепискам')}${head(lead.name,lead.person + ' · Email')}
+  return `${link('inbox',t('← К перепискам'))}${head(lead.name,lead.person + ' · Email')}
    <div class="split">
-    <article class="panel"><h2>Переписка</h2><div style="margin-top:10px">${messages(lead,deal)}</div>
-     <div class="actions">${deal?.sent.length && !deal.received ? action('reply','Смоделировать ответ трейдера') : ''}${deal?.received ? action('unread','Отметить непрочитанным') : ''}</div>
+    <article class="panel"><h2>${t("Переписка")}</h2><div style="margin-top:10px">${messages(lead,deal)}</div>
+     <div class="actions">${deal?.sent.length && !deal.received ? action('reply',t('Смоделировать ответ трейдера')) : ''}${deal?.received ? action('unread',t('Отметить непрочитанным')) : ''}</div>
     </article>
-    <article class="panel"><h2>Черновик письма на английском</h2>
-     ${draft === null ? `<p class="muted">Агент учитывает товар, причину контакта и последний ответ.</p><div class="actions">${primary('draft','Подготовить черновик')}</div>`
-       : `<form data-form="draft"><label for="draft">Текст письма</label><textarea id="draft" name="draft" required maxlength="2500">${escape(draft)}</textarea><div class="actions"><button class="button primary" type="submit">Подтвердить учебную отправку</button>${action('discard','Отменить','type="button"')}</div></form>`}
-     <div class="actions">${deal ? link('pipeline','К карточке сделки',lead.id) : link('radar','К сигналу',lead.id)}</div>
+    <article class="panel"><h2>${t("Черновик письма на английском")}</h2>
+     ${draft === null ? `<p class="muted">${t("Агент учитывает товар, причину контакта и последний ответ.")}</p><div class="actions">${primary('draft',t('Подготовить черновик'))}</div>`
+       : `<form data-form="draft"><label for="draft">${t("Текст письма")}</label><textarea id="draft" name="draft" required maxlength="2500">${escape(draft)}</textarea><div class="actions"><button class="button primary" type="submit">${t("Подтвердить учебную отправку")}</button>${action('discard',t('Отменить'),'type="button"')}</div></form>`}
+     <div class="actions">${deal ? link('pipeline',t('К карточке сделки'),lead.id) : link('radar',t('К сигналу'),lead.id)}</div>
     </article>
    </div>`;
 }
@@ -230,40 +435,49 @@ function pipeline() {
   const lead = getLead(selected);
   if (!lead) {
     const amount = leads.filter(item => state.deals[item.id]).reduce((sum,item) => sum + item.amount,0);
-    return `${head('Воронка услуг',money(amount) + ' · суммарная учебная оценка услуг по открытым сделкам')}
+    return `${head(t('Воронка услуг'),money(amount) + t(' · суммарная учебная оценка услуг по открытым сделкам'))}
       <div class="pipeline">${stages.map(([id,label]) => {
         const rows = leads.filter(item => state.deals[item.id]?.stage === id);
-        return `<section class="column"><h2>${label} · ${rows.length}</h2>${rows.map(item => `<article class="card"><h3>${item.name}</h3><p class="meta">${item.product}</p><p><strong>${money(item.amount)}</strong></p><div class="actions">${link('pipeline','Открыть сделку',item.id)}</div></article>`).join('') || empty('Пока пусто.')}</section>`;
+        return `<section class="column"><h2>${label} · ${rows.length}</h2>${rows.map(item => `<article class="card"><h3>${item.name}</h3><p class="meta">${item.product}</p><p><strong>${money(item.amount)}</strong></p><div class="actions">${link('pipeline',t('Открыть сделку'),item.id)}</div></article>`).join('') || empty(t('Пока пусто.'))}</section>`;
       }).join('')}</div>`;
   }
   const deal = state.deals[lead.id];
-  if (!deal) return head('Сделка ещё не добавлена') + link('radar','Открыть сигнал',lead.id);
+  if (!deal) return head(t('Сделка ещё не добавлена')) + link('radar',t('Открыть сигнал'),lead.id);
   const task = state.tasks[lead.id];
-  return `${link('pipeline','← К воронке')}${head(lead.name,lead.product + ' · ' + lead.route)}
+  return `${link('pipeline',t('← К воронке'))}${head(lead.name,lead.product + ' · ' + lead.route)}
    <div class="split">
-    <article class="panel"><h2>Бриф на инспекцию</h2><p class="meta">${lead.service}</p>
+    <article class="panel"><h2>${t("Бриф на инспекцию")}</h2><p class="meta">${lead.service}</p>
     <form data-form="brief">
      <fieldset>${lead.fields.map((field,index) => `<label class="choice"><input type="checkbox" name="check" value="${index}" ${deal.checks[index] ? 'checked' : ''}>${field}</label>`).join('')}</fieldset>
-     <label for="brief-notes">Данные из переписки</label><textarea id="brief-notes" name="notes" maxlength="1600" placeholder="Например, Росток, 22–24 декабря, показатели качества и срок отчёта">${escape(deal.notes)}</textarea>
-     <div class="actions"><button class="button primary" type="submit" name="intent" value="save">Сохранить бриф</button>
-     ${deal.stage !== 'qualified' ? '<button class="button" type="submit" name="intent" value="qualify">Согласовать бриф</button>' : action('unqualify','Вернуть в работу','type="button"')}</div>
+     <label for="brief-notes">${t("Данные из переписки")}</label><textarea id="brief-notes" name="notes" maxlength="1600" placeholder="${t("Например, Росток, 22–24 декабря, показатели качества и срок отчёта")}">${escape(deal.notes)}</textarea>
+     <div class="actions"><button class="button primary" type="submit" name="intent" value="save">${t("Сохранить бриф")}</button>
+     ${deal.stage !== 'qualified' ? `<button class="button" type="submit" name="intent" value="qualify">${t("Согласовать бриф")}</button>` : action('unqualify',t('Вернуть в работу'),'type="button"')}</div>
     </form></article>
-    <div><article class="panel"><h2>Сделка</h2><dl><dt>Этап</dt><dd>${stages.find(([id]) => id === deal.stage)[1]}</dd><dt>Учебная оценка</dt><dd>${money(lead.amount)}</dd><dt>Согласовано полей</dt><dd>${deal.checks.filter(Boolean).length} из ${lead.fields.length}</dd></dl><div class="actions">${link('inbox','Переписка',lead.id)}${action('remove','Убрать из воронки')}</div></article>
-    <article class="panel"><h2>Следующее касание</h2>${task?.done ? '<p class="tag">Выполнено</p>' : ''}
-     <form data-form="task"><label for="task-title">Что сделать</label><input id="task-title" name="title" value="${escape(task?.title || 'Уточнить детали партии у трейдера')}" maxlength="160" required>
-     <label for="task-date">Дата, Гамбург</label><input id="task-date" name="due" type="date" value="${task?.due || ''}" min="2026-12-11" max="2099-12-31" required>
-     <div class="actions"><button class="button primary" type="submit">${task ? 'Обновить касание' : 'Запланировать касание'}</button>${link('tasks','К задачам')}</div></form></article></div>
+    <div><article class="panel"><h2>${t("Сделка")}</h2><dl><dt>${t("Этап")}</dt><dd>${stages.find(([id]) => id === deal.stage)[1]}</dd><dt>${t("Учебная оценка")}</dt><dd>${money(lead.amount)}</dd><dt>${t("Согласовано полей")}</dt><dd>${deal.checks.filter(Boolean).length}${t(" из ")}${lead.fields.length}</dd></dl><div class="actions">${link('inbox',t('Переписка'),lead.id)}${action('remove',t('Убрать из воронки'))}</div></article>
+    <article class="panel"><h2>${t("Следующее касание")}</h2>${task?.done ? `<p class="tag">${t("Выполнено")}</p>` : ''}
+     <form data-form="task"><label for="task-title">${t("Что сделать")}</label><input id="task-title" name="title" value="${escape(task?.seed ? t(task.title) : task?.title || t('Уточнить детали партии у трейдера'))}" maxlength="160" required>
+     <label for="task-date">${t("Дата, Гамбург")}</label><input id="task-date" name="due" type="date" value="${task?.due || ''}" min="2026-12-11" max="2099-12-31" required>
+     <div class="actions"><button class="button primary" type="submit">${task ? t('Обновить касание') : t('Запланировать касание')}</button>${link('tasks',t('К задачам'))}</div></form></article></div>
    </div>`;
 }
 function tasks() {
   const rows = Object.entries(state.tasks).filter(([,task]) => taskFilter === 'done' ? task.done : !task.done).sort((a,b) => a[1].due.localeCompare(b[1].due));
-  return `${head('Следующие касания','Задачи по сохранённым сделкам. Сроки показаны по Гамбургу.')}${filters('task-filter',[['open','В работе'],['done','Выполнены']],taskFilter)}
-   <section class="panel">${rows.map(([id,task]) => `<article class="task"><div class="row between"><h3>${escape(task.title)}</h3><span class="tag${task.due === '2026-12-11' && !task.done ? ' warm' : ''}">${day(task.due)}</span></div><div class="meta">${getLead(id).name}</div><div class="actions">${action('toggle-task',task.done ? 'Вернуть в работу' : 'Отметить выполненным',`data-id="${id}"`)}${link('pipeline','Перенести дату',id)}</div></article>`).join('') || empty('В этом разделе пока нет касаний.')}</section>`;
+  return `${head(t('Следующие касания'),t('Задачи по сохранённым сделкам. Сроки показаны по Гамбургу.'))}${filters('task-filter',[['open',t('В работе')],['done',t('Выполнены')]],taskFilter)}
+   <section class="panel">${rows.map(([id,task]) => `<article class="task"><div class="row between"><h3>${escape(task.seed ? t(task.title) : task.title)}</h3><span class="tag${task.due === '2026-12-11' && !task.done ? ' warm' : ''}">${day(task.due)}</span></div><div class="meta">${getLead(id).name}</div><div class="actions">${action('toggle-task',task.done ? t('Вернуть в работу') : t('Отметить выполненным'),`data-id="${id}"`)}${link('pipeline',t('Перенести дату'),id)}</div></article>`).join('') || empty(t('В этом разделе пока нет касаний.'))}</section>`;
 }
 const screens = {today,radar,inbox,pipeline,tasks};
 function render(message='',focus=true) {
-  nav.innerHTML = tabs.map(([id,label]) => `<button data-tab="${id}" ${id === tab ? 'aria-current="page"' : ''}>${label}${id === 'inbox' && unread() ? ` <span aria-label="непрочитанные">${unread()}</span>` : ''}</button>`).join('');
+  nav.innerHTML = tabs.map(([id,label]) => `<button data-tab="${id}" ${id === tab ? 'aria-current="page"' : ''}>${label}${id === 'inbox' && unread() ? ` <span aria-label="${t("непрочитанные")}">${unread()}</span>` : ''}</button>`).join('');
   screen.innerHTML = screens[tab]();
+  document.querySelectorAll('[data-lang]').forEach(control => {
+    const target = new URL(location.href);
+    target.searchParams.set('lang',control.dataset.lang);
+    target.searchParams.delete('view');
+    target.searchParams.delete('lead');
+    if (tab !== 'today') target.searchParams.set('view',tab);
+    if (selected) target.searchParams.set('lead',selected);
+    control.href = target;
+  });
   status.textContent = message;
   if (focus) screen.querySelector('h1')?.focus();
 }
@@ -272,28 +486,28 @@ function ensureDeal() {
   return state.deals[selected];
 }
 const initialDraft = lead => 'Hello, I’m reaching out about your upcoming shipment. We can discuss an independent inspection before loading. ' + lead.question;
-const replyDraft = lead => 'Thank you for the details on the upcoming shipment. I’ll check the scope with our inspection team. Could you share the relevant contract specification and the deadline for the report?';
+const replyDraft = () => 'Thank you for the details on the upcoming shipment. I’ll check the scope with our inspection team. Could you share the relevant contract specification and the deadline for the report?';
 function runAction(button) {
   const lead = getLead(selected);
   switch (button.dataset.action) {
     case 'start': navigate('radar','grain'); break;
-    case 'add': ensureDeal(); save(); navigate('pipeline',selected); return 'Сделка добавлена в воронку.';
-    case 'draft': draft = state.deals[selected]?.received ? replyDraft(lead) : initialDraft(lead); break;
-    case 'discard': draft = null; return 'Черновик закрыт.';
+    case 'add': ensureDeal(); save(); navigate('pipeline',selected); return t('Сделка добавлена в воронку.');
+    case 'draft': draft = state.deals[selected]?.received ? replyDraft() : initialDraft(lead); break;
+    case 'discard': draft = null; return t('Черновик закрыт.');
     case 'reply': {
-      const deal = state.deals[selected]; deal.received = true; deal.seen = true; save(); return 'Появился учебный ответ трейдера.';
+      const deal = state.deals[selected]; deal.received = true; deal.seen = true; save(); return t('Появился учебный ответ трейдера.');
     }
-    case 'unread': state.deals[selected].seen = false; save(); navigate('inbox'); return 'Переписка отмечена непрочитанной.';
-    case 'unqualify': state.deals[selected].stage = 'contact'; save(); return 'Бриф возвращён в работу.';
+    case 'unread': state.deals[selected].seen = false; save(); navigate('inbox'); return t('Переписка отмечена непрочитанной.');
+    case 'unqualify': state.deals[selected].stage = 'contact'; save(); return t('Бриф возвращён в работу.');
     case 'remove':
-      if (!confirm('Убрать учебную сделку, её переписку и касание?')) return null;
-      delete state.deals[selected]; delete state.tasks[selected]; save(); navigate('pipeline'); return 'Сделка удалена из демо.';
+      if (!confirm(t('Убрать учебную сделку, её переписку и касание?'))) return null;
+      delete state.deals[selected]; delete state.tasks[selected]; save(); navigate('pipeline'); return t('Сделка удалена из демо.');
     case 'toggle-task': {
-      const task = state.tasks[button.dataset.id]; task.done = !task.done; save(); return task.done ? 'Касание отмечено выполненным.' : 'Касание возвращено в работу.';
+      const task = state.tasks[button.dataset.id]; task.done = !task.done; save(); return task.done ? t('Касание отмечено выполненным.') : t('Касание возвращено в работу.');
     }
     case 'reset':
-      if (!confirm('Сбросить изменения и начать демо заново?')) return null;
-      state = initial(); segment = 'Все'; channel = 'all'; taskFilter = 'open'; save(); navigate('today'); return 'Демо сброшено.';
+      if (!confirm(t('Сбросить изменения и начать демо заново?'))) return null;
+      state = initial(); segment = t('Все'); channel = 'all'; taskFilter = 'open'; save(); navigate('today'); return t('Демо сброшено.');
   }
   return '';
 }
@@ -323,12 +537,12 @@ screen.addEventListener('submit', event => {
   const data = new FormData(form);
   if (form.dataset.form === 'draft') {
     const text = data.get('draft').trim();
-    if (!text) { status.textContent = 'Добавьте текст учебного письма.'; return; }
+    if (!text) { status.textContent = t('Добавьте текст учебного письма.'); return; }
     const deal = ensureDeal();
     deal.sent.push(text);
     if (deal.stage === 'new') deal.stage = 'contact';
     draft = null;
-    save(); render('Учебное письмо добавлено в переписку.');
+    save(); render(t('Учебное письмо добавлено в переписку.'));
   }
   if (form.dataset.form === 'brief') {
     const deal = state.deals[selected];
@@ -336,21 +550,21 @@ screen.addEventListener('submit', event => {
     const notes = data.get('notes').trim();
     const complete = checks.every(Boolean) && notes;
     if (event.submitter?.value === 'qualify' && !complete) {
-      status.textContent = 'Для согласования отметьте все поля и внесите данные в бриф.';
+      status.textContent = t('Для согласования отметьте все поля и внесите данные в бриф.');
       return;
     }
     deal.checks = checks;
     deal.notes = notes;
     if (event.submitter?.value === 'qualify') deal.stage = 'qualified';
     if (deal.stage === 'qualified' && !complete) deal.stage = 'contact';
-    save(); render(deal.stage === 'qualified' ? 'Бриф согласован.' : 'Бриф сохранён.');
+    save(); render(deal.stage === 'qualified' ? t('Бриф согласован.') : t('Бриф сохранён.'));
   }
   if (form.dataset.form === 'task') {
     const title = data.get('title').trim();
-    if (!title) { status.textContent = 'Введите название касания.'; return; }
+    if (!title) { status.textContent = t('Введите название касания.'); return; }
     state.tasks[selected] = {title,due:data.get('due'),done:false};
     taskFilter = 'open';
-    save(); navigate('tasks'); render('Касание запланировано.');
+    save(); navigate('tasks'); render(t('Касание запланировано.'));
   }
 });
 render('',false);
