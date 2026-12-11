@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#122720">
+<title>Пульт · Продажи услуг Intertek</title>
+<meta name="description" content="Интерактивное демо поиска трейдеров и ведения B2B-продаж на учебных данных.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--forest:#122720;--green:#22684c;--ink:#152b23;--muted:#52655c;--line:#d5e0d9;--paper:#f0f4ee;--white:#fff}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.hero{background:var(--forest);color:#fff;padding:22px max(20px,calc((100vw - 1060px)/2)) 32px}
+.brand{font-weight:750;display:flex;align-items:center;gap:12px}
+.brand span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#b9edaa;color:var(--forest);font-size:20px}
+h1{font-size:clamp(34px,6vw,57px);font-weight:720;letter-spacing:-.05em;line-height:1.04;margin:25px 0 12px;max-width:660px}
+.hero p{color:#d2e3da;margin:0;max-width:670px}
+main{max-width:1100px;margin:auto;padding:20px}
+.tabs,.filters{display:flex;gap:6px;flex-wrap:wrap}
+.tabs{margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:10px}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 13px;min-height:44px;font-size:14px;font-weight:650}
+button:hover{border-color:var(--green)}
+button:focus-visible,input:focus-visible{outline:3px solid #2d8259;outline-offset:3px}
+button[aria-pressed=true],.primary{background:var(--green);border-color:var(--green);color:white}
+.panel,.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:23px;margin:0 0 8px;letter-spacing:-.03em}
+h3{margin:0;font-size:17px}
+p{margin:8px 0}
+small,.muted{color:var(--muted)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}
+.card{display:flex;align-items:flex-start;flex-direction:column;gap:6px}
+.card p{margin:0}
+.card button{margin-top:auto}
+label{display:block;font-weight:630;margin:12px 0 5px}
+input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start}
+.draft{background:var(--paper);padding:12px;border-radius:8px;margin:10px 0;white-space:pre-line}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+footer{color:var(--muted);margin:18px 0 0;font-size:13px}
+footer a{color:var(--green)}
+.status{color:var(--green);font-weight:650}
+@media(max-width:650px){main{padding:14px}.layout{grid-template-columns:1fr}.hero{padding-bottom:24px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand"><span aria-hidden="true">П</span> Пульт AI Agent</div>
+  <h1>Поиск трейдеров для Intertek</h1>
+  <p>От сигнала об отгрузке до следующего касания. Попробуйте сценарий на учебных компаниях.</p>
+</header>
+<main>
+  <nav class="tabs" aria-label="Разделы демо">
+    <button data-view="search" aria-pressed="true">Поиск</button>
+    <button data-view="pipeline" aria-pressed="false">Воронка <span id="count">0</span></button>
+  </nav>
+  <section id="screen" aria-label="Рабочая область"></section>
+  <p id="status" class="status" role="status"></p>
+  <footer>Демо использует вымышленные компании, сигналы и переписку. Действия выполняются внутри страницы. <a href="https://www.intertek.com/agriculture/" target="_blank" rel="noopener">Услуги Intertek для агрорынка</a></footer>
+</main>
+<script>
+const leads = [
+  {id:'grain', name:'Пример · трейдер зерна', category:'Зерно', route:'Росток → Александрия', signal:'Готовит экспортную партию пшеницы. Покупатель просит независимую проверку партии.', service:'Отбор проб и анализ качества перед погрузкой.', question:'Из какого порта и в какие даты планируется отгрузка пшеницы?'},
+  {id:'oil', name:'Пример · трейдер масел', category:'Масла', route:'Роттердам → Антверпен', signal:'Покупатель запросил подтверждение спецификации партии растительного масла.', service:'Отбор проб и лабораторный анализ по согласованной спецификации.', question:'Какие показатели масла и метод отбора проб указаны в контракте?'},
+  {id:'fertilizer', name:'Пример · трейдер удобрений', category:'Удобрения', route:'Гамбург → Гданьск', signal:'Новая партия удобрений. Покупатель хочет сверить количество и состояние груза при погрузке.', service:'Инспекция погрузки, отбор проб и проверка количества.', question:'Когда планируется погрузка и какие документы нужны покупателю?'}
+];
+const screen = document.querySelector('#screen');
+const status = document.querySelector('#status');
+const count = document.querySelector('#count');
+const categories = ['Все', 'Удобрения', 'Зерно', 'Масла'];
+const saved = new Map();
+let view = 'search';
+let category = 'Все';
+let active = '';
+let draft = false;
+
+function card(lead, inPipeline) {
+  const followup = saved.get(lead.id);
+  return `<article class="card">
+    <small>${lead.category} · ${lead.route}</small>
+    <h3>${lead.name}</h3>
+    <p>${inPipeline && followup ? 'Следующее касание: ' + new Intl.DateTimeFormat('ru-RU', {dateStyle:'long', timeZone:'UTC'}).format(new Date(followup)) : lead.signal}</p>
+    <button data-open="${lead.id}">Открыть карточку</button>
+  </article>`;
+}
+
+function render() {
+  count.textContent = saved.size;
+  document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+  const lead = leads.find(item => item.id === active);
+  if (lead) {
+    screen.innerHTML = `<div class="layout">
+      <article class="panel">
+        <small>${lead.category} · ${lead.route}</small>
+        <h2 tabindex="-1">${lead.name}</h2>
+        <p><strong>Сигнал</strong> · ${lead.signal}</p>
+        <p><strong>Что предложить</strong> · ${lead.service}</p>
+        <div class="actions">
+          <button data-action="back">Назад</button>
+          <button class="primary" data-action="draft" aria-expanded="${draft}">${draft ? 'Свернуть черновик' : 'Показать черновик'}</button>
+        </div>
+        ${draft ? `<div class="draft">Добрый день! Можем обсудить проверку этой партии перед отгрузкой. ${lead.question}</div>` : ''}
+      </article>
+      <article class="panel">
+        <h3>Следующее касание</h3>
+        <form id="followup">
+          <label for="date">Дата, Гамбург</label>
+          <input id="date" name="date" type="date" required value="${saved.get(lead.id) || ''}">
+          <div class="actions">
+            <button type="submit" class="primary">${saved.has(lead.id) ? 'Обновить дату' : 'Добавить в воронку'}</button>
+            ${saved.has(lead.id) ? '<button type="button" data-action="remove">Убрать из воронки</button>' : ''}
+          </div>
+        </form>
+      </article>
+    </div>`;
+    return;
+  }
+  if (view === 'pipeline') {
+    screen.innerHTML = `<h2 tabindex="-1">Воронка продаж</h2>${saved.size
+      ? '<div class="results">' + leads.filter(item => saved.has(item.id)).map(item => card(item, true)).join('') + '</div>'
+      : '<p class="muted">Откройте трейдера в поиске, чтобы запланировать первое касание.</p>'}`;
+    return;
+  }
+  screen.innerHTML = `<h2 tabindex="-1">Трейдеры по категориям</h2>
+    <div class="filters" aria-label="Категории">${categories.map(item => `<button data-category="${item}" aria-pressed="${item === category}">${item}</button>`).join('')}</div>
+    <div class="results">${leads.filter(item => category === 'Все' || item.category === category).map(item => card(item, false)).join('')}</div>`;
+}
+
+document.querySelector('.tabs').addEventListener('click', event => {
+  const button = event.target.closest('[data-view]');
+  if (!button) return;
+  view = button.dataset.view;
+  active = '';
+  status.textContent = '';
+  render();
+  screen.querySelector('h2').focus();
+});
+
+screen.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || button.type === 'submit' && button.form) return;
+  status.textContent = '';
+  if (button.dataset.category) {
+    category = button.dataset.category;
+    render();
+    screen.querySelector('[aria-pressed="true"]').focus();
+    return;
+  }
+  if (button.dataset.open) {
+    active = button.dataset.open;
+    draft = false;
+  }
+  if (button.dataset.action === 'back') active = '';
+  if (button.dataset.action === 'draft') {
+    const date = screen.querySelector('#date').value;
+    draft = !draft;
+    render();
+    screen.querySelector('#date').value = date;
+    screen.querySelector('[data-action="draft"]').focus();
+    return;
+  }
+  if (button.dataset.action === 'remove') {
+    saved.delete(active);
+    status.textContent = 'Карточка убрана из воронки.';
+  }
+  render();
+  screen.querySelector('h2').focus();
+});
+
+screen.addEventListener('submit', event => {
+  event.preventDefault();
+  saved.set(active, new FormData(event.target).get('date'));
+  view = 'pipeline';
+  active = '';
+  status.textContent = 'Следующее касание сохранено в демо.';
+  render();
+  screen.querySelector('h2').focus();
+});
+render();
+</script>
+</body>
+</html>
