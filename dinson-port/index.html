@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B2545">
+<title>Pult AI Agent · 镇江新港国际码头（演示）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#0B63CE; --navy:#0B2545; --teal:#127C8A; --own:#E8590C; --wc:#07C160; --ml:#0B63CE;
+  --red:#E5484D; --amber:#E08A00; --green:#1F9D55;
+  --bg:#F2F3F7; --card:#fff; --text:#0F1720; --sub:#667085; --line:rgba(60,60,67,.12);
+  --sh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","PingFang SC","Noto Sans SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:var(--font);color:var(--text);background:#fff}
+body{display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+button:focus-visible,textarea:focus-visible{outline:3px solid rgba(11,99,206,.45);outline-offset:2px}
+.phone{position:relative;width:390px;max-width:100%;height:100dvh;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:500px) and (min-height:700px){
+  body{background:#d9e0ea}
+  .phone{height:min(844px,calc(100dvh - 40px));border-radius:44px;box-shadow:0 0 0 10px #11151c,0 30px 80px rgba(0,0,0,.35)}
+}
+.status{height:44px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:15px;font-weight:600;background:#fff}
+.status .r{display:flex;gap:6px;align-items:center}
+#scr{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 130px;background:#fff;scrollbar-width:none;outline:0}
+#scr::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--sub);padding-top:4px;min-height:30px}
+.brand>span:nth-child(2){white-space:nowrap;color:#2b3340}
+.brand small{font-size:11px;font-weight:600;color:#98a2b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand .sp{flex:1}
+.logo{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#0B63CE,#127C8A);display:grid;place-items:center;flex:none}
+.lsw{display:inline-flex;background:rgba(118,118,128,.14);border-radius:8px;padding:2px;flex:none}
+.lsw button{font-size:10.5px;font-weight:700;padding:3px 6px;border-radius:6px;color:#6b6b73;line-height:12px}
+.lsw button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--accent);background:rgba(11,99,206,.1);padding:4px 9px;border-radius:99px;white-space:nowrap;flex:none}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--wc);flex:none}
+h1{font-size:31px;line-height:37px;font-weight:800;letter-spacing:-.02em;margin:6px 0 12px}
+h1 small{display:block;font-size:13px;line-height:17px;font-weight:600;color:var(--sub);letter-spacing:0;margin-top:2px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line);min-width:0}
+.pad{padding:12px 14px}
+.mb{margin-bottom:10px}
+.aicard{background:linear-gradient(135deg,#0B2545 0%,#13496F 55%,#127C8A 100%);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 10px 24px rgba(11,37,69,.28);margin-bottom:12px}
+.aicard .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;opacity:.85;margin-bottom:6px}
+.aicard .m{font-size:15px;line-height:21px;font-weight:500}
+.aicard .m b{font-weight:800}
+.aicard .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.aicard .acts button{background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px}
+.hero{position:relative;display:block;width:100%;height:178px;border-radius:20px;overflow:hidden;margin-bottom:12px;background:#9fb3c8 center/cover no-repeat;box-shadow:0 10px 24px rgba(11,37,69,.18);text-align:left}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,40,0) 30%,rgba(6,20,40,.78) 100%)}
+.hero .hx{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;color:#fff}
+.hero .hx b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:22px}
+.hero .hx>span{display:block;font-size:11.5px;opacity:.9;line-height:15px;margin-top:1px}
+.hero .hx .hs{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.hero .hs i{font-style:normal;font-size:11px;font-weight:700;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.hero .hsrc{position:absolute;top:10px;right:10px;z-index:1;font-size:10.5px;font-weight:700;color:#fff;background:rgba(6,20,40,.45);padding:3px 8px;border-radius:99px;display:flex;gap:4px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:4px}
+.kpi{padding:10px 11px;min-width:0;text-align:left}
+.kpi b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi span{font-size:11.5px;color:var(--sub);line-height:14px;display:block}
+.kpi em{font-style:normal;font-size:11px;font-weight:800;color:var(--green);display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 7px;gap:8px}
+.sec h3{font-size:19px;font-weight:800;letter-spacing:-.01em;min-width:0}
+.sec span,.sec button{font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}
+.sec button{color:var(--accent)}
+.chips{display:flex;gap:7px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:99px;background:#F2F3F7;font-size:13.5px;font-weight:600;color:#3a3f48;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;display:block}
+.chip.on{background:var(--navy);color:#fff}
+.chip em{font-style:normal;font-size:11px;font-weight:800;opacity:.7}
+.seg{display:flex;background:rgba(118,118,128,.13);border-radius:10px;padding:2px;margin:0 0 10px}
+.seg button{flex:1;padding:7px 4px;border-radius:8px;font-size:13.5px;font-weight:700;color:#333;text-align:center;white-space:nowrap}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+/* list rows */
+.conv{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.conv:last-child{border-bottom:0}
+.av{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px}
+.badge{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}
+.badge svg{width:11px;height:11px}
+.cb{flex:1;min-width:0}
+.row1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nm{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nm small{font-weight:500;color:var(--sub);font-size:12.5px}
+.tm{font-size:12px;color:var(--sub);flex:none}
+.pv{font-size:13.5px;color:var(--sub);line-height:18px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.tg{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:#EEF2F7;color:#344054;white-space:nowrap}
+.tg.r{background:#FDECEC;color:#B42318}.tg.a{background:#FFF4DB;color:#93590B}.tg.g{background:#E6F6EC;color:#16733F}.tg.b{background:#E7F0FC;color:#0B4FA3}.tg.v{background:#EFEAFB;color:#5B3CC4}.tg.o{background:#FFEDE3;color:#B4440B}.tg.t{background:#E3F4F5;color:#0E6470}
+.conv.done .nm,.conv.done .pv{opacity:.55}
+/* detail */
+.back{display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-size:16px;font-weight:600;white-space:nowrap}
+.chead{display:flex;gap:12px;align-items:center;margin:8px 0 10px}
+.chead .av{width:52px;height:52px;font-size:19px}
+.chead h2{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:25px}
+.chead p{font-size:13px;color:var(--sub);margin-top:1px;line-height:17px}
+.kv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:7px 10px;font-size:13.5px;line-height:18px}
+.kv dt{color:var(--sub);font-weight:600;min-width:0}
+.kv dd{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.kv .ok{color:#16733F}.kv .wn{color:#93590B}
+.src{font-size:10.5px;font-weight:700;color:#0E6470;background:#E3F4F5;border-radius:5px;padding:1px 5px;white-space:nowrap;margin-left:3px}
+.hd{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--teal);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.thread{background:#EDEFF2;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.msg{max-width:90%;padding:9px 11px;border-radius:10px;font-size:14px;line-height:20px;background:#fff;align-self:flex-start;overflow-wrap:anywhere}
+.msg.out{align-self:flex-end;background:#D7F5C8}
+.msg.out.ml{background:#DCEBFF}
+.msg .tr{display:block;font-size:12.5px;line-height:17px;color:#5d6675;margin-top:7px;padding-top:7px;border-top:1px dashed #d4d8de}
+.msg .meta{display:block;font-size:11px;color:#7a8291;margin-top:5px;font-weight:600}
+.msg .subj{display:block;font-weight:700;margin-bottom:4px}
+.draft{border-radius:20px;padding:12px;background:linear-gradient(180deg,#EAF2FF,#F5F9FF);border:1.5px solid rgba(11,99,206,.4);box-shadow:0 8px 24px rgba(11,99,206,.12);margin-bottom:12px}
+.draft .h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:7px;flex-wrap:wrap}
+.draft .tx{font-size:14px;line-height:20px;background:#fff;border-radius:14px;padding:10px 12px;border:1px solid var(--line);overflow-wrap:anywhere}
+.draft .gist{font-size:12.5px;line-height:17px;color:#475467;margin-top:8px;display:flex;gap:6px}
+.draft textarea{width:100%;min-height:240px;font:inherit;font-size:14px;line-height:20px;border-radius:14px;border:1.5px solid var(--accent);padding:10px 12px;resize:vertical;background:#fff;color:var(--text)}
+.fx{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+.fx div,.fx button{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;line-height:17px;color:#344054;text-align:left}
+.fx button{color:var(--accent);font-weight:600}
+.fx svg{flex:none;margin-top:1px}
+.quote{margin-top:9px;background:#fff;border:1px dashed rgba(11,99,206,.4);border-radius:12px;padding:8px 10px}
+.quote .qh{font-size:11.5px;font-weight:800;color:var(--accent);margin-bottom:4px}
+.quote div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;line-height:18px;color:#344054}
+.quote div span{min-width:0}
+.quote div b{white-space:nowrap}
+.quote p{font-size:11px;color:var(--sub);margin-top:4px;line-height:15px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{flex:1;padding:11px 10px;border-radius:14px;font-size:14.5px;font-weight:700;text-align:center;min-height:44px;white-space:nowrap}
+.btn.p{background:var(--accent);color:#fff;flex:1.7}
+.btn.wc{background:var(--wc);color:#fff;flex:1.7}
+.btn.s{background:#fff;color:var(--accent);border:1px solid rgba(11,99,206,.35)}
+.btn.q{background:#F2F3F7;color:#344054}
+.btn.d{background:#FDECEC;color:#B42318}
+.btn.ok{background:#E6F6EC;color:#16733F}
+.btn.or{background:var(--own);color:#fff;flex:1.7}
+.btn:disabled{opacity:.45;cursor:default}
+.sm{padding:8px 12px;min-height:36px;font-size:13px;border-radius:11px;flex:none}
+/* today */
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.task:last-child{border-bottom:0}
+.ck{flex:none;width:23px;height:23px;border-radius:50%;border:2px solid #C7CBD3;display:grid;place-items:center;margin-top:1px;transition:.15s}
+.ck svg{opacity:0}
+.task.done .ck{background:var(--accent);border-color:var(--accent)}
+.task.done .ck svg{opacity:1}
+.task .tt{font-size:14.5px;font-weight:600;line-height:19px}
+.task.done .tt{text-decoration:line-through;color:#a0a5ae}
+.task .ts{display:flex;gap:6px;align-items:center;margin-top:3px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.new{font-size:10px;font-weight:800;color:#fff;background:var(--teal);padding:1px 6px;border-radius:5px}
+.appr{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.appr:last-child{border-bottom:0}
+.appr .av{width:36px;height:36px;font-size:13px}
+.appr .badge{width:16px;height:16px}.appr .badge svg{width:9px;height:9px}
+.appr .cb b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appr .btn{flex:none}
+.appr .cb span{font-size:12px;color:var(--sub);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl{display:flex;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.dl:last-child{border-bottom:0}
+.dl .dd{flex:none;width:44px;text-align:center;border-radius:10px;background:#F2F3F7;padding:4px 0}
+.dl .dd b{display:block;font-size:17px;line-height:20px}
+.dl .dd span{font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase}
+.dl .cb b{font-size:14px;line-height:18px;display:block}
+.dl .cb span{font-size:12px;color:var(--sub)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;background:#EEF1F5}
+.bar div{min-width:4px}
+.legend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;margin-top:10px}
+.lg{display:flex;align-items:center;gap:6px;font-size:12px;min-width:0}
+.lg i{width:9px;height:9px;border-radius:3px;flex:none}
+.lg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lg b{margin-left:auto;font-weight:700;white-space:nowrap}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:8px}
+.sum b{font-size:16px;font-weight:800}
+.sum span{font-size:13px;color:var(--sub);white-space:nowrap}
+.risk{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;width:100%;text-align:left}
+.risk .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.risk b{font-size:14.5px;line-height:19px;display:block}
+.risk span{font-size:12.5px;color:var(--sub);line-height:17px;display:block;margin-top:2px}
+/* week strip */
+.wk{display:grid;grid-template-columns:34px repeat(7,minmax(0,1fr));gap:4px;align-items:center}
+.wk .h{font-size:10.5px;font-weight:700;color:var(--sub);text-align:center;line-height:12px}
+.wk .h.td{color:var(--accent)}
+.wk .bl{font-size:11px;font-weight:800;color:#344054}
+.wk .c{height:20px;border-radius:5px;background:#EEF1F5;min-width:0}
+/* berth gantt */
+.gt{position:relative}
+.gr{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:stretch}
+.gr .lb2{font-size:11px;font-weight:800;color:#344054;padding-top:6px;line-height:13px}
+.gr .lb2 small{display:block;font-size:9.5px;font-weight:600;color:var(--sub)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));text-align:center}
+.days div{font-size:9.5px;font-weight:700;color:var(--sub);line-height:11px;padding-bottom:4px;min-width:0}
+.days div b{display:block;font-size:11px;color:#344054}
+.days div.td b,.days div.td{color:var(--accent)}
+.days div.we b{color:#98a2b3}
+.trk{position:relative;height:var(--h,56px);border-top:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/14 - 1px),rgba(60,60,67,.07) calc(100%/14 - 1px),rgba(60,60,67,.07) calc(100%/14))}
+.trk .tdc{position:absolute;top:0;bottom:0;left:0;width:calc(100%/14);background:rgba(11,99,206,.07)}
+.bk{position:absolute;height:22px;border-radius:6px;color:#fff;font-size:10px;font-weight:700;line-height:22px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.12);min-width:0}
+.bk.own{background:var(--own)}
+.bk.tp{background:var(--accent)}
+.bk.tent{background:repeating-linear-gradient(135deg,#127C8A 0 6px,#2a95a3 6px 12px);border:1.5px dashed rgba(255,255,255,.85)}
+.bk.cf{box-shadow:0 0 0 2px #E5484D,0 1px 2px rgba(0,0,0,.12)}
+.bk.fresh{animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.lgd{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin:8px 2px 4px}
+.lgd span{display:flex;align-items:center;gap:5px}
+.lgd i{width:14px;height:9px;border-radius:3px;display:block}
+.cfl{padding:12px 14px;margin-bottom:9px;border:1.5px solid rgba(229,72,77,.45);background:#FFF8F8}
+.cfl.ok{border-color:rgba(31,157,85,.4);background:#F4FBF6}
+.cfl b{font-size:14.5px;line-height:19px;display:block}
+.cfl p{font-size:12.5px;color:#475467;line-height:17px;margin-top:4px}
+.cfl .mv{margin-top:8px;background:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:17px;border:1px solid var(--line)}
+.cfl .mv div{display:flex;gap:6px;align-items:flex-start}
+.cfl .mv svg{flex:none;margin-top:1px}
+/* partners */
+.lead{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:9px}
+.score{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.sig{font-size:13.5px;line-height:19px;margin-top:7px;color:#344054}
+.lft{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--sub);gap:8px}
+.lft b{color:var(--text);font-size:13.5px;white-space:nowrap}
+.stg{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:4px 0 4px}
+.stepper div{min-width:0;text-align:center}
+.stepper i{display:block;height:6px;border-radius:3px;background:#E4E7EC;margin-bottom:5px}
+.stepper span{font-size:10.5px;font-weight:700;color:#98a2b3;line-height:13px;display:block}
+.stepper .on i{background:var(--teal)}.stepper .on span{color:#344054}
+.stepper .cur span{color:var(--teal)}
+.funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.funnel button{min-width:0;background:#F6F7F9;border-radius:12px;padding:8px 8px;text-align:left}
+.funnel button.on{background:var(--navy);color:#fff}
+.funnel button.on span{color:rgba(255,255,255,.75)}
+.funnel b{display:block;font-size:18px;line-height:22px}
+.funnel span{font-size:10.5px;color:var(--sub);display:block;line-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mini div{min-width:0;background:#F6F7F9;border-radius:12px;padding:9px 10px}
+.mini b{display:block;font-size:17px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini span{font-size:11px;color:var(--sub);display:block;line-height:14px}
+.mini .hl{background:#E6F6EC}.mini .hl b{color:#16733F}
+/* deal controls */
+.ctl{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ctl:last-child{border-bottom:0}
+.ctl .cl2{flex:1;min-width:0}
+.ctl .cl2 b{display:block;font-size:14px;line-height:18px}
+.ctl .cl2 span{display:block;font-size:11.5px;color:var(--sub);line-height:15px}
+.ctl .vv{font-size:15px;font-weight:800;min-width:64px;text-align:center;white-space:nowrap}
+.ctl .vv.ch{color:var(--accent)}
+.pm{flex:none;width:34px;height:34px;border-radius:10px;background:#F2F3F7;display:grid;place-items:center;color:#344054}
+.pm:disabled{opacity:.35;cursor:default}
+.ubar{position:relative;height:12px;border-radius:6px;background:#EEF1F5;overflow:hidden;margin-top:6px}
+.ubar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.note{font-size:11.5px;color:var(--sub);line-height:16px;margin-top:8px}
+.foot{text-align:center;font-size:11.5px;color:#98a2b3;margin:18px 4px 0;line-height:16px}
+.foot button{color:var(--accent);font-weight:700;font-size:11.5px;text-decoration:underline;margin-top:4px}
+.empty{padding:22px 14px;text-align:center;font-size:13.5px;color:var(--sub)}
+/* chrome */
+.tabbar{position:absolute;left:0;right:0;bottom:0;padding:7px 6px 22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(255,255,255,.97);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);z-index:5}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#8E8E93;padding:4px 0;min-width:0;white-space:nowrap;text-align:center}
+.tab.on{color:var(--accent)}
+.tab .nb{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;box-sizing:content-box}
+.fab{position:absolute;right:16px;bottom:94px;height:50px;padding:0 16px 0 13px;border-radius:25px;background:linear-gradient(135deg,#0B2545,#127C8A);display:flex;align-items:center;gap:7px;color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(11,37,69,.4);z-index:6}
+.toast{position:absolute;left:14px;right:14px;bottom:154px;z-index:30;background:rgba(20,24,31,.94);color:#fff;padding:11px 12px 11px 14px;border-radius:16px;font-size:13.5px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateY(40px);opacity:0;transition:.3s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.toast.show{transform:none;opacity:1;pointer-events:auto}
+.toast .ok{width:22px;height:22px;border-radius:50%;background:var(--wc);display:grid;place-items:center;flex:none}
+.toast #toastTx{flex:1;min-width:0;line-height:18px}
+.toast button{flex:none;color:#7CC4FF;font-weight:800;font-size:13.5px;padding:6px 8px}
+.sheetbg{position:absolute;inset:0;background:rgba(10,15,25,.4);z-index:20;opacity:0;pointer-events:none;transition:.25s}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:#fff;border-radius:22px 22px 0 0;z-index:21;transform:translateY(105%);transition:.3s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column}
+.sheetbg.show{opacity:1;pointer-events:auto}
+.sheet.show{transform:none}
+.sheet .grab{width:38px;height:5px;border-radius:3px;background:#D0D5DD;margin:8px auto 2px;flex:none}
+.sheet .sh{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 8px;gap:10px;flex:none}
+.sheet .sh h3{font-size:18px;font-weight:800;min-width:0}
+.sheet .sh button{color:var(--accent);font-weight:700;font-size:15px;flex:none}
+.sheet .sb{overflow-y:auto;padding:0 16px 28px;scrollbar-width:none}
+.doc h5{font-size:12px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 5px}
+.doc p,.doc li{font-size:13.5px;line-height:19px;color:#1d2430}
+.doc ul{padding-left:18px}
+.doc table{width:100%;border-collapse:collapse;font-size:13px}
+.doc td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.doc td:last-child{text-align:right;font-weight:700;padding-left:10px}
+.doc .ph{width:100%;height:170px;border-radius:14px;background:#9fb3c8 center/cover no-repeat;margin:4px 0 6px}
+.doc .cap{font-size:11px;color:var(--sub)}
+.docmeta{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}
+.qa{display:flex;flex-direction:column;gap:8px}
+.qa button.qq{background:#F2F3F7;border-radius:14px;padding:11px 13px;font-size:14px;font-weight:600;text-align:left;display:flex;gap:8px;align-items:center}
+.qa button.qq.on{background:var(--navy);color:#fff}
+.answer{background:linear-gradient(180deg,#EAF2FF,#F5F9FF);border:1px solid rgba(11,99,206,.3);border-radius:16px;padding:12px 13px;font-size:14px;line-height:20px;margin-top:4px}
+.answer ul{padding-left:18px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="status"><span>9:41</span><span class="r">
+    <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#111"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#111"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#111" opacity=".4"/></svg>
+  </span></div>
+  <main id="scr" tabindex="-1"></main>
+  <button class="fab" id="fab" data-a="ask"></button>
+  <nav class="tabbar" id="tabbar"></nav>
+  <div class="toast" id="toast" role="status"><span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span id="toastTx"></span><button id="toastUndo" data-a="undo"></button></div>
+  <div class="sheetbg" id="sheetbg" data-a="closeSheet"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true"></div>
+</div>
+<script>
+/* ===================== helpers ===================== */
+const LANGS=['zh','en'];
+let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q;try{const s=localStorage.getItem('xg-lang');if(LANGS.includes(s))return s}catch(e){}return 'zh'})();
+const L=o=>o==null?'':(typeof o==='string'||typeof o==='number'?o:(o[lang]??o.zh));
+const Z=()=>lang==='zh';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+const ic=(p,s=24,sw=2,col='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+/* demo calendar: day 0 = Mon, Dec 14, 2026; 14-day horizon */
+const ND=14;
+const WD={zh:['一','二','三','四','五','六','日'],en:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']};
+const dd=i=>14+i;
+const fd=i=>Z()?`12月${dd(i)}日`:`Dec ${dd(i)}`;
+const fr=(s,n)=>Z()?`12/${dd(s)}–${dd(s+n-1)}`:`Dec ${dd(s)}–${dd(s+n-1)}`;
+const wd=i=>WD[lang][i%7];
+/* money in 万元 (10k CNY) */
+const fm=v=>{if(Z())return v>=10000?(v/10000).toFixed(2).replace(/\.?0+$/,'')+' 亿元':Math.round(v).toLocaleString('en-US')+' 万元';const m=v/100;return '¥'+(m>=10?m.toFixed(0):m>=1?m.toFixed(1):m.toFixed(2))+'M'};
+const fmS=v=>Z()?(v>=10000?(v/10000).toFixed(2).replace(/\.?0+$/,'')+'亿':Math.round(v).toLocaleString('en-US')+'万'):fm(v);
+const pct=v=>Math.round(v)+'%';
+const src=p=>`<span class="src">${Z()?'宣传册 P'+p:'Brochure p.'+p}</span>`;
+
+const C={wechat:'#07C160',mail:'#0B63CE'};
+const ICON={
+ wechat:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M9.5 4C5.4 4 2 6.8 2 10.3c0 2 1.1 3.7 2.8 4.9l-.7 2.2 2.6-1.3c.9.3 1.8.4 2.8.4h.5a5.6 5.6 0 0 1-.2-1.5c0-3.3 3.1-6 7-6h.4C16.6 5.8 13.4 4 9.5 4zm-2.8 3.3a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm5.6 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM22 14.5c0-2.8-2.7-5-6-5s-6 2.2-6 5 2.7 5 6 5c.7 0 1.4-.1 2-.3l2 1-.5-1.8c1.5-.9 2.5-2.4 2.5-3.9z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>'
+};
+const P={
+ today:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8.5 15l2.5 2.5 4.5-5"/>',
+ inbox:'<path d="M3 13l2.5-7.5A2 2 0 0 1 7.4 4h9.2a2 2 0 0 1 1.9 1.5L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13h5l1 2.5h6l1-2.5h5"/>',
+ berth:'<path d="M2 18c1.7 0 1.7 1.5 3.3 1.5S7 18 8.7 18s1.6 1.5 3.3 1.5 1.7-1.5 3.3-1.5 1.7 1.5 3.4 1.5S20.3 18 22 18"/><path d="M4 15h16l-1.5-4h-13zM8 11V6h4v5M12 8h4l2 3"/>',
+ partners:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 13.6c2.6.2 4.5 2 4.5 4.9"/>',
+ deals:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ fwd:'<path d="M9 5l7 7-7 7"/>',
+ warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.1"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ minus:'<path d="M5 12h14"/>',
+ doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+ swap:'<path d="M7 4l-3 3 3 3M4 7h12M17 14l3 3-3 3M20 17H8"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const logo=`<span class="logo">${ic('<path d="M3 15c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2"/><path d="M6 12l6-8 6 8z"/>',13,2.4,'#fff')}</span>`;
+
+/* ===================== UI strings ===================== */
+const D={
+zh:{
+ tabs:['今天','收件箱','泊位','合作','方案'], ask:'问 Pult', forB:'新港国际码头专属', online:'AI 在线', date:'12月14日 周一',
+ demo:'演示版：除宣传册中的码头信息外，客户、船名、费率和数据均为虚构；消息不会真实发送，改动保存在本浏览器中。', reset:'重置演示', resetT:'已恢复到早晨初始状态',
+ undo:'撤销', back:'返回', open:'打开', close:'关闭',
+ morning:'早上好，冯总', sub:'镇江新港国际码头 · 商务台',
+ heroT:'镇江新港国际码头', heroS:'长江下游镇扬河段北岸 · 京杭运河六圩口下游', heroSrc:'码头航拍',
+ briefT:'晨间简报',
+ brief:(p,cf,pipe)=>`昨夜我整理了微信和邮件共 <b>23 条消息</b>，${p?`<b>${p} 条新询盘</b>已起草回复和报价要点，等您批准`:'询盘已全部回复'}${cf?`；泊位计划有 <b>${cf} 处冲突</b>，调整方案已备好`:'；泊位计划无冲突'}；合作管道年化约 <b>${pipe}</b>（估算）。`,
+ briefDone:pipe=>`询盘已全部回复，泊位计划无冲突。合作管道年化约 <b>${pipe}</b>（估算），AI 会继续监测船期和新商机。`,
+ kWeek:'本周泊位占用', k14:'未来14天占用', kPipe:'合作管道/年', kNew:n=>`+${n} 个百分点 来自新询盘`,
+ weekH:'本周泊位', apprH:'等您批准', apprNone:'没有待批准的回复。新询盘到达后，AI 会自动起草。', approve:'批准',
+ tasksH:'任务', left:n=>'剩余 '+n+' 项', pipeH:'合作管道', leadH:'今日推荐商机', openInbox:'看询盘', openBerth:'看泊位', openPartners:'看商机',
+ cfT:n=>`${n} 处泊位冲突待处理`, cfS:'AI 已给出调整方案，自有港机发运优先', okT:'泊位计划无冲突', okS:'AI 每小时核对船期和 AIS 动态',
+ inbox:'收件箱', inboxS:'微信 · 邮件 统一队列', all:'全部', needs:'待批准',
+ sumT:'夜间分拣', sumM:p=>`共 23 条消息，自动归档 18 条（船代回执、费用账单、行业资讯）。<b>${p} 条需要您处理</b>：水水中转、重大件、水电装备、泊位合作和船东询期。`,
+ sumDone:'所有询盘已回复。新消息到达后会自动分拣、翻译和起草。',
+ sentL:'已发送', aiSum:'AI 摘要与核对', orig:'原文', trL:'译文',
+ draftL:{en:'AI 英文草稿（对方语言）',zh:'AI 中文草稿（对方语言）'},
+ gistL:'要点：', sendVia:{mail:'批准并发送邮件',wechat:'批准并发微信'},
+ edit:'修改', save:'保存', cancel:'取消', restore:'恢复 AI 草稿', edited:'已由您修改',
+ onSend:'批准后 AI 将同时：', didSend:'AI 已完成：',
+ sentBy:(ch,t)=>`${ch} · 经您批准 · ${t}`, recall:{mail:'撤销发送',wechat:'撤回'},
+ sentT:n=>'已发送给 '+n, recalled:'消息已撤回，草稿回到待批准队列，暂定泊位已释放', savedT:'草稿已保存',
+ chName:{mail:'邮件',wechat:'微信'}, quoteH:'报价要点（演示参考价）',
+ berths:'泊位计划', berthsS:'3 个泊位 · 12月14日–27日', B:{B1:'1号',B2:'2号',B3:'3号'},
+ BN:{B1:'1号泊位',B2:'2号泊位',B3:'3号泊位'}, BT:{B1:'7万吨级 件杂货通用',B2:'7万吨级 通用',B3:'1万吨级 重大件'},
+ kind:{own:'鼎盛自有 · 优先',tp:'第三方 · 已确认',tent:'暂定窗口'}, kindS:{own:'自有发运',tp:'第三方',tent:'暂定'},
+ cfH:'冲突与调整', cfAI:n=>`发现 <b>${n} 处冲突</b>。AI 已按“自有港机发运优先、第三方船少等泊”给出调整方案，采纳后自动通知相关船代。`,
+ okAI:'泊位计划无冲突。AI 持续核对船代 ETA、AIS 和天气，有变化会第一时间提醒。',
+ accept:'采纳调整', undoAdj:'撤销调整', resolved:'已调整', planH:'14 天泊位图', listH:'靠泊清单', utilH:'各泊位占用',
+ relH:'已释放的窗口', restoreW:'恢复窗口',
+ confirm:'确认靠泊', unconfirm:'改回暂定', release:'释放窗口', notify:'通知船代确认窗口', unnotify:'撤回通知', notified:'已通知船代',
+ confT:'已确认靠泊，船代已收到确认', unconfT:'已改回暂定', relT:'窗口已释放', notT:'已通过微信通知船代', unnotT:'通知已撤回',
+ accT:'已采纳调整，相关船代已通知', undoAdjT:'调整已撤销，船代已收到更正',
+ openConv:'打开询盘', priority:'自有港机发运优先', cargo:'货物', window:'窗口', berthL:'泊位', status:'状态', est:'港口作业收入（估算）', note:'动态',
+ partners:'合作商机', partnersS:'三条合作方向 · AI 每天扫描', lines:'方向',
+ st:['新发现','已联系','已约见','条款书'], dismissed:'已忽略',
+ signal:'触发信号', why:'为什么适合新港', contact:'决策人', value:'年化价值（估算）', fit:'匹配度',
+ outreach:'开发信草稿', sendL:'批准并发送', model:'建模合作方案', openDeal:'打开方案', dismiss:'不相关', restoreL:'恢复商机',
+ adv:s=>'推进到「'+s+'」', backSt:s=>'退回「'+s+'」', tsGo:'去方案台生成条款书',
+ leadSentT:n=>`已发送给 ${n}，3 天未回复 AI 会起草跟进`, dismT:'商机已忽略', modelT:'方案已在方案台创建', inboundL:'对方主动来询，回复在收件箱中批准', inboundSent:'回复已发送', goApprove:'去收件箱批准回复',
+ followH:'跟进任务', noFollow:'发送开发信或推进阶段后，AI 会自动创建跟进任务。',
+ deals:'方案台', dealsS:'合作方案与报价 · 给冯总的决策简报', dealN:n=>`${n} 份方案`,
+ dealTitle:{coop:'通用泊位合作运营',sts:'水水中转年度合作',heavy:'重大件物流服务协议'},
+ dst:{draft:'草案',shared:'已发商务组',ts:'条款书',tsSent:'条款书已发对方'},
+ params:'参数', aiSug:'AI 建议', changed:'已调整', resetP:'恢复 AI 建议', resetPT:'已恢复 AI 建议参数',
+ outH:'测算结果', briefH:'AI 给冯总的简报', fullBrief:'查看完整简报',
+ share:'发到微信群「新港商务组」', unshare:'撤回群消息', shareT:'方案已发到微信群「新港商务组」，评审任务已加入今天', unshareT:'群消息已撤回',
+ genTs:'生成条款书', tsT:'条款书已生成，商机进入「条款书」阶段', unTs:'撤回条款书', unTsT:'条款书已撤回',
+ tsSend:{wechat:'批准并发微信给对方',mail:'批准并发邮件给对方'}, tsSentT:n=>'条款书已发送给 '+n, tsRecall:'撤回发送',
+ removeD:'删除方案', removeDT:'方案已删除', noDeals:'暂无方案。在「合作」中点「建模合作方案」即可新建。',
+ askH:'问 Pult', askS:'AI 基于询盘、泊位计划、商机和码头资料回答。', profH:'码头档案', tsH:'条款书（草案）',
+ taskT:'已加入今日任务', proj:'项目资料测算，并非实际运营吞吐量'
+},
+en:{
+ tabs:['Today','Inbox','Berths','Partners','Deals'], ask:'Ask Pult', forB:'for Xingang Intl. Terminal', online:'AI online', date:'Mon, Dec 14',
+ demo:'Demo: apart from the terminal facts from the brochure, customers, vessels, rates and figures are fictional. Nothing is really sent; changes are saved in this browser.', reset:'Reset demo', resetT:'Demo reset to the morning state',
+ undo:'Undo', back:'Back', open:'Open', close:'Close',
+ morning:'Good morning, Tony', sub:'Xingang International Terminal · commercial desk',
+ heroT:'Xingang International Terminal', heroS:'Lower Yangtze north bank · Zhenjiang, Jiangsu', heroSrc:'Aerial view',
+ briefT:'Morning brief',
+ brief:(p,cf,pipe)=>`Overnight I sorted <b>23 WeChat and email messages</b>. ${p?`<b>${p} new enquir${p===1?'y has':'ies have'}</b> a drafted reply and quote outline waiting for you`:'All enquiries are answered'}${cf?`; the berth plan has <b>${cf} conflict${cf===1?'':'s'}</b> with a fix ready`:'; the berth plan is conflict-free'}; the partner pipeline is worth about <b>${pipe}/yr</b> (estimate).`,
+ briefDone:pipe=>`All enquiries are answered and the berth plan is conflict-free. Partner pipeline about <b>${pipe}/yr</b> (estimate). I keep watching vessel ETAs and new opportunities.`,
+ kWeek:'Berth use this week', k14:'Next 14 days', kPipe:'Pipeline / yr', kNew:n=>`+${n} pts from new enquiries`,
+ weekH:'This week at the berths', apprH:'Waiting for your approval', apprNone:'Nothing to approve. New enquiries are drafted as they arrive.', approve:'Approve',
+ tasksH:'Tasks', left:n=>n+' open', pipeH:'Partner pipeline', leadH:'Opportunity of the day', openInbox:'Enquiries', openBerth:'Berths', openPartners:'Opportunities',
+ cfT:n=>`${n} berth conflict${n===1?'':'s'} to resolve`, cfS:'Fix ready; own crane shipments keep priority', okT:'Berth plan is conflict-free', okS:'Vessel ETAs and AIS checked every hour',
+ inbox:'Inbox', inboxS:'WeChat · Email, one queue', all:'All', needs:'To approve',
+ sumT:'Overnight triage', sumM:p=>`23 messages in, 18 filed automatically (agent receipts, invoices, industry news). <b>${p} need${p===1?'s':''} you</b>: transshipment, heavy-lift, hydropower, berth co-operation and a shipowner window.`,
+ sumDone:'All enquiries are answered. New messages are triaged, translated and drafted as they arrive.',
+ sentL:'Sent', aiSum:'AI summary & checks', orig:'Original', trL:'Translation',
+ draftL:{en:'AI draft in English (their language)',zh:'AI draft in Chinese (their language)'},
+ gistL:'In short:', sendVia:{mail:'Approve & send email',wechat:'Approve & send on WeChat'},
+ edit:'Edit', save:'Save', cancel:'Cancel', restore:'Restore AI draft', edited:'Edited by you',
+ onSend:'On approval the agent will also:', didSend:'Done by the agent:',
+ sentBy:(ch,t)=>`${ch} · approved by you · ${t}`, recall:{mail:'Undo send',wechat:'Recall'},
+ sentT:n=>'Sent to '+n, recalled:'Message recalled, draft back in the queue, tentative berth released', savedT:'Draft saved',
+ chName:{mail:'Email',wechat:'WeChat'}, quoteH:'Quote outline (demo reference rates)',
+ berths:'Berth plan', berthsS:'3 berths · Dec 14–27', B:{B1:'B1',B2:'B2',B3:'B3'},
+ BN:{B1:'Berth 1',B2:'Berth 2',B3:'Berth 3'}, BT:{B1:'70k DWT breakbulk/general',B2:'70k DWT general',B3:'10k DWT heavy-lift'},
+ kind:{own:'Dinson own · priority',tp:'Third party · confirmed',tent:'Tentative window'}, kindS:{own:'Own',tp:'Third party',tent:'Tentative'},
+ cfH:'Conflicts & fixes', cfAI:n=>`<b>${n} conflict${n===1?'':'s'}</b> found. The agent proposes fixes that keep own crane shipments first and third-party waiting minimal; accepting notifies the ship agents.`,
+ okAI:'No conflicts. The agent keeps checking ship-agent ETAs, AIS and weather and alerts you on any change.',
+ accept:'Accept fix', undoAdj:'Undo fix', resolved:'Resolved', planH:'14-day berth chart', listH:'Vessel calls', utilH:'Use by berth',
+ relH:'Released windows', restoreW:'Restore window',
+ confirm:'Confirm berth', unconfirm:'Back to tentative', release:'Release window', notify:'Notify ship agent', unnotify:'Recall notice', notified:'Ship agent notified',
+ confT:'Berth confirmed, ship agent informed', unconfT:'Back to tentative', relT:'Window released', notT:'Ship agent notified on WeChat', unnotT:'Notice recalled',
+ accT:'Fix accepted, ship agents notified', undoAdjT:'Fix undone, ship agents sent a correction',
+ openConv:'Open enquiry', priority:'Own crane shipments first', cargo:'Cargo', window:'Window', berthL:'Berth', status:'Status', est:'Port revenue (estimate)', note:'Update',
+ partners:'Partners', partnersS:'Three partnership lines · scanned daily', lines:'Line',
+ st:['Found','Contacted','Meeting','Term sheet'], dismissed:'Dismissed',
+ signal:'Signal', why:'Why Xingang fits', contact:'Decision maker', value:'Annual value (est.)', fit:'fit',
+ outreach:'Outreach draft', sendL:'Approve & send', model:'Model a deal', openDeal:'Open deal', dismiss:'Not relevant', restoreL:'Restore',
+ adv:s=>'Move to '+s, backSt:s=>'Back to '+s, tsGo:'Build term sheet in Deals',
+ leadSentT:n=>`Sent to ${n}. If no reply in 3 days the agent drafts a follow-up`, dismT:'Opportunity dismissed', modelT:'Deal created in the Deal desk', inboundL:'They contacted us; approve the reply in the Inbox', inboundSent:'Reply sent', goApprove:'Approve reply in Inbox',
+ followH:'Follow-up tasks', noFollow:'Send the outreach or move the stage and the agent creates follow-ups.',
+ deals:'Deal desk', dealsS:'Partnership proposals, quotes and briefs for Tony', dealN:n=>`${n} deal${n===1?'':'s'}`,
+ dealTitle:{coop:'General berth co-operation',sts:'Annual transshipment contract',heavy:'Heavy-lift services agreement'},
+ dst:{draft:'Draft',shared:'Shared with team',ts:'Term sheet',tsSent:'Term sheet sent'},
+ params:'Parameters', aiSug:'AI suggestion', changed:'Adjusted', resetP:'Restore AI suggestion', resetPT:'AI suggestion restored',
+ outH:'Result', briefH:'Agent brief for Tony', fullBrief:'Full brief',
+ share:'Send to WeChat group "Xingang commercial"', unshare:'Recall group message', shareT:'Sent to the "Xingang commercial" WeChat group; review task added to Today', unshareT:'Group message recalled',
+ genTs:'Generate term sheet', tsT:'Term sheet ready; opportunity moved to Term sheet', unTs:'Withdraw term sheet', unTsT:'Term sheet withdrawn',
+ tsSend:{wechat:'Approve & send on WeChat',mail:'Approve & send by email'}, tsSentT:n=>'Term sheet sent to '+n, tsRecall:'Recall',
+ removeD:'Delete deal', removeDT:'Deal deleted', noDeals:'No deals yet. Tap "Model a deal" on any opportunity in Partners.',
+ askH:'Ask Pult', askS:'Answers come from your enquiries, berth plan, opportunities and the terminal brochure.', profH:'Terminal profile', tsH:'Term sheet (draft)',
+ taskT:'Task added to Today', proj:'brochure projection, not actual throughput'
+}};
+const T=()=>D[lang];
+
+/* ===================== domain data ===================== */
+const LN={
+ coop:{zh:'通用泊位合作',en:'Berth co-op',c:'#0B63CE',k:'b',n:'01'},
+ sts:{zh:'水水中转',en:'Transshipment',c:'#127C8A',k:'t',n:'02'},
+ heavy:{zh:'重大件物流',en:'Heavy-lift',c:'#E8590C',k:'o',n:'03'}};
+const STC=['#8E9AAF','#0B63CE','#7A5AF8','#1F9D55'];
+const STB=['#EEF1F5','#E7F0FC','#EFEAFB','#E6F6EC'];
+const BERTHS=['B1','B2','B3'];
+
+/* vessel calls; day index 0 = Dec 14 */
+const CALLS=[
+ {id:'k1',sv:{zh:'海丰7',en:'Hai Feng 7'},b:'B1',s:0,n:3,k:'tp',v:{zh:'海丰7',en:'Hai Feng 7'},cg:{zh:'钢卷装船 2.8 万吨',en:'Steel coils, loading 28,000 t'},rev:42},
+ {id:'k2',sv:{zh:'锦海18',en:'Jin Hai 18'},b:'B2',s:3,n:3,k:'tp',v:{zh:'锦海18',en:'Jin Hai 18'},cg:{zh:'铁矿石 5.2 万吨 · 船过船换驳',en:'Iron ore 52,000 t · ship-to-ship into barges'},rev:47,
+  nt:{zh:'原定 12/15 靠泊；长江口大雾，ETA 推迟 2 天至 12/17',en:'Was due Dec 15; fog in the Yangtze estuary pushed ETA 2 days to Dec 17'}},
+ {id:'k3',sv:{zh:'苏航26',en:'Suhang'},b:'B3',s:2,n:2,k:'tp',v:{zh:'苏航26',en:'Suhang 26'},cg:{zh:'360 吨电力变压器滚装卸船',en:'360 t power transformer, roll-off'},rev:18,
+  nt:{zh:'已在锚地待命（AIS 12/14 06:20）',en:'Already waiting at anchorage (AIS Dec 14, 06:20)'}},
+ {id:'k4',sv:{zh:'长兴9',en:'Chang Xing 9'},b:'B2',s:5,n:4,k:'tp',v:{zh:'长兴9',en:'Chang Xing 9'},cg:{zh:'煤炭 4.5 万吨 · 船过船换驳',en:'Coal 45,000 t · ship-to-ship into barges'},rev:40},
+ {id:'k5',sv:{zh:'新远6',en:'Xin Yuan 6'},b:'B3',s:3,n:5,k:'own',v:{zh:'新远6',en:'Xin Yuan 6'},cg:{zh:'鼎盛自有：2 台门座起重机整机滚装发运',en:'Dinson own: 2 portal cranes, rolled on fully erected'},rev:0,
+  nt:{zh:'船代通知 ETA 提前 1 天（原 12/18 → 12/17）',en:'Ship agent: ETA one day earlier (Dec 18 → Dec 17)'}},
+ {id:'k6',sv:{zh:'鼎盛驳',en:'Barge'},b:'B1',s:9,n:2,k:'own',v:{zh:'鼎盛1号驳',en:'Dingsheng Barge 1'},cg:{zh:'鼎盛自有：港机钢结构件装驳',en:'Dinson own: crane steel structures to barge'},rev:0},
+ {id:'t1',sv:{zh:'恒通',en:'Hengtong'},b:'B2',s:10,n:3,k:'tent',conv:'c1',v:{zh:'恒通首船（船名待定）',en:'Hengtong 1st vessel (TBN)'},cg:{zh:'铁矿石 6.5 万吨 · 水水中转',en:'Iron ore 65,000 t · ship-to-ship'},rev:58},
+ {id:'t2',sv:{zh:'Nordlift',en:'Nordlift'},b:'B3',s:11,n:3,k:'tent',conv:'c2',v:{zh:'Nordlift 重吊船',en:'Nordlift heavy-lift vessel'},cg:{zh:'1,200 吨海工模块 SPMT 滚装',en:'1,200 t offshore module, SPMT roll-on'},rev:85},
+ {id:'t3',sv:{zh:'华江',en:'Huajiang'},b:'B3',s:9,n:2,k:'tent',conv:'c3',v:{zh:'华江水电驳船',en:'Huajiang barge'},cg:{zh:'水轮机分瓣件 14 件卸驳入场',en:'14 turbine segments, barge discharge'},rev:29},
+ {id:'t5',sv:{zh:'Aurora',en:'Aurora'},b:'B1',s:6,n:3,k:'tent',conv:'c5',v:{zh:'Aurora Grace',en:'Aurora Grace'},cg:{zh:'钢材装船 1.8 万吨（5.7 万吨级）',en:'Steel products 18,000 t (57k DWT Supramax)'},rev:38}
+];
+const CL=id=>CALLS.find(c=>c.id===id);
+/* agent's reshuffle proposals for known conflicts */
+const RS=[
+ {id:'r1',pair:['k2','k4'],t:{zh:'2号泊位 12/19：锦海18（雾天延误）与长兴9 重叠',en:'Berth 2, Dec 19: Jin Hai 18 (fog delay) overlaps Chang Xing 9'},
+  w:{zh:'锦海18 ETA 推迟 2 天，与长兴9 重叠 1 天，长兴9 需等泊。',en:'Jin Hai 18 slipped 2 days and overlaps Chang Xing 9 by one day, so Chang Xing 9 would wait.'},
+  mv:[{zh:'锦海18 改靠 1号泊位 12/17–19（1号泊位当期空闲，三个泊位均可靠 7 万吨级船舶）',en:'Move Jin Hai 18 to berth 1, Dec 17–19 (berth 1 is free; all three berths take 70,000 DWT ships)'},{zh:'驳船编队同步改到 1号泊位外档，长兴9 按原计划 12/19 靠 2号泊位',en:'Barge fleet follows to berth 1; Chang Xing 9 keeps berth 2 on Dec 19'}],
+  gain:{zh:'避免等泊约 1 天，预计减少滞期费约 8 万元',en:'Avoids ~1 day of waiting, about ¥80k demurrage'}},
+ {id:'r2',pair:['k3','k5'],t:{zh:'3号泊位 12/17：自有港机发运提前，与苏航26 重叠',en:'Berth 3, Dec 17: own crane shipment moved up, overlaps Suhang 26'},
+  w:{zh:'新远6 ETA 提前到 12/17，自有港机发运优先；苏航26 原计划 12/16–17 作业。',en:'Xin Yuan 6 now arrives Dec 17 and own crane shipments have priority; Suhang 26 was planned Dec 16–17.'},
+  mv:[{zh:'苏航26 已在锚地待命，提前 1 天至 12/15–16 靠 3号泊位卸船',en:'Suhang 26 is already at anchorage: berth it one day earlier, Dec 15–16'},{zh:'12/17 起 3号泊位让给新远6，2 台门座起重机按新 ETA 滚装发运',en:'From Dec 17 berth 3 goes to Xin Yuan 6 for the 2 portal cranes'}],
+  gain:{zh:'自有发运零等待，苏航26 提前 1 天完工',en:'Own shipment waits zero days; Suhang 26 finishes a day early'}}
+];
+
+const CONV=[
+ {id:'c1',ch:'wechat',col:'#127C8A',init:'周',who:{zh:'周立',en:'Zhou Li'},role:{zh:'物流总监',en:'Logistics Director'},org:{zh:'恒通矿产贸易（虚构）· 上海',en:'Hengtong Minerals Trading (fictional) · Shanghai'},time:{zh:'7:48',en:'7:48 AM'},
+  tags:[['t',{zh:'水水中转',en:'Transshipment'}],['b',{zh:'6.5 万吨 · 12/24',en:'65,000 t · Dec 24'}],['g',{zh:'约 150 万吨/年',en:'~1.5 Mt/yr'}]],
+  ml:'zh',msg:'冯总您好！我是恒通矿产的周立。我们有一批巴西铁矿，海岬型船在舟山过驳后用7万吨级江海船运上来，想在贵司码头做船过船（水水中转），换装3000–5000吨的内河驳船，运往九江、武汉一带钢厂。首船6.5万吨，预计12月24日到镇江，明年起大约每月2船。麻烦报一下水水中转包干费和靠泊安排，谢谢！',
+  tr:'Hello Mr. Feng, this is Zhou Li of Hengtong Minerals. Brazilian iron ore is lightered off Capesize vessels at Zhoushan and brought up-river in 70,000 DWT river-sea ships. We would like to transfer it ship-to-ship at your terminal into 3,000–5,000 t river barges for steel mills around Jiujiang and Wuhan. First vessel 65,000 t, ETA Zhenjiang Dec 24; about 2 vessels a month from next year. Please quote an all-in transshipment rate and the berth arrangement.',
+  sum:[[{zh:'货物',en:'Cargo'},{zh:'铁矿石 · 首船 6.5 万吨 · 2027 年约每月 2 船（≈150 万吨/年）',en:'Iron ore · first vessel 65,000 t · ~2 vessels/month in 2027 (≈1.5 Mt/yr)'}],
+   [{zh:'航线',en:'Route'},{zh:'舟山过驳 → 7万吨级江海船 → 新港船过船 → 内河驳船（九江/武汉）',en:'Zhoushan lightering → 70k DWT river-sea ship → ship-to-ship at Xingang → barges to Jiujiang/Wuhan'}],
+   [{zh:'泊位核对',en:'Berth check'},'@win:t1'],
+   [{zh:'码头能力',en:'Capability'},{zh:'三个泊位均可靠泊 7 万吨级船舶 ✓',en:'All three berths take 70,000 DWT ships ✓'},'3','ok'],
+   [{zh:'合作方向',en:'Partnership line'},{zh:'02 原材料水水中转',en:'02 Raw-material transshipment'},'7']],
+  quote:[[{zh:'水水中转包干费（船过船）',en:'All-in ship-to-ship rate'},{zh:'8.5–9.5 元/吨',en:'¥8.5–9.5 /t'}],[{zh:'首船 6.5 万吨合计',en:'First vessel, 65,000 t'},{zh:'55–62 万元',en:'¥0.55–0.62M'}],[{zh:'年度合同（≥150 万吨）',en:'Annual contract (≥1.5 Mt)'},{zh:'阶梯价另议',en:'Tiered, to agree'}]],
+  dl:'zh',draft:'周总您好！感谢信任。首船可安排在2号泊位，12月24日–26日已为您暂留靠泊窗口，7万吨级江海船可直接靠泊，船过船换装内河驳船。\n报价要点：\n1. 水水中转包干费 8.5–9.5 元/吨（含靠离泊协助、系解缆，按船型和驳船编队最终确定）；\n2. 首船 6.5 万吨预计 55–62 万元；\n3. 明年如签年度量（约 150 万吨），可给阶梯价。\n请提供首船船名、预计吃水和驳船编队计划，我们 12月16日前确认最终费率。方便的话下周请您来码头看看。',
+  gist:{zh:'暂留 2号泊位 12/24–26；包干费 8.5–9.5 元/吨，首船约 55–62 万元；年度量给阶梯价；索取船名、吃水和驳船计划。',en:'Holds berth 2 on Dec 24–26; all-in ¥8.5–9.5/t (≈¥0.55–0.62M for the first vessel); tiered price for an annual contract; asks for vessel name, draft and barge plan.'},
+  call:'t1',lead:'L3',stTo:1,deal:true,
+  fx:[[{zh:'在泊位图暂留 2号泊位 12/24–26',en:'Hold berth 2, Dec 24–26 in the berth plan'},'berth','t1'],[{zh:'商机「恒通矿产」→ 已联系',en:'Opportunity "Hengtong Minerals" → Contacted'},'lead','L3'],[{zh:'在方案台创建「水水中转年度合作」草案',en:'Create "Annual transshipment contract" in the Deal desk'},'deal','L3'],[{zh:'任务：12/16 前向恒通确认最终费率',en:'Task: confirm final rate to Hengtong by Dec 16'},'today']]},
+ {id:'c2',ch:'mail',col:'#1D3E7A',init:'SB',who:{zh:'Sanne Bakker',en:'Sanne Bakker'},role:{zh:'项目经理',en:'Project Manager'},org:{zh:'Nordlift Project Cargo（虚构）· 鹿特丹',en:'Nordlift Project Cargo (fictional) · Rotterdam'},time:{zh:'6:15',en:'6:15 AM'},
+  tags:[['o',{zh:'重大件',en:'Heavy-lift'}],['b',{zh:'1,200 吨模块',en:'1,200 t module'}],['a',{zh:'12/25–27',en:'Dec 25–27'}]],
+  subj:'Enquiry: load-out of a 1,200 t offshore module via berth 3, 25–27 Dec',
+  ml:'en',msg:'Dear Xingang team,\nWe are arranging the load-out of a 1,200 t offshore substation module (38 × 24 × 22 m) fabricated in Jiangsu. Our plan is to roll it on by SPMT directly onto a heavy-lift vessel of approx. 12,000 DWT, available 25–27 Dec.\n1. Can your heavy-load trestle 3 and berth 3 take this load-out?\n2. What is the alongside depth at berth 3?\n3. Please advise a berth window and an indicative port cost.\nBest regards,\nSanne Bakker\nProject Manager, Nordlift Project Cargo B.V.',
+  tr:'我司正在安排一座 1,200 吨海上升压站模块（38 × 24 × 22 米，江苏制造）的装船。计划用 SPMT 自行式模块运输车直接滚装上一艘约 1.2 万吨级重吊船，船期 12 月 25–27 日。1. 贵司 3 号重载引桥和 3 号泊位能否承接？2. 3 号泊位前沿水深多少？3. 请告知靠泊窗口和港口费用估算。',
+  sum:[[{zh:'货物',en:'Cargo'},{zh:'1,200 吨海工模块 · 38×24×22 米 · SPMT 滚装',en:'1,200 t offshore module · 38×24×22 m · SPMT roll-on'}],
+   [{zh:'装船路线',en:'Load-out route'},{zh:'3号重载引桥 → 重大件码头，可直接滚装上船 ✓',en:'Heavy-load trestle 3 → heavy-lift berth, direct roll-on ✓'},'4','ok'],
+   [{zh:'起重',en:'Crane'},{zh:'280 吨门座起重机不适用于 1,200 吨 → 采用滚装方案',en:'280 t portal crane cannot take 1,200 t → roll-on route'},'4','ok'],
+   [{zh:'泊位核对',en:'Berth check'},'@win:t2'],
+   [{zh:'待确认',en:'To confirm'},{zh:'前沿水深、引桥额定荷载：宣传册未载明，AI 不臆测，已建确认任务',en:'Alongside depth and trestle load rating are not in the brochure; the agent does not guess and created check tasks'},null,'wn']],
+  quote:[[{zh:'靠泊及码头费',en:'Berth & wharfage'},{zh:'28–32 万元',en:'¥0.28–0.32M'}],[{zh:'堆场预置 7 天',en:'Yard staging, 7 days'},{zh:'18–22 万元',en:'¥0.18–0.22M'}],[{zh:'引桥滚装作业配合',en:'Trestle roll-on support'},{zh:'32–38 万元',en:'¥0.32–0.38M'}],[{zh:'合计（不含 SPMT、绑扎）',en:'Total (excl. SPMT, lashing)'},{zh:'78–92 万元',en:'¥0.78–0.92M'}]],
+  dl:'en',draft:'Dear Ms. Bakker,\n\nThank you for your enquiry. Our terminal is built for this kind of load-out: heavy-load trestle 3 leads directly to the heavy-lift berth, so oversized and overweight cargo can be rolled on board by SPMT. All three berths can accommodate vessels up to 70,000 DWT.\n\nWe have tentatively held berth 3 for 25–27 Dec.\n\nTo confirm the trestle load path and the alongside depth for your vessel within 24 hours, please send:\n1. SPMT configuration and axle loads\n2. Module footprint, weight distribution and COG\n3. Vessel particulars, ballast plan and arrival draft\n\nIndicative port-side cost (berth, wharfage, yard staging and roll-on support): CNY 0.78–0.92M. SPMT, lashing and sea-fastening are excluded.\n\nBest regards,\nCommercial Department\nZhenjiang Xingang International Port Co., Ltd.',
+  gist:{zh:'确认 3 号重载引桥可直接滚装至重大件泊位，暂留 3号泊位 12/25–27；水深与引桥荷载不凭空答复，索取 SPMT 轴载、重心和船舶资料后 24 小时内确认；港口侧费用 78–92 万元。',en:'Confirms the trestle-3 roll-on route and holds berth 3 on Dec 25–27; does not guess depth or trestle rating, asks for SPMT axle loads, COG and vessel data and commits to confirm within 24 h; port-side cost ¥0.78–0.92M.'},
+  call:'t2',lead:'L6',stTo:1,
+  fx:[[{zh:'在泊位图暂留 3号泊位 12/25–27',en:'Hold berth 3, Dec 25–27 in the berth plan'},'berth','t2'],[{zh:'商机「Nordlift」→ 已联系',en:'Opportunity "Nordlift" → Contacted'},'lead','L6'],[{zh:'任务：工程部核算 3号引桥 1,200 吨 SPMT 荷载路径',en:'Task: engineering checks the 1,200 t SPMT load path over trestle 3'},'today'],[{zh:'任务：调度确认 3号泊位前沿水深',en:'Task: dispatch confirms alongside depth at berth 3'},'today']]},
+ {id:'c3',ch:'mail',col:'#0F6E8C',init:'刘',who:{zh:'刘建华',en:'Liu Jianhua'},role:{zh:'项目经理',en:'Project Manager'},org:{zh:'华江水电装备（虚构）· 上海',en:'Huajiang Hydropower Equipment (fictional) · Shanghai'},time:{zh:'昨天 21:30',en:'Yesterday'},
+  tags:[['o',{zh:'水电装备',en:'Hydropower'}],['b',{zh:'14 件 · 最重 210 吨',en:'14 pcs · max 210 t'}]],
+  subj:'关于水轮机分瓣件堆存及集港装船的询价',
+  ml:'zh',msg:'冯总：您好！我司为上游某水电站制造的水轮机转轮及座环分瓣件共14件，单件最重210吨，计划12月23日左右由驳船运抵镇江，需要在码头堆存约30天，成套集港后再装江船发往上游。请问贵司能否提供卸驳、堆存、成套集港和装船一条龙服务？费用大概多少？\n刘建华 华江水电装备',
+  tr:'Dear Mr. Feng, we are making 14 turbine runner and stay-ring segments for an upstream hydropower station; the heaviest piece is 210 t. They arrive by barge around Dec 23, need about 30 days of storage, then consolidation and loading onto river vessels going upstream. Can you provide barge discharge, storage, consolidation and loading as one service? Roughly what cost?',
+  sum:[[{zh:'货物',en:'Cargo'},{zh:'水轮机分瓣件 14 件 · 单件最重 210 吨',en:'14 turbine segments · heaviest 210 t'}],
+   [{zh:'起重',en:'Crane'},{zh:'210 吨在 280 吨门座起重机能力内（工作半径待工程部核对）',en:'210 t is within the 280 t portal crane (working radius to be checked)'},'4','ok'],
+   [{zh:'服务',en:'Service'},{zh:'卸驳 + 堆存 30 天 + 成套集港装船 = 规划中的重型装备成套与集港服务',en:'Discharge + 30-day storage + consolidation = the planned heavy-equipment consolidation service'},'6'],
+   [{zh:'泊位核对',en:'Berth check'},'@win:t3']],
+  quote:[[{zh:'卸驳及进场',en:'Discharge & move to yard'},{zh:'9–11 万元',en:'¥90–110k'}],[{zh:'堆存 30 天',en:'Storage, 30 days'},{zh:'7–9 万元',en:'¥70–90k'}],[{zh:'集港装船',en:'Consolidation & loading'},{zh:'10–12 万元',en:'¥100–120k'}],[{zh:'合计（不含江船运费）',en:'Total (excl. river freight)'},{zh:'26–32 万元',en:'¥0.26–0.32M'}]],
+  dl:'zh',draft:'刘经理您好！可以提供一条龙服务：12月23–24日在3号重大件泊位卸驳（已暂留窗口），分瓣件进后方堆场堆存约30天，成套集港后装江船发运。单件210吨在我司280吨门座起重机能力范围内，具体工作半径和吊点由工程部按您的图纸核对。\n费用初估（不含江船运费）：\n· 卸驳及进场：约 9–11 万元\n· 堆存 30 天：约 7–9 万元\n· 集港装船：约 10–12 万元\n合计约 26–32 万元。\n请发来分瓣件外形尺寸、重量及吊点图，我们本周内给正式报价。',
+  gist:{zh:'一条龙服务，暂留 3号泊位 12/23–24 卸驳；210 吨在 280 吨门机能力内、半径待核；合计约 26–32 万元；索取尺寸和吊点图。',en:'One-stop service; berth 3 held Dec 23–24 for discharge; 210 t is within the 280 t crane, radius to be checked; about ¥0.26–0.32M; asks for dimensions and lifting drawings.'},
+  call:'t3',lead:'L8',stTo:1,
+  fx:[[{zh:'在泊位图暂留 3号泊位 12/23–24',en:'Hold berth 3, Dec 23–24 in the berth plan'},'berth','t3'],[{zh:'商机「华江水电」→ 已联系',en:'Opportunity "Huajiang Hydropower" → Contacted'},'lead','L8'],[{zh:'任务：工程部核对 210 吨分瓣件吊装半径',en:'Task: engineering checks lifting radius for 210 t segments'},'today']]},
+ {id:'c4',ch:'wechat',col:'#0B63CE',init:'孙',who:{zh:'孙志远',en:'Sun Zhiyuan'},role:{zh:'副总经理',en:'Deputy GM'},org:{zh:'华川港口运营（虚构）· 南京',en:'Huachuan Port Operations (fictional) · Nanjing'},time:{zh:'8:05',en:'8:05 AM'},
+  tags:[['b',{zh:'泊位合作',en:'Berth co-op'}],['v',{zh:'约现场考察',en:'Site visit'}]],
+  ml:'zh',msg:'冯总好，我是华川港口运营的孙志远，上个月在南京港航论坛上交换过名片。我们在长江下游运营几个通用码头，钢材和件杂货货源比较稳定，想跟贵司谈谈2号泊位合作运营。想先了解：现在泊位利用率大概多少？自有港机发运的优先怎么安排？这周能否来现场看看？',
+  tr:'Hello Mr. Feng, Sun Zhiyuan of Huachuan Port Operations; we exchanged cards at the Nanjing port forum last month. We run several general terminals on the lower Yangtze with steady steel and breakbulk cargo and would like to discuss co-operating your berth 2. First: what is berth utilisation now? How is priority for your own crane shipments handled? Could we visit the site this week?',
+  sum:[[{zh:'提议',en:'Proposal'},{zh:'合作运营 2号通用泊位',en:'Co-operate general berth 2'},'7'],
+   [{zh:'对方',en:'Counterparty'},{zh:'长江下游多个通用码头运营方，钢材 / 件杂货货源稳定',en:'Runs several lower-Yangtze general terminals; steady steel/breakbulk cargo'}],
+   [{zh:'2号泊位占用',en:'Berth 2 use'},'@occ:B2'],
+   [{zh:'我方原则',en:'Our rule'},{zh:'在保障自有港机产品发运的前提下合作 ✓',en:'Co-operation while own crane shipments keep priority ✓'},'7','ok'],
+   [{zh:'方案台',en:'Deal desk'},{zh:'「2号泊位合作运营」框架已由 AI 起草',en:'"Berth 2 co-operation" framework already drafted by the agent'}]],
+  dl:'zh',draft:'孙总您好！欢迎来谈。简单回复几点：\n1. 2号泊位为7万吨级通用泊位，未来两周仍有较多空档，这正是我们希望通过合作提升利用率的原因；\n2. 自有港机发运优先：我们每季度提前锁定发运窗口，并至少提前14天通知，其余时间由合作方统筹排船；\n3. 欢迎本周三（12月16日）下午2点来码头现场考察，我们准备了合作框架初稿，届时一起讨论分成模式和年度保底量。\n请告知来访人员，我们安排接待。',
+  gist:{zh:'说明 2号泊位仍有空档；自有发运按季度锁窗口、提前 14 天通知；邀请 12/16 周三 14:00 现场考察并讨论合作框架。',en:'Berth 2 still has open slots; own shipments use quarterly locked windows with 14 days notice; invites a site visit Wed Dec 16, 14:00 to discuss the framework.'},
+  lead:'L1',stTo:2,
+  fx:[[{zh:'商机「华川港口运营」→ 已约见',en:'Opportunity "Huachuan Port Operations" → Meeting'},'lead','L1'],[{zh:'任务：12/16 14:00 华川现场考察',en:'Task: Huachuan site visit Dec 16, 14:00'},'today'],[{zh:'方案「2号泊位合作运营」作为会议材料',en:'"Berth 2 co-operation" deal used as meeting pack'},'deal','L1']]},
+ {id:'c5',ch:'mail',col:'#7A5AF8',init:'AR',who:{zh:'Arjun Rao 船长',en:'Capt. Arjun Rao'},role:{zh:'运营部',en:'Operations'},org:{zh:'Halcyon Bulk Shipping（虚构）· 新加坡',en:'Halcyon Bulk Shipping (fictional) · Singapore'},time:{zh:'5:52',en:'5:52 AM'},
+  tags:[['v',{zh:'船东询期',en:'Berth window'}],['a',{zh:'ETA 12/19',en:'ETA Dec 19'}]],
+  subj:'MV Aurora Grace / ETA Zhenjiang 19 Dec / berth window & laytime',
+  ml:'en',msg:'Good day,\nMV Aurora Grace, 57,000 DWT Supramax, ETA Zhenjiang anchorage 19 Dec, to load approx. 18,000 MT steel products for Southeast Asia.\nPls advise:\n1. Earliest berth window\n2. Guaranteed loading rate\n3. Whether NOR can be tendered at anchorage WIBON, and how laytime will count\nBest regards,\nCapt. Arjun Rao\nOperations, Halcyon Bulk Shipping',
+  tr:'Aurora Grace 轮，5.7 万吨级超灵便型散货船，预计 12 月 19 日抵镇江锚地，装运约 1.8 万吨钢材发往东南亚。请告知：1. 最早靠泊窗口；2. 保证装率；3. 能否在锚地递交 NOR（不论靠泊与否 WIBON），装卸时间如何起算。',
+  sum:[[{zh:'船舶',en:'Vessel'},{zh:'5.7 万吨级超灵便型 · ETA 12/19 · 装钢材约 1.8 万吨',en:'57k DWT Supramax · ETA Dec 19 · ~18,000 t steel'}],
+   [{zh:'泊位核对',en:'Berth check'},'@win:t5'],
+   [{zh:'码头能力',en:'Capability'},{zh:'1号泊位 7 万吨级件杂货通用 ✓',en:'Berth 1: 70k DWT breakbulk/general ✓'},'3','ok'],
+   [{zh:'注意',en:'Note'},{zh:'码头承诺靠泊窗口和装率；NOR 生效与滞期计算以租约为准，不由码头答复',en:'The terminal commits window and loading rate; NOR validity and laytime follow the charter party, not the terminal'},null,'wn']],
+  dl:'en',draft:'Dear Capt. Rao,\n\nThank you. For MV Aurora Grace we can offer:\n1. Berth 1 (70,000 DWT class), window 20 Dec 07:00 – 22 Dec 18:00, held tentatively until 16 Dec pending your confirmation.\n2. Loading rate: 6,000 MT per weather working day, SHINC, subject to cargo readiness from the shipper.\n3. NOR: we accept NOR tendered through your local agent on arrival at anchorage. How laytime counts (WIBON, turn time) is governed by your charter party; we will issue a berth-availability statement to support it.\n\nPlease send the stowage plan and arrival draft.\n\nBest regards,\nOperations & Commercial\nZhenjiang Xingang International Port',
+  gist:{zh:'暂留 1号泊位 12/20 07:00–12/22 18:00；装率 6,000 吨/晴天工作日；NOR 可在锚地经船代递交，装卸时间按租约，码头出具泊位可用证明；索取积载图和到港吃水。',en:'Holds berth 1 Dec 20 07:00 – Dec 22 18:00; 6,000 t/WWD SHINC; NOR via agent at anchorage, laytime per C/P with a berth-availability statement; asks for stowage plan and arrival draft.'},
+  call:'t5',
+  fx:[[{zh:'在泊位图暂留 1号泊位 12/20–22',en:'Hold berth 1, Dec 20–22 in the berth plan'},'berth','t5'],[{zh:'任务：12/16 前确认 Aurora Grace 船期和积载图',en:'Task: confirm Aurora Grace schedule and stowage by Dec 16'},'today']]}
+];
+const CV=id=>CONV.find(c=>c.id===id);
+const CTASK={
+ c1:[{t:{zh:'向恒通确认首船最终费率',en:'Confirm final rate to Hengtong'},d:2,s:{zh:'恒通矿产 · 微信',en:'Hengtong Minerals · WeChat'}}],
+ c2:[{t:{zh:'工程部：核算 3号引桥 1,200 吨 SPMT 荷载路径',en:'Engineering: 1,200 t SPMT load path over trestle 3'},d:1,s:{zh:'Nordlift · 重大件',en:'Nordlift · heavy-lift'}},{t:{zh:'调度：确认 3号泊位前沿水深',en:'Dispatch: confirm alongside depth at berth 3'},d:1,s:{zh:'Nordlift · 重吊船吃水',en:'Nordlift · vessel draft'}}],
+ c3:[{t:{zh:'工程部：核对 210 吨分瓣件吊装半径',en:'Engineering: lifting radius for 210 t segments'},d:3,s:{zh:'华江水电 · 邮件',en:'Huajiang Hydropower · email'}}],
+ c4:[{t:{zh:'华川港口运营现场考察 14:00',en:'Huachuan site visit, 14:00'},d:2,s:{zh:'2号泊位合作 · 带方案台框架',en:'Berth 2 co-op · bring the Deal desk framework'}}],
+ c5:[{t:{zh:'确认 Aurora Grace 船期和积载图',en:'Confirm Aurora Grace schedule and stowage'},d:2,s:{zh:'Halcyon Bulk · 邮件',en:'Halcyon Bulk · email'}}]
+};
+const SEEDTASK=[
+ {id:'s1',t:{zh:'新远6 船代：确认滚装积载与绑扎方案',en:'Xin Yuan 6 agent: confirm ro-ro stowage and lashing'},d:2,s:{zh:'自有港机发运 · 3号泊位',en:'Own crane shipment · berth 3'},done:false},
+ {id:'s2',t:{zh:'审核 2027 年港口作业费率表（草案）',en:'Review 2027 port tariff sheet (draft)'},d:4,s:{zh:'商务部',en:'Commercial'},done:false},
+ {id:'s3',t:{zh:'提交下周靠泊计划',en:'Submit next week berth plan'},d:0,s:{zh:'调度中心',en:'Dispatch'},done:true}];
+
+const LEADS=[
+ {id:'L1',ln:'coop',sc:91,conv:'c4',ch:'wechat',co:{zh:'华川港口运营',en:'Huachuan Port Operations'},loc:{zh:'江苏南京',en:'Nanjing, Jiangsu'},
+  src:{zh:'微信来询 · 今天',en:'Inbound WeChat · today'},sig:{zh:'主动询问 2号泊位合作运营；在长江下游运营多个通用码头，钢材、件杂货货源稳定。',en:'Asked about co-operating berth 2; runs several lower-Yangtze general terminals with steady steel and breakbulk cargo.'},
+  why:{zh:'合作方向 01：共同运营通用泊位、提高利用率；对方自带货源，可填补 2号泊位空档。',en:'Line 01: co-operate the general berths to raise utilisation; they bring their own cargo to fill berth 2 gaps.'},who:{zh:'孙志远，副总经理',en:'Sun Zhiyuan, Deputy GM'}},
+ {id:'L2',ln:'coop',sc:82,ch:'mail',co:{zh:'临江港务集团',en:'Linjiang Port Group'},loc:{zh:'江苏扬州',en:'Yangzhou, Jiangsu'},
+  src:{zh:'行业公告 · 12月10日',en:'Industry notice · Dec 10'},sig:{zh:'其租赁的件杂货码头年底租约到期，公开寻找镇扬河段深水通用泊位。',en:'Lease on its breakbulk terminal ends at year-end; publicly looking for a deep-water general berth on the Zhenjiang–Yangzhou reach.'},
+  why:{zh:'同一河段、同类货种，可把现有业务整体衔接到 1/2号泊位。',en:'Same river reach and cargo mix; their business could move to berths 1/2 as a block.'},who:{zh:'钱伟，总经理',en:'Qian Wei, General Manager'},dl:'zh',
+  draft:'钱总您好！我是镇江新港国际港务的冯涛。获悉贵司正在寻找镇扬河段的深水通用泊位。我司码头位于长江北岸新民洲、京杭运河六圩口下游，587 米深水岸线，3 个泊位均可靠泊 7 万吨级船舶，2025 年完工。我们正寻求通用泊位的合作运营伙伴，欢迎来码头看看，看能否把贵司现有业务整体衔接过来。下周方便约个时间吗？'},
+ {id:'L3',ln:'sts',sc:93,conv:'c1',ch:'wechat',co:{zh:'恒通矿产贸易',en:'Hengtong Minerals Trading'},loc:{zh:'上海',en:'Shanghai'},
+  src:{zh:'微信来询 · 今天',en:'Inbound WeChat · today'},sig:{zh:'询价巴西铁矿水水中转：首船 6.5 万吨 12/24 到港，2027 年起约每月 2 船。',en:'Asked for ore ship-to-ship rates: first 65,000 t vessel Dec 24, about 2 vessels a month from 2027.'},
+  why:{zh:'合作方向 02：长江中下游原材料水水中转；7 万吨级泊位可直接接江海船。',en:'Line 02: middle/lower Yangtze raw-material transshipment; 70k DWT berths take river-sea ships directly.'},who:{zh:'周立，物流总监',en:'Zhou Li, Logistics Director'}},
+ {id:'L4',ln:'sts',sc:86,ch:'mail',co:{zh:'皖江钢铁',en:'Wanjiang Steel'},loc:{zh:'安徽',en:'Anhui'},
+  src:{zh:'招标预告 · 12月8日',en:'Tender pre-notice · Dec 8'},sig:{zh:'发布 2027 年进口矿水运物流服务招标预告：年约 200 万吨，需长江下游中转港。',en:'Pre-notice for 2027 imported-ore river logistics: about 2 Mt/yr, needs a lower-Yangtze transfer port.'},
+  why:{zh:'镇江是海进江中转的关键节点，船过船直接换驳，减少落地倒运。',en:'Zhenjiang is the key sea-to-river transfer point; ship-to-ship avoids double handling on land.'},who:{zh:'吴海涛，物流采购部部长',en:'Wu Haitao, Head of Logistics Procurement'},dl:'zh',
+  draft:'吴部长您好！关注到贵司 2027 年进口矿水运物流招标预告。镇江新港国际码头位于长江下游镇扬河段北岸，3 个泊位均可靠泊 7 万吨级船舶，可承接江海船船过船直接换装内河驳船，减少落地倒运。希望在招标前向贵司介绍我们的水水中转方案，并提供年度量阶梯报价。下周是否方便安排一次线上交流？'},
+ {id:'L5',ln:'sts',sc:79,ch:'mail',co:{zh:'鄂中钢铁',en:'Ezhong Iron & Steel'},loc:{zh:'湖北',en:'Hubei'},
+  src:{zh:'航运新闻 · 12月7日',en:'Shipping news · Dec 7'},sig:{zh:'新高炉投产，进口矿需求增加约 300 万吨/年；报道称现用中转港船舶等泊 3–5 天。',en:'New blast furnace online, imported ore up ~3 Mt/yr; reports say ships wait 3–5 days at its current transfer port.'},
+  why:{zh:'新码头泊位有余量，可承诺固定靠泊窗口，直接解决等泊痛点。',en:'Spare berth capacity lets us commit fixed windows, solving their waiting-time pain.'},who:{zh:'郑涛，原料运输处处长',en:'Zheng Tao, Head of Raw Material Transport'},dl:'zh',
+  draft:'郑处长您好！看到贵司新高炉投产的消息，祝贺！听说目前中转环节等泊时间较长。镇江新港国际码头 2025 年完工，3 个泊位均可靠泊 7 万吨级船舶，目前有能力承诺固定靠泊窗口，船过船直接换装驳船发往湖北。想请您抽 20 分钟了解一下，看能否帮贵司缩短等泊、降低滞期费。'},
+ {id:'L6',ln:'heavy',sc:88,conv:'c2',ch:'mail',co:{zh:'Nordlift Project Cargo',en:'Nordlift Project Cargo'},loc:{zh:'荷兰鹿特丹',en:'Rotterdam, NL'},
+  src:{zh:'邮件来询 · 今天',en:'Inbound email · today'},sig:{zh:'询问 12/25–27 经 3号引桥装运 1,200 吨海工模块；2027 年还有 4 个同类模块。',en:'Asked to load out a 1,200 t offshore module over trestle 3 on Dec 25–27; 4 similar modules planned for 2027.'},
+  why:{zh:'合作方向 03：重载引桥 + 重大件泊位，可直接滚装上船。',en:'Line 03: heavy-load trestle plus heavy-lift berth allow direct roll-on.'},who:{zh:'Sanne Bakker，项目经理',en:'Sanne Bakker, Project Manager'}},
+ {id:'L7',ln:'heavy',sc:87,ch:'wechat',co:{zh:'东海海工装备',en:'Donghai Offshore Engineering'},loc:{zh:'江苏南通',en:'Nantong, Jiangsu'},
+  src:{zh:'中标公告 · 12月9日',en:'Award notice · Dec 9'},sig:{zh:'中标海上风电升压站上部组块 EPC，招标文件要求长江沿线总装及装船场地。',en:'Won an offshore wind substation topside EPC; requires an assembly and load-out site on the Yangtze.'},
+  why:{zh:'后方港机总装基地 + 3号重载引桥：可就地总装、直接滚装发运。',en:'Crane assembly base behind the quay plus trestle 3: assemble on site, roll straight on board.'},who:{zh:'顾建国，项目总监',en:'Gu Jianguo, Project Director'},dl:'zh',
+  draft:'顾总您好！祝贺贵司中标升压站上部组块项目。我司镇江新港国际码头后方有港机总装基地和钢结构生产基地，3 号重载引桥可让超大超重构件直接滚装上船，适合组块总装和装船。想邀请您来码头看看场地，看能否作为贵司的总装及装船基地。这两周哪天方便？'},
+ {id:'L8',ln:'heavy',sc:84,conv:'c3',ch:'mail',co:{zh:'华江水电装备',en:'Huajiang Hydropower Equipment'},loc:{zh:'上海',en:'Shanghai'},
+  src:{zh:'邮件来询 · 昨天',en:'Inbound email · yesterday'},sig:{zh:'询价 14 件水轮机分瓣件（最重 210 吨）卸驳、堆存 30 天及集港装船。',en:'Asked for discharge, 30-day storage and consolidation of 14 turbine segments (max 210 t).'},
+  why:{zh:'规划中的重型装备物流加工区：水电装备成套与集港。',en:'Planned heavy-equipment logistics zone: hydropower consolidation and port handling.'},who:{zh:'刘建华，项目经理',en:'Liu Jianhua, Project Manager'}},
+ {id:'L9',ln:'heavy',sc:76,ch:'mail',co:{zh:'和丰核电装备',en:'Hefeng Nuclear Equipment'},loc:{zh:'江苏',en:'Jiangsu'},
+  src:{zh:'采购公告 · 12月4日',en:'Procurement notice · Dec 4'},sig:{zh:'2027–2028 年交付 6 台蒸汽发生器，公开征集长江沿线重大件中转港及运输服务。',en:'Delivers 6 steam generators in 2027–28; open call for a Yangtze heavy-lift transfer port and transport.'},
+  why:{zh:'重大件泊位 + 重载引桥，可承接核电大件集港与转运。',en:'Heavy-lift berth plus heavy-load trestle fit nuclear component transfer.'},who:{zh:'马丽，物流经理',en:'Ma Li, Logistics Manager'},dl:'zh',
+  draft:'马经理您好！关注到贵司蒸汽发生器重大件中转港的征集公告。镇江新港国际码头设有重大件泊位和 3 号重载引桥，超大超重设备可直接滚装上船，三个泊位均可靠泊 7 万吨级船舶。我们希望参与此次征集，能否发来技术要求，我们安排工程部出方案？'},
+ {id:'L10',ln:'heavy',sc:80,ch:'mail',co:{zh:'Atlas Heavy Transport',en:'Atlas Heavy Transport'},loc:{zh:'德国不来梅 / 上海',en:'Bremen / Shanghai'},
+  src:{zh:'招聘信号 · 12月11日',en:'Hiring signal · Dec 11'},sig:{zh:'新设上海办事处，招聘项目货经理，负责中国出口港机和模块运输。',en:'Opened a Shanghai office; hiring project cargo managers for crane and module exports from China.'},
+  why:{zh:'港机发运是鼎盛本行；新港可做其华东重大件集港点。',en:'Crane shipping is Dinson home ground; Xingang can be their East China heavy-lift hub.'},who:{zh:'Jonas Weber，中国区负责人',en:'Jonas Weber, Head of China'},dl:'en',
+  draft:'Dear Mr. Weber,\n\nCongratulations on opening your Shanghai office. Zhenjiang Xingang International Port, part of Jiangsu Dingsheng Heavy Industry, runs a new terminal on the lower Yangtze with a heavy-lift berth and a heavy-load trestle, so oversized cargo such as port cranes and modules can be rolled straight on board. All three berths take vessels up to 70,000 DWT.\n\nWe would welcome Atlas to use Xingang as a consolidation and load-out point for China project cargo. May I invite you for a site visit in January?\n\nBest regards,\nTony Feng\nZhenjiang Xingang International Port'}
+];
+const LD=id=>LEADS.find(l=>l.id===id);
+
+/* deal models: parameters with the agent's suggested defaults (demo assumptions) */
+const PD={
+ coop:[['vol',{zh:'合作方年货量',en:'Partner cargo'},{zh:'万吨/年',en:'Mt/yr'},.5,4,.5],['fee',{zh:'码头分成',en:'Terminal share'},{zh:'元/吨',en:'¥/t'},3,12,1],['prio',{zh:'自有发运优先窗口',en:'Own-cargo priority'},{zh:'天/年',en:'days/yr'},15,90,15],['term',{zh:'合作期限',en:'Term'},{zh:'年',en:'yrs'},3,10,1]],
+ sts:[['vol',{zh:'年中转量',en:'Annual volume'},{zh:'万吨/年',en:'Mt/yr'},.5,5,.5],['rate',{zh:'包干费',en:'All-in rate'},{zh:'元/吨',en:'¥/t'},6,14,.5],['term',{zh:'合同期限',en:'Term'},{zh:'年',en:'yrs'},1,5,1]],
+ heavy:[['n',{zh:'年发运批次',en:'Shipments'},{zh:'批/年',en:'per yr'},1,12,1],['fee',{zh:'单批港口费',en:'Port fee / shipment'},{zh:'万元',en:'¥M'},40,150,5],['days',{zh:'平均堆存',en:'Avg. storage'},{zh:'天',en:'days'},0,90,15]]};
+const DEF={
+ L1:{vol:2,fee:6,prio:45,term:5},L2:{vol:1.5,fee:6,prio:45,term:5},
+ L3:{vol:1.5,rate:9,term:2},L4:{vol:2,rate:8,term:3},L5:{vol:3,rate:8,term:3},
+ L6:{n:4,fee:85,days:30},L7:{n:6,fee:95,days:45},L8:{n:2,fee:60,days:30},L9:{n:6,fee:70,days:30},L10:{n:5,fee:80,days:15}};
+/* Mt shown as 万吨 in Chinese */
+const volF=(k,v,ln)=>ln==='heavy'&&k==='fee'&&!Z()?(v/100).toFixed(2):k==='vol'?(Z()?Math.round(v*100)+'':v.toFixed(1)):k==='rate'?(v%1?v.toFixed(1):v):v;
+function calc(ln,p){
+ if(ln==='coop'){const rev=p.vol*100*p.fee,days=p.vol*1e6/12000+p.prio;return {rev,floor:Math.round(rev*.6/10)*10,days,util:Math.min(days/330*100,100)}}
+ if(ln==='sts'){const rev=p.vol*100*p.rate,calls=p.vol*1e6/65000,days=p.vol*1e6/22000;return {rev,calls,days,util:Math.min(days/330*100,100),share:p.vol/20*100}}
+ const rev=p.n*p.fee+p.n*p.days*.25,days=p.n*3;return {rev,days,util:Math.min((days+60)/330*100,100)};
+}
+
+/* ===================== state ===================== */
+const KEY='xingang-pult-demo-v1';
+const newDeal=(id,on)=>({on:!!on,p:{...DEF[id]},sh:false,ts:false,tsS:false,prevSt:null});
+function fresh(){
+ const s={nav:{tab:'today',d:null},conv:{},txt:{},cs:{},rs:{r1:false,r2:false},leads:{},deals:{},tasks:SEEDTASK.map(t=>({...t})),flt:'all',lf:'all',sf:-1};
+ CONV.forEach(c=>s.conv[c.id]={sent:false,at:null,prev:null,mk:false});
+ CALLS.forEach(c=>s.cs[c.id]={conf:false,rel:false,nt:false});
+ LEADS.forEach(l=>{s.leads[l.id]={st:0,sent:false,at:null,dis:false,prev:null};s.deals[l.id]=newDeal(l.id,l.id==='L1')});
+ return s;
+}
+let S=(()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.conv&&x.cs&&x.leads&&x.deals&&x.rs)return x}catch(e){}return fresh()})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const UI={edit:null,sheet:null,q:null,pop:null};
+
+/* ===================== derived ===================== */
+const sent=id=>S.conv[id].sent;
+const pending=()=>CONV.filter(c=>!sent(c.id));
+function pos(c){let b=c.b,s=c.s;if(c.id==='k2'&&S.rs.r1)b='B1';if(c.id==='k3'&&S.rs.r2)s=1;return {b,s,n:c.n}}
+const isOn=c=>(!c.conv||sent(c.conv));
+const active=()=>CALLS.filter(c=>isOn(c)&&!S.cs[c.id].rel);
+const kindOf=c=>c.k==='tent'&&S.cs[c.id].conf?'tp':c.k;
+const ov=(a,b)=>{const p=pos(a),q=pos(b);return p.b===q.b&&p.s<q.s+q.n&&q.s<p.s+p.n};
+function conflicts(){const a=active(),r=[];for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)if(ov(a[i],a[j])){const ids=[a[i].id,a[j].id];r.push({ids,rs:RS.find(x=>x.pair.every(p=>ids.includes(p)))})}return r}
+const cfIds=()=>new Set(conflicts().flatMap(c=>c.ids));
+function occ(b,d,list){return (list||active()).some(c=>{const p=pos(c);return p.b===b&&d>=p.s&&d<p.s+p.n})}
+function util(d0,d1,list,bs){bs=bs||BERTHS;let n=0;bs.forEach(b=>{for(let d=d0;d<d1;d++)if(occ(b,d,list))n++});return n/(bs.length*(d1-d0))*100}
+const baseList=()=>active().filter(c=>c.k!=='tent');
+const rev14=list=>(list||active()).reduce((a,c)=>a+c.rev,0);
+const dealP=id=>S.deals[id].on?S.deals[id].p:DEF[id];
+const leadVal=l=>calc(l.ln,dealP(l.id)).rev;
+const liveLeads=()=>LEADS.filter(l=>!S.leads[l.id].dis);
+const pipeV=()=>liveLeads().reduce((a,l)=>a+leadVal(l),0);
+function addTask(id,o){if(!S.tasks.find(t=>t.id===id))S.tasks.push({id,...o,done:false,fresh:true})}
+function rmTask(id){S.tasks=S.tasks.filter(t=>t.id!==id)}
+const dealTitle=id=>id==='L1'?(Z()?'2号泊位合作运营':'Berth 2 co-operation'):T().dealTitle[LD(id).ln];
+const bnOf=id=>id==='L1'?(Z()?'2号泊位':'Berth 2'):(Z()?'通用泊位':'General berths');
+
+/* ===================== chrome ===================== */
+const lsw=()=>`<span class="lsw" role="group" aria-label="Language">${[['zh','中文'],['en','EN']].map(([k,l])=>`<button data-a="lang" data-id="${k}" class="${lang===k?'on':''}" aria-pressed="${lang===k}">${l}</button>`).join('')}</span>`;
+const head=right=>`<div class="brand">${logo}<span>Pult AI Agent</span><small>${T().forB}</small><span class="sp"></span>${lsw()}${right||''}</div>`;
+const backBar=(a,id,label)=>`<div class="brand"><button class="back" data-a="${a}" ${id?`data-id="${id}"`:''}>${ic(P.back,22,2.4)}${label}</button><span class="sp"></span>${lsw()}</div>`;
+const badge=ch=>`<span class="badge" style="background:${C[ch]}">${ICON[ch]}</span>`;
+const foot=()=>`<div class="foot">${T().demo}<br><button data-a="reset">${T().reset}</button></div>`;
+const tag=(c,t)=>`<span class="tg ${c}">${L(t)}</span>`;
+const lnTag=ln=>tag(LN[ln].k,LN[ln]);
+const stg=s=>`<span class="stg" style="background:${STB[s]};color:${s?STC[s]:'#475467'}">${T().st[s]}</span>`;
+const leadStTag=id=>{const s=S.leads[id];return s.dis?`<span class="stg" style="background:#F2F3F7;color:#98a2b3">${T().dismissed}</span>`:stg(s.st)};
+const kindTag=c=>{const k=kindOf(c);return tag(k==='own'?'o':k==='tp'?'b':'t',T().kindS[k])};
+const bcls=ch=>ch==='mail'?'p':'wc';
+
+function renderTabs(){
+ const t=T(),pc=pending().length,cf=conflicts().length,nl2=LEADS.filter(l=>!l.conv&&S.leads[l.id].st===0&&!S.leads[l.id].dis&&!S.leads[l.id].sent).length;
+ const k=['today','inbox','berths','partners','deals'],nb=[0,pc,cf,nl2,0];
+ document.getElementById('tabbar').innerHTML=k.map((x,i)=>`<button class="tab ${S.nav.tab===x?'on':''}" data-a="tab" data-id="${x}" aria-label="${t.tabs[i]}">${ic(P[x==='berths'?'berth':x],25,1.9)}<span>${t.tabs[i]}</span>${nb[i]?`<span class="nb">${nb[i]}</span>`:''}</button>`).join('');
+ document.getElementById('fab').innerHTML=`${ic(P.spark,18,2.2,'#fff')}<span>${t.ask}</span>`;
+}
+
+/* ===================== TODAY ===================== */
+function weekStrip(){
+ const cf=cfIds(),a=active();
+ const cell=(b,d)=>{const on=a.filter(c=>{const p=pos(c);return p.b===b&&d>=p.s&&d<p.s+p.n});
+  if(!on.length)return `<div class="c"></div>`;
+  if(on.length>1)return `<div class="c" style="background:#E5484D"></div>`;
+  const k=kindOf(on[0]);return `<div class="c" style="background:${k==='own'?'#E8590C':k==='tp'?'#0B63CE':'repeating-linear-gradient(135deg,#127C8A 0 4px,#4fb0bc 4px 8px)'}"></div>`};
+ return `<div class="wk"><span></span>${[0,1,2,3,4,5,6].map(d=>`<div class="h ${d===0?'td':''}">${wd(d)}<br>${dd(d)}</div>`).join('')}
+ ${BERTHS.map(b=>`<span class="bl">${T().B[b]}</span>${[0,1,2,3,4,5,6].map(d=>cell(b,d)).join('')}`).join('')}</div>`;
+}
+const legend=()=>{const t=T();return `<div class="lgd"><span><i style="background:#E8590C"></i>${t.kindS.own}</span><span><i style="background:#0B63CE"></i>${t.kindS.tp}</span><span><i style="background:repeating-linear-gradient(135deg,#127C8A 0 3px,#4fb0bc 3px 6px)"></i>${t.kindS.tent}</span><span><i style="background:#E5484D"></i>${Z()?'冲突':'Conflict'}</span></div>`};
+function vToday(){
+ const t=T(),pend=pending(),cf=conflicts(),pipe=pipeV();
+ const wk=util(0,7),u14=util(0,14),b14=util(0,14,baseList()),dl=Math.round(u14-b14);
+ const tasks=[...S.tasks].sort((a,b)=>(a.done-b.done)||a.d-b.d);
+ const lead=LEADS.filter(l=>!l.conv&&S.leads[l.id].st===0&&!S.leads[l.id].dis&&!S.leads[l.id].sent).sort((a,b)=>b.sc-a.sc)[0];
+ const stv=[0,1,2,3].map(s=>liveLeads().filter(l=>S.leads[l.id].st===s).reduce((a,l)=>a+leadVal(l),0));
+ return `${head(`<span class="pill">${t.date}</span>`)}
+ <h1>${t.morning}<small>${t.sub}</small></h1>
+ <button class="hero" data-a="prof" style="background-image:url(hero.jpg)" aria-label="${t.profH}"><span class="hsrc">${ic(P.book,11,2.4,'#fff')} ${t.heroSrc}</span><span class="hx"><b>${t.heroT}</b><span>${t.heroS}</span><span class="hs"><i>${Z()?'587 米深水岸线':'587 m deep-water quay'}</i><i>${Z()?'3 个泊位 · 7万吨级':'3 berths · 70k DWT'}</i><i>${Z()?'3号重载引桥':'Heavy-load trestle 3'}</i></span></span></button>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${t.briefT}</div><div class="m">${pend.length||cf.length?t.brief(pend.length,cf.length,fm(pipe)):t.briefDone(fm(pipe))}</div>
+  <div class="acts">${pend.length?`<button data-a="tab" data-id="inbox">${t.openInbox} · ${pend.length}</button>`:''}${cf.length?`<button data-a="tab" data-id="berths">${t.openBerth} · ${cf.length}</button>`:''}<button data-a="tab" data-id="partners">${t.openPartners}</button></div></div>
+ <div class="kpis">
+  <button class="card kpi" data-a="tab" data-id="berths"><b>${pct(wk)}</b><span>${t.kWeek}</span></button>
+  <button class="card kpi" data-a="tab" data-id="berths"><b>${pct(u14)}</b><span>${t.k14}</span>${dl>0?`<em>${t.kNew(dl)}</em>`:''}</button>
+  <button class="card kpi" data-a="tab" data-id="partners"><b>${fmS(pipe)}</b><span>${t.kPipe}</span></button>
+ </div>
+ <div class="sec"><h3>${t.weekH}</h3><button data-a="tab" data-id="berths">${t.openBerth} ›</button></div>
+ <button class="card pad mb" data-a="tab" data-id="berths" style="display:block;width:100%;text-align:left">${weekStrip()}${legend()}</button>
+ <button class="card risk" data-a="tab" data-id="berths"><span class="ic" style="background:${cf.length?'#FDECEC':'#E6F6EC'}">${ic(cf.length?P.warn:P.check,18,2.2,cf.length?'#E5484D':'#1F9D55')}</span><span style="min-width:0"><b>${cf.length?t.cfT(cf.length):t.okT}</b><span>${cf.length?t.cfS:t.okS}</span></span></button>
+ <div class="sec"><h3>${t.apprH}</h3><span>${pend.length}</span></div>
+ <div class="card" style="overflow:hidden">${pend.length?pend.map(c=>`<div class="appr"><button class="av" style="background:${c.col}" data-a="conv" data-id="${c.id}" aria-label="${esc(L(c.who))}">${c.init}${badge(c.ch)}</button><button class="cb" data-a="conv" data-id="${c.id}" style="min-width:0;text-align:left"><b>${L(c.org).split(/（|\s\(/)[0]}</b><span>${L(c.gist)}</span></button><button class="btn ${bcls(c.ch)} sm" data-a="send" data-id="${c.id}">${t.approve}</button></div>`).join(''):`<div class="empty">${t.apprNone}</div>`}</div>
+ <div class="sec"><h3>${t.tasksH}</h3><span>${t.left(S.tasks.filter(x=>!x.done).length)}</span></div>
+ <div class="card" style="overflow:hidden">${tasks.map(k=>`<button class="task ${k.done?'done':''}" data-a="task" data-id="${k.id}" aria-pressed="${k.done}"><span class="ck">${ic(P.check,13,3.5,'#fff')}</span><span style="min-width:0"><span class="tt" style="display:block">${L(k.t)}</span><span class="ts">${k.fresh?`<span class="new">AI</span>`:''}<span>${fd(k.d)}</span><span>· ${L(k.s)}</span></span></span></button>`).join('')}</div>
+ <div class="sec"><h3>${t.pipeH}</h3><button data-a="tab" data-id="partners">${liveLeads().length} ›</button></div>
+ <button class="card pad" data-a="tab" data-id="partners" style="display:block;width:100%;text-align:left"><div class="sum"><b>${fm(pipe)}${Z()?' / 年':' / yr'}</b><span>${Z()?'估算':'estimate'}</span></div>
+  <div class="bar">${stv.map((v,i)=>v?`<div style="flex:${v};background:${STC[i]}"></div>`:'').join('')}</div>
+  <div class="legend">${stv.map((v,i)=>`<div class="lg"><i style="background:${STC[i]}"></i><span>${t.st[i]}</span><b>${fmS(v)}</b></div>`).join('')}</div></button>
+ ${lead?`<div class="sec"><h3>${t.leadH}</h3><button data-a="tab" data-id="partners">${t.tabs[3]} ›</button></div>${leadCard(lead)}`:''}
+ ${foot()}`;
+}
+
+/* ===================== INBOX ===================== */
+const curDraft=id=>S.txt[id]!=null?S.txt[id]:(CV(id)||LD(id)).draft;
+function vInbox(){
+ const t=T(),pc=pending().length,fl=S.flt;
+ const list=CONV.filter(c=>fl==='all'||(fl==='need'?!sent(c.id):c.ch===fl)).sort((a,b)=>sent(a.id)-sent(b.id));
+ const chips=[['all',t.all,CONV.length],['need',t.needs,pc],['wechat',t.chName.wechat],['mail',t.chName.mail]];
+ return `${head(`<span class="pill"><span class="dot"></span>${t.online}</span>`)}
+ <h1>${t.inbox}<small>${t.inboxS}</small></h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${t.sumT}</div><div class="m">${pc?t.sumM(pc):t.sumDone}</div></div>
+ <div class="chips">${chips.map(([k,l,n])=>`<button class="chip ${fl===k?'on':''}" data-a="flt" data-id="${k}">${C[k]?`<i style="background:${fl===k?'#fff':C[k]}"></i>`:''}${l}${n!=null?` <em>${n}</em>`:''}</button>`).join('')}</div>
+ <div>${list.length?list.map(c=>{const sd=sent(c.id);return `<button class="conv ${sd?'done':''}" data-a="conv" data-id="${c.id}"><span class="av" style="background:${c.col}">${c.init}${badge(c.ch)}</span><span class="cb"><span class="row1"><span class="nm">${L(c.who)} <small>${L(c.org).split(' · ')[0]}</small></span><span class="tm" style="${sd?'':'color:var(--accent);font-weight:700'}">${L(c.time)}</span></span><span class="pv">${sd?'✓ '+t.sentL+': '+esc(curDraft(c.id).slice(0,90)):esc(c.msg.replace(/\n/g,' '))}</span><span class="tags">${sd?tag('g',t.sentL):c.tags.map(x=>tag(x[0],x[1])).join('')}</span></span></button>`}).join(''):`<div class="empty">—</div>`}</div>
+ ${foot()}`;
+}
+function winTxt(cid){
+ const c=CL(cid),p=pos(c),others=active().filter(x=>x.id!==cid);
+ const clash=others.some(x=>{const q=pos(x);return q.b===p.b&&p.s<q.s+q.n&&q.s<p.s+p.n});
+ const on=isOn(c)&&!S.cs[cid].rel;
+ const st=on?(Z()?'已暂留 ✓':'held ✓'):clash?(Z()?'有冲突 ⚠':'conflict ⚠'):(Z()?'空闲 ✓':'free ✓');
+ return `<span class="${clash&&!on?'wn':'ok'}">${T().BN[p.b]} ${fr(p.s,p.n)} ${st}</span>`;
+}
+function sumVal(r){
+ if(r[1]==='@win:t1'||String(r[1]).startsWith('@win:'))return winTxt(r[1].slice(5));
+ if(String(r[1]).startsWith('@occ:')){const b=r[1].slice(5);return `${Z()?'未来 14 天':'Next 14 days'} ${pct(util(0,14,null,[b]))}${Z()?'，仍有空档':', open slots remain'}`}
+ return `<span class="${r[3]||''}">${L(r[1])}</span>${r[2]?src(r[2]):''}`;
+}
+function fxList(c,done){
+ const t=T();
+ return `<div class="fx"><div style="font-weight:700;color:#475467">${ic(P.spark,14,2.2,'#127C8A')}${done?t.didSend:t.onSend}</div>${c.fx.map(f=>{const nav=f[1]==='berth'?`data-a="call" data-id="${f[2]}"`:f[1]==='lead'?`data-a="lead" data-id="${f[2]}"`:f[1]==='deal'?`data-a="deal" data-id="${f[2]}"`:`data-a="tab" data-id="${f[1]}"`;
+  return done?`<button ${nav}>${ic(P.check,14,2.6,'#1F9D55')}<span>${L(f[0])} ›</span></button>`:`<div>${ic(P.plus,14,2.4,'#98a2b3')}<span>${L(f[0])}</span></div>`}).join('')}</div>`;
+}
+const quoteBlock=c=>c.quote?`<div class="quote"><div class="qh">${T().quoteH}</div>${c.quote.map(q=>`<div><span>${L(q[0])}</span><b>${L(q[1])}</b></div>`).join('')}<p>${Z()?'参考价由 AI 依据费率表草案生成，发送前可修改':'Reference rates from the draft tariff sheet; edit before sending'}</p></div>`:'';
+function draftBlock(key,dl,ch,gist,extra,sendA){
+ const t=T(),ed=UI.edit===key,txt=curDraft(key);
+ return `<div class="draft"><div class="h">${ic(P.spark,15,2.2)} ${t.draftL[dl]}${S.txt[key]!=null?` · <span style="color:#93590B">${t.edited}</span>`:''}</div>
+  ${ed?`<textarea id="ed" aria-label="${t.edit}">${esc(txt)}</textarea>`:`<div class="tx" lang="${dl==='zh'?'zh-CN':'en'}">${nl(txt)}</div>`}
+  ${gist&&!ed?`<div class="gist">${ic(P.globe,14,2,'#667085')}<span><b>${t.gistL}</b> ${L(gist)}</span></div>`:''}
+  ${ed?'':extra||''}
+  <div class="btns">${ed?`<button class="btn p" data-a="saveEd" data-id="${key}">${t.save}</button><button class="btn q" data-a="cancelEd">${t.cancel}</button>`:
+   `<button class="btn ${bcls(ch)}" data-a="${sendA}" data-id="${key}">${t.sendVia[ch]}</button><button class="btn s" data-a="edit" data-id="${key}">${t.edit}</button>`}</div>
+  ${S.txt[key]!=null&&!ed?`<div class="btns"><button class="btn q sm" data-a="resetEd" data-id="${key}">${ic(P.undo,14,2.2)} ${t.restore}</button></div>`:''}</div>`;
+}
+function sentBubble(key,ch,at,recallA){
+ const t=T(),o=CV(key)||LD(key);
+ return `<div class="msg out ${ch==='mail'?'ml':''}" lang="${o.dl==='zh'?'zh-CN':'en'}" style="max-width:100%">${nl(curDraft(key))}<span class="meta">✓✓ ${t.sentBy(t.chName[ch],at||'9:41')}</span></div>
+  ${recallA?`<button class="btn q sm" style="align-self:flex-end" data-a="${recallA}" data-id="${key}">${ic(P.undo,14,2.2)} ${t.recall[ch]}</button>`:''}`;
+}
+function vConv(id){
+ const t=T(),c=CV(id),sd=sent(id),showTr=c.ml!==lang;
+ return `${backBar('back','',t.inbox)}
+ <div class="chead"><span class="av" style="background:${c.col}">${c.init}${badge(c.ch)}</span><div style="min-width:0"><h2>${L(c.who)}</h2><p>${L(c.role)}</p><p>${L(c.org)}</p></div></div>
+ <div class="card pad mb"><div class="hd">${ic(P.spark,14,2.4)} ${t.aiSum}</div><dl class="kv">${c.sum.map(r=>`<dt>${L(r[0])}</dt><dd>${sumVal(r)}</dd>`).join('')}</dl>
+  <div class="btns">${c.lead?`<button class="btn s sm" data-a="lead" data-id="${c.lead}">${ic(P.partners,15,2)} ${L(LD(c.lead).co)}</button>`:''}${c.call?`<button class="btn q sm" data-a="tab" data-id="berths">${ic(P.berth,15,2)} ${t.tabs[2]}</button>`:''}</div></div>
+ <div class="thread"><div class="msg" lang="${c.ml==='zh'?'zh-CN':'en'}">${c.subj?`<span class="subj">${esc(c.subj)}</span>`:''}${nl(c.msg)}${showTr?`<span class="tr" lang="${lang==='zh'?'zh-CN':'en'}"><b>${t.trL}:</b> ${esc(c.tr)}</span>`:''}<span class="meta">${t.chName[c.ch]} · ${L(c.time)}</span></div>
+  ${sd?sentBubble(id,c.ch,S.conv[id].at,'unsend'):''}</div>
+ ${sd?`<div class="card pad">${quoteBlock(c)}${fxList(c,true)}</div>`:draftBlock(id,c.dl,c.ch,c.gist,quoteBlock(c)+fxList(c,false),'send')}
+ ${foot()}`;
+}
+
+/* ===================== BERTHS ===================== */
+function gantt(){
+ const a=active(),cf=cfIds();
+ const rows=BERTHS.map(b=>{const cs=a.filter(c=>pos(c).b===b).sort((x,y)=>pos(x).s-pos(y).s);const lanes=[];
+  const bars=cs.map(c=>{const p=pos(c);let ln=lanes.findIndex(e=>e<=p.s);if(ln<0){ln=lanes.length;lanes.push(0)}lanes[ln]=p.s+p.n;
+   const k=kindOf(c);return `<button class="bk ${k} ${cf.has(c.id)?'cf':''} ${UI.pop===c.id?'fresh':''}" data-a="call" data-id="${c.id}" style="left:calc(${p.s/ND*100}% + 1px);width:calc(${p.n/ND*100}% - 2px);top:${6+ln*26}px" title="${esc(L(c.v))}">${k==='own'&&p.n>2?'★ ':''}${esc(L(c.sv||c.v))}</button>`}).join('');
+  return `<div class="gr"><div class="lb2">${T().B[b]}<small>${Z()?['件杂货','通用','重大件'][BERTHS.indexOf(b)]:['bbulk','general','heavy'][BERTHS.indexOf(b)]}</small></div><div class="trk" style="--h:${Math.max(1,lanes.length)*26+10}px"><span class="tdc"></span>${bars}</div></div>`}).join('');
+ return `<div class="gt"><div class="gr"><span></span><div class="days">${Array.from({length:ND},(_,d)=>`<div class="${d===0?'td':''} ${d%7>4?'we':''}">${Z()?WD.zh[d%7]:WD.en[d%7][0]}<b>${dd(d)}</b></div>`).join('')}</div></div>${rows}</div>`;
+}
+function vBerths(){
+ const t=T(),cf=conflicts(),u14=util(0,14),a=active();
+ const done=RS.filter(r=>S.rs[r.id]);
+ const rel=CALLS.filter(c=>isOn(c)&&S.cs[c.id].rel);
+ const rsCard=(r,res)=>`<div class="card cfl ${res?'ok':''}"><b>${res?ic(P.check,15,2.6,'#1F9D55')+' '+t.resolved+' · ':''}${L(r.t)}</b><p>${L(r.w)}</p>
+  <div class="mv">${r.mv.map(m=>`<div>${ic(P.swap,14,2.2,'#127C8A')}<span>${L(m)}</span></div>`).join('')}<div style="margin-top:4px;color:#16733F;font-weight:700">${ic(P.check,14,2.6,'#1F9D55')}<span>${L(r.gain)}</span></div></div>
+  <div class="btns">${res?`<button class="btn q sm" data-a="unacc" data-id="${r.id}">${ic(P.undo,14,2.2)} ${t.undoAdj}</button>`:`<button class="btn p" data-a="acc" data-id="${r.id}">${t.accept}</button><button class="btn s" data-a="call" data-id="${r.pair[0]}">${t.open}</button>`}</div></div>`;
+ return `${head(`<span class="pill">${t.k14} ${pct(u14)}</span>`)}
+ <h1>${t.berths}<small>${t.berthsS}</small></h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${Z()?'靠泊调度':'Berth dispatch'}</div><div class="m">${cf.length?t.cfAI(cf.length):t.okAI}</div></div>
+ ${cf.length||done.length?`<div class="sec"><h3>${t.cfH}</h3><span>${cf.length||'✓'}</span></div>`:''}
+ ${cf.map(c=>c.rs?rsCard(c.rs,false):`<div class="card cfl"><b>${c.ids.map(i=>L(CL(i).v)).join(' × ')}</b><p>${Z()?'窗口重叠，请在船舶详情中调整':'Windows overlap; adjust in the call details'}</p></div>`).join('')}
+ ${done.map(r=>rsCard(r,true)).join('')}
+ <div class="sec"><h3>${t.planH}</h3><span>${fr(0,14)}</span></div>
+ <div class="card pad">${gantt()}${legend()}</div>
+ <div class="sec"><h3>${t.utilH}</h3><span>${Z()?'14 天':'14 days'}</span></div>
+ <div class="card pad">${BERTHS.map(b=>{const u=util(0,14,null,[b]);const r=a.filter(c=>pos(c).b===b).reduce((s,c)=>s+c.rev,0);return `<div style="margin:4px 0 10px"><div class="sum" style="margin-bottom:0"><b style="font-size:14px">${t.BN[b]} <span style="font-weight:600;color:var(--sub);font-size:12px">${t.BT[b]}</span></b><span>${pct(u)} · ${fmS(r)}</span></div><div class="ubar"><i style="width:${u}%;background:${u>85?'#E08A00':'#127C8A'}"></i></div></div>`}).join('')}
+  <div class="note">${Z()?`未来 14 天港口作业收入（估算）：<b>${fm(rev14())}</b>，其中暂定窗口 ${fm(rev14(a.filter(c=>c.k==='tent')))}。`:`Port revenue next 14 days (estimate): <b>${fm(rev14())}</b>, of which tentative ${fm(rev14(a.filter(c=>c.k==='tent')))}.`}</div></div>
+ <div class="sec"><h3>${t.listH}</h3><span>${a.length}</span></div>
+ <div class="card" style="overflow:hidden">${[...a].sort((x,y)=>pos(x).s-pos(y).s).map(c=>{const p=pos(c);return `<button class="dl" data-a="call" data-id="${c.id}"><span class="dd" style="${kindOf(c)==='own'?'background:#FFEDE3;color:#B4440B':''}"><b>${dd(p.s)}</b><span>${Z()?'12月':'Dec'}</span></span><span class="cb" style="min-width:0"><b>${L(c.v)} · ${t.B[p.b]}</b><span>${L(c.cg)}</span></span>${kindTag(c)}</button>`}).join('')}</div>
+ ${rel.length?`<div class="sec"><h3>${t.relH}</h3><span>${rel.length}</span></div><div class="card" style="overflow:hidden">${rel.map(c=>`<div class="appr"><span class="cb"><b>${L(c.v)}</b><span>${t.BN[c.b]} · ${fr(c.s,c.n)}</span></span><button class="btn s sm" data-a="unrel" data-id="${c.id}">${t.restoreW}</button></div>`).join('')}</div>`:''}
+ ${foot()}`;
+}
+function callHtml(id){
+ const t=T(),c=CL(id),p=pos(c),s=S.cs[id],k=kindOf(c),moved=(id==='k2'&&S.rs.r1)||(id==='k3'&&S.rs.r2);
+ const conv=c.conv?CV(c.conv):null;
+ let btn='';
+ if(c.k==='tent')btn=`<div class="btns">${s.conf?`<button class="btn q" data-a="unconf" data-id="${id}">${ic(P.undo,14,2.2)} ${t.unconfirm}</button>`:`<button class="btn ok" data-a="conf" data-id="${id}">${ic(P.check,15,2.6)} ${t.confirm}</button>`}<button class="btn d" data-a="rel" data-id="${id}">${t.release}</button></div>`;
+ else btn=`<div class="btns">${s.nt?`<button class="btn q" data-a="unntf" data-id="${id}">${ic(P.undo,14,2.2)} ${t.unnotify}</button>`:`<button class="btn wc" data-a="ntf" data-id="${id}">${t.notify}</button>`}</div>`;
+ return `<div class="doc"><div class="docmeta">${kindTag(c)}${k==='own'?tag('o',{zh:'优先',en:'Priority'}):''}${cfIds().has(id)?tag('r',{zh:'冲突',en:'Conflict'}):''}${moved?tag('g',{zh:'已按 AI 调整',en:'Adjusted by agent'}):''}${s.nt?tag('g',t.notified):''}</div>
+ <h2 style="font-size:20px;line-height:25px;margin-top:6px">${L(c.v)}</h2><p style="color:var(--sub)">${L(c.cg)}</p>
+ <table style="margin-top:8px"><tr><td>${t.berthL}</td><td>${t.BN[p.b]} · ${t.BT[p.b]}</td></tr><tr><td>${t.window}</td><td>${fr(p.s,p.n)}${Z()?`（${p.n} 天）`:` (${p.n} days)`}</td></tr><tr><td>${t.status}</td><td>${t.kind[k]}</td></tr>${c.rev?`<tr><td>${t.est}</td><td>${fm(c.rev)}</td></tr>`:''}</table>
+ ${c.nt?`<h5>${t.note}</h5><p>${L(c.nt)}</p>`:''}
+ ${k==='own'?`<h5>${t.priority}</h5><p>${Z()?'宣传册原则：在保障自有港机产品发运的前提下开展合作。AI 排程时自有发运窗口锁定，冲突时优先调整第三方船舶。':'Brochure principle: co-operation while own crane shipments keep priority. The agent locks own windows and moves third-party calls first.'}${src(7)}</p>`:''}
+ ${btn}${conv?`<div class="btns"><button class="btn s" data-a="conv" data-id="${conv.id}">${ic(P.inbox,15,2)} ${t.openConv}</button></div>`:''}</div>`;
+}
+
+/* ===================== PARTNERS ===================== */
+function leadCard(l){
+ const t=T(),s=S.leads[l.id];
+ return `<button class="card lead" data-a="lead" data-id="${l.id}" style="${s.dis?'opacity:.55':''}"><div style="display:flex;gap:10px;align-items:center"><span class="score" style="background:${LN[l.ln].c}">${l.sc}</span><div style="min-width:0;flex:1"><b style="font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${L(l.co)}</b><div style="font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${L(l.loc)} · ${L(l.src)}</div></div>${leadStTag(l.id)}</div><div class="sig">${L(l.sig)}</div><div class="lft">${lnTag(l.ln)}<span>${t.value} <b>${fm(leadVal(l))}</b></span></div></button>`;
+}
+function vPartners(){
+ const t=T(),pipe=pipeV(),lf=S.lf,sf=S.sf,live=liveLeads();
+ const stsVol=live.filter(l=>l.ln==='sts').reduce((a,l)=>a+dealP(l.id).vol,0);
+ const list=live.filter(l=>(lf==='all'||l.ln===lf)&&(sf<0||S.leads[l.id].st===sf)).sort((a,b)=>S.leads[b.id].st-S.leads[a.id].st||b.sc-a.sc);
+ const dis=LEADS.filter(l=>S.leads[l.id].dis);
+ return `${head(`<span class="pill">${fmS(pipe)}${Z()?'/年':'/yr'}</span>`)}
+ <h1>${t.partners}<small>${t.partnersS}</small></h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${Z()?'商机雷达':'Opportunity radar'}</div><div class="m">${Z()?`AI 在三条合作方向上跟踪 <b>${live.length} 家</b>目标，年化约 <b>${fm(pipe)}</b>（估算）。管道中水水中转量约 <b>${Math.round(stsVol*100)} 万吨/年</b>，相当于宣传册测算 2,000 万吨/年的 ${pct(stsVol/20*100)}（${t.proj}）。`:`Tracking <b>${live.length} targets</b> across three partnership lines, about <b>${fm(pipe)}/yr</b> (estimate). Transshipment in the pipeline: <b>${stsVol.toFixed(1)} Mt/yr</b>, ${pct(stsVol/20*100)} of the brochure's 20 Mt/yr potential (${t.proj}).`}</div></div>
+ <div class="funnel mb">${[0,1,2,3].map(s=>{const ls=live.filter(l=>S.leads[l.id].st===s);return `<button class="${sf===s?'on':''}" data-a="sf" data-id="${s}" aria-pressed="${sf===s}"><b>${ls.length}</b><span>${t.st[s]}</span><span>${fmS(ls.reduce((a,l)=>a+leadVal(l),0))}</span></button>`}).join('')}</div>
+ <div class="chips">${[['all',t.all,live.length],...Object.keys(LN).map(k=>[k,L(LN[k]),live.filter(l=>l.ln===k).length])].map(([k,l,n])=>`<button class="chip ${lf===k?'on':''}" data-a="lf" data-id="${k}">${LN[k]?`<i style="background:${lf===k?'#fff':LN[k].c}"></i>`:''}${l} <em>${n}</em></button>`).join('')}</div>
+ ${list.length?list.map(leadCard).join(''):`<div class="empty">${Z()?'该筛选下暂无商机':'No opportunities for this filter'}${sf>=0?`<br><button class="btn s sm" style="margin-top:10px" data-a="sf" data-id="${sf}">${Z()?'清除阶段筛选':'Clear stage filter'}</button>`:''}</div>`}
+ ${dis.length?`<div class="sec"><h3>${t.dismissed}</h3><span>${dis.length}</span></div>${dis.map(leadCard).join('')}`:''}
+ ${foot()}`;
+}
+function vLead(id){
+ const t=T(),l=LD(id),s=S.leads[id],st=s.st,d=S.deals[id];
+ let stageB='';
+ if(!s.dis){const b=[];
+  if(st>=2)b.push(`<button class="btn q" data-a="lback" data-id="${id}">${ic(P.back,15,2.4)} ${t.backSt(t.st[st-1])}</button>`);
+  if(st===1)b.push(`<button class="btn p" data-a="ladv" data-id="${id}">${t.adv(t.st[2])}</button>`);
+  if(st===2)b.push(`<button class="btn p" data-a="${d.on?'deal':'model'}" data-id="${id}">${t.tsGo}</button>`);
+  if(st===3)b.push(`<button class="btn s" data-a="deal" data-id="${id}">${t.openDeal}</button>`);
+  if(b.length)stageB=`<div class="btns">${b.join('')}</div>`}
+ let out='';
+ if(l.conv){const c=CV(l.conv),sd=sent(l.conv);out=`<div class="card pad mb"><div class="hd">${ic(P.inbox,14,2.4)} ${Z()?'来询与回复':'Enquiry & reply'}</div><div style="font-size:13.5px;line-height:19px;color:#344054">${sd?'✓ '+t.inboundSent+': ':t.inboundL+' · '}${esc(curDraft(l.conv).slice(0,110))}…</div><div class="btns"><button class="btn ${sd?'s':bcls(c.ch)} sm" data-a="conv" data-id="${l.conv}">${sd?t.openConv+' ›':t.goApprove}</button></div></div>`}
+ else if(s.sent){out=`<div class="hd" style="margin-top:4px">${ic(P.inbox,14,2.4)} ${t.outreach}</div><div class="thread">${sentBubble(id,l.ch,s.at,st===1?'lunsend':null)}</div>`}
+ else if(!s.dis)out=`<div class="hd" style="margin-top:4px">${ic(P.inbox,14,2.4)} ${t.outreach}</div>`+draftBlock(id,l.dl,l.ch,null,`<div class="fx"><div style="font-weight:700;color:#475467">${ic(P.spark,14,2.2,'#127C8A')}${t.onSend}</div><div>${ic(P.plus,14,2.4,'#98a2b3')}<span>${Z()?'商机 → 已联系':'Opportunity → Contacted'}</span></div><div>${ic(P.plus,14,2.4,'#98a2b3')}<span>${Z()?'3 天未回复，AI 起草跟进并提醒您':'No reply in 3 days: agent drafts a follow-up and reminds you'}</span></div></div>`,'lsend');
+ const fu=S.tasks.filter(k=>k.lead===id);
+ return `${backBar('tab','partners',t.partners)}
+ <div class="chead"><span class="score" style="width:52px;height:52px;border-radius:16px;font-size:18px;background:${LN[l.ln].c}">${l.sc}</span><div style="min-width:0"><h2>${L(l.co)}</h2><p>${L(l.loc)} · ${t.fit} ${l.sc}/100 · ${Z()?'虚构公司':'fictional company'}</p><p style="display:flex;gap:5px;margin-top:4px;flex-wrap:wrap">${lnTag(l.ln)}${leadStTag(id)}</p></div></div>
+ <div class="card pad mb"><div class="stepper">${t.st.map((n,i)=>`<div class="${i<=st&&!s.dis?'on':''} ${i===st&&!s.dis?'cur':''}"><i></i><span>${n}</span></div>`).join('')}</div>${stageB}</div>
+ <div class="card pad mb"><dl class="kv"><dt>${t.signal}</dt><dd>${L(l.sig)}<br><span style="color:var(--sub);font-weight:500;font-size:12px">${L(l.src)}</span></dd><dt>${t.why}</dt><dd>${L(l.why)}</dd><dt>${t.contact}</dt><dd>${L(l.who)} · ${t.chName[l.ch]}</dd><dt>${t.value}</dt><dd>${fm(leadVal(l))}<br><span style="color:var(--sub);font-weight:500;font-size:12px">${d.on?(Z()?'按方案台参数':'from Deal desk parameters'):(Z()?'按 AI 建议参数':'from AI-suggested parameters')}</span></dd></dl></div>
+ ${out}
+ <div class="btns">${s.dis?`<button class="btn p" data-a="lres" data-id="${id}">${t.restoreL}</button>`:`${d.on?`<button class="btn s" data-a="deal" data-id="${id}">${ic(P.deals,15,2)} ${t.openDeal}</button>`:`<button class="btn s" data-a="model" data-id="${id}">${ic(P.plus,15,2.4)} ${t.model}</button>`}${st<3?`<button class="btn d" data-a="ldis" data-id="${id}">${t.dismiss}</button>`:''}`}</div>
+ <div class="sec"><h3>${t.followH}</h3><span>${fu.filter(k=>!k.done).length}</span></div>
+ <div class="card" style="overflow:hidden">${fu.length?fu.map(k=>`<button class="task ${k.done?'done':''}" data-a="task" data-id="${k.id}" aria-pressed="${k.done}"><span class="ck">${ic(P.check,13,3.5,'#fff')}</span><span style="min-width:0"><span class="tt" style="display:block">${L(k.t)}</span><span class="ts"><span class="new">AI</span><span>${fd(k.d)}</span><span>· ${L(k.s)}</span></span></span></button>`).join(''):`<div class="empty">${t.noFollow}</div>`}</div>
+ ${foot()}`;
+}
+
+/* ===================== DEALS ===================== */
+const dStat=id=>{const d=S.deals[id];return d.tsS?'tsSent':d.ts?'ts':d.sh?'shared':'draft'};
+const dTag=id=>{const k=dStat(id);return tag(k==='draft'?'':k==='shared'?'b':k==='ts'?'v':'g',T().dst[k])};
+function vDeals(){
+ const t=T(),ids=LEADS.filter(l=>S.deals[l.id].on&&!S.leads[l.id].dis).map(l=>l.id);
+ const tot=ids.reduce((a,id)=>a+calc(LD(id).ln,S.deals[id].p).rev,0);
+ const cand=LEADS.filter(l=>!S.deals[l.id].on&&!S.leads[l.id].dis&&S.leads[l.id].st>=1);
+ return `${head(`<span class="pill">${t.dealN(ids.length)}</span>`)}
+ <h1>${t.deals}<small>${t.dealsS}</small></h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${Z()?'方案台':'Deal desk'}</div><div class="m">${ids.length?(Z()?`${ids.length} 份方案在谈，年化约 <b>${fm(tot)}</b>。调整参数后，收入、泊位占用和给冯总的简报会实时重算。`:`${ids.length} deal${ids.length===1?'':'s'} in progress, about <b>${fm(tot)}/yr</b>. Change a parameter and revenue, berth use and the brief for Tony update live.`):t.noDeals}</div></div>
+ ${ids.map(id=>{const l=LD(id),r=calc(l.ln,S.deals[id].p);return `<button class="card lead" data-a="deal" data-id="${id}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center">${lnTag(l.ln)}${dTag(id)}</div><b style="font-size:16px;display:block;margin-top:7px">${dealTitle(id)}</b><div style="font-size:12.5px;color:var(--sub)">${L(l.co)} · ${t.st[S.leads[id].st]}</div><div class="lft"><span>${l.ln==='sts'?(Z()?`${Math.round(S.deals[id].p.vol*100)} 万吨/年 · ${S.deals[id].p.rate} 元/吨`:`${S.deals[id].p.vol.toFixed(1)} Mt/yr · ¥${S.deals[id].p.rate}/t`):l.ln==='coop'?(Z()?`${Math.round(S.deals[id].p.vol*100)} 万吨/年 · 分成 ${S.deals[id].p.fee} 元/吨`:`${S.deals[id].p.vol.toFixed(1)} Mt/yr · ¥${S.deals[id].p.fee}/t share`):(Z()?`${S.deals[id].p.n} 批/年 · ${S.deals[id].p.fee} 万元/批`:`${S.deals[id].p.n}/yr · ¥${(S.deals[id].p.fee/100).toFixed(2)}M each`)}</span><b>${fm(r.rev)}${Z()?'/年':'/yr'}</b></div></button>`}).join('')}
+ ${cand.length?`<div class="sec"><h3>${Z()?'可建模的商机':'Ready to model'}</h3><span>${cand.length}</span></div><div class="card" style="overflow:hidden">${cand.map(l=>`<div class="appr"><span class="score" style="width:34px;height:34px;font-size:13px;border-radius:10px;background:${LN[l.ln].c}">${l.sc}</span><button class="cb" data-a="lead" data-id="${l.id}" style="text-align:left"><b>${L(l.co)}</b><span>${L(LN[l.ln])} · ${t.st[S.leads[l.id].st]}</span></button><button class="btn s sm" data-a="model" data-id="${l.id}">${t.model}</button></div>`).join('')}</div>`:''}
+ ${foot()}`;
+}
+function briefPts(id){
+ const l=LD(id),p=S.deals[id].p,r=calc(l.ln,p),z=Z();
+ if(l.ln==='coop'){const cur=util(0,14,null,['B2']);return {
+  rec:[z?`按 ${p.fee} 元/吨分成，年保底 ${r.floor} 万元（预计收入的 60%），合作期 ${p.term} 年`:`Share ¥${p.fee}/t with an annual floor of ${fm(r.floor)} (60% of expected), ${p.term}-year term`,
+   z?`每年为自有港机发运锁定 ${p.prio} 天优先窗口，提前 14 天通知；冲突时合作方让泊`:`Lock ${p.prio} priority days a year for own crane shipments, 14 days notice; partner yields on conflict`],
+  num:[z?`预计年收入 ${fm(r.rev)}；${bnOf(id)}年占用约 ${pct(r.util)}（2号泊位目前未来 14 天 ${pct(cur)}）`:`Expected revenue ${fm(r.rev)}/yr; ${bnOf(id).toLowerCase()} use about ${pct(r.util)} a year (berth 2 next 14 days today: ${pct(cur)})`],
+  flo:[z?`分成不低于 ${Math.max(p.fee-1,3)} 元/吨；优先窗口不少于 30 天/年`:`Share not below ¥${Math.max(p.fee-1,3)}/t; priority window at least 30 days/yr`],
+  risk:[z?'对方货源以钢材为主，淡季量可能下滑 → 设年度保底':'Their cargo is mostly steel and may dip off-season → annual floor',z?'设备投入、人员归属和安全责任需在条款书中写清':'Equipment, staffing and safety responsibilities must be explicit'],
+  nxt:[z?'12/16 现场考察时提交框架，会后 3 天内发条款书':'Present the framework at the Dec 16 site visit; term sheet within 3 days']}}
+ if(l.ln==='sts')return {
+  rec:[z?`包干费 ${p.rate} 元/吨，年量 ${Math.round(p.vol*100)} 万吨，${p.term} 年合同，年量达标给阶梯价`:`All-in ¥${p.rate}/t, ${p.vol.toFixed(1)} Mt/yr, ${p.term}-year contract, tiered price on volume`],
+  num:[z?`预计年收入 ${fm(r.rev)}；约 ${Math.round(r.calls)} 船次/年，占用约 ${Math.round(r.days)} 泊位天（一个泊位的 ${pct(r.util)}）`:`Expected ${fm(r.rev)}/yr; ~${Math.round(r.calls)} calls, ~${Math.round(r.days)} berth-days (${pct(r.util)} of one berth)`,
+   z?`相当于宣传册测算 2,000 万吨/年的 ${pct(r.share)}（测算值，非实际吞吐量）`:`${pct(r.share)} of the brochure's 20 Mt/yr potential (a projection, not actual throughput)`],
+  flo:[z?`低于 ${p.rate-1} 元/吨需冯总批准；年量低于 100 万吨不给阶梯价`:`Below ¥${p.rate-1}/t needs Tony's approval; no tiering under 1 Mt/yr`],
+  risk:[z?'冬季长江口大雾易致船期延误 → 合同写明窗口顺延条款':'Winter fog in the estuary delays ships → window-shift clause',z?'驳船编队由货主负责，码头承诺靠泊窗口和作业效率':'Cargo owner arranges barges; terminal commits window and productivity'],
+  nxt:[z?'首船试运行后按实测效率锁定最终费率':'Lock the final rate on measured productivity after the first vessel']};
+ return {
+  rec:[z?`每批港口费 ${p.fee} 万元（靠泊、码头、引桥滚装配合），堆存 ${p.days} 天按优惠价`:`Port fee ¥${(p.fee/100).toFixed(2)}M per shipment (berth, wharfage, trestle roll-on), ${p.days} storage days at a package rate`],
+  num:[z?`预计年收入 ${fm(r.rev)}；3号泊位年占用约 ${pct(r.util)}（含自有发运约 60 天/年，演示假设）`:`Expected ${fm(r.rev)}/yr; berth 3 use about ${pct(r.util)} incl. ~60 own-shipment days (demo assumption)`],
+  flo:[z?`单批不低于 ${p.fee-10} 万元；每月第 1 周优先留给自有港机发运`:`Not below ¥${((p.fee-10)/100).toFixed(2)}M per shipment; first week of each month reserved for own cranes`],
+  risk:[z?'引桥额定荷载和前沿水深宣传册未载明，需工程部和调度逐批确认':'Trestle rating and alongside depth are not in the brochure; confirm per shipment'],
+  nxt:[z?'发送能力说明并邀请现场考察；首批按实际作业复盘定价':'Send capability note and invite a site visit; review pricing after the first shipment']};
+}
+function vDeal(id){
+ const t=T(),l=LD(id),d=S.deals[id];
+ if(!d.on)return vDeals();
+ const defs=PD[l.ln],r=calc(l.ln,d.p),chg=defs.some(x=>d.p[x[0]]!==DEF[id][x[0]]),b=briefPts(id),st=S.leads[id].st;
+ const tiles=l.ln==='coop'?[[fm(r.rev),Z()?'年收入（估算）':'Revenue / yr (est.)',1],[fm(r.floor),Z()?'年度保底':'Annual floor'],[pct(r.util),bnOf(id)+(Z()?'年占用':' use / yr')],[d.p.prio+(Z()?' 天':' d'),Z()?'自有发运优先':'Own-cargo priority']]
+  :l.ln==='sts'?[[fm(r.rev),Z()?'年收入（估算）':'Revenue / yr (est.)',1],[Math.round(r.calls)+'',Z()?'船次/年（6.5 万吨）':'Calls / yr (65k t)'],[Math.round(r.days)+(Z()?' 天':' d'),Z()?'泊位天数/年':'Berth-days / yr'],[pct(r.share),Z()?'占 2,000 万吨测算':'of 20 Mt projection']]
+  :[[fm(r.rev),Z()?'年收入（估算）':'Revenue / yr (est.)',1],[pct(r.util),Z()?'3号泊位年占用':'Berth 3 use / yr'],[d.p.n+'',Z()?'批次/年':'Shipments / yr'],[d.p.days+(Z()?' 天':' d'),Z()?'平均堆存':'Avg. storage']];
+ return `${backBar('tab','deals',t.deals)}
+ <div style="display:flex;gap:6px;align-items:center;margin-top:8px">${lnTag(l.ln)}${dTag(id)}</div>
+ <h1 style="font-size:24px;line-height:29px;margin:8px 0 2px">${dealTitle(id)}</h1>
+ <button style="font-size:13.5px;color:var(--accent);font-weight:600;margin-bottom:12px" data-a="lead" data-id="${id}">${L(l.co)} · ${t.st[st]} ›</button>
+ <div class="card pad mb"><div class="stepper">${t.st.map((n,i)=>`<div class="${i<=st?'on':''} ${i===st?'cur':''}"><i></i><span>${n}</span></div>`).join('')}</div></div>
+ <div class="sec" style="margin-top:6px"><h3>${t.params}</h3>${chg?`<button data-a="dreset" data-id="${id}">${ic(P.undo,13,2.2)} ${t.resetP}</button>`:`<span>${ic(P.spark,13,2.2,'#127C8A')} ${t.aiSug}</span>`}</div>
+ <div class="card" style="padding:2px 14px">${defs.map(([k,lb,u,mn,mx])=>{const v=d.p[k],c=v!==DEF[id][k];return `<div class="ctl"><div class="cl2"><b>${L(lb)}</b><span>${L(u)}${c?` · ${Z()?'AI 建议':'AI'} ${volF(k,DEF[id][k],l.ln)}`:''}</span></div><button class="pm" data-a="pm" data-id="${id}" data-k="${k}" data-v="-1" ${v<=mn?'disabled':''} aria-label="−">${ic(P.minus,16,2.6)}</button><span class="vv ${c?'ch':''}">${volF(k,v,l.ln)}</span><button class="pm" data-a="pm" data-id="${id}" data-k="${k}" data-v="1" ${v>=mx?'disabled':''} aria-label="+">${ic(P.plus,16,2.6)}</button></div>`}).join('')}</div>
+ <div class="sec"><h3>${t.outH}</h3><span>${Z()?'演示假设':'demo assumptions'}</span></div>
+ <div class="mini">${tiles.map(x=>`<div class="${x[2]?'hl':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+ ${l.ln==='sts'?`<div class="note">${Z()?'2,000 万吨/年为宣传册中的项目资料测算，并非实际运营吞吐量。':'20 Mt/yr is the brochure projection, not actual throughput.'}${src(7)}</div>`:''}
+ <div class="aicard" style="margin-top:12px"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${t.briefH}</div><div class="m" style="font-size:14px;line-height:20px">${b.rec[0]}${Z()?'。':'.'}<br>${b.num[0]}${Z()?'。':'.'}</div><div class="acts"><button data-a="brief" data-id="${id}">${ic(P.doc,14,2.2,'#fff')} ${t.fullBrief}</button></div></div>
+ <div class="btns">${d.sh?`<button class="btn q" data-a="dunshare" data-id="${id}">${ic(P.undo,14,2.2)} ${t.unshare}</button>`:`<button class="btn wc" data-a="dshare" data-id="${id}">${t.share}</button>`}</div>
+ <div class="btns">${d.ts?`<button class="btn s" data-a="tsOpen" data-id="${id}">${ic(P.doc,15,2)} ${t.tsH}</button><button class="btn q" data-a="dunts" data-id="${id}">${ic(P.undo,14,2.2)} ${t.unTs}</button>`:`<button class="btn p" data-a="dts" data-id="${id}">${ic(P.doc,15,2,'#fff')} ${t.genTs}</button>`}</div>
+ <div class="btns"><button class="btn d sm" data-a="rmdeal" data-id="${id}">${t.removeD}</button>${l.conv?`<button class="btn q sm" data-a="conv" data-id="${l.conv}">${ic(P.inbox,14,2)} ${t.openConv}</button>`:''}</div>
+ ${foot()}`;
+}
+function briefHtml(id){
+ const t=T(),l=LD(id),b=briefPts(id),z=Z();
+ const sec=(h,a)=>`<h5>${h}</h5><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ return `<div class="doc"><div class="docmeta">${lnTag(l.ln)}${dTag(id)}<span class="tg">${z?'AI 生成 · 9:41':'Prepared by the agent · 9:41'}</span></div>
+ <h2 style="font-size:19px;line-height:24px;margin-top:6px">${dealTitle(id)}</h2><p style="color:var(--sub)">${L(l.co)} · ${L(l.who)}</p>
+ ${sec(z?'建议':'Recommendation',b.rec)}${sec(z?'关键数字':'Key numbers',b.num)}${sec(z?'谈判底线':'Walk-away',b.flo)}${sec(z?'风险':'Risks',b.risk)}${sec(z?'下一步':'Next step',b.nxt)}
+ <h5>${z?'依据':'Sources'}</h5><p style="font-size:12.5px;color:var(--sub)">${z?'码头能力与合作原则来自宣传册':'Terminal capability and partnership rules from the brochure'}${src(3)}${src(7)}${z?'；费率与货量为演示假设。':'; rates and volumes are demo assumptions.'}</p>
+ <div class="btns">${S.deals[id].sh?`<button class="btn q" data-a="dunshare" data-id="${id}">${ic(P.undo,14,2.2)} ${t.unshare}</button>`:`<button class="btn wc" data-a="dshare" data-id="${id}">${t.share}</button>`}</div></div>`;
+}
+function tsHtml(id){
+ const t=T(),l=LD(id),p=S.deals[id].p,r=calc(l.ln,p),z=Z(),d=S.deals[id];
+ const rows=l.ln==='coop'?[[z?'标的':'Subject',id==='L1'?(z?'2号泊位（7万吨级通用泊位）合作运营':'Co-operation of berth 2 (70k DWT general)'):(z?'7万吨级通用泊位合作运营':'Co-operation of 70k DWT general berths')],[z?'年货量':'Volume',z?`${Math.round(p.vol*100)} 万吨/年`:`${p.vol.toFixed(1)} Mt/yr`],[z?'分成':'Share',z?`${p.fee} 元/吨`:`¥${p.fee}/t`],[z?'年度保底':'Annual floor',fm(r.floor)],[z?'自有发运优先':'Own-cargo priority',z?`${p.prio} 天/年，提前 14 天通知`:`${p.prio} days/yr, 14 days notice`],[z?'期限':'Term',z?`${p.term} 年`:`${p.term} years`]]
+  :l.ln==='sts'?[[z?'标的':'Subject',z?'原材料水水中转（船过船）':'Raw-material ship-to-ship transshipment'],[z?'年量':'Volume',z?`${Math.round(p.vol*100)} 万吨/年`:`${p.vol.toFixed(1)} Mt/yr`],[z?'包干费':'All-in rate',z?`${p.rate} 元/吨`:`¥${p.rate}/t`],[z?'靠泊窗口':'Berth windows',z?'按月计划锁定，雾天顺延':'Locked monthly, fog extensions'],[z?'期限':'Term',z?`${p.term} 年`:`${p.term} years`]]
+  :[[z?'标的':'Subject',z?'重大件集港、转运与装船服务':'Heavy-lift consolidation, transfer and load-out'],[z?'批次':'Shipments',z?`${p.n} 批/年`:`${p.n} per year`],[z?'单批港口费':'Port fee / shipment',z?`${p.fee} 万元`:`¥${(p.fee/100).toFixed(2)}M`],[z?'堆存':'Storage',z?`${p.days} 天内优惠价`:`${p.days} days at package rate`],[z?'优先':'Priority',z?'每月第 1 周优先保障自有港机发运':'First week each month reserved for own cranes']];
+ return `<div class="doc"><div class="docmeta">${lnTag(l.ln)}${tag('v',t.dst.ts)}</div>
+ <h2 style="font-size:19px;line-height:24px;margin-top:6px">${dealTitle(id)}</h2>
+ <p style="color:var(--sub)">${z?'甲方：镇江新港国际港务有限公司':'Party A: Zhenjiang Xingang International Port Co., Ltd.'}<br>${z?'乙方：':'Party B: '}${L(l.co)}${z?'（虚构）':' (fictional)'}</p>
+ <h5>${z?'主要条款':'Key terms'}</h5><table>${rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table>
+ <h5>${z?'说明':'Notes'}</h5><p style="font-size:12.5px">${z?'本条款书为意向性文件，不构成有约束力的合同；正式合同以双方签署为准。':'This term sheet is non-binding; a contract requires signature by both parties.'}</p>
+ <div class="btns">${d.tsS?`<button class="btn q" data-a="tsRecall" data-id="${id}">${ic(P.undo,14,2.2)} ${t.tsRecall}</button>`:`<button class="btn ${bcls(l.ch)}" data-a="tsSend" data-id="${id}">${t.tsSend[l.ch]}</button>`}</div></div>`;
+}
+
+/* ===================== SHEETS ===================== */
+function profHtml(){
+ const z=Z(),rows=[
+  [z?'公司':'Company',z?'镇江新港国际港务有限公司，新港国际通用码头工程隶属江苏鼎盛重工':'Zhenjiang Xingang International Port Co.; the terminal project belongs to Jiangsu Dingsheng Heavy Industry',2],
+  [z?'位置':'Location',z?'长江下游镇扬河段北岸，京杭运河六圩口下游，镇江新民洲港口产业园区':'North bank of the lower Yangtze (Zhenyang reach), downstream of the Grand Canal Liuwei mouth, Xinminzhou port industrial park, Zhenjiang',2],
+  [z?'岸线许可':'Shoreline licence',z?'2013.08 交通运输部颁发，有效期 50 年':'Aug 2013, Ministry of Transport, valid 50 years',2],
+  [z?'完工':'Completed',z?'2025 年通用码头工程完工':'2025, terminal works completed',2],
+  [z?'岸线 / 陆域':'Quay / land',z?'587 米深水岸线 · 330 亩陆域':'587 m deep-water quay · 330 mu land',2],
+  [z?'码头结构':'Structure',z?'直立式高桩梁板，平台 587 × 32 米':'High-pile beam-slab platform, 587 × 32 m',3],
+  [z?'泊位':'Berths',z?'1号 7万吨级件杂货通用 · 2号 7万吨级通用 · 3号 1万吨级重大件；三个泊位均可靠泊 7 万吨级船舶':'B1 70k DWT breakbulk/general · B2 70k DWT general · B3 10k DWT heavy-lift; all three take 70k DWT ships',3],
+  [z?'引桥':'Trestles',z?'3 条；3号为重载引桥，超大超重货物可直接滚装上船':'3; No. 3 is heavy-load, oversized cargo rolls straight on board',4],
+  [z?'起重':'Crane',z?'280 吨门座式起重机':'280 t portal crane',4],
+  [z?'后方':'Behind the quay',z?'堆场、港机总装基地、钢结构生产基地；规划重型装备物流加工区（海工、水电、核电）':'Yards, crane assembly base, steel structure base; planned heavy-equipment logistics zone (offshore, hydro, nuclear)',6],
+  [z?'合作方向':'Partnership',z?'01 通用泊位合作运营 · 02 原材料水水中转（测算可达 2,000 万吨/年，非实际吞吐量）· 03 重大件物流；保障自有港机发运优先':'01 berth co-operation · 02 raw-material transshipment (projected up to 20 Mt/yr, not actual) · 03 heavy-lift logistics; own crane shipments keep priority',7]];
+ return `<div class="doc"><div class="ph" style="background-image:url(terminal.jpg)" role="img" aria-label="${z?'码头航拍':'Aerial view of the terminal'}"></div><p class="cap">${z?'码头航拍 · 来自贵司资料':'Aerial view · from your materials'}</p>
+ <h5>${z?'AI 已学习的码头事实':'Facts the agent learned'}</h5><table>${rows.map(r=>`<tr><td style="width:30%;color:var(--sub);font-weight:600">${r[0]}</td><td style="text-align:left;font-weight:600">${r[1]}${src(r[2])}</td></tr>`).join('')}</table>
+ <h5>${z?'资料未载明（AI 不臆测，遇到会标注待确认）':'Not in the brochure (flagged, never guessed)'}</h5><ul><li>${z?'各泊位前沿水深':'Alongside depth per berth'}</li><li>${z?'引桥额定荷载':'Trestle load ratings'}</li><li>${z?'各泊位长度划分':'Length of each berth'}</li><li>${z?'港口作业费率（演示中为参考价）':'Port tariffs (demo uses reference rates)'}</li></ul></div>`;
+}
+function freeRanges(b){const r=[];let s=-1;for(let d=0;d<=ND;d++){const f=d<ND&&!occ(b,d);if(f&&s<0)s=d;if(!f&&s>=0){r.push([s,d-s]);s=-1}}return r}
+const QS=[
+ {q:{zh:'今天有哪些事要我定？',en:'What needs my decision today?'},a:()=>{const p=pending(),cf=conflicts(),z=Z();
+  return `${z?'今天需要您决定：':'Decisions for today:'}<ul>${p.length?`<li>${z?`${p.length} 条询盘回复待批准，金额最大：Nordlift 1,200 吨模块（78–92 万元）`:`${p.length} enquiry replies to approve; largest: Nordlift 1,200 t module (¥0.78–0.92M)`}</li>`:''}${cf.length?`<li>${z?`${cf.length} 处泊位冲突，调整方案已备好`:`${cf.length} berth conflict${cf.length>1?'s':''} with fixes ready`}</li>`:''}<li>${z?'周三 12/16 华川现场考察：2号泊位合作框架在方案台':'Wed Dec 16 Huachuan site visit: berth 2 framework is in the Deal desk'}</li><li>${z?'新商机：东海海工（升压站组块总装 + 装船）':'New lead: Donghai Offshore (topside assembly + load-out)'}</li></ul>`},go:'today'},
+ {q:{zh:'未来两周各泊位还有哪些空档？',en:'Which berth slots are free in the next two weeks?'},a:()=>`<ul>${BERTHS.map(b=>{const r=freeRanges(b);return `<li><b>${T().BN[b]}</b>：${r.length?r.map(x=>fr(x[0],x[1])).join(Z()?'、':', '):(Z()?'已满':'full')}</li>`}).join('')}</ul>${Z()?'空档可优先推给水水中转和船东询期。':'Offer free slots to transshipment and shipowner enquiries first.'}`,go:'berths'},
+ {q:{zh:'1,200 吨模块能走 3号引桥吗？',en:'Can a 1,200 t module go over trestle 3?'},a:()=>Z()?`<ul><li>宣传册：3号重载引桥可让超大、超重货物进入重大件码头直接滚装上船${src(4)}</li><li>280 吨门座起重机吊不了 1,200 吨，应走 SPMT 滚装</li><li>引桥额定荷载和前沿水深资料中没有，我不臆测：需工程部按 SPMT 轴载核算、调度确认水深</li></ul>`:`<ul><li>Brochure: heavy-load trestle 3 lets oversized, overweight cargo roll straight onto ships at the heavy-lift berth${src(4)}</li><li>The 280 t portal crane cannot lift 1,200 t, so SPMT roll-on is the route</li><li>Trestle rating and alongside depth are not in the brochure, so I do not guess: engineering checks SPMT axle loads, dispatch confirms depth</li></ul>`,go:'c2'},
+ {q:{zh:'用英文向外方介绍我们的码头',en:'Pitch the terminal in English'},a:()=>`<span lang="en">Zhenjiang Xingang International Port, part of Jiangsu Dingsheng Heavy Industry, sits on the north bank of the lower Yangtze just downstream of the Grand Canal. Completed in 2025, it has a 587 m deep-water quay and three berths that all take 70,000 DWT ships, including a heavy-lift berth served by a heavy-load trestle, so oversized cargo rolls straight on board. We welcome partners for berth operations, ship-to-ship transshipment and heavy-lift logistics.</span>`,go:'prof'}
+];
+function askHtml(){
+ const t=T();
+ return `<p style="font-size:13px;color:var(--sub);margin-bottom:10px">${t.askS}</p><div class="qa">${QS.map((q,i)=>`<button class="qq ${UI.q===i?'on':''}" data-a="q" data-id="${i}">${ic(P.spark,16,2.2)} ${L(q.q)}</button>${UI.q===i?`<div class="answer">${q.a()}<div class="btns"><button class="btn s sm" data-a="qgo" data-id="${q.go}">${t.open} ›</button></div></div>`:''}`).join('')}</div>
+ <div class="btns" style="margin-top:14px"><button class="btn q" data-a="voice">${ic(P.mic,16,2.2)} ${Z()?'语音提问':'Ask by voice'}</button></div>`;
+}
+function renderSheet(){
+ const sh=document.getElementById('sheet'),bg=document.getElementById('sheetbg');
+ if(!UI.sheet){sh.classList.remove('show');bg.classList.remove('show');sh.setAttribute('aria-hidden','true');return}
+ const t=T(),k=UI.sheet.k,id=UI.sheet.id;
+ const ttl={brief:t.briefH,ask:t.askH,prof:t.profH,ts:t.tsH,call:Z()?'靠泊详情':'Vessel call'}[k];
+ const body={brief:()=>briefHtml(id),ask:askHtml,prof:profHtml,ts:()=>tsHtml(id),call:()=>callHtml(id)}[k]();
+ const sb=sh.querySelector('.sb'),keep=sb&&sh.dataset.k===k+id?sb.scrollTop:0;
+ sh.innerHTML=`<div class="grab"></div><div class="sh"><h3>${ttl}</h3><button data-a="closeSheet">${t.close}</button></div><div class="sb">${body}</div>`;
+ sh.dataset.k=k+id;sh.querySelector('.sb').scrollTop=keep;
+ sh.removeAttribute('aria-hidden');
+ requestAnimationFrame(()=>{sh.classList.add('show');bg.classList.add('show')});
+}
+
+/* ===================== render ===================== */
+let lastView='';
+function render(){
+ const scr=document.getElementById('scr'),n=S.nav,d=n.d;
+ const vk=n.tab+(d?d.k+d.id:'');
+ const keep=vk===lastView?scr.scrollTop:0;
+ let h;
+ if(d){h=d.k==='conv'?vConv(d.id):d.k==='lead'?vLead(d.id):d.k==='deal'?vDeal(d.id):''}
+ else h={today:vToday,inbox:vInbox,berths:vBerths,partners:vPartners,deals:vDeals}[n.tab]();
+ scr.innerHTML=h;scr.scrollTop=keep;lastView=vk;document.getElementById('phone').scrollTop=0;
+ renderTabs();renderSheet();UI.pop=null;
+ document.documentElement.lang=Z()?'zh-CN':'en';
+ document.title=Z()?'Pult AI Agent · 镇江新港国际码头（演示）':'Pult AI Agent for Xingang International Terminal (demo)';
+ save();
+}
+
+/* ===================== toast & undo ===================== */
+let tt,undoFn=null;
+function toast(m,u){
+ const el=document.getElementById('toast');document.getElementById('toastTx').textContent=m;
+ undoFn=u||null;const b=document.getElementById('toastUndo');b.textContent=T().undo;b.style.display=u?'':'none';
+ el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>{el.classList.remove('show');undoFn=null},u?5000:2600);
+}
+const hideToast=()=>{document.getElementById('toast').classList.remove('show');undoFn=null};
+
+/* ===================== actions ===================== */
+const nowT=()=>Z()?'9:41':'9:41 AM';
+function doSend(id,silent){
+ const c=CV(id);if(sent(id))return;
+ const cs=S.conv[id]={sent:true,at:nowT(),prev:null,mk:false};UI.edit=null;
+ (CTASK[id]||[]).forEach((k,i)=>addTask(`t_${id}_${i}`,{...k,lead:c.lead||null}));
+ if(c.lead){const ls=S.leads[c.lead];cs.prev=ls.st;ls.st=Math.max(ls.st,c.stTo);if(c.deal&&!S.deals[c.lead].on){S.deals[c.lead]=newDeal(c.lead,true);cs.mk=true}}
+ if(c.call){S.cs[c.call]={conf:false,rel:false,nt:false};UI.pop=c.call}
+ render();
+ if(!silent)toast(T().sentT(L(c.who)),()=>doUnsend(id,true));
+}
+function doUnsend(id,silent){
+ const c=CV(id);if(!sent(id))return;const cs=S.conv[id];
+ (CTASK[id]||[]).forEach((k,i)=>rmTask(`t_${id}_${i}`));
+ if(c.lead){if(cs.prev!=null)S.leads[c.lead].st=cs.prev;if(cs.mk){S.deals[c.lead].on=false;if(S.nav.d&&S.nav.d.k==='deal'&&S.nav.d.id===c.lead)S.nav.d=null}}
+ if(c.call){S.cs[c.call]={conf:false,rel:false,nt:false};if(UI.sheet&&UI.sheet.id===c.call)UI.sheet=null}
+ S.conv[id]={sent:false,at:null,prev:null,mk:false};
+ render();
+ if(!silent)toast(T().recalled);else hideToast();
+}
+function go(tab,d){S.nav={tab,d:d||null};UI.edit=null;UI.sheet=null;UI.q=null;lastView='';render();document.getElementById('scr').focus({preventScroll:true})}
+const openSheet=(k,id)=>{UI.sheet={k,id};renderSheet()};
+const reSheet=()=>{render()};
+const A={
+ tab:id=>go(id),
+ back:()=>{S.nav.d=null;UI.edit=null;lastView='';render()},
+ conv:id=>go('inbox',{k:'conv',id}),
+ lead:id=>go('partners',{k:'lead',id}),
+ deal:id=>{if(!S.deals[id].on){A.model(id);return}go('deals',{k:'deal',id})},
+ call:id=>{const c=CL(id);if(!isOn(c)){toast(L({zh:'批准对应询盘回复后才会暂留该窗口',en:'This window is held once the enquiry reply is approved'}));return}openSheet('call',id)},
+ prof:()=>openSheet('prof'),
+ lang:l=>setLang(l),
+ flt:id=>{S.flt=id;render()},
+ lf:id=>{S.lf=id;render()},
+ sf:id=>{S.sf=S.sf===+id?-1:+id;render()},
+ send:id=>doSend(id),
+ unsend:id=>doUnsend(id),
+ edit:id=>{UI.edit=id;render();const e=document.getElementById('ed');if(e){e.focus();e.setSelectionRange(0,0)}},
+ cancelEd:()=>{UI.edit=null;render()},
+ saveEd:id=>{const v=document.getElementById('ed').value;const orig=(CV(id)||LD(id)).draft;if(v.trim()===orig.trim())delete S.txt[id];else S.txt[id]=v;UI.edit=null;render();toast(T().savedT)},
+ resetEd:id=>{const prev=S.txt[id];delete S.txt[id];render();toast(T().restore,()=>{S.txt[id]=prev;render()})},
+ task:id=>{const k=S.tasks.find(x=>x.id===id);if(k){k.done=!k.done;render()}},
+ acc:id=>{S.rs[id]=true;render();toast(T().accT,()=>{S.rs[id]=false;render()})},
+ unacc:id=>{S.rs[id]=false;render();toast(T().undoAdjT)},
+ conf:id=>{S.cs[id].conf=true;reSheet();toast(T().confT,()=>{S.cs[id].conf=false;reSheet()})},
+ unconf:id=>{S.cs[id].conf=false;reSheet();toast(T().unconfT)},
+ rel:id=>{S.cs[id].rel=true;UI.sheet=null;render();toast(T().relT,()=>{S.cs[id].rel=false;render()})},
+ unrel:id=>{S.cs[id].rel=false;UI.pop=id;render();toast(L({zh:'窗口已恢复',en:'Window restored'}))},
+ ntf:id=>{S.cs[id].nt=true;reSheet();toast(T().notT,()=>{S.cs[id].nt=false;reSheet()})},
+ unntf:id=>{S.cs[id].nt=false;reSheet();toast(T().unnotT)},
+ lsend:id=>{const l=LD(id),s=S.leads[id];s.prev=s.st;s.st=Math.max(s.st,1);s.sent=true;s.at=nowT();UI.edit=null;
+  addTask('tl_'+id,{t:{zh:'跟进：'+l.co.zh,en:'Follow up: '+l.co.en},d:3,s:{zh:'3 天未回复 → AI 起草跟进',en:'No reply in 3 days → agent drafts a nudge'},lead:id});render();
+  toast(T().leadSentT(L(l.co)),()=>A.lunsend(id,true))},
+ lunsend:(id,silent)=>{const s=S.leads[id];s.st=0;s.sent=false;s.at=null;rmTask('tl_'+id);render();if(silent===true)hideToast();else toast(L({zh:'开发信已撤回',en:'Outreach recalled'}))},
+ ladv:id=>{const s=S.leads[id],p=s.st;s.st=Math.min(p+1,3);addTask('tm_'+id,{t:{zh:'会面准备：'+LD(id).co.zh,en:'Meeting prep: '+LD(id).co.en},d:4,s:{zh:'AI 已准备会面材料',en:'Agent prepared the meeting pack'},lead:id});render();toast(L({zh:'阶段已更新',en:'Stage updated'}),()=>{s.st=p;rmTask('tm_'+id);render()})},
+ lback:id=>{const s=S.leads[id],p=s.st;s.st=Math.max(p-1,0);if(p===3){S.deals[id].ts=false;S.deals[id].tsS=false}if(p===2)rmTask('tm_'+id);render();toast(L({zh:'阶段已退回',en:'Stage moved back'}),()=>{s.st=p;if(p===3)S.deals[id].ts=true;render()})},
+ ldis:id=>{S.leads[id].dis=true;render();toast(T().dismT,()=>{S.leads[id].dis=false;render()})},
+ lres:id=>{S.leads[id].dis=false;render();toast(L({zh:'商机已恢复',en:'Opportunity restored'}))},
+ model:id=>{S.deals[id]=newDeal(id,true);go('deals',{k:'deal',id});toast(T().modelT,()=>{S.deals[id].on=false;go('partners',{k:'lead',id})})},
+ rmdeal:id=>{const prev=JSON.parse(JSON.stringify(S.deals[id])),pst=S.leads[id].st;S.deals[id].on=false;if(prev.ts&&prev.prevSt!=null)S.leads[id].st=prev.prevSt;go('deals');toast(T().removeDT,()=>{S.deals[id]=prev;S.leads[id].st=pst;go('deals',{k:'deal',id})})},
+ pm:(id,el)=>{const l=LD(id),def=PD[l.ln].find(x=>x[0]===el.dataset.k),k=def[0],d=S.deals[id];d.p[k]=Math.round(Math.min(def[4],Math.max(def[3],d.p[k]+(+el.dataset.v)*def[5]))*10)/10;render()},
+ dreset:id=>{const prev={...S.deals[id].p};S.deals[id].p={...DEF[id]};render();toast(T().resetPT,()=>{S.deals[id].p=prev;render()})},
+ dshare:id=>{S.deals[id].sh=true;const l=LD(id);addTask('td_'+id,{t:{zh:'商务组评审：'+D.zh.dealTitle[l.ln]+'（'+l.co.zh+'）',en:'Team review: '+D.en.dealTitle[l.ln]+' ('+l.co.en+')'},d:1,s:{zh:'微信群 · 新港商务组',en:'WeChat group · Xingang commercial'},lead:id});render();toast(T().shareT,()=>A.dunshare(id,true))},
+ dunshare:(id,silent)=>{S.deals[id].sh=false;rmTask('td_'+id);render();if(silent===true)hideToast();else toast(T().unshareT)},
+ dts:id=>{const d=S.deals[id];d.ts=true;d.prevSt=S.leads[id].st;S.leads[id].st=3;render();openSheet('ts',id);toast(T().tsT,()=>A.dunts(id,true))},
+ dunts:(id,silent)=>{const d=S.deals[id];d.ts=false;d.tsS=false;rmTask('tts_'+id);S.leads[id].st=d.prevSt!=null?d.prevSt:2;if(UI.sheet&&UI.sheet.k==='ts')UI.sheet=null;render();if(silent===true)hideToast();else toast(T().unTsT)},
+ tsOpen:id=>openSheet('ts',id),
+ tsSend:id=>{const l=LD(id);S.deals[id].tsS=true;addTask('tts_'+id,{t:{zh:'跟进条款书反馈：'+l.co.zh,en:'Chase term sheet feedback: '+l.co.en},d:4,s:{zh:'AI 3 天后提醒',en:'Agent reminds in 3 days'},lead:id});render();toast(T().tsSentT(L(l.co)),()=>A.tsRecall(id,true))},
+ tsRecall:(id,silent)=>{S.deals[id].tsS=false;rmTask('tts_'+id);render();if(silent===true)hideToast();else toast(L({zh:'条款书已撤回',en:'Term sheet recalled'}))},
+ brief:id=>openSheet('brief',id),
+ closeSheet:()=>{UI.sheet=null;UI.q=null;renderSheet()},
+ ask:()=>openSheet('ask'),
+ q:id=>{UI.q=UI.q===+id?null:+id;renderSheet()},
+ qgo:id=>{UI.q=null;if(id==='prof'){openSheet('prof');return}UI.sheet=null;if(CV(id))A.conv(id);else go(id)},
+ voice:()=>toast(L({zh:'语音模式：用中文或英文提问，AI 语音回答（也可在微信里发语音）',en:'Voice mode: ask in Chinese or English and hear the answer (voice notes in WeChat work too)'})),
+ undo:()=>{const f=undoFn;hideToast();if(f)f()},
+ reset:()=>{try{localStorage.removeItem(KEY)}catch(e){}S=fresh();UI.edit=null;UI.sheet=null;UI.q=null;lastView='';render();toast(T().resetT)}
+};
+document.getElementById('phone').addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
+ const f=A[b.dataset.a];if(f){e.preventDefault();f(b.dataset.id,b)}
+});
+function setLang(l){
+ if(!LANGS.includes(l)||l===lang)return;
+ lang=l;try{localStorage.setItem('xg-lang',l)}catch(e){}
+ const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u.pathname+u.search+u.hash);
+ render();
+ if(undoFn===null)hideToast();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.sheet)A.closeSheet()});
+render();
+</script>
+</body>
+</html>
