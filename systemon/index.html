@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1220">
+<title>Pult AI Agent · внешний отдел продаж для «Включи систему» (демо)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --accent:#0F6FD8; --navy:#0B1220; --teal:#0A7FC2; --own:#F97316; --wc:#1F9D55; --ml:#0F6FD8;
+  --red:#E5484D; --amber:#E08A00; --green:#1F9D55;
+  --bg:#F2F3F7; --card:#fff; --text:#0F1720; --sub:#667085; --line:rgba(60,60,67,.12);
+  --sh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
+  --font:"Golos Text",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:var(--font);color:var(--text);background:#fff}
+body{display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+button:focus-visible,textarea:focus-visible{outline:3px solid rgba(15,111,216,.45);outline-offset:2px}
+.phone{position:relative;width:390px;max-width:100%;height:100dvh;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:500px) and (min-height:700px){
+  body{background:#d9e0ea}
+  .phone{height:min(844px,calc(100dvh - 40px));border-radius:44px;box-shadow:0 0 0 10px #11151c,0 30px 80px rgba(0,0,0,.35)}
+}
+.status{height:44px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:15px;font-weight:600;background:#fff}
+.status .r{display:flex;gap:6px;align-items:center}
+#scr{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 130px;background:#fff;scrollbar-width:none;outline:0}
+#scr::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--sub);padding-top:4px;min-height:30px}
+.brand>span:nth-child(2){white-space:nowrap;color:#2b3340}
+.brand small{font-size:11px;font-weight:600;color:#98a2b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand .sp{flex:1}
+.logo{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#0F6FD8,#0A7FC2);display:grid;place-items:center;flex:none}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--accent);background:rgba(15,111,216,.1);padding:4px 9px;border-radius:99px;white-space:nowrap;flex:none}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--wc);flex:none}
+h1{font-size:31px;line-height:37px;font-weight:800;letter-spacing:-.02em;margin:6px 0 12px}
+h1 small{display:block;font-size:13px;line-height:17px;font-weight:600;color:var(--sub);letter-spacing:0;margin-top:2px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line);min-width:0}
+.pad{padding:12px 14px}
+.mb{margin-bottom:10px}
+.aicard{background:linear-gradient(135deg,#0B1220 0%,#12305A 55%,#0A7FC2 100%);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 10px 24px rgba(11,18,32,.28);margin-bottom:12px}
+.aicard .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;opacity:.85;margin-bottom:6px}
+.aicard .m{font-size:15px;line-height:21px;font-weight:500}
+.aicard .m b{font-weight:800}
+.aicard .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.aicard .acts button{background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:4px}
+.kpi{padding:10px 11px;min-width:0;text-align:left}
+.kpi b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi span{font-size:11.5px;color:var(--sub);line-height:14px;display:block}
+.kpi em{font-style:normal;font-size:11px;font-weight:800;color:var(--green);display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 7px;gap:8px}
+.sec h3{font-size:19px;font-weight:800;letter-spacing:-.01em;min-width:0}
+.sec span,.sec button{font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}
+.sec button{color:var(--accent)}
+.chips{display:flex;gap:7px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:99px;background:#F2F3F7;font-size:13.5px;font-weight:600;color:#3a3f48;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;display:block}
+.chip.on{background:var(--navy);color:#fff}
+.chip em{font-style:normal;font-size:11px;font-weight:800;opacity:.7}
+.seg{display:flex;background:rgba(118,118,128,.13);border-radius:10px;padding:2px;margin:0 0 10px}
+.seg button{flex:1;padding:7px 4px;border-radius:8px;font-size:13.5px;font-weight:700;color:#333;text-align:center;white-space:nowrap}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+/* list rows */
+.conv{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.conv:last-child{border-bottom:0}
+.av{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px}
+.badge{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}
+.badge svg{width:11px;height:11px}
+.cb{flex:1;min-width:0}
+.row1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nm{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nm small{font-weight:500;color:var(--sub);font-size:12.5px}
+.tm{font-size:12px;color:var(--sub);flex:none}
+.pv{font-size:13.5px;color:var(--sub);line-height:18px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.tg{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:#EEF2F7;color:#344054;white-space:nowrap}
+.tg.r{background:#FDECEC;color:#B42318}.tg.a{background:#FFF4DB;color:#93590B}.tg.g{background:#E6F6EC;color:#16733F}.tg.b{background:#E7F0FC;color:#0B4FA3}.tg.v{background:#EFEAFB;color:#5B3CC4}.tg.o{background:#FFEDE3;color:#B4440B}.tg.t{background:#E3F1FB;color:#0B5F91}
+.conv.done .nm,.conv.done .pv{opacity:.55}
+/* detail */
+.back{display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-size:16px;font-weight:600;white-space:nowrap}
+.chead{display:flex;gap:12px;align-items:center;margin:8px 0 10px}
+.chead .av{width:52px;height:52px;font-size:19px}
+.chead h2{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:25px}
+.chead p{font-size:13px;color:var(--sub);margin-top:1px;line-height:17px}
+.kv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:7px 10px;font-size:13.5px;line-height:18px}
+.kv dt{color:var(--sub);font-weight:600;min-width:0}
+.kv dd{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.kv .ok{color:#16733F}.kv .wn{color:#93590B}
+.src{font-size:10.5px;font-weight:700;color:#0B5F91;background:#E3F1FB;border-radius:5px;padding:1px 5px;white-space:nowrap;margin-left:3px}
+.hd{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--teal);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.thread{background:#EDEFF2;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.msg{max-width:90%;padding:9px 11px;border-radius:10px;font-size:14px;line-height:20px;background:#fff;align-self:flex-start;overflow-wrap:anywhere}
+.msg.out{align-self:flex-end;background:#D7F5C8}
+.msg.out.ml{background:#DCEBFF}
+.msg .tr{display:block;font-size:12.5px;line-height:17px;color:#5d6675;margin-top:7px;padding-top:7px;border-top:1px dashed #d4d8de}
+.msg .meta{display:block;font-size:11px;color:#7a8291;margin-top:5px;font-weight:600}
+.msg .subj{display:block;font-weight:700;margin-bottom:4px}
+.draft{border-radius:20px;padding:12px;background:linear-gradient(180deg,#EAF2FF,#F5F9FF);border:1.5px solid rgba(15,111,216,.4);box-shadow:0 8px 24px rgba(15,111,216,.12);margin-bottom:12px}
+.draft .h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:7px;flex-wrap:wrap}
+.draft .tx{font-size:14px;line-height:20px;background:#fff;border-radius:14px;padding:10px 12px;border:1px solid var(--line);overflow-wrap:anywhere}
+.draft .gist{font-size:12.5px;line-height:17px;color:#475467;margin-top:8px;display:flex;gap:6px}
+.draft textarea{width:100%;min-height:240px;font:inherit;font-size:14px;line-height:20px;border-radius:14px;border:1.5px solid var(--accent);padding:10px 12px;resize:vertical;background:#fff;color:var(--text)}
+.fx{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+.fx div,.fx button{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;line-height:17px;color:#344054;text-align:left}
+.fx button{color:var(--accent);font-weight:600}
+.fx svg{flex:none;margin-top:1px}
+.quote{margin-top:9px;background:#fff;border:1px dashed rgba(15,111,216,.4);border-radius:12px;padding:8px 10px}
+.quote .qh{font-size:11.5px;font-weight:800;color:var(--accent);margin-bottom:4px}
+.quote div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;line-height:18px;color:#344054}
+.quote div span{min-width:0}
+.quote div b{white-space:nowrap}
+.quote p{font-size:11px;color:var(--sub);margin-top:4px;line-height:15px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{flex:1;padding:11px 10px;border-radius:14px;font-size:14.5px;font-weight:700;text-align:center;min-height:44px;white-space:nowrap}
+.btn.p{background:var(--accent);color:#fff;flex:1.7}
+.btn.wc{background:var(--wc);color:#fff;flex:1.7}
+.btn.s{background:#fff;color:var(--accent);border:1px solid rgba(15,111,216,.35)}
+.btn.q{background:#F2F3F7;color:#344054}
+.btn.d{background:#FDECEC;color:#B42318}
+.btn.ok{background:#E6F6EC;color:#16733F}
+.btn.or{background:var(--own);color:#fff;flex:1.7}
+.btn:disabled{opacity:.45;cursor:default}
+.sm{padding:8px 12px;min-height:36px;font-size:13px;border-radius:11px;flex:none}
+/* today */
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.task:last-child{border-bottom:0}
+.ck{flex:none;width:23px;height:23px;border-radius:50%;border:2px solid #C7CBD3;display:grid;place-items:center;margin-top:1px;transition:.15s}
+.ck svg{opacity:0}
+.task.done .ck{background:var(--accent);border-color:var(--accent)}
+.task.done .ck svg{opacity:1}
+.task .tt{font-size:14.5px;font-weight:600;line-height:19px}
+.task.done .tt{text-decoration:line-through;color:#a0a5ae}
+.task .ts{display:flex;gap:6px;align-items:center;margin-top:3px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.new{font-size:10px;font-weight:800;color:#fff;background:var(--teal);padding:1px 6px;border-radius:5px}
+.appr{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.appr:last-child{border-bottom:0}
+.appr .av{width:36px;height:36px;font-size:13px}
+.appr .badge{width:16px;height:16px}.appr .badge svg{width:9px;height:9px}
+.appr .cb b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appr .btn{flex:none}
+.appr .cb span{font-size:12px;color:var(--sub);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl{display:flex;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.dl:last-child{border-bottom:0}
+.dl .dd{flex:none;width:44px;text-align:center;border-radius:10px;background:#F2F3F7;padding:4px 0}
+.dl .dd b{display:block;font-size:17px;line-height:20px}
+.dl .dd span{font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase}
+.dl .cb b{font-size:14px;line-height:18px;display:block}
+.dl .cb span{font-size:12px;color:var(--sub)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;background:#EEF1F5}
+.bar div{min-width:4px}
+.legend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;margin-top:10px}
+.lg{display:flex;align-items:center;gap:6px;font-size:12px;min-width:0}
+.lg i{width:9px;height:9px;border-radius:3px;flex:none}
+.lg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lg b{margin-left:auto;font-weight:700;white-space:nowrap}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:8px}
+.sum b{font-size:16px;font-weight:800}
+.sum span{font-size:13px;color:var(--sub);white-space:nowrap}
+.risk{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;width:100%;text-align:left}
+.risk .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.risk b{font-size:14.5px;line-height:19px;display:block}
+.risk span{font-size:12.5px;color:var(--sub);line-height:17px;display:block;margin-top:2px}
+/* week strip */
+/* berth gantt */
+.lgd{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin:8px 2px 4px}
+.lgd span{display:flex;align-items:center;gap:5px}
+.lgd i{width:14px;height:9px;border-radius:3px;display:block}
+.cfl{padding:12px 14px;margin-bottom:9px;border:1.5px solid rgba(229,72,77,.45);background:#FFF8F8}
+.cfl.ok{border-color:rgba(31,157,85,.4);background:#F4FBF6}
+.cfl b{font-size:14.5px;line-height:19px;display:block}
+.cfl p{font-size:12.5px;color:#475467;line-height:17px;margin-top:4px}
+.cfl .mv{margin-top:8px;background:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:17px;border:1px solid var(--line)}
+.cfl .mv div{display:flex;gap:6px;align-items:flex-start}
+.cfl .mv svg{flex:none;margin-top:1px}
+/* partners */
+.lead{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:9px}
+.score{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.sig{font-size:13.5px;line-height:19px;margin-top:7px;color:#344054}
+.lft{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--sub);gap:8px}
+.lft b{color:var(--text);font-size:13.5px;white-space:nowrap}
+.stg{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:4px 0 4px}
+.stepper div{min-width:0;text-align:center}
+.stepper i{display:block;height:6px;border-radius:3px;background:#E4E7EC;margin-bottom:5px}
+.stepper span{font-size:10.5px;font-weight:700;color:#98a2b3;line-height:13px;display:block}
+.stepper .on i{background:var(--teal)}.stepper .on span{color:#344054}
+.stepper .cur span{color:var(--teal)}
+.funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.funnel button{min-width:0;background:#F6F7F9;border-radius:12px;padding:8px 8px;text-align:left}
+.funnel button.on{background:var(--navy);color:#fff}
+.funnel button.on span{color:rgba(255,255,255,.75)}
+.funnel b{display:block;font-size:18px;line-height:22px}
+.funnel span{font-size:10.5px;color:var(--sub);display:block;line-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mini div{min-width:0;background:#F6F7F9;border-radius:12px;padding:9px 10px}
+.mini b{display:block;font-size:17px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini span{font-size:11px;color:var(--sub);display:block;line-height:14px}
+.mini .hl{background:#E6F6EC}.mini .hl b{color:#16733F}
+/* deal controls */
+.note{font-size:11.5px;color:var(--sub);line-height:16px;margin-top:8px}
+.foot{text-align:center;font-size:11.5px;color:#98a2b3;margin:18px 4px 0;line-height:16px}
+.foot button{color:var(--accent);font-weight:700;font-size:11.5px;text-decoration:underline;margin-top:4px}
+.empty{padding:22px 14px;text-align:center;font-size:13.5px;color:var(--sub)}
+/* chrome */
+.tabbar{position:absolute;left:0;right:0;bottom:0;padding:7px 6px 22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(255,255,255,.97);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);z-index:5}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#8E8E93;padding:4px 0;min-width:0;white-space:nowrap;text-align:center}
+.tab.on{color:var(--accent)}
+.tab .nb{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;box-sizing:content-box}
+.fab{position:absolute;right:16px;bottom:94px;height:50px;padding:0 16px 0 13px;border-radius:25px;background:linear-gradient(135deg,#0B1220,#0A7FC2);display:flex;align-items:center;gap:7px;color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(11,18,32,.4);z-index:6}
+.toast{position:absolute;left:14px;right:14px;bottom:154px;z-index:30;background:rgba(20,24,31,.94);color:#fff;padding:11px 12px 11px 14px;border-radius:16px;font-size:13.5px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateY(40px);opacity:0;transition:.3s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.toast.show{transform:none;opacity:1;pointer-events:auto}
+.toast .ok{width:22px;height:22px;border-radius:50%;background:var(--wc);display:grid;place-items:center;flex:none}
+.toast #toastTx{flex:1;min-width:0;line-height:18px}
+.toast button{flex:none;color:#7CC4FF;font-weight:800;font-size:13.5px;padding:6px 8px}
+.sheetbg{position:absolute;inset:0;background:rgba(10,15,25,.4);z-index:20;opacity:0;pointer-events:none;transition:.25s}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:#fff;border-radius:22px 22px 0 0;z-index:21;transform:translateY(105%);transition:.3s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column}
+.sheetbg.show{opacity:1;pointer-events:auto}
+.sheet.show{transform:none}
+.sheet .grab{width:38px;height:5px;border-radius:3px;background:#D0D5DD;margin:8px auto 2px;flex:none}
+.sheet .sh{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 8px;gap:10px;flex:none}
+.sheet .sh h3{font-size:18px;font-weight:800;min-width:0}
+.sheet .sh button{color:var(--accent);font-weight:700;font-size:15px;flex:none}
+.sheet .sb{overflow-y:auto;padding:0 16px 28px;scrollbar-width:none}
+.doc h5{font-size:12px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 5px}
+.doc p,.doc li{font-size:13.5px;line-height:19px;color:#1d2430}
+.doc ul{padding-left:18px}
+.doc table{width:100%;border-collapse:collapse;font-size:13px}
+.doc td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.doc td:last-child{text-align:right;font-weight:700;padding-left:10px}
+.doc .ph{width:100%;height:170px;border-radius:14px;background:#9fb3c8 center/cover no-repeat;margin:4px 0 6px}
+.doc .cap{font-size:11px;color:var(--sub)}
+.docmeta{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}
+.qa{display:flex;flex-direction:column;gap:8px}
+.answer{background:linear-gradient(180deg,#EAF2FF,#F5F9FF);border:1px solid rgba(15,111,216,.3);border-radius:16px;padding:12px 13px;font-size:14px;line-height:20px;margin-top:4px}
+.answer ul{padding-left:18px;margin-top:4px}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
+.fresh{animation:pop .5s ease}
+.logo{background:linear-gradient(135deg,#0F6FD8,#5EC8F8)}
+.aicard{background:radial-gradient(120% 140% at 100% 0%,rgba(94,200,248,.32) 0,rgba(94,200,248,0) 55%),linear-gradient(135deg,#0B1220 0%,#12305A 60%,#0F6FD8 100%)}
+.fab{background:linear-gradient(135deg,#0B1220,#0F6FD8)}
+.btn.tgm{background:#2AABEE;color:#fff;flex:1.7}
+.btn.wa{background:#1FA855;color:#fff;flex:1.7}
+.msg.out.m-tg{background:#DDF1FD}
+.msg.out.m-wa{background:#D7F5C8}
+.msg.out.m-mail{background:#E7F0FC}
+.msg.ours{background:#F7F8FA;border:1px dashed #D0D5DD;color:#475467;font-size:13px;line-height:18px}
+.tg.v{background:#EFEAFB;color:#5B3FC4}.tg.t{background:#E3F1FB;color:#0B5F91}.tg.o{background:#FFEDE3;color:#B4440B}
+.kz{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#B4440B;background:#FFEDE3;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.kz i{width:7px;height:7px;border-radius:50%;background:#F97316;display:block}
+.chn{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:#475467;white-space:nowrap}
+.chn i{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;flex:none}
+.chn i svg{width:9px;height:9px}
+/* funnel bars */
+.fn{display:flex;flex-direction:column;gap:7px}
+.fnr{display:grid;grid-template-columns:112px minmax(0,1fr) 40px;gap:8px;align-items:center;width:100%;text-align:left}
+.fnr .l{font-size:12.5px;font-weight:700;color:#344054;line-height:15px;min-width:0}
+.fnr .l small{display:block;font-size:10.5px;font-weight:600;color:var(--sub)}
+.fnr .b{height:22px;border-radius:6px;background:#EEF1F5;position:relative;overflow:hidden}
+.fnr .b i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;display:block;transition:width .35s}
+.fnr .b em{position:absolute;left:8px;top:0;line-height:22px;font-style:normal;font-size:11.5px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.fnr .b em.dk{color:#344054;text-shadow:none}
+.fnr .c{font-size:11.5px;font-weight:800;color:var(--sub);text-align:right;white-space:nowrap}
+.fnr .c.up{color:#16733F}
+/* source table */
+.st{width:100%;border-collapse:collapse;font-size:12.5px}
+.st th{font-size:10.5px;font-weight:700;color:var(--sub);text-align:right;padding:0 0 6px;white-space:nowrap}
+.st th:first-child{text-align:left}
+.st td{padding:7px 0;border-top:1px solid var(--line);text-align:right;font-weight:700;white-space:nowrap}
+.st td:first-child{text-align:left;font-weight:600;white-space:normal;padding-right:6px}
+.st td small{display:block;font-size:10.5px;color:var(--sub);font-weight:600}
+.st th+th,.st td+td{padding-left:9px}
+.st tr.best td{color:#16733F}
+.st tr.best td:first-child{color:var(--text)}
+.st .nw{font-size:9.5px;font-weight:800;color:#fff;background:#1F9D55;border-radius:4px;padding:0 4px;margin-left:3px;vertical-align:1px}
+/* calendar */
+.cal{display:grid;grid-template-columns:38px repeat(5,minmax(0,1fr));gap:4px;align-items:stretch}
+.cal .h{font-size:10.5px;font-weight:700;color:var(--sub);text-align:center;line-height:12px;padding-bottom:3px}
+.cal .h b{display:block;font-size:13px;color:#344054;line-height:16px}
+.cal .h.td,.cal .h.td b{color:var(--accent)}
+.cal .tl{font-size:10.5px;font-weight:700;color:#667085;display:flex;align-items:center}
+.cal .s{height:30px;border-radius:7px;background:#F2F4F7;min-width:0;font-size:9.5px;letter-spacing:-.01em;font-weight:800;color:#fff;display:grid;place-items:center;overflow:hidden;white-space:nowrap;padding:0 2px}
+.cal .s.pa{background:repeating-linear-gradient(135deg,#F2F4F7 0 5px,#E9ECF0 5px 10px)}
+.cal .s.dn{opacity:.5}
+.cal .s.ns{background:#FDECEC!important;color:#B42318;box-shadow:inset 0 0 0 1.5px rgba(229,72,77,.45)}
+.cal .s.mr{box-shadow:inset 0 0 0 1.5px rgba(31,157,85,.45)}
+.exi{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.exi:last-child{border-bottom:0}
+.exi .tm2{flex:none;width:50px;text-align:center;border-radius:10px;padding:5px 0;color:#fff}
+.exi .tm2 b{display:block;font-size:14.5px;line-height:17px}
+.exi .tm2 span{font-size:10px;font-weight:700;opacity:.9}
+.exi .cb b{font-size:14.5px;line-height:18px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exi .cb>span{font-size:12px;color:var(--sub);display:block;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dayh{font-size:12px;font-weight:800;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;margin:14px 2px 6px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.slots button{background:#F2F4F7;border-radius:12px;padding:8px 6px;text-align:center;font-size:12px;font-weight:600;color:#475467;line-height:15px}
+.slots button b{display:block;font-size:14.5px;color:var(--text)}
+.slots button.rc{background:#E6F6EC}
+.slots button.rc b{color:#16733F}
+.slots button.cur{background:var(--navy);color:#fff}
+.slots button.cur b{color:#fff}
+.rec{padding:12px 14px;margin-bottom:9px}
+.rec b{font-size:14.5px;line-height:19px;display:block}
+.rec p{font-size:12.5px;color:#475467;line-height:17px;margin-top:4px}
+.rec .ev{margin-top:7px;font-size:12px;line-height:16px;color:#16733F;font-weight:700;display:flex;gap:6px;align-items:flex-start}
+.rec .ev svg{flex:none;margin-top:1px}
+.rec.on{border-color:rgba(31,157,85,.4);background:#F4FBF6}
+.obj{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#93590B;background:#FFF4DB;border-radius:8px;padding:3px 9px;margin-bottom:6px}
+.argsrc{margin-top:8px;font-size:12px;line-height:17px;color:#475467;background:#fff;border:1px dashed rgba(15,111,216,.4);border-radius:12px;padding:8px 10px}
+.argsrc b{color:var(--accent);font-size:11.5px;display:block;margin-bottom:2px}
+.appr .btn{flex:none!important;min-width:96px}
+.st6 span{font-size:9.5px!important;letter-spacing:-.01em;hyphens:manual}
+.qa button.qq{background:#F2F3F7;border-radius:14px;padding:11px 13px;font-size:14px;font-weight:600;text-align:left;display:flex;gap:8px;align-items:center}
+.qa button.qq.on{background:#0B1220;color:#fff}
+.doc table.kt td{font-size:12.5px;line-height:17px}
+.doc table.kt td:first-child{width:40%;color:#475467;padding-right:8px}
+.doc table.kt td:last-child{text-align:left;font-weight:600}
+.pp{font-size:13px;line-height:18px;color:#344054;margin-top:2px}
+.vh{font-size:10.5px;font-weight:800;color:var(--sub);text-transform:uppercase;letter-spacing:.05em;margin:10px 0 2px}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="status"><span>9:41</span><span class="r">
+    <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#111"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#111"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#111" opacity=".4"/></svg>
+  </span></div>
+  <main id="scr" tabindex="-1"></main>
+  <button class="fab" id="fab" data-a="ask"></button>
+  <nav class="tabbar" id="tabbar"></nav>
+  <div class="toast" id="toast" role="status"><span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span id="toastTx"></span><button id="toastUndo" data-a="undo"></button></div>
+  <div class="sheetbg" id="sheetbg" data-a="closeSheet"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true"></div>
+</div>
+<script>
+/* ===================== helpers ===================== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+const ic=(p,s=24,sw=2,col='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const pl=(n,f)=>{const a=Math.abs(n)%100,b=a%10;return n+' '+(a>10&&a<20?f[2]:b>1&&b<5?f[1]:b===1?f[0]:f[2])};
+const pct=v=>(isFinite(v)?Math.round(v):0)+'%';
+/* демо-календарь: «сегодня» = пн, 14 декабря 2026; день 0..9 = рабочие дни двух недель, -1 = пт, 11 дек */
+const WDS=['Пн','Вт','Ср','Чт','Пт'],WDF=['понедельник','вторник','среда','четверг','пятница'];
+const dDate=d=>d<0?11:d<5?14+d:21+(d-5);
+const dW=d=>d<0?'Пт':WDS[(d+5)%5];
+const dS=d=>`${dW(d).toLowerCase()} ${String(dDate(d)).padStart(2,'0')}.12`;
+const dL=d=>d===0?'Сегодня':d===1?'Завтра':`${dW(d)}, ${dDate(d)} декабря`;
+const TIMES=['10:00','11:30','13:00','15:00','16:30'];
+const NOW='9:41';
+const src=t=>`<span class="src">${t||'systemon.ru'}</span>`;
+
+const CH={tg:{n:'Telegram',c:'#2AABEE',b:'tgm'},wa:{n:'WhatsApp',c:'#1FA855',b:'wa'},mail:{n:'Почта',c:'#0F6FD8',b:'p'}};
+const ICON={
+ tg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M20.7 4.3 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.7 5.4c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.2c.3-1.2-.5-1.8-1.5-1.3zM8.4 13.8l9.4-5.9c.5-.3.9-.1.5.2l-7.6 6.9-.3 3.2z"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5A9.4 9.4 0 0 0 4 16.8L2.6 21.5l4.8-1.3A9.4 9.4 0 1 0 12 2.5zm5.4 13.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>'
+};
+const P={
+ today:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8.5 15l2.5 2.5 4.5-5"/>',
+ leads:'<circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5l-4.8-4.8M11 8v6M8 11h6"/>',
+ dialogs:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ ex:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/>',
+ funnel:'<path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.1"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',
+ mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+ swap:'<path d="M7 4l-3 3 3 3M4 7h12M17 14l3 3-3 3M20 17H8"/>',
+ rub:'<path d="M8 20V4h6a4 4 0 0 1 0 8H6M6 16h9"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
+};
+const logo=`<span class="logo">${ic('<path d="M4 18V9l8-5 8 5v9"/><path d="M9 18v-5h6v5"/>',13,2.4,'#fff')}</span>`;
+
+/* ===================== справочники ===================== */
+const NI={
+ izhs:{t:'ИЖС',c:'#0F6FD8',k:'b'},
+ otd:{t:'Отделка',c:'#7A5AF8',k:'v'},
+ eng:{t:'Инженерия',c:'#0E9F9A',k:'t'},
+ gen:{t:'Общестрой',c:'#E08A00',k:'a'}
+};
+const SG={
+ hh:{t:'Вакансии прорабов и сметчиков',s:'hh.ru'},
+ tender:{t:'Выигранные тендеры',s:'ЕИС закупки'},
+ obj:{t:'Новые объекты',s:'соцсети и уведомления о стройке'},
+ review:{t:'Жалобы на Excel и Битрикс',s:'отзывы сотрудников'},
+ growth:{t:'Рост компании',s:'сайты, 2ГИС, портфолио'},
+ avito:{t:'Вакансии на Авито Работа',s:'Авито Работа'}
+};
+const ST=['Найден','Написали','Диалог','Экскурсия','Дорожная карта','Оплата'];
+const STC=['#98A2B3','#5EC8F8','#2D9CDB','#0F6FD8','#7A5AF8','#1F9D55'];
+const STB=['#F2F4F7','#E3F4FD','#DDEFFB','#E7F0FC','#EFEAFB','#E6F6EC'];
+/* база за 4 недели (16 ноя – 13 дек), до живых карточек демо */
+const BASE_SRC={hh:{n:52,r:14,e:6,p:1},tender:{n:41,r:6,e:2,p:0},obj:{n:38,r:7,e:3,p:1},review:{n:22,r:9,e:4,p:1},growth:{n:33,r:4,e:1,p:0},avito:{n:0,r:0,e:0,p:0}};
+const BASE_ST=[186,121,40,16,8,3];
+const BASE_NI={izhs:61,otd:58,eng:34,gen:33};
+
+/* ===================== компании (все вымышленные) ===================== */
+const CO=[
+/* --- новые лиды --- */
+{id:'L1',k:'lead',co:'СК «Береста»',city:'Тюмень',ni:'izhs',obj:'14 домов в работе',br:'9 бригад',n:14,who:'Андрей Ковалёв',role:'собственник',ch:'tg',sig:'hh',sc:92,
+ sigT:'Ищут 2 прорабов и сметчика. В вакансии: «ежедневные отчёты в Excel, фотоотчёт в общий чат»',srcT:'hh.ru · 3 вакансии за неделю',
+ tools:'Excel + чаты в Telegram',
+ why:'Растут (+2 прораба), отчёты в Excel — это уровень «С опозданием»: прорабы с телефона в таблицу не пишут. ИЖС — профильная ниша, вакансии публикует сам собственник, значит решение за ним.',
+ hook:'вакансия прораба с отчётами в Excel',
+ draft:'Андрей, добрый день! Увидели, что «Береста» ищет двух прорабов и сметчика, а в вакансии — ежедневные отчёты в Excel. Знакомая история: прорабы с телефона в таблицу не пишут, и вечером всё сводит владелец.\n\nМы сделали «Включи систему»: прораб наговаривает голосовое в Telegram — «приняли кладку второго этажа», а ИИ-помощник Кузьмич сам вносит это в график и деньги. Новым прорабам учиться нечему.\n\nПокажем за 30 минут на ваших сметах. Удобно в среду или четверг?'},
+{id:'L2',k:'lead',co:'«Квадрат»',city:'Москва',ni:'otd',obj:'35 квартир в работе',br:'18 бригад',n:35,who:'Ирина Соколова',role:'директор',ch:'wa',sig:'review',sc:88,
+ sigT:'Отзыв бывшего прораба: «полдня жмёшь кнопки в Битриксе вместо работы на объекте»',srcT:'отзывы о работодателе · ноябрь',
+ tools:'Битрикс24 + Google-таблицы',
+ why:'CRM внедрили, а прорабы её саботируют — ровно тот сценарий, ради которого сделан Кузьмич. 35 квартир — масштаб, где владелец уже не видит всё сам.',
+ hook:'отзыв прораба про «кнопки в Битриксе»',
+ draft:'Ирина, здравствуйте! Попался на глаза отзыв вашего бывшего прораба: «полдня жмёшь кнопки в Битриксе вместо работы». Это не про людей, а про инструмент: CRM закрывает продажи, а стройке нужно, чтобы прорабу ничего не приходилось заполнять.\n\nВ «Включи систему» прораб отправляет голосовое в Telegram, и данные сами встают в систему: выполнение, заявки, приёмка, фото. Внедряет наш бизнес-аналитик, с вашей стороны один пункт — добавить Кузьмича в Telegram.\n\nПокажем за 30 минут на ваших объектах?'},
+{id:'L3',k:'lead',co:'ИнжСетьМонтаж',city:'Казань',ni:'eng',obj:'11 объектов',br:'7 бригад',n:11,who:'Рустам Галиев',role:'генеральный директор',ch:'mail',sig:'tender',sc:84,
+ sigT:'Выиграли 3 закупки на монтаж ОВиК за ноябрь: школа, поликлиника, жилой дом',srcT:'ЕИС закупки · ноябрь',
+ tools:'1С + Excel',
+ why:'Три новых объекта разом — пик нагрузки на РП и снабжение. Инженерия — профильная ниша: опрессовки, пусконаладка, акты.',
+ hook:'три выигранные закупки ОВиК',subj:'Три новых объекта ОВиК — без вечеров в Excel',
+ draft:'Рустам, добрый день!\n\nПоздравляем с ноябрьскими закупками: три объекта ОВиК одновременно. На таком старте обычно проседают две вещи — заявки на материалы с объектов и сбор выполнения для актов.\n\n«Включи систему» закрывает весь контур: смета → график работ → снабжение → акты → финансы. Смету загружаем из Excel за минуту, график работ ИИ строит из сметы за 2 минуты, а монтажники отчитываются голосовыми в Telegram.\n\nПредлагаем 30-минутную экскурсию на смете одного из новых объектов. Подойдёт четверг или пятница?\n\nС уважением,\nкоманда «Включи систему»'},
+{id:'L4',k:'lead',co:'«ДомКрафт»',city:'Краснодар',ni:'izhs',obj:'6 домов + посёлок на 12',br:'8 бригад',n:18,who:'Сергей Тарасенко',role:'собственник',ch:'tg',sig:'obj',sc:81,
+ sigT:'Пост о старте посёлка на 12 домов: «к весне выходим на 18 объектов»',srcT:'ВКонтакте · 9 декабря',
+ tools:'Тетрадь прораба + WhatsApp',
+ why:'Рост с 6 до 18 объектов — на этом шаге уровень «Данных нет» ломается: обзвонить и объехать всех уже не выйдет. Решение за собственником.',
+ hook:'старт посёлка на 12 домов',
+ draft:'Сергей, добрый день! Видели пост про посёлок на 12 домов — поздравляем. Когда объектов становится втрое больше, схема «утром обзвонил прорабов, вечером объехал объекты» перестаёт работать.\n\nВ «Включи систему» прораб просто говорит голосом в Telegram, а Кузьмич заносит всё в график, снабжение и деньги. Вы спрашиваете голосом «что по срокам на всех объектах?» — и получаете ответ по живым данным.\n\nПокажем на ваших сметах за 30 минут. Когда удобно?'},
+{id:'L5',k:'lead',co:'«ПромГражданСтрой»',city:'Нижний Новгород',ni:'gen',obj:'6 объектов, 2 из них соцобъекты',br:'субподряд, ~120 человек',n:6,who:'Олег Мартынов',role:'исполнительный директор',ch:'mail',sig:'tender',sc:76,
+ sigT:'Новая закупка на капремонт школы + вакансия инженера ПТО: «свод выполнения от 6 прорабов, КС-2»',srcT:'ЕИС закупки + hh.ru',
+ tools:'1С, Excel, почта',
+ why:'Общестрой с КС-2 и субподрядом: свод выполнения от прорабов — ручной. Кузьмичу не нужно объяснять, чем КС-2 отличается от УПД.',
+ hook:'вакансия ПТО со сводом от 6 прорабов',subj:'Свод выполнения от 6 прорабов — без отдельного инженера',
+ draft:'Олег, добрый день!\n\nУвидели вакансию инженера ПТО: свод выполнения от шести прорабов и КС-2. Часто такую ставку открывают, потому что данные с объектов приходят с опозданием и вручную.\n\nВ «Включи систему» прорабы отчитываются голосовыми в Telegram, выполнение само встаёт в график и считается в деньгах, а акты формируются из живых данных. Каждая команда подтверждается человеком до записи.\n\nГотовы показать за 30 минут на смете капремонта школы. Удобно на этой неделе?\n\nС уважением,\nкоманда «Включи систему»'},
+{id:'L6',k:'lead',co:'«Уютный дом»',city:'Санкт-Петербург',ni:'otd',obj:'34 объекта (летом было 20)',br:'15 бригад',n:34,who:'Дмитрий Орлов',role:'основатель',ch:'wa',sig:'growth',sc:79,
+ sigT:'Открыли второй офис; в портфолио 34 объекта в работе против 20 в июне',srcT:'сайт компании и 2ГИС',
+ tools:'amoCRM + Google-таблицы',
+ why:'Рост на 70% за полгода. amoCRM закрывает продажи, а производство живёт в таблицах — путь, который основатель «Включи систему» прошёл в своей ремонтной компании.',
+ hook:'второй офис и рост с 20 до 34 объектов',
+ draft:'Дмитрий, добрый день! Поздравляем со вторым офисом: 34 объекта против 20 летом — сильный рост. На таком масштабе amoCRM закрывает продажи, а производство уходит в таблицы и чаты.\n\nОснователь «Включи систему» прошёл это сам: ремонт квартир в 6 городах, 250+ бригад, amoCRM — и ничего для управления самой стройкой. Так появилась система, где прораб говорит голосом в Telegram, а данные встают в график и финансы.\n\nПокажем на ваших сметах за 30 минут?'},
+{id:'L7',k:'lead',co:'«АкваТерм Сервис»',city:'Екатеринбург',ni:'eng',obj:'3 объекта',br:'2 бригады',n:3,who:'Павел Смирнов',role:'владелец',ch:'tg',sig:'hh',sc:54,small:true,
+ sigT:'Ищут одного монтажника отопления',srcT:'hh.ru · 1 вакансия',
+ tools:'WhatsApp',
+ why:'Слабое совпадение: 3 объекта и 2 бригады. Компании такого размера доходят до экскурсии в разы реже — агент не советует тратить на них касание.',
+ hook:'вакансия монтажника',
+ draft:'Павел, добрый день! Видели вакансию монтажника отопления. Если объекты ведёте через WhatsApp, посмотрите, как это работает голосом в Telegram: прораб говорит — данные в системе. Покажем за 30 минут.'},
+{id:'L8',k:'lead',co:'«Опора Строй»',city:'Уфа',ni:'gen',obj:'9 объектов',br:'6 бригад',n:9,who:'Ринат Ахмадуллин',role:'собственник',ch:'tg',sig:'avito',sc:83,rule:'R3',
+ sigT:'Ищут прораба: «Excel обязательно, отчёт по объекту каждый вечер»',srcT:'Авито Работа · 12 декабря',
+ tools:'Excel + звонки',
+ why:'Новый источник из рекомендации агента. Вечерний отчёт в Excel — прямой сигнал боли; 9 объектов — рабочий размер для общестроя.',
+ hook:'вакансия прораба с вечерним отчётом в Excel',
+ draft:'Ринат, добрый день! Увидели вакансию прораба с ежевечерним отчётом в Excel. Прорабы такие отчёты не любят и пишут с опозданием — а владелец узнаёт о проблемах последним.\n\nВ «Включи систему» отчёт — это 15-секундное голосовое в Telegram: ИИ-помощник Кузьмич сам заносит выполнение в график и деньги.\n\nПокажем за 30 минут на ваших сметах?'},
+/* --- диалоги --- */
+{id:'D1',sh:'ЛесДом',k:'dlg',co:'«ЛесДом Строй»',city:'Пермь',ni:'izhs',obj:'10 домов',br:'6 бригад',n:10,who:'Виктор Лаптев',role:'собственник',ch:'tg',sig:'obj',sc:86,tm:'08:52',
+ tools:'Excel + чаты прорабов',ob:'Согласен на экскурсию',obk:'g',agree:{d:2,t:'15:00'},
+ first:'Виктор, добрый день! Видели, что «ЛесДом» запускает ещё 4 дома в Култаево. Покажем за 30 минут, как прорабы отчитываются голосом в Telegram, а данные сами встают в систему?',firstAt:'вт, 8 дек',
+ msg:'Добрый. Да, актуально, прорабы в чатах тонут. Давайте посмотрим, в среду после обеда могу.',
+ draft:'Виктор, отлично! Бронируем среду, 16 декабря, 15:00 по Москве (17:00 по Перми), 30 минут.\n\nПришлите, пожалуйста, смету одного текущего дома в Excel — покажем систему прямо на ней: загрузка за минуту, график работ из сметы за 2 минуты. Ссылку на встречу пришлём за день.',
+ arg:'Экскурсия 30 минут на ваших сметах; загрузка сметы из Excel за минуту; график работ ИИ строит из сметы за 2 минуты.',
+ fx:['Экскурсия: ср 16.12, 15:00 — в календарь эксперта','Лид → этап «Экскурсия», воронка и «Сегодня» обновятся','Напоминания клиенту за день и за 2 часа'],
+ pains:['Прорабы «тонут в чатах»: задачи и голосовые теряются','Сметы в Excel, выполнение собирается вручную'],
+ show:['Загрузить их смету дома из Excel — за минуту','Голосовое прораба → «Кладка 2 этажа · принята» в графике','Голосовой отчёт владельцу: «что по срокам на всех объектах?»'],
+ objs:['«Прорабы не будут» → заполнять нечего, только голосовые в Telegram']},
+{id:'D2',k:'dlg',co:'«Мастер Отделки»',city:'Самара',ni:'otd',obj:'22 объекта',br:'11 бригад',n:22,who:'Елена Кравец',role:'совладелец',ch:'wa',sig:'review',sc:82,tm:'08:31',
+ tools:'Битрикс24',ob:'«У нас Битрикс»',obk:'a',
+ first:'Елена, здравствуйте! Видели отзыв сотрудника: «отчёты в CRM заполняем по вечерам». Покажем, как работать без заполнения — голосом через Telegram?',firstAt:'пт, 11 дек',
+ msg:'У нас Битрикс24, мы в него уже вложились и всё настроили. Второй раз внедрять не хочу.',
+ draft:'Елена, понимаем — второй раз проходить внедрение никто не хочет. Две вещи, которые обычно снимают вопрос:\n\n1) CRM закрывает продажи. У нас в одном сервисе весь контур: продажи, объекты с графиками, сметы, снабжение с ценами поставщиков, технадзор и финансы. Данные связаны — сводить таблицы по вечерам не нужно.\n2) Внедрение под ключ: настраивает наш бизнес-аналитик, профильно по стройке, и сам переносит данные из вашей CRM. С вашей стороны — добавить Кузьмича в Telegram.\n\nДавайте 30 минут на ваших сметах — дорожная карта автоматизации останется у вас, даже если решите остаться на Битриксе. Четверг, 13:00 подойдёт?',
+ arg:'«Чем вы отличаетесь от обычной CRM плюс таблиц?» — весь контур в одном сервисе; внедрение под ключ; дорожная карта остаётся у клиента независимо от решения.',
+ fx:['Лид остаётся в «Диалоге»','Задача: нет ответа до чт → второе касание']},
+{id:'D3',k:'dlg',co:'«СтройДвор»',city:'Воронеж',ni:'gen',obj:'8 объектов',br:'5 бригад',n:8,who:'Игорь Беляев',role:'директор',ch:'tg',sig:'hh',sc:74,tm:'07:58',
+ tools:'Excel',ob:'«Прорабы не будут заполнять»',obk:'a',
+ first:'Игорь, добрый день! Видели вакансию прораба с отчётностью в Excel. Покажем, как прораб отчитывается голосом за 15 секунд?',firstAt:'чт, 10 дек',
+ msg:'Проходили уже. Прорабы ничего заполнять не будут, хоть золотом обсыпь.',
+ draft:'Игорь, согласны на 100%: заполнять никто не будет. Поэтому у нас заполнять нечего.\n\nОтчёты, заявки и задачи — это голосовые, которые прорабы и так шлют в чаты. Печатать в программе прораб не станет, а наговорить 15 секунд в Telegram — да: «Кузьмич, приняли кладку второго этажа» → в графике «Кладка 2 этажа · принята».\n\nКаждая команда подтверждается человеком до записи. Покажем вживую на вашей смете за 30 минут — пятница, 11:30?',
+ arg:'«Сотрудники не будут ничего заполнять» — «Здесь заполнять нечего»: голосовые в Telegram, которые сотрудники и так шлют каждый день.',
+ fx:['Лид остаётся в «Диалоге»','Задача: нет ответа до пт → прислать 15-секундное видео с Кузьмичом']},
+{id:'D4',k:'dlg',co:'«ИнжТехСистемы»',city:'Москва',ni:'eng',obj:'16 объектов',br:'9 бригад',n:16,who:'Марина Лебедева',role:'финансовый директор',ch:'mail',sig:'tender',sc:80,tm:'вс 21:14',
+ tools:'1С + Excel',ob:'«Дорого»',obk:'r',subj:'Re: Новые объекты ОВиК — без вечеров в Excel',
+ first:'Марина, добрый день! Поздравляем с выигранными закупками. Покажем за 30 минут, как сметы, снабжение и финансы связываются в одном контуре?',firstAt:'ср, 9 дек',
+ msg:'Сколько это стоит? Мы смотрели отраслевые системы — там внедрение от двух миллионов, для нас дорого.',
+ draft:'Марина, добрый день!\n\nДа, отраслевое внедрение обычно стоит 2–5 млн ₽ — и даже за эти деньги сотрудников приходится учить, а многие саботируют. У нас иначе: внедряем под ключ силами нашего бизнес-аналитика, а сотрудникам учиться нечему — они работают голосом в Telegram.\n\nСтоимость зависит от состава компании, поэтому точную цифру эксперт назовёт на экскурсии — вместе с дорожной картой автоматизации, которая останется у вас. Для владельца Кузьмич — заместитель директора по цене двух чашек кофе в день.\n\nПодойдёт четверг, 17 декабря, 15:00?\n\nС уважением,\nкоманда «Включи систему»',
+ arg:'«Отраслевое внедрение стоит 2–5 млн ₽» и «заместитель директора — по цене двух чашек кофе в день» — формулировки с сайта. Тарифы на сайте не опубликованы, агент цену не называет.',
+ fx:['Лид остаётся в «Диалоге»','Задача: подготовить эксперту расчёт под 16 объектов']},
+{id:'D5',k:'dlg',co:'«Каркас-Дом»',city:'Иркутск',ni:'izhs',obj:'9 домов',br:'5 бригад',n:9,who:'Алексей Шубин',role:'собственник',ch:'tg',sig:'growth',sc:71,tm:'вс 18:40',
+ tools:'Google-таблицы',ob:'«Нет времени»',obk:'',
+ first:'Алексей, добрый день! Видели, что вы вышли на 9 домов за сезон. Покажем за 30 минут, как вести их голосом через Telegram?',firstAt:'пн, 7 дек',
+ msg:'Сейчас вообще не до этого, конец сезона, закрываем объекты. Напишите после праздников.',
+ draft:'Алексей, понимаем, конец сезона — святое. Напишем 12 января, как раз до старта весенних объектов: систему лучше запускать до сезона, а не в нём.\n\nЕсли на каникулах найдётся 30 минут — экскурсию проведём на вашей смете, а дорожная карта автоматизации останется у вас. Хорошего закрытия!',
+ arg:'Экскурсия — 30 минут; дорожная карта остаётся у клиента независимо от решения.',
+ fx:['Задача: написать 12 января','Лид остаётся в «Диалоге» с отметкой «после праздников»']},
+/* --- экскурсии, забронированные ранее --- */
+{id:'E1',sh:'РемСтрой',k:'ex',co:'«РемСтрой Плюс»',city:'Казань',ni:'otd',obj:'28 квартир',br:'12 бригад',n:28,who:'Тимур Хасанов',role:'собственник',ch:'tg',sig:'review',sc:90,slot:{d:0,t:'11:30'},sm:'got',
+ tools:'Excel + WhatsApp-чаты по объектам',
+ pains:['Вечерами сам сводит выполнение из чатов','Перерасход материалов не видно до конца объекта','Прорабы уже отказались от одного мобильного приложения'],
+ show:['Их смета на 2-комнатную квартиру уже загружена — график работ из сметы за 2 минуты','Голосовое прораба → выполнение в графике и выработка в деньгах','Снабжение: заявка с объекта по ценам Петровича и Лемана Про — переплата видна сразу'],
+ objs:['«Прорабы не откроют приложение» → и не нужно: Кузьмич в Telegram','«А если ИИ ошибётся?» → каждая команда подтверждается человеком, перед изменением — резервная копия, откат одной командой, копии 60 дней']},
+{id:'E2',sh:'ДомСтрой',k:'ex',co:'«ДомСтрой-Урал»',city:'Екатеринбург',ni:'izhs',obj:'19 домов',br:'11 бригад',n:19,who:'Константин Жуков',role:'собственник',ch:'tg',sig:'hh',sc:87,slot:{d:1,t:'13:00'},sm:'none',
+ tools:'Excel + 1С',
+ pains:['Сроки по домам «плывут», узнают от заказчика','Сметчик пересчитывает смету вручную после каждого изменения'],
+ show:['Смета связана с графиком, снабжением и финансами — пересчитывать вручную не нужно','Сроки по всем объектам: отставания видны за недели до сдачи','Голосовой вопрос владельца: «Что по срокам на всех объектах?»'],
+ objs:['«У нас 1С» → финансы и сделки в одном контуре; данные переносим сами']},
+{id:'E3',sh:'Тепло',k:'ex',co:'«ТеплоИнжиниринг»',city:'Новосибирск',ni:'eng',obj:'12 объектов',br:'8 бригад',n:12,who:'Наталья Ветрова',role:'коммерческий директор',ch:'mail',sig:'tender',sc:83,slot:{d:3,t:'10:00'},sm:'none',
+ tools:'Excel + почта',
+ pains:['Акты по ОВиК собирают неделями','Заявки на материалы приходят в мессенджер без структуры'],
+ show:['Заявки с объектов приходят структурированными','Приёмка и акты: работа не считается сделанной, пока её не приняли','«Сформируй акт на монтаж по объекту» голосом'],
+ objs:['«Нужно согласовать с собственником» → предложить вторую экскурсию с ним, дорожная карта останется у них']},
+{id:'E4',sh:'ГенСтрой',k:'ex',co:'«ГенСтрой Регион»',city:'Краснодар',ni:'gen',obj:'7 объектов',br:'субподряд, ~90 человек',n:7,who:'Артур Мкртчян',role:'генеральный директор',ch:'wa',sig:'growth',sc:78,slot:{d:4,t:'15:00'},sm:'none',
+ tools:'Битрикс24 + Excel',
+ pains:['Не видно, где компания теряет деньги по объектам','Технадзор фиксирует дефекты в фото без статусов'],
+ show:['Финансы: план-факт по каждому объекту, авансы, выработка','Технадзор: дефекты, чек-листы, цепочки приёмки','Аналитик рисков: 15 правил по каждому объекту'],
+ objs:['«У нас Битрикс» → CRM закрывает продажи, у нас весь контур']},
+{id:'N1',sh:'Кровля',k:'ex',co:'«Кровля и Фасад»',city:'Санкт-Петербург',ni:'gen',obj:'15 объектов',br:'10 бригад',n:15,who:'Николай Зайцев',role:'собственник',ch:'tg',sig:'obj',sc:77,slot:{d:-1,t:'16:30'},sm:'got',noshow:true,
+ tools:'amoCRM + Excel',
+ pains:['Кровельные объекты в двух городах, сроки сдачи сдвигаются','Фотоотчёты теряются в чатах'],
+ show:['Голосовой отчёт с кровли → «Кровля · монтаж» в графике','Фото и приёмка в одном месте','Сроки по всем объектам'],
+ objs:['«Декабрь — не время» → запуск до сезона, а не в нём'],
+ nsDraft:'Николай, добрый день! В пятницу не получилось встретиться — в декабре у всех сдачи, понимаем. Держим для вас два окна: вторник, 15.12 в 11:30 или четверг, 17.12 в 13:00.\n\nЭкскурсия 30 минут, на вашей смете кровли, и дорожная карта автоматизации останется у вас. Какое окно удобнее?'}
+];
+const C=id=>CO.find(c=>c.id===id);
+const RECS=[
+ {id:'R2',t:'Не писать компаниям меньше 5 объектов',p:'За 4 недели: 23 таких компании, ни одной экскурсии. Касание менеджера дороже, чем шанс на сделку.',ev:'Лиды: «АкваТерм Сервис» уходит в «Скрыто правилом»'},
+ {id:'R3',t:'Подключить сигнал: вакансии прорабов на Авито Работа',p:'Вакансии прорабов дают лучший процент ответов после жалоб в отзывах. На Авито Работа малый бизнес публикуется чаще, чем на hh.ru.',ev:'Лиды: +1 компания уже сегодня — «Опора Строй», Уфа'},
+ {id:'R4',t:'В отделке — пример голосового Кузьмича в первом сообщении',p:'В отделке ответы чаще приходят, когда в письме видно, как прораб работает голосом: возражение «прорабы не будут» снимается до диалога.',ev:'Черновики «Квадрат» и «Уютный дом» получат P.S. с примером'},
+ {id:'R1',t:'Экскурсии ставить на утро, 10:00–13:00',p:'Неявка на утренних экскурсиях — 1 из 12, после 15:00 — 3 из 10. Перенесите «ГенСтрой Регион» (пт, 15:00).',ev:'Экскурсии: утренние окна подсвечены при переносе, «ГенСтрой Регион» → пт 11:30'}
+];
+const R4PS='\n\nP.S. Как это звучит на объекте: прораб говорит «Кузьмич, штукатурку на Ленина приняли» — и в графике уже «Штукатурка · принята». Никаких кнопок.';
+const SEEDTASK=[
+ {id:'s1',t:'Провести экскурсию: «РемСтрой Плюс», 11:30',s:'бриф готов, смета загружена',d:'сегодня'},
+ {id:'s2',t:'Отправить дорожную карту: «Сибирский Дом» (экскурсия 10.12)',s:'агент собрал черновик карты',d:'сегодня'},
+ {id:'s3',t:'Созвон с бизнес-аналитиком по «Северному контуру»',s:'старт внедрения после оплаты',d:'завтра'}
+];
+
+/* ===================== состояние ===================== */
+const KEY='systemon-pult-demo-v1';
+function fresh(){
+ const s={nav:{tab:'today',d:null},co:{},ex:{},txt:{},tasks:SEEDTASK.map(t=>({...t,done:false})),rec:{R1:false,R2:false,R3:false,R4:false},rep:false,lf:'all',ls:'new',wk:0};
+ CO.forEach(c=>{s.co[c.id]={st:c.k==='lead'?0:c.k==='dlg'?2:3,dis:false,sent:false,at:null};
+  if(c.k==='ex')s.ex[c.id]={d:c.slot.d,t:c.slot.t,st:c.noshow?'noshow':'plan',rem:true,sm:c.sm,ns:false,nsAt:null,prev:null}});
+ return s;
+}
+let S=(()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.co&&x.ex&&x.rec&&x.tasks)return x}catch(e){}return fresh()})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const UI={edit:null,sheet:null,q:null,pop:null};
+
+/* ===================== производные ===================== */
+const exists=c=>!c.rule||S.rec[c.rule];
+const ruleHidden=c=>c.small&&S.rec.R2;
+const leads=()=>CO.filter(c=>c.k==='lead'&&exists(c));
+const liveLeads=()=>leads().filter(c=>!S.co[c.id].dis&&!ruleHidden(c));
+const newLeads=()=>liveLeads().filter(c=>!S.co[c.id].sent);
+const dlgs=()=>CO.filter(c=>c.k==='dlg');
+const pendD=()=>dlgs().filter(c=>!S.co[c.id].sent);
+const exList=()=>Object.keys(S.ex).map(id=>({c:C(id),e:S.ex[id]}));
+const activeEx=()=>exList().filter(x=>x.e.st!=='cancel');
+const nsPend=()=>exList().filter(x=>x.e.st==='noshow'&&!x.e.ns);
+const weekEx=w=>activeEx().filter(x=>x.e.st!=='noshow'&&x.e.d>=w*5&&x.e.d<w*5+5);
+const slotKey=(d,t)=>d+'|'+t;
+const busy=(d,t,except)=>activeEx().some(x=>x.c.id!==except&&x.e.st!=='noshow'&&x.e.d===d&&x.e.t===t);
+const curDraft=id=>{if(S.txt[id]!=null)return S.txt[id];const c=C(id.replace(/^ns_/,''));let t=id.startsWith('ns_')?nsText(c):c.draft;if(S.rec.R4&&c.k==='lead'&&c.ni==='otd')t+=R4PS;return t};
+const nsText=c=>c.nsDraft||`${c.who.split(' ')[0]}, добрый день! Не получилось встретиться на экскурсии — бывает, декабрь у всех горячий. Держим для вас два окна: ${freeSlots(c.id,2,1).map(s=>`${dS(s.d)} в ${s.t}`).join(' или ')}.\n\n30 минут на вашей смете, дорожная карта автоматизации останется у вас. Какое окно удобнее?`;
+function freeSlots(except,n,from){const r=[];for(let d=from||0;d<10;d++)for(const t of TIMES){if(!busy(d,t,except))r.push({d,t});if(n&&r.length>=n)return r}return r}
+/* воронка: база за 4 недели + живые карточки демо */
+function stageCounts(){
+ const n=BASE_ST.slice();
+ CO.filter(exists).forEach(c=>{const s=S.co[c.id].st;for(let i=0;i<=s;i++)n[i]++});
+ return n;
+}
+function srcStats(){
+ const r={};Object.keys(SG).forEach(k=>r[k]={...BASE_SRC[k]});
+ CO.filter(exists).forEach(c=>{const s=S.co[c.id].st,x=r[c.sig];x.n++;if(s>=2)x.r++;if(s>=3)x.e++;if(s>=5)x.p++});
+ return r;
+}
+function niStats(){
+ const r={...BASE_NI};CO.filter(exists).forEach(c=>r[c.ni]++);return r;
+}
+function addTask(id,o){if(!S.tasks.find(t=>t.id===id))S.tasks.push({id,...o,done:false,fresh:true})}
+function rmTask(id){S.tasks=S.tasks.filter(t=>t.id!==id)}
+
+/* ===================== chrome ===================== */
+const head=right=>`<div class="brand">${logo}<span>Pult AI Agent</span><small>для «Включи систему»</small><span class="sp"></span>${right||''}</div>`;
+const backBar=(a,id,label)=>`<div class="brand"><button class="back" data-a="${a}" ${id?`data-id="${id}"`:''}>${ic(P.back,22,2.4)}${label}</button><span class="sp"></span></div>`;
+const badge=ch=>`<span class="badge" style="background:${CH[ch].c}">${ICON[ch]}</span>`;
+const chn=ch=>`<span class="chn"><i style="background:${CH[ch].c}">${ICON[ch]}</i>${CH[ch].n}</span>`;
+const foot=()=>`<div class="foot">Демо. Компании-лиды, люди и цифры воронки вымышлены; факты о «Включи систему» — с сайта systemon.ru. Сообщения никуда не отправляются, изменения хранятся в этом браузере.<br><button data-a="reset">Сбросить демо</button></div>`;
+const tag=(c,t)=>`<span class="tg ${c}">${t}</span>`;
+const niTag=ni=>tag(NI[ni].k,NI[ni].t);
+const stg=s=>`<span class="stg" style="background:${STB[s]};color:${s?STC[s]:'#475467'}">${ST[s]}</span>`;
+const coStTag=id=>{const c=C(id),s=S.co[id];if(c.k==='lead'&&ruleHidden(c))return `<span class="stg" style="background:#F2F3F7;color:#98a2b3">Скрыто правилом</span>`;if(s.dis)return `<span class="stg" style="background:#F2F3F7;color:#98a2b3">Не подходит</span>`;return stg(s.st)};
+const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2);
+const avCol=c=>NI[c.ni].c;
+const kz='<span class="kz"><i></i>Кузьмич</span>';
+
+function renderTabs(){
+ const k=['today','leads','dialogs','ex','funnel'],lb=['Сегодня','Лиды','Диалоги','Экскурсии','Воронка'];
+ const nb=[0,newLeads().length,pendD().length,nsPend().length,0];
+ document.getElementById('tabbar').innerHTML=k.map((x,i)=>`<button class="tab ${S.nav.tab===x?'on':''}" data-a="tab" data-id="${x}" aria-label="${lb[i]}">${ic(P[x],25,1.9)}<span>${lb[i]}</span>${nb[i]?`<span class="nb">${nb[i]}</span>`:''}</button>`).join('');
+ document.getElementById('fab').innerHTML=`${ic(P.spark,18,2.2,'#fff')}<span>Спросить</span>`;
+}
+
+/* ===================== СЕГОДНЯ ===================== */
+function apprRows(){
+ const rows=[];
+ pendD().forEach(c=>rows.push({c,a:'dsend',open:'dlg',sub:c.agree?'Согласие → бронь экскурсии':'Возражение: '+c.ob}));
+ nsPend().forEach(x=>rows.push({c:x.c,a:'nsend',open:'exs',sub:'Не пришёл на экскурсию → новое окно',ns:true}));
+ newLeads().sort((a,b)=>b.sc-a.sc).slice(0,3).forEach(c=>rows.push({c,a:'lsend',open:'lead',sub:`Первое сообщение · ${c.hook}`}));
+ return rows;
+}
+function vToday(){
+ const nl2=newLeads(),pd=pendD(),wk=weekEx(0),ns=nsPend(),sc=stageCounts();
+ const todayEx=activeEx().filter(x=>x.e.d<=1&&x.e.d>=0&&x.e.st!=='noshow').sort((a,b)=>a.e.d-b.e.d||a.e.t.localeCompare(b.e.t));
+ const rows=apprRows(),tasks=[...S.tasks].sort((a,b)=>a.done-b.done);
+ const conv=sc[3]/sc[1]*100;
+ const brief=nl2.length||pd.length||ns.length
+  ?`${nl2.length?`За ночь нашёл <b>${pl(nl2.length,['компанию','компании','компаний'])}</b> по свежим сигналам — первые сообщения готовы. `:''}${pd.length?`Пришли <b>${pl(pd.length,['ответ','ответа','ответов'])}</b>: черновики с аргументами с вашего сайта ждут одобрения. `:''}На этой неделе <b>${pl(wk.length,['экскурсия','экскурсии','экскурсий'])}</b>${ns.length?`, ${ns.length===1?'одна компания не пришла — письмо готово':ns.length+' неявки — письма готовы'}`:''}.`
+  :`Все черновики разобраны. На этой неделе <b>${pl(wk.length,['экскурсия','экскурсии','экскурсий'])}</b>, в воронке <b>${sc[2]}</b> компаний в диалоге. Ночью агент снова проверит вакансии, тендеры и отзывы.`;
+ return `${head(`<span class="pill">Пн, 14 дек</span>`)}
+ <h1>Доброе утро<small>«Включи систему» · внешний отдел продаж</small></h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} Утренняя сводка агента</div><div class="m">${brief}</div>
+  <div class="acts">${nl2.length?`<button data-a="tab" data-id="leads">Лиды · ${nl2.length}</button>`:''}${pd.length?`<button data-a="tab" data-id="dialogs">Ответы · ${pd.length}</button>`:''}<button data-a="tab" data-id="ex">Экскурсии · ${wk.length}</button></div></div>
+ <div class="kpis">
+  <button class="card kpi" data-a="tab" data-id="leads"><b>${nl2.length}</b><span>новых лидов с сигналом</span></button>
+  <button class="card kpi" data-a="tab" data-id="dialogs"><b>${pd.length}</b><span>ответов ждут вас</span></button>
+  <button class="card kpi" data-a="tab" data-id="ex"><b>${wk.length}</b><span>экскурсий на неделе</span>${S.co.D1.sent?'<em>+1 сегодня</em>':''}</button>
+ </div>
+ <div class="sec"><h3>Ждут одобрения</h3><span>${rows.length}</span></div>
+ <div class="card" style="overflow:hidden">${rows.length?rows.map(r=>`<div class="appr"><button class="av" style="background:${avCol(r.c)}" data-a="${r.open}" data-id="${r.c.id}" aria-label="${esc(r.c.co)}">${ini(r.c.who)}${badge(r.c.ch)}</button><button class="cb" data-a="${r.open}" data-id="${r.c.id}" style="min-width:0;text-align:left"><b>${esc(r.c.co)}</b><span>${esc(r.sub)}</span></button><button class="btn ${CH[r.c.ch].b} sm" data-a="${r.a}" data-id="${r.c.id}">Одобрить</button></div>`).join(''):`<div class="empty">Черновиков нет. Новые ответы и лиды агент подготовит к утру.</div>`}</div>
+ <div class="sec"><h3>Экскурсии сегодня и завтра</h3><button data-a="tab" data-id="ex">Календарь ›</button></div>
+ <div class="card" style="overflow:hidden">${todayEx.length?todayEx.map(exRow).join(''):`<div class="empty">На сегодня и завтра экскурсий нет.</div>`}</div>
+ <div class="sec"><h3>Воронка · 4 недели</h3><button data-a="tab" data-id="funnel">Отчёт ›</button></div>
+ <button class="card pad" data-a="tab" data-id="funnel" style="display:block;width:100%;text-align:left"><div class="sum"><b>${sc[3]} экскурсий из ${sc[1]} касаний</b><span>${pct(conv)} конверсия</span></div>
+  <div class="bar">${sc.map((v,i)=>{const w=i<5?v-sc[i+1]:v;return w>0?`<div style="flex:${w};background:${STC[i]}"></div>`:''}).join('')}</div>
+  <div class="legend">${sc.map((v,i)=>`<div class="lg"><i style="background:${STC[i]}"></i><span>${ST[i]}</span><b>${v}</b></div>`).join('')}</div></button>
+ <div class="sec"><h3>Задачи менеджера</h3><span>осталось ${S.tasks.filter(x=>!x.done).length}</span></div>
+ <div class="card" style="overflow:hidden">${tasks.length?tasks.map(taskRow).join(''):`<div class="empty">Задач нет.</div>`}</div>
+ ${foot()}`;
+}
+const taskRow=k=>`<button class="task ${k.done?'done':''}" data-a="task" data-id="${k.id}" aria-pressed="${k.done}"><span class="ck">${ic(P.check,13,3.5,'#fff')}</span><span style="min-width:0"><span class="tt" style="display:block">${esc(k.t)}</span><span class="ts">${k.fresh?`<span class="new">агент</span>`:''}<span>${esc(k.d)}</span><span>· ${esc(k.s)}</span></span></span></button>`;
+function exRow(x){
+ const c=x.c,e=x.e,st=e.st;
+ const st2=st==='done'?tag('g','Состоялась'):st==='noshow'?tag('r','Не пришёл'):st==='cancel'?tag('','Отменена'):e.sm==='got'?tag('g','Смета есть'):e.sm==='req'?tag('b','Смета запрошена'):tag('a','Нет сметы');
+ return `<button class="exi ${UI.pop===c.id?'fresh':''}" data-a="exs" data-id="${c.id}"><span class="tm2" style="background:${st==='noshow'?'#E5484D':st==='cancel'?'#98A2B3':NI[c.ni].c}"><b>${e.t}</b><span>${e.d===0?'сегодня':dS(e.d)}</span></span><span class="cb" style="min-width:0;flex:1"><b>${esc(c.co)}</b><span>${NI[c.ni].t} · ${esc(c.city)} · ${esc(c.obj)}</span></span>${st2}</button>`;
+}
+
+/* ===================== ЛИДЫ ===================== */
+function leadCard(c){
+ const s=S.co[c.id],off=s.dis||ruleHidden(c);
+ return `<button class="card lead" data-a="lead" data-id="${c.id}" style="${off?'opacity:.55':''}"><div style="display:flex;gap:10px;align-items:center"><span class="score" style="background:${NI[c.ni].c}">${c.sc}</span><div style="min-width:0;flex:1"><b style="font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.co)}</b><div style="font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.city)} · ${SG[c.sig].t}</div></div>${coStTag(c.id)}</div><div class="sig">${esc(c.sigT)}</div><div class="lft">${niTag(c.ni)}<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.obj)} · ${esc(c.br)}</span>${chn(c.ch)}</div></button>`;
+}
+function vLeads(){
+ const lf=S.lf,ls=S.ls,all=liveLeads();
+ const base=all.filter(c=>lf==='all'||c.ni===lf);
+ const list=base.filter(c=>ls==='all'||(ls==='new'?!S.co[c.id].sent:S.co[c.id].sent)).sort((a,b)=>b.sc-a.sc);
+ const off=leads().filter(c=>S.co[c.id].dis||ruleHidden(c));
+ const nn=newLeads().length,snt=all.filter(c=>S.co[c.id].sent).length;
+ return `${head(`<span class="pill"><span class="dot"></span>Радар включён</span>`)}
+ <h1>Лиды<small>Строительные и ремонтные компании по свежим сигналам</small></h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} Радар сигналов</div><div class="m">Каждую ночь агент проверяет вакансии прорабов и сметчиков, выигранные тендеры, новые объекты и отзывы сотрудников о «кнопках в CRM». Оценка учитывает нишу, число объектов и бригад. Сегодня: <b>${pl(nn,['новая компания','новые компании','новых компаний'])}</b>, первые сообщения — на языке владельца, с зацепкой из сигнала.${S.rec.R3?' Подключён новый источник: <b>Авито Работа</b>.':''}</div></div>
+ <div class="seg" role="group">${[['new','Новые',nn],['sent','Написали',snt],['all','Все',all.length]].map(([k,l,n])=>`<button class="${ls===k?'on':''}" data-a="ls" data-id="${k}" aria-pressed="${ls===k}">${l} · ${n}</button>`).join('')}</div>
+ <div class="chips">${[['all','Все ниши',all.length],...Object.keys(NI).map(k=>[k,NI[k].t,all.filter(c=>c.ni===k).length])].map(([k,l,n])=>`<button class="chip ${lf===k?'on':''}" data-a="lf" data-id="${k}">${NI[k]?`<i style="background:${lf===k?'#fff':NI[k].c}"></i>`:''}${l} <em>${n}</em></button>`).join('')}</div>
+ ${list.length?list.map(leadCard).join(''):`<div class="empty">${ls==='new'?'Новых компаний в этом фильтре нет — все первые сообщения отправлены.':'В этом фильтре пока пусто.'}${lf!=='all'?`<br><button class="btn s sm" style="margin-top:10px" data-a="lf" data-id="all">Все ниши</button>`:''}</div>`}
+ ${off.length?`<div class="sec"><h3>Скрытые</h3><span>${off.length}</span></div>${off.map(leadCard).join('')}`:''}
+ ${foot()}`;
+}
+function draftBlock(key,ch,label,gist,extra,sendA){
+ const ed=UI.edit===key,txt=curDraft(key);
+ return `<div class="draft"><div class="h">${ic(P.spark,15,2.2)} ${label}${S.txt[key]!=null?` · <span style="color:#93590B">изменено вами</span>`:''}</div>
+  ${ed?`<textarea id="ed" aria-label="Текст сообщения">${esc(txt)}</textarea>`:`<div class="tx">${nl(txt)}</div>`}
+  ${gist&&!ed?`<div class="gist">${ic(P.spark,14,2,'#667085')}<span>${gist}</span></div>`:''}
+  ${ed?'':extra||''}
+  <div class="btns">${ed?`<button class="btn p" data-a="saveEd" data-id="${key}">Сохранить</button><button class="btn q" data-a="cancelEd">Отмена</button>`:
+   `<button class="btn ${CH[ch].b}" data-a="${sendA}" data-id="${key.replace(/^ns_/,'')}">Одобрить и отправить</button><button class="btn s" data-a="edit" data-id="${key}">Править</button>`}</div>
+  ${S.txt[key]!=null&&!ed?`<div class="btns"><button class="btn q sm" data-a="resetEd" data-id="${key}">${ic(P.undo,14,2.2)} Вернуть текст агента</button></div>`:''}</div>`;
+}
+function sentBubble(key,ch,at,recallA,rid){
+ return `<div class="msg out m-${ch}" style="max-width:100%">${nl(curDraft(key))}<span class="meta">✓✓ ${CH[ch].n} · одобрено вами · ${at||NOW}</span></div>
+  ${recallA?`<button class="btn q sm" style="align-self:flex-end" data-a="${recallA}" data-id="${rid||key}">${ic(P.undo,14,2.2)} Отозвать</button>`:''}`;
+}
+const fxBlock=(items,done)=>`<div class="fx"><div style="font-weight:700;color:#475467">${ic(P.spark,14,2.2,'#0A7FC2')}${done?'Агент сделал:':'После одобрения агент:'}</div>${items.map(f=>done?`<div>${ic(P.check,14,2.6,'#1F9D55')}<span>${f}</span></div>`:`<div>${ic(P.plus,14,2.4,'#98a2b3')}<span>${f}</span></div>`).join('')}</div>`;
+const stepper=(st,off)=>`<div class="stepper st6" style="grid-template-columns:repeat(6,minmax(0,1fr))">${['Найден','Написали','Диалог','Экскур&shy;сия','Дорожная карта','Оплата'].map((n,i)=>`<div class="${i<=st&&!off?'on':''} ${i===st&&!off?'cur':''}"><i></i><span>${n}</span></div>`).join('')}</div>`;
+function vLead(id){
+ const c=C(id),s=S.co[id],off=s.dis||ruleHidden(c);
+ if(!exists(c))return vLeads();
+ const lfx=['Лид → «Написали», воронка обновится','Нет ответа 3 дня → агент подготовит второе касание'];
+ let out='';
+ if(s.sent)out=`<div class="hd" style="margin-top:4px">${ic(P.send,14,2.4)} Первое сообщение</div><div class="thread">${sentBubble(id,c.ch,s.at,s.st===1?'lunsend':null)}</div>${s.st>1?`<div class="note">Компания ответила — переписка в «Диалогах».</div>`:fxBlock(lfx,true)}`;
+ else if(!off)out=`<div class="hd" style="margin-top:4px">${ic(P.send,14,2.4)} Первое сообщение · ${CH[c.ch].n}</div>${c.subj?`<div class="note" style="margin:-4px 0 8px">Тема: <b>${esc(c.subj)}</b></div>`:''}`+draftBlock(id,c.ch,'Черновик агента',`<span><b>Зацепка:</b> ${esc(c.hook)}. Аргументы — только с сайта systemon.ru.</span>`,fxBlock(lfx,false),'lsend');
+ const fu=S.tasks.filter(k=>k.co===id);
+ return `${backBar('tab','leads','Лиды')}
+ <div class="chead"><span class="score" style="width:52px;height:52px;border-radius:16px;font-size:18px;background:${NI[c.ni].c}">${c.sc}</span><div style="min-width:0"><h2>${esc(c.co)}</h2><p>${esc(c.city)} · совпадение ${c.sc}/100 · вымышленная компания</p><p style="display:flex;gap:5px;margin-top:4px;flex-wrap:wrap">${niTag(c.ni)}${coStTag(id)}</p></div></div>
+ <div class="card pad mb">${stepper(s.st,off)}</div>
+ <div class="card pad mb"><dl class="kv"><dt>Сигнал</dt><dd>${esc(c.sigT)}<br><span style="color:var(--sub);font-weight:500;font-size:12px">${esc(c.srcT)}</span></dd><dt>Почему подходит</dt><dd>${esc(c.why)}</dd><dt>Размер</dt><dd>${esc(c.obj)} · ${esc(c.br)}</dd><dt>Чем работают</dt><dd>${esc(c.tools)}</dd><dt>Кому пишем</dt><dd>${esc(c.who)}, ${esc(c.role)} · ${CH[c.ch].n}</dd></dl></div>
+ ${ruleHidden(c)?`<div class="card cfl mb"><b>Скрыто правилом «меньше 5 объектов»</b><p>Вы применили рекомендацию агента в «Воронке». Отмените её там, чтобы вернуть компанию в работу.</p><div class="btns"><button class="btn s sm" data-a="tab" data-id="funnel">Открыть рекомендации</button></div></div>`:''}
+ ${out}
+ ${ruleHidden(c)?'':`<div class="btns">${s.dis?`<button class="btn p" data-a="lres" data-id="${id}">Вернуть в работу</button>`:s.st<=1?`<button class="btn d" data-a="ldis" data-id="${id}">Не подходит</button>`:''}</div>`}
+ ${fu.length?`<div class="sec"><h3>Задачи по компании</h3><span>${fu.filter(k=>!k.done).length}</span></div><div class="card" style="overflow:hidden">${fu.map(taskRow).join('')}</div>`:''}
+ ${foot()}`;
+}
+
+/* ===================== ДИАЛОГИ ===================== */
+function vDialogs(){
+ const list=dlgs().slice().sort((a,b)=>S.co[a.id].sent-S.co[b.id].sent),pd=pendD();
+ return `${head(`<span class="pill"><span class="dot"></span>Агент на связи</span>`)}
+ <h1>Диалоги<small>Ответы компаний · Telegram, WhatsApp, почта</small></h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} Разбор ответов</div><div class="m">${pd.length?`<b>${pl(pd.length,['ответ ждёт','ответа ждут','ответов ждут'])}</b> вашего одобрения. Агент распознал возражение и подобрал аргумент с сайта «Включи систему»: Кузьмич голосом, заполнять нечего, внедрение под ключ, дорожная карта остаётся у клиента.`:'Все ответы отправлены. Агент следит за реакцией и поставит задачу, если компания замолчит.'}</div></div>
+ <div>${list.map(c=>{const sd=S.co[c.id].sent;return `<button class="conv ${sd?'done':''}" data-a="dlg" data-id="${c.id}"><span class="av" style="background:${avCol(c)}">${ini(c.who)}${badge(c.ch)}</span><span class="cb"><span class="row1"><span class="nm">${esc(c.who)} <small>${esc(c.co)}</small></span><span class="tm" style="${sd?'':'color:var(--accent);font-weight:700'}">${esc(c.tm)}</span></span><span class="pv">${sd?'✓ Отправлено: '+esc(curDraft(c.id).slice(0,90)):esc(c.msg)}</span><span class="tags">${sd?tag('g','Отправлено'):tag(c.obk,c.ob)}${niTag(c.ni)}</span></span></button>`}).join('')}</div>
+ ${foot()}`;
+}
+function vDlg(id){
+ const c=C(id),s=S.co[id],sd=s.sent;
+ const agreeDone=c.agree&&sd&&S.ex[id];
+ return `${backBar('tab','dialogs','Диалоги')}
+ <div class="chead"><span class="av" style="background:${avCol(c)}">${ini(c.who)}${badge(c.ch)}</span><div style="min-width:0"><h2>${esc(c.who)}</h2><p>${esc(c.role)} · ${esc(c.co)}, ${esc(c.city)}</p><p>вымышленная компания</p></div></div>
+ <div class="card pad mb"><div class="hd">${ic(P.spark,14,2.4)} Разбор агента</div><dl class="kv"><dt>${c.agree?'Ответ':'Возражение'}</dt><dd>${esc(c.ob)}</dd><dt>Компания</dt><dd>${NI[c.ni].t} · ${esc(c.obj)} · ${esc(c.br)}</dd><dt>Чем работают</dt><dd>${esc(c.tools)}</dd><dt>Откуда лид</dt><dd>${SG[c.sig].t}</dd><dt>Этап</dt><dd>${ST[s.st]}</dd></dl>
+  ${agreeDone?`<div class="btns"><button class="btn s sm" data-a="exs" data-id="${id}">${ic(P.ex,15,2)} Экскурсия ${dS(S.ex[id].d)}, ${S.ex[id].t}</button></div>`:''}</div>
+ <div class="thread">
+  <div class="msg ours" style="align-self:flex-end">${esc(c.first)}<span class="meta">Первое касание · ${esc(c.firstAt)}</span></div>
+  <div class="msg">${c.subj?`<span class="subj">${esc(c.subj)}</span>`:''}${nl(c.msg)}<span class="meta">${CH[c.ch].n} · ${esc(c.tm)}</span></div>
+  ${sd?sentBubble(id,c.ch,s.at,'dunsend'):''}</div>
+ ${sd?`<div class="card pad">${fxBlock(c.fx,true)}</div>`:draftBlock(id,c.ch,'Ответ агента',`<span><b>Аргумент:</b> ${esc(c.arg)} ${src()}</span>`,fxBlock(c.fx,false),'dsend')}
+ ${foot()}`;
+}
+
+/* ===================== ЭКСКУРСИИ ===================== */
+function calGrid(w){
+ const ds=[0,1,2,3,4].map(i=>w*5+i);
+ const cell=(d,t)=>{const x=activeEx().find(x=>x.e.d===d&&x.e.t===t&&x.e.st!=='noshow');
+  if(x)return `<button class="s ${x.e.st==='done'?'dn':''} ${UI.pop===x.c.id?'fresh':''}" style="background:${NI[x.c.ni].c}" data-a="exs" data-id="${x.c.id}" aria-label="${esc(x.c.co)} ${t}">${esc(x.c.sh||x.c.co.replace(/[«»]/g,'').slice(0,7))}</button>`;
+  const past=d===0&&t<'10:00';const morn=S.rec.R1&&t<'13:00';
+  return `<span class="s ${past?'pa':''} ${morn?'mr':''}"></span>`};
+ return `<div class="cal"><span></span>${ds.map(d=>`<div class="h ${d===0?'td':''}">${dW(d)}<b>${dDate(d)}</b></div>`).join('')}
+ ${TIMES.map(t=>`<span class="tl">${t}</span>${ds.map(d=>cell(d,t)).join('')}`).join('')}</div>`;
+}
+function vEx(){
+ const w=S.wk,ns=exList().filter(x=>x.e.st==='noshow'),cn=exList().filter(x=>x.e.st==='cancel');
+ const list=activeEx().filter(x=>x.e.st!=='noshow'&&x.e.d>=w*5&&x.e.d<w*5+5).sort((a,b)=>a.e.d-b.e.d||a.e.t.localeCompare(b.e.t));
+ const days=[...new Set(list.map(x=>x.e.d))];
+ const free=freeSlots(null).filter(s=>s.d>=w*5&&s.d<w*5+5).length;
+ return `${head(`<span class="pill">${ic(P.clock,12,2.4)} время московское</span>`)}
+ <h1>Экскурсии<small>30 минут · на сметах клиента · один эксперт</small></h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} Календарь эксперта</div><div class="m">${w===0?'На этой':'На следующей'} неделе <b>${pl(list.length,['экскурсия','экскурсии','экскурсий'])}</b>, свободно ещё ${pl(free,['окно','окна','окон'])}. К каждой агент собрал бриф: ниша, объекты, чем работают, боли и что показать на их сметах. Напоминания клиентам — за день и за 2 часа.${ns.length&&nsPend().length?' Есть неявка — письмо с новым окном ниже.':''}</div></div>
+ <div class="seg" role="group">${['Эта неделя · 14–18 дек','Следующая · 21–25 дек'].map((l,i)=>`<button class="${w===i?'on':''}" data-a="wk" data-id="${i}" aria-pressed="${w===i}">${l}</button>`).join('')}</div>
+ <div class="card pad mb">${calGrid(w)}<div class="lgd">${Object.keys(NI).map(k=>`<span><i style="background:${NI[k].c}"></i>${NI[k].t}</span>`).join('')}${S.rec.R1?'<span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px rgba(31,157,85,.6)"></i>утро в приоритете</span>':''}</div></div>
+ ${ns.map(x=>{const c=x.c,e=x.e;return `<div class="card cfl mb ${e.ns?'ok':''}"><b>${e.ns?ic(P.check,15,2.6,'#1F9D55')+' Письмо отправлено · ':''}${esc(c.co)} не пришли на экскурсию</b><p>${e.d<0?'Пт, 11 декабря':dL(e.d)}, ${e.t} · ${esc(c.who)}. Агент предлагает два ближайших окна и напоминает, что дорожная карта останется у клиента.</p></div>
+  ${e.ns?`<div class="thread">${sentBubble('ns_'+c.id,c.ch,e.nsAt,'nsunsend',c.id)}</div>`:draftBlock('ns_'+c.id,c.ch,'Письмо после неявки',null,fxBlock(['Задача: ждём выбор окна, через 2 дня — звонок эксперта'],false),'nsend')}
+  <div class="btns" style="margin-bottom:12px"><button class="btn q sm" data-a="exs" data-id="${c.id}">${ic(P.doc,14,2)} Бриф и действия</button></div>`}).join('')}
+ <div class="sec"><h3>По дням</h3><span>${list.length}</span></div>
+ ${list.length?days.map(d=>`<div class="dayh">${dL(d)}</div><div class="card" style="overflow:hidden">${list.filter(x=>x.e.d===d).map(exRow).join('')}</div>`).join(''):`<div class="card empty">На этой неделе экскурсий нет — одобрите ответы в «Диалогах», и агент забронирует окна.</div>`}
+ ${cn.length?`<div class="sec"><h3>Отменённые</h3><span>${cn.length}</span></div><div class="card" style="overflow:hidden">${cn.map(x=>`<div class="appr"><span class="cb"><b>${esc(x.c.co)}</b><span>${dS(x.e.d)}, ${x.e.t} · отменена</span></span><button class="btn s sm" data-a="exrestore" data-id="${x.c.id}">Вернуть</button></div>`).join('')}</div>`:''}
+ ${foot()}`;
+}
+function exHtml(id){
+ const c=C(id),e=S.ex[id];if(!e)return '<div class="empty">Экскурсия снята.</div>';
+ const st=e.st,s=S.co[id];
+ const sec=(h,a)=>`<h5>${h}</h5><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ const when=e.d<0?'Пт, 11 декабря':dL(e.d);
+ let acts='';
+ if(st==='plan'){
+  acts=`${e.d<=0?`<div class="btns"><button class="btn ok" data-a="exdone" data-id="${id}">${ic(P.check,15,2.6)} Состоялась</button><button class="btn d" data-a="exns" data-id="${id}">Не пришёл</button></div>`:`<p style="font-size:12.5px;color:var(--sub)">Итог («Состоялась» или «Не пришёл») отмечается в день экскурсии.</p>`}
+  <div class="btns"><button class="btn s" data-a="resch" data-id="${id}">${ic(P.swap,15,2)} Перенести</button><button class="btn q" data-a="excancel" data-id="${id}">${ic(P.x,15,2)} Отменить</button></div>`;
+ }else if(st==='done'){
+  acts=`<div class="btns">${s.st>=5?`<button class="btn q" data-a="unpaid" data-id="${id}">${ic(P.undo,14,2.2)} Снять отметку об оплате</button>`:`<button class="btn ok" data-a="paid" data-id="${id}">${ic(P.rub,15,2.4)} Оплатили</button>`}<button class="btn q" data-a="exundo" data-id="${id}">${ic(P.undo,14,2.2)} Вернуть в план</button></div>`;
+ }else if(st==='noshow'){
+  acts=`<div class="btns"><button class="btn s" data-a="resch" data-id="${id}">${ic(P.swap,15,2)} Назначить новое окно</button>${c.noshow?'':`<button class="btn q" data-a="exundo" data-id="${id}">${ic(P.undo,14,2.2)} Отменить неявку</button>`}</div>`;
+ }else acts=`<div class="btns"><button class="btn p" data-a="exrestore" data-id="${id}">Вернуть экскурсию</button></div>`;
+ return `<div class="doc"><div class="docmeta">${niTag(c.ni)}${st==='done'?tag('g','Состоялась'):st==='noshow'?tag('r','Не пришёл'):st==='cancel'?tag('','Отменена'):tag('b','Запланирована')}${s.st>=4?stg(s.st):''}<span class="tg">бриф агента · ${NOW}</span></div>
+ <h2 style="font-size:20px;line-height:25px;margin-top:6px">${esc(c.co)}</h2><p style="color:var(--sub)">${NI[c.ni].t} · ${esc(c.city)} · вымышленная компания</p>
+ <table style="margin-top:8px"><tr><td>Когда</td><td>${when}, ${e.t} мск · 30 мин</td></tr><tr><td>С кем</td><td>${esc(c.who)}, ${esc(c.role)}</td></tr><tr><td>Масштаб</td><td>${esc(c.obj)} · ${esc(c.br)}</td></tr><tr><td>Чем работают</td><td>${esc(c.tools)}</td></tr><tr><td>Откуда лид</td><td>${SG[c.sig].t}</td></tr></table>
+ <h5>Действия</h5>${acts}
+ ${sec('Боли',c.pains||[])}
+ ${sec('Что показать на их сметах',c.show||[])}
+ ${sec('Возражения и ответы',c.objs||[])}
+ <h5>Смета клиента</h5><p>${e.sm==='got'?'Смета получена и загружена в демо-кабинет.':e.sm==='req'?'Запрос отправлен: «Пришлите смету одного текущего объекта в Excel — покажем систему на ней».':'Сметы пока нет. Экскурсия на своих сметах конвертирует лучше — запросите заранее.'}</p>
+ ${e.sm!=='got'&&st==='plan'?`<div class="btns">${e.sm==='req'?`<button class="btn q sm" data-a="smun" data-id="${id}">${ic(P.undo,14,2.2)} Отозвать запрос</button>`:`<button class="btn ${CH[c.ch].b} sm" data-a="smreq" data-id="${id}">${ic(P.send,14,2.2,'#fff')} Запросить смету в ${CH[c.ch].n}</button>`}</div>`:''}
+ ${st==='plan'?`<h5>Напоминания клиенту</h5><p>${e.rem?'Включены: за день и за 2 часа, со ссылкой на встречу.':'Выключены — клиент не получит напоминаний.'}</p><div class="btns"><button class="btn ${e.rem?'q':'s'} sm" data-a="rem" data-id="${id}">${ic(P.bell,14,2.2)} ${e.rem?'Выключить напоминания':'Включить напоминания'}</button></div>`:''}
+ ${c.k==='dlg'?`<div class="btns"><button class="btn q sm" data-a="dlg" data-id="${id}">${ic(P.dialogs,14,2)} Переписка</button></div>`:''}</div>`;
+}
+function reschHtml(id){
+ const c=C(id),e=S.ex[id],fs=freeSlots(id,0,1);
+ const groups=[...new Set(fs.map(s=>s.d))].slice(0,6);
+ return `<p style="font-size:13px;color:var(--sub);margin-bottom:6px">${esc(c.co)} · сейчас: ${e.d<0?'пт 11.12':dS(e.d)}, ${e.t}. Выберите свободное окно эксперта — агент отправит клиенту новое приглашение.${S.rec.R1?' Утренние окна подсвечены по рекомендации агента.':''}</p>
+ ${groups.map(d=>`<div class="dayh">${dL(d)}</div><div class="slots">${TIMES.map(t=>{const cur=e.d===d&&e.t===t;const fr=!busy(d,t,id);if(!fr&&!cur)return '';return `<button class="${cur?'cur':''} ${S.rec.R1&&t<'13:00'&&!cur?'rc':''}" ${cur?'disabled':`data-a="mv" data-id="${id}" data-k="${d}|${t}"`}><b>${t}</b>${cur?'текущее':S.rec.R1&&t<'13:00'?'утро':'свободно'}</button>`}).join('')}</div>`).join('')}`;
+}
+
+/* ===================== ВОРОНКА ===================== */
+function vFunnel(){
+ const sc=stageCounts(),ss=srcStats(),ni=niStats();
+ const sk=Object.keys(SG).filter(k=>ss[k].n);
+ const best=sk.filter(k=>ss[k].n>=5).sort((a,b)=>ss[b].e/ss[b].n-ss[a].e/ss[a].n)[0];
+ const mx=Math.sqrt(sc[0]);
+ const nTot=Object.values(ni).reduce((a,b)=>a+b,0);
+ const recOn=RECS.filter(r=>S.rec[r.id]).length;
+ const exW=weekEx(0).length,doneW=exList().filter(x=>x.e.st==='done').length,paidW=CO.filter(c=>S.co[c.id].st>=5).length;
+ const sentW=CO.filter(c=>c.k==='lead'&&exists(c)&&S.co[c.id].sent).length;
+ return `${head(`<span class="pill">${pct(sc[3]/sc[1]*100)} касание → экскурсия</span>`)}
+ <h1>Воронка<small>Отчёт для Стаса · 16 ноя – 14 дек</small></h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} Главное за 4 недели</div><div class="m">Агент нашёл <b>${sc[0]}</b> компаний, написал <b>${sc[1]}</b>, в диалог вышли <b>${sc[2]}</b>, до экскурсии дошли <b>${sc[3]}</b>. Лучше всего конвертирует сигнал <b>«${SG[best].t}»</b>: ${pct(ss[best].e/ss[best].n*100)} лидов доходят до экскурсии. Менеджер тратит время только на экскурсии — поиск, первые касания и ответы на возражения делает агент.</div></div>
+ <div class="sec"><h3>Этапы</h3><span>конверсия из предыдущего</span></div>
+ <div class="card pad mb"><div class="fn">${sc.map((v,i)=>{const w=Math.max(8,Math.sqrt(v)/mx*100);return `<div class="fnr"><span class="l">${ST[i]}<small>${['радар','касание','ответили','30 минут','после экскурсии','клиент'][i]}</small></span><span class="b"><i style="width:${w}%;background:${STC[i]}"></i><em class="${i===0?'dk':''}">${v}</em></span><span class="c">${i?pct(v/sc[i-1]*100):''}</span></div>`}).join('')}</div>
+  <div class="note">Цифры за 4 недели — демонстрационные; живые карточки демо меняют их сразу: одобрите ответ «ЛесДом Строй» — и «Экскурсия» вырастет.</div></div>
+ <div class="sec"><h3>Какие сигналы продают</h3><span>${sk.length} источников</span></div>
+ <div class="card pad mb"><table class="st"><tr><th>Сигнал</th><th>Лидов</th><th>Ответ</th><th>Экск.</th><th>Опл.</th></tr>
+  ${sk.sort((a,b)=>ss[b].e/ss[b].n-ss[a].e/ss[a].n).map(k=>{const x=ss[k];return `<tr class="${k===best?'best':''}"><td>${SG[k].t}${k==='avito'?'<span class="nw">новый</span>':''}<small>${SG[k].s}</small></td><td>${x.n}</td><td>${x.n<5?'—':pct(x.r/x.n*100)}</td><td>${x.n<5?'—':pct(x.e/x.n*100)}</td><td>${x.p}</td></tr>`}).join('')}</table></div>
+ <div class="sec"><h3>Ниши</h3><span>доля лидов</span></div>
+ <div class="card pad mb"><div class="bar">${Object.keys(NI).map(k=>`<div style="flex:${ni[k]};background:${NI[k].c}"></div>`).join('')}</div><div class="legend">${Object.keys(NI).map(k=>`<div class="lg"><i style="background:${NI[k].c}"></i><span>${NI[k].t}</span><b>${pct(ni[k]/nTot*100)}</b></div>`).join('')}</div></div>
+ <div class="sec"><h3>Рекомендации агента</h3><span>${recOn?'применено '+recOn+' из '+RECS.length:RECS.length}</span></div>
+ ${RECS.map(r=>{const on=S.rec[r.id];return `<div class="card rec ${on?'on':''}"><b>${on?ic(P.check,15,2.6,'#1F9D55')+' ':''}${r.t}</b><p>${r.p}</p><div class="ev">${ic(on?P.check:P.trend,14,2.4,on?'#1F9D55':'#0A7FC2')}<span style="${on?'':'color:#0B5F91'}">${on?'Применено. ':'Что изменится: '}${r.ev}</span></div><div class="btns">${on?`<button class="btn q sm" data-a="unrec" data-id="${r.id}">${ic(P.undo,14,2.2)} Отменить</button>`:`<button class="btn p sm" data-a="rec" data-id="${r.id}">Применить</button>`}</div></div>`}).join('')}
+ <div class="sec"><h3>Отчёт недели</h3><span>${S.rep?'отправлен':'черновик'}</span></div>
+ <div class="card pad"><div class="doc"><p><b>Стас, итоги недели внешнего отдела продаж:</b></p><ul style="margin-top:4px">
+  <li>Новые компании по сигналам: ${newLeads().length+sentW} (написали ${sentW}).</li>
+  <li>Экскурсий на этой неделе: ${exW}${doneW?`, проведено ${doneW}`:''}${paidW?`, оплат: ${paidW}`:''}.</li>
+  <li>Лучший сигнал: «${SG[best].t}» — ${pct(ss[best].e/ss[best].n*100)} до экскурсии.</li>
+  <li>Возражения недели: «у нас Битрикс», «прорабы не будут», «дорого», «нет времени» — ответы агент строит на аргументах с сайта.</li>
+  <li>Рекомендаций применено: ${recOn} из ${RECS.length}.</li></ul></div>
+  <div class="btns">${S.rep?`<button class="btn q" data-a="unrep">${ic(P.undo,14,2.2)} Отозвать отчёт</button>`:`<button class="btn tgm" data-a="rep">${ic(P.send,15,2.2,'#fff')} Отправить Стасу в Telegram</button>`}</div>
+  ${S.rep?`<div class="note">✓✓ Отправлено в Telegram · ${NOW}. Следующий отчёт агент соберёт в понедельник утром.</div>`:''}</div>
+ ${foot()}`;
+}
+
+/* ===================== ЛИСТЫ ===================== */
+function profHtml(){
+ const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+ return `<div class="doc"><p style="color:var(--sub)">Агент пишет и отвечает только тем, что опубликовано на сайте. Чего на сайте нет (например, тарифов), агент не обещает — передаёт эксперту.</p>
+ <h5>Позиционирование ${src()}</h5><p>Система управления строительством и ремонтом, которую сотрудники не саботируют. Заполнять ничего не нужно: прораб говорит голосом в Telegram, ИИ-помощник Кузьмич сам вносит данные.</p>
+ <h5>Ниши ${src()}</h5><p>ИЖС, отделка, инженерия, общестрой.</p>
+ <h5>Контур ${src()}</h5><ul><li>CRM и продажи · сметы · объекты (график работ, план-факт) · снабжение · технадзор и качество · финансы</li><li>Смета из Excel — за минуту; график работ из сметы ИИ строит за 2 минуты</li><li>Цены Петровича, Лемана Про, Сатурна и ВсеИнструментов обновляются ежедневно</li></ul>
+ <h5>Ответы на возражения ${src()}</h5><table class="kt">
+  ${row('«Сотрудники не будут заполнять»','Здесь заполнять нечего: 15 секунд голосом в Telegram')}
+  ${row('«А если ИИ ошибётся?»','Каждая команда подтверждается человеком; резервная копия перед изменением, откат одной командой, копии 60 дней')}
+  ${row('«Чем лучше CRM + таблиц?»','CRM закрывает продажи, здесь весь контур, данные связаны')}
+  ${row('«Внедрение — месяцы мучений»','Под ключ: бизнес-аналитик по стройке; со стороны клиента 1 пункт — добавить Кузьмича')}
+  ${row('«Отраслевая CRM — 2–5 млн ₽»','Даже за эти деньги сотрудники саботируют; здесь учиться нечему')}</table>
+ <h5>Экскурсия ${src()}</h5><p>30 минут, на сметах и объектах клиента. Эксперт разбирает процессы, показывает сервис и присылает дорожную карту автоматизации — она остаётся у клиента независимо от решения.</p>
+ <h5>Доверие ${src('systemon.ru/about')}</h5><p>Станислав Гаспарян: своя строительная компания (ремонт в 6 городах, 250+ бригад), 70+ консалтинговых проектов в стройке, 9 лет разработки вместе с IT-директором Михаилом Антуфьевым.</p></div>`;
+}
+const QS=[
+ {q:'Кому написать первым сегодня?',a:()=>{const l=newLeads().sort((a,b)=>b.sc-a.sc)[0];return l?`<b>${esc(l.co)}</b>, ${esc(l.city)} — совпадение ${l.sc}/100. Сигнал: ${esc(l.sigT)}. Черновик в ${CH[l.ch].n} готов.`:'Все новые компании уже получили первое сообщение. Следующая партия — завтра утром.'},go:()=>{const l=newLeads().sort((a,b)=>b.sc-a.sc)[0];return l?['lead',l.id]:['tab','leads']}},
+ {q:'Что ответить на «у нас Битрикс»?',a:()=>'CRM закрывает продажи, а «Включи систему» — весь контур: продажи, объекты с графиками, сметы, снабжение, технадзор и финансы, данные связаны. Внедрение под ключ, данные из CRM переносим сами. И главный крючок: дорожная карта после экскурсии остаётся у клиента. '+src(),go:()=>['dlg','D2']},
+ {q:'Какие сигналы лучше всего доводят до экскурсии?',a:()=>{const ss=srcStats();const k=Object.keys(SG).filter(k=>ss[k].n>=5).sort((a,b)=>ss[b].e/ss[b].n-ss[a].e/ss[a].n);return `1) «${SG[k[0]].t}» — ${pct(ss[k[0]].e/ss[k[0]].n*100)}; 2) «${SG[k[1]].t}» — ${pct(ss[k[1]].e/ss[k[1]].n*100)}. Слабее всего — «${SG[k[k.length-1]].t}». Компании, которые жалуются на кнопки в CRM, уже знают боль — им нужен только Кузьмич.`},go:()=>['tab','funnel']},
+ {q:'Как загружен эксперт на неделе?',a:()=>{const w=weekEx(0);return `${pl(w.length,['экскурсия','экскурсии','экскурсий'])} на этой неделе, свободно ${pl(freeSlots(null).filter(s=>s.d<5).length,['окно','окна','окон'])}. ${nsPend().length?'Одна неявка ждёт письма с новым окном.':'Неявок без ответа нет.'}`},go:()=>['tab','ex']},
+ {q:'Что агент знает о «Включи систему»?',a:()=>'Только то, что на сайте: Кузьмич в Telegram, шесть модулей в одной базе, внедрение под ключ, экскурсия 30 минут с дорожной картой, ответы на пять типовых вопросов. Тарифов на сайте нет — цену агент не называет.',go:()=>['prof','']}
+];
+function askHtml(){
+ return `<p style="font-size:13px;color:var(--sub);margin-bottom:10px">Агент отвечает по лидам, диалогам, календарю и материалам сайта.</p><div class="qa">${QS.map((q,i)=>`<button class="qq ${UI.q===i?'on':''}" data-a="q" data-id="${i}">${ic(P.spark,16,2.2)} ${q.q}</button>${UI.q===i?`<div class="answer">${q.a()}<div class="btns"><button class="btn s sm" data-a="qgo" data-id="${i}">Открыть ›</button></div></div>`:''}`).join('')}</div>
+ <div class="btns" style="margin-top:14px"><button class="btn q" data-a="prof">${ic(P.book,16,2.2)} Что агент знает о продукте</button></div>`;
+}
+function renderSheet(){
+ const sh=document.getElementById('sheet'),bg=document.getElementById('sheetbg');
+ if(!UI.sheet){sh.classList.remove('show');bg.classList.remove('show');sh.setAttribute('aria-hidden','true');return}
+ const k=UI.sheet.k,id=UI.sheet.id;
+ const ttl={ask:'Спросить агента',prof:'База знаний агента',ex:'Бриф к экскурсии',resch:'Перенести экскурсию'}[k];
+ const body={ask:askHtml,prof:profHtml,ex:()=>exHtml(id),resch:()=>reschHtml(id)}[k]();
+ const sb=sh.querySelector('.sb'),keep=sb&&sh.dataset.k===k+id?sb.scrollTop:0;
+ sh.innerHTML=`<div class="grab"></div><div class="sh"><h3>${ttl}</h3><button data-a="closeSheet">Закрыть</button></div><div class="sb">${body}</div>`;
+ sh.dataset.k=k+id;sh.querySelector('.sb').scrollTop=keep;
+ sh.removeAttribute('aria-hidden');
+ requestAnimationFrame(()=>{sh.classList.add('show');bg.classList.add('show')});
+}
+
+/* ===================== render ===================== */
+let lastView='';
+function render(){
+ const scr=document.getElementById('scr'),n=S.nav,d=n.d;
+ const vk=n.tab+(d?d.k+d.id:'');
+ const keep=vk===lastView?scr.scrollTop:0;
+ let h;
+ if(d)h=d.k==='lead'?vLead(d.id):vDlg(d.id);
+ else h={today:vToday,leads:vLeads,dialogs:vDialogs,ex:vEx,funnel:vFunnel}[n.tab]();
+ scr.innerHTML=h;scr.scrollTop=keep;lastView=vk;document.getElementById('phone').scrollTop=0;
+ renderTabs();renderSheet();UI.pop=null;
+ save();
+}
+
+/* ===================== toast & undo ===================== */
+let tt,undoFn=null;
+function toast(m,u){
+ const el=document.getElementById('toast');document.getElementById('toastTx').textContent=m;
+ undoFn=u||null;const b=document.getElementById('toastUndo');b.textContent='Отменить';b.style.display=u?'':'none';
+ el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>{el.classList.remove('show');undoFn=null},u?5000:2600);
+}
+const hideToast=()=>{document.getElementById('toast').classList.remove('show');undoFn=null};
+
+/* ===================== actions ===================== */
+function go(tab,d){S.nav={tab,d:d||null};UI.edit=null;UI.sheet=null;UI.q=null;lastView='';render();document.getElementById('scr').focus({preventScroll:true})}
+const openSheet=(k,id)=>{UI.sheet={k,id};renderSheet()};
+function lsend(id,silent){const s=S.co[id],c=C(id);if(s.sent)return;s.sent=true;s.at=NOW;s.st=Math.max(s.st,1);UI.edit=null;
+ addTask('tl_'+id,{t:'Второе касание: '+c.co,s:'если нет ответа — агент подготовит черновик',d:'чт, 17 дек',co:id});render();
+ if(!silent)toast('Отправлено: '+c.who+' · '+CH[c.ch].n,()=>lunsend(id,true))}
+function lunsend(id,silent){const s=S.co[id];if(!s.sent)return;s.sent=false;s.at=null;s.st=0;rmTask('tl_'+id);render();if(silent===true)hideToast();else toast('Сообщение отозвано, черновик снова ждёт одобрения')}
+function dsend(id,silent){const c=C(id),s=S.co[id];if(s.sent)return;s.sent=true;s.at=NOW;UI.edit=null;
+ if(c.agree){s.st=3;S.ex[id]={d:c.agree.d,t:c.agree.t,st:'plan',rem:true,sm:'req',ns:false,nsAt:null,prev:null};UI.pop=id;addTask('tx_'+id,{t:'Экскурсия: '+c.co+', '+dS(c.agree.d)+' '+c.agree.t,s:'бриф готов, смету запросили',d:dS(c.agree.d),co:id})}
+ else if(id==='D2')addTask('td_D2',{t:'Второе касание: «Мастер Отделки»',s:'если нет ответа до четверга',d:'чт, 17 дек',co:id});
+ else if(id==='D3')addTask('td_D3',{t:'«СтройДвор»: 15-секундное видео с Кузьмичом',s:'если нет ответа до пятницы',d:'пт, 18 дек',co:id});
+ else if(id==='D4')addTask('td_D4',{t:'Расчёт для «ИнжТехСистем» под 16 объектов',s:'передать эксперту до экскурсии',d:'ср, 16 дек',co:id});
+ else if(id==='D5')addTask('td_D5',{t:'Написать «Каркас-Дому» после праздников',s:'агент напомнит и подготовит текст',d:'12 янв',co:id});
+ render();
+ if(!silent)toast(c.agree?'Отправлено. Экскурсия '+dS(c.agree.d)+', '+c.agree.t+' — в календаре':'Ответ отправлен: '+c.who,()=>dunsend(id,true))}
+function dunsend(id,silent){const c=C(id),s=S.co[id];if(!s.sent)return;s.sent=false;s.at=null;
+ if(c.agree){s.st=2;delete S.ex[id];rmTask('tx_'+id);if(UI.sheet&&UI.sheet.id===id)UI.sheet=null}
+ rmTask('td_'+id);render();if(silent===true)hideToast();else toast(c.agree?'Ответ отозван, бронь экскурсии снята':'Ответ отозван, черновик снова ждёт одобрения')}
+function nsend(id,silent){const e=S.ex[id],c=C(id);if(!e||e.ns)return;e.ns=true;e.nsAt=NOW;UI.edit=null;addTask('tn_'+id,{t:'Ждём выбор окна: '+c.co,s:'через 2 дня без ответа — звонок эксперта',d:'ср, 16 дек',co:id});render();if(!silent)toast('Письмо с новым окном отправлено: '+c.who,()=>nsunsend(id,true))}
+function nsunsend(id,silent){const e=S.ex[id];if(!e||!e.ns)return;e.ns=false;e.nsAt=null;rmTask('tn_'+id);render();if(silent===true)hideToast();else toast('Письмо отозвано')}
+const setEx=(id,f,msg,undo)=>{const prev=JSON.parse(JSON.stringify(S.ex[id])),ps=S.co[id].st;f(S.ex[id]);render();toast(msg,undo===false?null:()=>{S.ex[id]=prev;S.co[id].st=ps;render()})};
+const A={
+ tab:id=>go(id),
+ lead:id=>go('leads',{k:'lead',id}),
+ dlg:id=>go('dialogs',{k:'dlg',id}),
+ exs:id=>openSheet('ex',id),
+ ls:id=>{S.ls=id;render()},
+ lf:id=>{S.lf=id;render()},
+ wk:id=>{S.wk=+id;render()},
+ lsend:id=>lsend(id),
+ lunsend:id=>lunsend(id),
+ dsend:id=>dsend(id),
+ dunsend:id=>dunsend(id),
+ nsend:id=>nsend(id),
+ nsunsend:id=>nsunsend(id),
+ edit:id=>{UI.edit=id;render();const e=document.getElementById('ed');if(e){e.focus();e.setSelectionRange(0,0)}},
+ cancelEd:()=>{UI.edit=null;render()},
+ saveEd:id=>{const v=document.getElementById('ed').value,prev=S.txt[id];UI.edit=null;delete S.txt[id];if(v.trim()!==curDraft(id).trim())S.txt[id]=v;render();toast('Черновик сохранён',()=>{if(prev==null)delete S.txt[id];else S.txt[id]=prev;render()})},
+ resetEd:id=>{const prev=S.txt[id];delete S.txt[id];render();toast('Возвращён текст агента',()=>{S.txt[id]=prev;render()})},
+ task:id=>{const k=S.tasks.find(x=>x.id===id);if(k){k.done=!k.done;render()}},
+ ldis:id=>{S.co[id].dis=true;render();toast('Компания скрыта: не подходит',()=>{S.co[id].dis=false;render()})},
+ lres:id=>{S.co[id].dis=false;render();toast('Компания возвращена в работу')},
+ exdone:id=>{const ps=S.co[id].st;S.ex[id].st='done';S.co[id].st=Math.max(ps,4);addTask('tr_'+id,{t:'Отправить дорожную карту: '+C(id).co,s:'агент собрал черновик по итогам экскурсии',d:'сегодня',co:id});render();toast('Экскурсия состоялась → «Дорожная карта»',()=>{S.ex[id].st='plan';S.co[id].st=ps;rmTask('tr_'+id);render()})},
+ exns:id=>setEx(id,e=>{e.st='noshow';e.ns=false},'Отмечено: не пришёл. Письмо с новым окном — в «Экскурсиях»'),
+ exundo:id=>{const prev=JSON.parse(JSON.stringify(S.ex[id])),ps=S.co[id].st;const e=S.ex[id];e.st='plan';e.ns=false;S.co[id].st=3;rmTask('tr_'+id);rmTask('tn_'+id);render();toast('Экскурсия снова в плане',()=>{S.ex[id]=prev;S.co[id].st=ps;render()})},
+ paid:id=>setEx(id,()=>{S.co[id].st=5},'Оплата отмечена — воронка обновлена'),
+ unpaid:id=>setEx(id,()=>{S.co[id].st=4},'Отметка об оплате снята',false),
+ excancel:id=>{const prev=JSON.parse(JSON.stringify(S.ex[id])),ps=S.co[id].st;S.ex[id].st='cancel';S.co[id].st=2;UI.sheet=null;render();toast('Экскурсия отменена, клиент получит уведомление',()=>{S.ex[id]=prev;S.co[id].st=ps;render()})},
+ exrestore:id=>{const e=S.ex[id];if(busy(e.d,e.t,id)){const f=freeSlots(id,1)[0];e.d=f.d;e.t=f.t}e.st='plan';S.co[id].st=3;UI.pop=id;render();toast('Экскурсия возвращена: '+dS(e.d)+', '+e.t)},
+ resch:id=>openSheet('resch',id),
+ mv:(id,el)=>{const [d,t]=el.dataset.k.split('|'),e=S.ex[id],prev={d:e.d,t:e.t,st:e.st,ns:e.ns},ps=S.co[id].st;e.d=+d;e.t=t;if(e.st==='noshow'){e.st='plan';e.ns=true;S.co[id].st=3}UI.pop=id;UI.sheet={k:'ex',id};render();toast('Перенесено на '+dS(+d)+', '+t+' — клиенту ушло приглашение',()=>{Object.assign(e,prev);S.co[id].st=ps;render()})},
+ smreq:id=>{S.ex[id].sm='req';render();toast('Запрос сметы отправлен: '+C(id).who,()=>{S.ex[id].sm='none';render()})},
+ smun:id=>{S.ex[id].sm='none';render();toast('Запрос сметы отозван')},
+ rem:id=>{const e=S.ex[id];e.rem=!e.rem;render();toast(e.rem?'Напоминания включены':'Напоминания выключены',()=>{e.rem=!e.rem;render()})},
+ rec:id=>{S.rec[id]=true;if(id==='R1'){const e=S.ex.E4;if(e&&e.st==='plan'&&e.d===4&&e.t==='15:00'&&!busy(4,'11:30','E4')){e.t='11:30';S.rec._r1m=true}}render();toast('Рекомендация применена',()=>A.unrec(id,true))},
+ unrec:(id,silent)=>{S.rec[id]=false;if(id==='R1'&&S.rec._r1m){const e=S.ex.E4;if(e&&e.t==='11:30'&&!busy(4,'15:00','E4'))e.t='15:00';S.rec._r1m=false}if(id==='R3'){const s=S.co.L8;if(s.sent){s.sent=false;s.st=0;rmTask('tl_L8')}if(S.nav.d&&S.nav.d.id==='L8')S.nav.d=null}render();if(silent===true)hideToast();else toast('Рекомендация отменена')},
+ rep:()=>{S.rep=true;render();toast('Отчёт отправлен Стасу в Telegram',()=>{S.rep=false;render()})},
+ unrep:()=>{S.rep=false;render();toast('Отчёт отозван')},
+ closeSheet:()=>{UI.sheet=null;UI.q=null;renderSheet()},
+ ask:()=>openSheet('ask'),
+ prof:()=>openSheet('prof'),
+ q:id=>{UI.q=UI.q===+id?null:+id;renderSheet()},
+ qgo:id=>{const [k,x]=QS[+id].go();UI.q=null;if(k==='prof'){openSheet('prof');return}UI.sheet=null;if(k==='tab')go(x);else A[k](x)},
+ undo:()=>{const f=undoFn;hideToast();if(f)f()},
+ reset:()=>{try{localStorage.removeItem(KEY)}catch(e){}S=fresh();UI.edit=null;UI.sheet=null;UI.q=null;lastView='';render();toast('Демо сброшено к утру понедельника')}
+};
+document.getElementById('phone').addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
+ const f=A[b.dataset.a];if(f){e.preventDefault();f(b.dataset.id,b)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.sheet)A.closeSheet()});
+render();
+</script>
+</body>
+</html>
