@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pult AI Agent: продажи апарт-отелей (демо)</title>
+<style>
+:root{
+  --accent:#0E6B62; --a2:#0A4F49; --soft:#E4F2F0; --wa:#25D366; --tg:#229ED9;
+  --bg:#F2F2F7; --card:#fff; --text:#111114; --sub:#6B6B73; --line:rgba(60,60,67,.12);
+  --red:#D8443A; --amber:#B45309; --gold:#C8963E;
+  --sh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:var(--font);color:var(--text);background:#fff}
+body{display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+.phone{position:relative;width:390px;max-width:100%;height:100dvh;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:500px) and (min-height:700px){
+  body{background:#dfe3ea}
+  .phone{height:min(844px,calc(100dvh - 40px));border-radius:44px;box-shadow:0 0 0 10px #15161a,0 30px 80px rgba(0,0,0,.35)}
+}
+.status{height:44px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:15px;font-weight:600;background:#fff}
+.status .r{display:flex;gap:6px;align-items:center}
+.screen{display:none;flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 120px;background:#fff;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{display:block}
+.brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--sub);padding-top:4px;white-space:nowrap}
+.brand small{font-size:11px;font-weight:600;color:#9a9aa2;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand .sp{flex:1}
+.logo{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,var(--accent),var(--a2));display:grid;place-items:center;flex:none}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 9px;border-radius:99px;flex:none}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--wa)}
+h1{font-size:30px;line-height:36px;font-weight:800;letter-spacing:-.02em;margin:6px 0 12px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line);margin-bottom:10px}
+.pad{padding:12px 14px}
+.aicard{background:linear-gradient(135deg,var(--accent),var(--a2));color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 10px 24px rgba(14,107,98,.28);margin-bottom:12px}
+.aicard .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;opacity:.9;margin-bottom:6px}
+.aicard .m{font-size:15px;line-height:21px;font-weight:600}
+.aicard .m b{font-weight:800}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:14px 2px 6px}
+.sec h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.sec span{font-size:13px;color:var(--sub);font-weight:500;text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
+.kpis div{min-width:0}
+.kpis b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:25px}
+.kpis span{font-size:11.5px;color:var(--sub);display:block;line-height:14px}
+.dec{padding:12px 14px;border-bottom:1px solid var(--line)}
+.dec:last-child{border-bottom:0}
+.dec .who{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:5px}
+.dec .who.r{color:var(--red)}
+.dec .q{font-size:14.5px;font-weight:600;line-height:20px}
+.dec .q small{display:block;font-size:13px;color:#4a4a50;font-weight:500;margin-top:5px;line-height:18px;background:#F6F7F8;border-radius:12px;padding:8px 10px}
+.btns{display:flex;gap:8px;margin-top:9px}
+.btn{flex:1;padding:11px 8px;border-radius:13px;font-size:14.5px;font-weight:700;text-align:center;min-width:0}
+.btn.p{background:var(--accent);color:#fff;flex:1.6}
+.btn.s{background:#fff;color:var(--accent);border:1px solid rgba(14,107,98,.35)}
+.btn.done{background:var(--soft);color:var(--a2)}
+.btn.warn{background:var(--red);color:#fff;flex:1.6}
+.seg{display:flex;background:rgba(118,118,128,.14);border-radius:10px;padding:2px;margin:2px 0 8px}
+.seg button{flex:1;padding:7px 4px;border-radius:8px;font-size:13px;font-weight:600;color:#333;text-align:center}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.flow{display:flex;align-items:stretch;gap:6px;margin-top:4px}
+.flow div{flex:1;min-width:0;border-radius:12px;padding:9px 8px;background:#F6F7F8;font-size:12px;line-height:16px;color:#3a3a3f}
+.flow div b{display:block;font-size:12.5px;color:var(--text);margin-bottom:2px}
+.flow div.in{background:var(--soft);color:var(--a2)}
+.flow div.out{background:#FFF3D6;color:#7A4A06}
+.note{font-size:12.5px;line-height:17px;color:var(--sub);margin-top:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 13px;border-radius:99px;background:#F2F2F7;font-size:13.5px;font-weight:600;color:#3a3a3f;white-space:nowrap}
+.chip.on{background:var(--accent);color:#fff}
+.chip b{font-weight:800;opacity:.75;margin-left:4px}
+.row{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);width:100%}
+.row:last-child{border-bottom:0}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.rb{flex:1;min-width:0}
+.rb b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb span{display:block;font-size:12.5px;color:var(--sub);line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb i.tagx{font-style:normal;margin-top:5px}
+.rb span.w2{white-space:normal;color:#3a3a3f}
+.row{align-items:flex-start}
+.rr{flex:none;text-align:right}
+.rr b{display:block;font-size:14px;font-weight:800;white-space:nowrap}
+.tagx{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:#FFF3D6;color:var(--amber);white-space:nowrap}
+.tagx.g{background:var(--soft);color:var(--a2)}.tagx.r{background:#FFE5E3;color:#C62A21}.tagx.n{background:#F2F2F7;color:#5a5a62}
+.hb{margin-top:10px}
+.hb .l{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:600}
+.hb .l span{color:var(--sub);font-weight:500;font-size:12.5px;text-align:right;white-space:nowrap}
+.hb .tr{height:9px;border-radius:5px;background:#EEF0EF;margin-top:5px;position:relative;overflow:hidden}
+.hb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--accent);transition:width .3s}
+.big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:34px}
+.sub{font-size:13px;color:var(--sub);line-height:18px}
+.step{display:flex;align-items:center;gap:10px;margin-top:10px}
+.step button{width:38px;height:38px;border-radius:12px;background:#F2F2F7;font-size:22px;font-weight:700;text-align:center;line-height:38px;color:var(--accent)}
+.step b{font-size:22px;font-weight:800;min-width:34px;text-align:center}
+.step span{font-size:12.5px;color:var(--sub);line-height:16px;flex:1}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.nums div{border-radius:10px;background:#F6F7F8;padding:7px 2px;text-align:center;font-size:11px;color:var(--sub);line-height:14px}
+.nums div b{display:block;font-size:13px;color:var(--text)}
+.nums div.w{background:#FFF3D6;color:#7A4A06}.nums div.w b{color:#7A4A06}
+.nums div.off b{color:#9a9aa2}
+.var{display:block;width:100%;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+.var.on{border-color:var(--accent);background:#F3FAF9}
+.var .h{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:var(--sub)}
+.var.on .h{color:var(--accent)}
+.var p{font-size:13.5px;line-height:19px;margin-top:5px;color:#2a2a2e}
+.sw{flex:none;width:51px;height:31px;border-radius:16px;background:#E5E5EA;position:relative;transition:.2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:.2s}
+.sw.on{background:#34C759}.sw.on::after{left:22px}
+.stages{display:flex;gap:4px;margin:10px 0 2px}
+.stages i{flex:1;height:6px;border-radius:3px;background:#E5E5EA}
+.stages i.on{background:var(--accent)}
+.col h4{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);margin:14px 2px 6px}
+.col h4 span{font-weight:700;letter-spacing:0;text-transform:none}
+.empty{font-size:13px;color:#a0a0a8;padding:10px 14px}
+.cr{padding:12px 14px;border-bottom:1px solid var(--line)}
+.cr:last-child{border-bottom:0}
+.cr .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.cr .top b{font-size:15px;font-weight:700;min-width:0;line-height:20px}
+.cr .top .tagx{flex:none;margin-top:1px}
+.cr .mt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.cr .mt div{min-width:0}
+.cr .mt b{display:block;font-size:14.5px;font-weight:800}
+.cr .mt span{display:block;font-size:11px;color:var(--sub)}
+.cr .ai{display:flex;gap:7px;align-items:flex-start;background:#F6F7F8;border-radius:12px;padding:8px 10px;font-size:13px;line-height:18px;color:#3a3a3f;margin-top:8px}
+.cr .ai svg{flex:none;margin-top:2px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;padding:8px 6px 22px;display:flex;background:rgba(255,255,255,.97);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);z-index:5}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:#8E8E93;padding:4px 0;text-align:center}
+.tab svg{width:25px;height:25px}
+.tab.on{color:var(--accent)}
+.fab{position:absolute;right:12px;bottom:86px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--a2));display:grid;place-items:center;box-shadow:0 10px 24px rgba(14,107,98,.42);z-index:6}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(14,107,98,.22)}
+.toast{position:absolute;left:16px;right:16px;bottom:100px;z-index:40;background:rgba(28,28,30,.93);color:#fff;padding:13px 16px;border-radius:16px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateY(40px);opacity:0;transition:.3s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.toast.show{transform:none;opacity:1}
+.toast .ok{width:22px;height:22px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.38);z-index:20;opacity:0;pointer-events:none;transition:.25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;background:#fff;border-radius:24px 24px 0 0;z-index:21;transform:translateY(102%);transition:.3s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column}
+.sheet.on{transform:none}
+.sheet .grab{flex:none;width:38px;height:5px;border-radius:3px;background:#D1D1D6;margin:8px auto 4px}
+.sheet .sin{overflow-y:auto;padding:6px 16px 30px;scrollbar-width:none}
+.sheet .sin::-webkit-scrollbar{display:none}
+.sh{display:flex;gap:12px;align-items:center;margin:4px 0 10px}
+.sh h2{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:25px}
+.sh p{font-size:13px;color:var(--sub);margin-top:1px}
+.sh .x{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;background:#F2F2F7;display:grid;place-items:center;color:#6b6b73}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.fl div{background:#F6F7F8;border-radius:12px;padding:8px 10px;min-width:0}
+.fl span{display:block;font-size:11.5px;color:var(--sub)}
+.fl b{display:block;font-size:14px;font-weight:700;line-height:19px}
+.sumai{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:19px;color:var(--a2);font-weight:600;margin-bottom:10px}
+.sumai svg{flex:none;margin-top:2px}
+.thread{background:#ECE5DD;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.msg{max-width:86%;padding:7px 10px;border-radius:10px;font-size:13.5px;line-height:18.5px}
+.msg.in{align-self:flex-start;background:#fff}
+.msg.out{align-self:flex-end;background:#DCF8C6}
+.msg em{display:block;font-style:normal;font-size:11px;color:#7a7a80;margin-top:2px}
+.draft{border-radius:18px;padding:12px;background:linear-gradient(180deg,#EAF5F3,#F6FBFA);border:1.5px solid rgba(14,107,98,.4);margin-bottom:10px}
+.draft .h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.draft .tx{font-size:14px;line-height:19px;background:#fff;border-radius:13px;padding:9px 11px;border:1px solid var(--line)}
+.vc{display:block;width:100%;padding:12px 14px;border-radius:16px;background:#F6F7F8;font-size:14.5px;font-weight:600;line-height:20px;margin-bottom:8px}
+.vc small{display:block;font-size:12px;color:var(--sub);font-weight:500;margin-top:2px}
+.wave{display:flex;gap:4px;align-items:center;justify-content:center;height:46px;margin:6px 0}
+.wave i{width:4px;border-radius:2px;background:var(--accent);animation:wv 1s ease-in-out infinite}
+@keyframes wv{0%,100%{height:8px}50%{height:36px}}
+.ans{font-size:14.5px;line-height:21px;margin-bottom:10px}
+.ans b{font-weight:700}
+.demo{text-align:center;font-size:11px;color:#a0a0a8;margin:16px 0 0}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="status"><span>9:41</span><span class="r">
+    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#111"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#111"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#111" opacity=".4"/></svg>
+  </span></div>
+  <section class="screen" id="center"></section>
+  <section class="screen" id="base"></section>
+  <section class="screen" id="deals"></section>
+  <section class="screen" id="mkt"></section>
+  <section class="screen" id="inv"></section>
+  <button class="fab" data-act="voice" aria-label="Голосовая команда"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  <nav class="tabbar" id="tabbar"></nav>
+  <div class="scrim" id="scrim" data-act="close"></div>
+  <div class="sheet" id="sheet"><div class="grab"></div><div class="sin" id="sheetIn"></div></div>
+  <div class="toast" id="toast"><span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span id="toastTx"></span></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const N=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const U=v=>'$'+N(v);
+const ic=(p,s=24,sw=2,col='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const P={
+ center:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+ base:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6"/>',
+ deals:'<path d="M4 5h16l-6 7v6l-4 2v-8z"/>',
+ mkt:'<path d="M4 15V9l11-5v16L4 15zM15 8.500a4 4 0 0 1 0 7M7 15.500V20h3v-3.200"/>',
+ inv:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.200"/>',
+ spark:'<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ warn:'<path d="M12 4 2.500 20h19z"/><path d="M12 10v4.500M12 17.500v.1"/>',
+ mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+};
+const logo=`<span class="logo">${ic(P.spark,12,2.6,'#fff')}</span>`;
+const head=()=>`<div class="brand">${logo}<span>Pult AI Agent</span><small>апарт-отели</small><span class="sp"></span><span class="pill"><i class="dot"></i>ИИ на связи</span></div>`;
+const sec=(h,s)=>`<div class="sec"><h3>${h}</h3>${s?`<span>${s}</span>`:''}</div>`;
+const demo=()=>`<div class="demo">Демо-данные. Имена, цифры и переписка вымышлены.</div>`;
+const COL=['#0E6B62','#C8963E','#5B6ABF','#D8443A','#2E8B57','#8E5BB5','#3D7EA6'];
+const av=(n,i)=>`<span class="av" style="background:${COL[i%COL.length]}">${n.split(' ').map(w=>w[0]).join('').slice(0,2)}</span>`;
+
+/* ---------- state ---------- */
+const STAGES=['Ответил','Квалификация','Созвон с вами','Бронь','Расчёты','Договор'];
+const S={
+ tab:'center', contour:0, limit:10, running:true, variant:0, invSeg:'all', sheet:null, vstep:null,
+ acts:{reply:false,pay:false,mkt:false},
+ deals:[
+  {id:'d1',n:'Игорь Савельев',city:'Москва',src:'База 2022, Бали',budget:280000,lot:'2 лота, локация у океана',st:2,goal:'Доход от аренды и перепродажа на этапе сдачи',when:'Готов в январе',
+   sum:'Покупал виллу на Бали в 2022 году, рынок там встал, ищет новую локацию. Спросил про доходность, генподрядчика и порядок оплаты. Готов к созвону с собственником.',
+   chat:[['out','Игорь, добрый день! Это команда, с которой вы смотрели объекты на Бали. Мы теперь сами застройщики: апарт-отели в Аргентине, сейчас закрытый старт продаж. Рассказать коротко?','ИИ-агент, 10:02'],['in','Добрый. Аргентина? Неожиданно. Расскажите, какие цифры по доходности и кто строит','10:41'],['out','Строит местный генподрядчик с многолетней историей, у нас с ним контракт. Лоты продаются в собственность, управляет отельный оператор. Какой бюджет рассматриваете и что важнее: аренда или рост цены?','ИИ-агент, 10:42'],['in','До 300 тысяч, интересно и то и другое. Хочу поговорить с тем, кто принимает решения','11:15']],
+   draft:'Игорь, подключаю Алёну, она собственник проекта и сама ведёт первые сделки закрытого старта. Удобно завтра в 17:00 по Москве? Перед созвоном пришлю расчёт доходности по двум лотам у океана.'},
+  {id:'d2',n:'Тимур Ахметов',city:'Казань',src:'База 2022, Сочи',budget:420000,lot:'3 лота, локация в горах',st:3,goal:'Диверсификация, часть капитала вне России',when:'Бронь подтверждена',
+   sum:'После созвона с вами подтвердил бронь трёх лотов. Спрашивает, как перевести средства. Следующий шаг: передать команде расчётов.',
+   chat:[['in','Алёна, добрый день. Бронь подтверждаю, три лота как обсуждали','вчера, 19:20'],['out','Тимур, отлично, фиксирую три лота за вами. Договор бронирования пришлю сегодня.','Вы, 19:24'],['in','Как лучше перевести деньги из России? Нужна понятная схема','вчера, 19:31']],
+   draft:'Тимур, по переводу вас сегодня наберёт наша команда расчётов: предложат схему под вашу сумму и банк, сопровождают до зачисления. Я остаюсь на связи по договору.'},
+  {id:'d3',n:'Марина Ковальчук',city:'Санкт-Петербург',src:'База 2022, Таиланд',budget:140000,lot:'1 лот, локация у океана',st:1,goal:'Сохранить капитал, пассивный доход',when:'Сравнивает с Таиландом',
+   sum:'Ответила на первое сообщение, уточняет минимальный вход и рассрочку. Агент ведёт квалификацию, вопросы пока типовые.',
+   chat:[['out','Марина, здравствуйте! Мы раньше подбирали вам курортную недвижимость. Сейчас сами строим апарт-отели в Аргентине, идёт закрытый старт. Актуально посмотреть?','ИИ-агент, 09:12'],['in','Здравствуйте, а какой минимальный вход? И есть ли рассрочка','09:58']],
+   draft:'Марина, минимальный вход на закрытом старте: один лот, оплата этапами по графику стройки. Подскажите, вы рассматриваете покупку для дохода от аренды или для себя?'},
+  {id:'d4',n:'Ольга Денисова',city:'Сочи',src:'База 2022, Крым',budget:95000,lot:'1 лот',st:0,goal:'Пока не выяснено',when:'Ответила сегодня',
+   sum:'Первый ответ: «Интересно, пришлите презентацию». Агент отправит материалы и задаст два вопроса квалификации.',
+   chat:[['out','Ольга, добрый день! Вы интересовались курортной недвижимостью. У нас закрытый старт продаж апарт-отелей в Аргентине. Прислать короткую презентацию?','ИИ-агент, 08:40'],['in','Интересно, пришлите презентацию','09:05']],
+   draft:'Ольга, отправляю презентацию. Чтобы показать подходящие лоты: какой бюджет вам комфортен и планируете ли приезжать сами?'},
+  {id:'d5',n:'Артём Власов',city:'Новосибирск',src:'Рекомендация',budget:210000,lot:'2 лота',st:4,goal:'Доход от аренды',when:'Перевод в работе',
+   sum:'Бронь оформлена, команда расчётов ведёт перевод. Первый платёж ожидается в течение трёх дней.',
+   chat:[['out','Артём, схему согласовали, реквизиты у вас. Сообщите, когда отправите первый платёж.','Команда расчётов, вчера'],['in','Отправлю в четверг','вчера']],
+   draft:'Артём, добрый день! Напоминаю про первый платёж в четверг. Если удобнее, наберём и пройдём шаги вместе.'},
+  {id:'d6',n:'Елена Громова',city:'Москва',src:'Свой инвестор',budget:310000,lot:'2 лота, локация в горах',st:5,goal:'Долгий доход',when:'Договор подписан',
+   sum:'Сделка закрыта. Агент напомнит о следующем платеже по графику и предложит реферальную программу.',
+   chat:[['in','Договор получила, спасибо!','пн'],['out','Елена, поздравляем! График платежей в договоре, за три дня до даты пришлю напоминание.','ИИ-агент, пн']],
+   draft:'Елена, добрый день! Если среди знакомых кто-то рассматривает зарубежную недвижимость, с радостью покажем проект. За рекомендацию предусмотрен бонус.'}
+ ],
+ creatives:[
+  {id:'c1',n:'Видео «Вид на океан с террасы»',day:6,spend:540,leads:21,verdict:'scale',rule:true,sent:false,txt:'6-й день без решения. Заявка стоит $26, это лучший результат. Пора масштабировать.'},
+  {id:'c2',n:'Карусель «Доходность по годам»',day:5,spend:480,leads:4,verdict:'stop',rule:true,sent:false,txt:'5-й день без решения. Заявка стоит $120, втрое дороже цели. Нужно остановить.'},
+  {id:'c3',n:'Сторис «Закрытый старт продаж»',day:2,spend:160,leads:5,verdict:'wait',rule:false,sent:false,txt:'2-й день. Данных мало, решение на 4-й день.'},
+  {id:'c4',n:'Видео «Клиника биохакинга в отеле»',day:3,spend:230,leads:7,verdict:'wait',rule:false,sent:false,txt:'3-й день. Идёт в цель, решение завтра.'}
+ ],
+ inv:[
+  {id:'i1',seg:'eq',n:'Дистрибьютор криокамер',who:'Директор по развитию, Дубай',sig:'Открыл шоурум в Буэнос-Айресе и ищет площадки с потоком гостей',st:0,
+   draft:'Добрый день! Мы строим апарт-отели в Аргентине, в одном из них запланирована клиника биохакинга. Ищем партнёра-инвестора в клинику: площадка и поток гостей с нас. Вижу, что вы вышли на рынок Буэнос-Айреса. Обсудим формат участия?'},
+  {id:'i2',seg:'net',n:'Сеть клиник долголетия',who:'Сооснователь, Москва и Дубай',sig:'В интервью заявил об открытии филиалов в курортных отелях',st:0,
+   draft:'Добрый день! Читал ваше интервью о филиалах в отелях. У нас готовая площадка: клиника биохакинга внутри апарт-отеля в Аргентине, бизнес продаётся отдельно от недвижимости. Пришлю концепцию и финансовую модель?'},
+  {id:'i3',seg:'pri',n:'Частный инвестор, wellness',who:'Владелец трёх студий на Бали',sig:'Продал долю в студиях, публично ищет новый проект',st:1,draft:''},
+  {id:'i4',seg:'warm',n:'Клиент из вашей базы',who:'Покупал виллу в 2021, врач',sig:'В переписке 2022 года спрашивал про медицинский бизнес за рубежом',st:0,
+   draft:'Добрый день! Вы когда-то спрашивали про медицинские проекты за рубежом. Сейчас у нас в апарт-отеле в Аргентине открывается клиника биохакинга, ищем инвестора-партнёра. Интересно посмотреть концепцию?'},
+  {id:'i5',seg:'eq',n:'Поставщик барокамер',who:'Глава представительства, Латинская Америка',sig:'Инвестирует в клиники, куда ставит оборудование, долями',st:2,draft:''},
+  {id:'i6',seg:'net',n:'Оператор медицинских спа',who:'Директор по экспансии, Майами',sig:'Нанимает менеджера по Южной Америке',st:0,
+   draft:'Добрый день! Вижу, что вы усиливаете команду по Южной Америке. Мы девелопер апарт-отелей в Аргентине и Майами, под клинику биохакинга ищем оператора-инвестора. Готов показать площадку и цифры.'}
+ ]
+};
+const ISEG={all:'Все',eq:'Поставщики оборудования',net:'Сети клиник',pri:'Частные инвесторы',warm:'Ваша база'};
+const IST=['Черновик готов','Написали','Идёт диалог'];
+const BASE={total:10000,done:1840,reply:312,qual:74,calls:11};
+
+/* ---------- screens ---------- */
+function rCenter(){
+ const wait=[!S.acts.reply,!S.acts.pay,!S.acts.mkt].filter(Boolean).length;
+ const act=(k,who,cls,q,small,btn,done)=>`<div class="dec"><div class="who ${cls}">${who}</div><div class="q">${q}${small?`<small>${small}</small>`:''}</div><div class="btns">${S.acts[k]?`<button class="btn done" data-act="undo" data-k="${k}">${done} · Отменить</button>`:btn}</div></div>`;
+ $('center').innerHTML=head()+`<h1>Центр</h1>
+ <div class="aicard"><div class="t">${ic(P.spark,14,2.4,'#fff')} Сводка за ночь</div><div class="m">Пока вы спали, агент написал <b>96</b> людям из базы. <b>14</b> ответили, <b>3</b> прошли квалификацию. Вашего решения ждут <b>${wait}</b> ${wait===1?'вопрос':wait===0?'вопросов':'вопроса'}.</div></div>
+ <div class="card pad"><div class="kpis">
+  <div><b>${N(BASE.done)}</b><span>из 10 000 обработано</span></div>
+  <div><b>${BASE.reply}</b><span>ответили</span></div>
+  <div><b>${BASE.qual}</b><span>квалифицированы</span></div>
+  <div><b>${BASE.calls}</b><span>созвонов с вами</span></div>
+  <div><b>${S.deals.filter(d=>d.st>=3).length}</b><span>брони и сделки</span></div>
+  <div><b>${U(S.deals.filter(d=>d.st>=3).reduce((a,d)=>a+d.budget,0)/1000)}k</b><span>в бронях</span></div>
+ </div></div>
+ ${sec('Ждут вашего решения',wait?wait+' из 3':'всё разобрано')}
+ <div class="card">
+ ${act('reply','Игорь Савельев · до $300 000','', 'Просит созвон с тем, кто принимает решения. Агент подготовил ответ:', S.deals[0].draft,
+   `<button class="btn p" data-act="do" data-k="reply">Отправить</button><button class="btn s" data-act="deal" data-id="d1">Открыть</button>`,'Отправлено')}
+ ${act('pay','Тимур Ахметов · бронь $420 000','','Спрашивает, как перевести деньги. Передать команде расчётов? Вы выходите из диалога, договор остаётся за вами.','',
+   `<button class="btn p" data-act="do" data-k="pay">Передать в расчёты</button><button class="btn s" data-act="deal" data-id="d2">Открыть</button>`,'Передано')}
+ ${act('mkt','Маркетинговое агентство','r','Два объявления крутятся дольше 4 дней без решения. $480 ушли на объявление с заявкой по $120.','',
+   `<button class="btn warn" data-act="do" data-k="mkt">Отправить замечание</button><button class="btn s" data-act="tab" data-t="mkt">Смотреть</button>`,'Замечание отправлено')}
+ </div>
+ ${sec('Где живут данные')}
+ <div class="card pad">
+  <div class="seg"><button data-act="contour" data-v="0" class="${S.contour===0?'on':''}">Этап 1. Mac Studio</button><button data-act="contour" data-v="1" class="${S.contour===1?'on':''}">Этап 2. Свой ИИ</button></div>
+  ${S.contour===0
+   ?`<div class="flow"><div class="in"><b>Хранение</b>База, переписка и CRM на вашем Mac Studio</div><div class="out"><b>Обработка</b>Запросы уходят в облачные модели по подписке</div></div><div class="note">Быстрый старт без сервера: данные лежат у вас, думают внешние модели.</div>`
+   :`<div class="flow"><div class="in"><b>Хранение</b>База, переписка и CRM на вашем Mac Studio</div><div class="in"><b>Обработка</b>Собственная модель на вашем ИИ-сервере</div></div><div class="note">${ic(P.lock,13,2.2,'#0E6B62')} Закрытый контур: анализы гостей клиники и сделки не покидают ваши устройства. Панель и накопленные данные переезжают без потерь.</div>`}
+ </div>${demo()}`;
+}
+function daysLeft(){return Math.ceil((BASE.total-BASE.done)/(8*S.limit+0))}
+function rBase(){
+ const nums=Array.from({length:10},(_,i)=>i);
+ const today=i=>i<8?(S.running?Math.min(S.limit,[10,9,10,7,8,10,6,9][i]):0):0;
+ const V=[['Вариант А · личное обращение','18% ответов','Игорь, добрый день! Это команда, с которой вы смотрели объекты на Бали. Мы теперь сами застройщики, сейчас закрытый старт продаж апарт-отелей в Аргентине. Рассказать коротко?'],
+          ['Вариант Б · через выгоду','11% ответов','Добрый день! Закрытый старт продаж апарт-отелей в Аргентине: цены до открытия продаж для своих. Прислать презентацию?']];
+ $('base').innerHTML=head()+`<h1>База 10 000</h1>
+ <div class="card pad">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="big">${N(BASE.done)}</div><div class="sub">человек получили первое сообщение</div></div>
+  <button class="sw ${S.running?'on':''}" data-act="run" aria-label="Рассылка"></button></div>
+  <div class="hb"><div class="l">Вся база<span>${Math.round(BASE.done/BASE.total*100)}% пройдено</span></div><div class="tr"><i style="width:${BASE.done/BASE.total*100}%"></i></div></div>
+  <div class="note" id="eta">${S.running?`Осталось ${N(BASE.total-BASE.done)} человек. При текущем темпе база будет пройдена за <b>${daysLeft()} дней</b>.`:'Рассылка на паузе. Диалоги с ответившими агент продолжает вести.'}</div>
+ </div>
+ ${sec('Воронка базы')}
+ <div class="card pad" style="padding-top:2px">
+  ${[['Получили сообщение',BASE.done,100],['Ответили',BASE.reply,BASE.reply/BASE.done*100*4],['Прошли квалификацию',BASE.qual,BASE.qual/BASE.done*100*4],['Созвон с собственником',BASE.calls,BASE.calls/BASE.done*100*4]].map(r=>`<div class="hb"><div class="l">${r[0]}<span>${N(r[1])}</span></div><div class="tr"><i style="width:${Math.min(100,r[2])}%"></i></div></div>`).join('')}
+  <div class="note">До вас доходит только выжимка: человек с бюджетом, целью и сроком. Остальные касания агент забирает на себя.</div>
+ </div>
+ ${sec('Номера','10 аргентинских SIM')}
+ <div class="card pad">
+  <div class="step"><button data-act="lim" data-d="-1">−</button><b>${S.limit}</b><button data-act="lim" data-d="1">+</button><span>новых диалогов в день на один номер. Безопасный потолок: 10.</span></div>
+  <div class="nums">${nums.map(i=>i<8?`<div class="${S.running?'':'off'}"><b>${today(i)}/${S.limit}</b>№${i+1}</div>`:`<div class="w"><b>прогрев</b>№${i+1}</div>`).join('')}</div>
+  <div class="note">8 номеров работают, 2 прогреваются и подключатся через неделю. Агент сам распределяет нагрузку, чтобы номера жили долго.</div>
+ </div>
+ ${sec('Первое сообщение','тест двух вариантов')}
+ <div class="card pad" style="padding-top:4px">
+  ${V.map((v,i)=>`<button class="var ${S.variant===i?'on':''}" data-act="var" data-v="${i}"><div class="h"><span>${v[0]}</span><span class="tagx ${i===0?'g':'n'}">${v[1]}</span></div><p>${v[2]}</p></button>`).join('')}
+  <div class="note">Сейчас в работе: вариант ${S.variant===0?'А':'Б'}. Нажмите на другой, чтобы переключить следующую волну.</div>
+ </div>${demo()}`;
+}
+function rDeals(){
+ const col=i=>{const ds=S.deals.filter(d=>d.st===i);return `<div class="col"><h4>${STAGES[i]}<span>${ds.length?U(ds.reduce((a,d)=>a+d.budget,0)):''}</span></h4><div class="card">${ds.length?ds.map(d=>{const k=S.deals.indexOf(d);return `<button class="row" data-act="deal" data-id="${d.id}">${av(d.n,k)}<span class="rb"><b>${d.n}</b><span>${d.city} · ${d.lot}</span><i class="tagx ${d.st>=3?'g':d.st===2?'':'n'}">${d.when}</i></span><span class="rr"><b>${U(d.budget)}</b></span></button>`}).join(''):'<div class="empty">Пока пусто</div>'}</div></div>`};
+ $('deals').innerHTML=head()+`<h1>Сделки</h1>
+ <div class="aicard"><div class="t">${ic(P.spark,14,2.4,'#fff')} Три этапа, один поток</div><div class="m">Агент квалифицирует, <b>вы закрываете</b>, команда расчётов сопровождает перевод. Карточки двигаются сами, поля заполнять не нужно.</div></div>
+ ${[2,3,4,1,0,5].map(col).join('')}${demo()}`;
+}
+function rMkt(){
+ const V={scale:['Масштабировать','g'],stop:['Остановить','r'],wait:['Ждём 4-й день','n']};
+ const viol=S.creatives.filter(c=>c.rule), open=viol.filter(c=>!c.sent).length;
+ const score=Math.round(100-open*14-8);
+ $('mkt').innerHTML=head()+`<h1>Маркетинг</h1>
+ <div class="card pad"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="big">${score}%</div><div class="sub">дисциплина агентства за неделю</div></div><span class="tagx ${open?'r':'g'}">${open?open+' '+(open===1?'нарушение':'нарушения'):'всё по стандарту'}</span></div>
+  <div class="hb"><div class="l">Новые объявления за неделю<span>3 из 5 по стандарту</span></div><div class="tr"><i style="width:60%;background:#C8963E"></i></div></div>
+  <div class="hb"><div class="l">Решение на 4-й день<span>${4-open} из 4 в срок</span></div><div class="tr"><i style="width:${(4-open)/4*100}%"></i></div></div>
+  <div class="note">Креативы придумывает ваш маркетолог. Агент следит за дисциплиной: сколько запущено, что вовремя остановлено, куда ушёл бюджет.</div>
+ </div>
+ ${sec('Объявления','цель: заявка до $40')}
+ <div class="card">${S.creatives.map(c=>{const cpl=Math.round(c.spend/c.leads);return `<div class="cr"><div class="top"><b>${c.n}</b><span class="tagx ${V[c.verdict][1]}">${V[c.verdict][0]}</span></div>
+  <div class="mt"><div><b>${c.day}</b><span>день</span></div><div><b>${U(c.spend)}</b><span>расход</span></div><div><b>${c.leads}</b><span>заявок</span></div><div><b style="color:${cpl>40?'#C62A21':'#0A4F49'}">${U(cpl)}</b><span>за заявку</span></div></div>
+  <div class="ai">${ic(c.rule?P.warn:P.spark,14,2.2,c.rule?'#D8443A':'#0E6B62')}<span>${c.txt}</span></div>
+  ${c.rule?`<div class="btns">${c.sent?`<button class="btn done" data-act="note" data-id="${c.id}">Замечание отправлено · Отменить</button>`:`<button class="btn p" data-act="note" data-id="${c.id}">Отправить замечание агентству</button>`}</div>`:''}</div>`}).join('')}</div>${demo()}`;
+}
+function rInv(){
+ const list=S.inv.filter(x=>S.invSeg==='all'||x.seg===S.invSeg);
+ const cnt=k=>S.inv.filter(x=>x.st===k).length;
+ $('inv').innerHTML=head()+`<h1>Инвестор</h1>
+ <div class="aicard"><div class="t">${ic(P.inv,14,2.4,'#fff')} Задача</div><div class="m">Найти инвестора в <b>клинику биохакинга</b> при апарт-отеле. Агент ищет тех, кто уже вкладывает в эту тему, и готовит первое письмо под каждого.</div></div>
+ <div class="card pad"><div class="kpis"><div><b>${cnt(0)}</b><span>черновики готовы</span></div><div><b>${cnt(1)}</b><span>написали</span></div><div><b>${cnt(2)}</b><span>идёт диалог</span></div></div></div>
+ <div class="chips">${Object.entries(ISEG).map(([k,l])=>`<button class="chip ${S.invSeg===k?'on':''}" data-act="iseg" data-v="${k}">${l}<b>${k==='all'?S.inv.length:S.inv.filter(x=>x.seg===k).length}</b></button>`).join('')}</div>
+ <div class="card">${list.map(x=>{const k=S.inv.indexOf(x);return `<button class="row" data-act="inv" data-id="${x.id}">${av(x.n,k+2)}<span class="rb"><b>${x.n}</b><span>${x.who}</span><span class="w2">${x.sig}</span><i class="tagx ${x.st===2?'g':x.st===1?'':'n'}">${IST[x.st]}</i></span></button>`}).join('')}</div>${demo()}`;
+}
+
+/* ---------- sheets ---------- */
+const shHead=(a,h,p)=>`<div class="sh">${a}<div style="min-width:0"><h2>${h}</h2><p>${p}</p></div><button class="x" data-act="close" aria-label="Закрыть">${ic(P.x,14,2.6)}</button></div>`;
+function sDeal(d){
+ const k=S.deals.indexOf(d);
+ return shHead(av(d.n,k),d.n,`${d.city} · ${d.src}`)+
+ `<div class="stages">${STAGES.map((_,i)=>`<i class="${i<=d.st?'on':''}"></i>`).join('')}</div><div class="sub" style="margin-bottom:10px">Этап: <b style="color:#111">${STAGES[d.st]}</b></div>
+ <div class="fl"><div><span>Бюджет</span><b>${U(d.budget)}</b></div><div><span>Интерес</span><b>${d.lot}</b></div><div><span>Цель</span><b>${d.goal}</b></div><div><span>Статус</span><b>${d.when}</b></div></div>
+ <div class="sumai">${ic(P.spark,15,2.3,'#0E6B62')}<span>${d.sum}</span></div>
+ <div class="thread">${d.chat.map(m=>`<div class="msg ${m[0]}">${m[1]}<em>${m[2]}</em></div>`).join('')}</div>
+ ${d.sent?'':`<div class="draft"><div class="h">${ic(P.spark,13,2.4,'#0E6B62')} Черновик ответа от агента</div><div class="tx">${d.draft}</div><div class="btns"><button class="btn p" data-act="send" data-id="${d.id}">Отправить</button></div></div>`}
+ <div class="btns">${d.st>0?`<button class="btn s" data-act="mv" data-id="${d.id}" data-d="-1">Вернуть: ${STAGES[d.st-1]}</button>`:''}${d.st<5?`<button class="btn p" data-act="mv" data-id="${d.id}" data-d="1">Дальше: ${STAGES[d.st+1]}</button>`:''}</div>`;
+}
+function sInv(x){
+ const k=S.inv.indexOf(x);
+ return shHead(av(x.n,k+2),x.n,x.who)+
+ `<div class="fl"><div><span>Сегмент</span><b>${ISEG[x.seg]}</b></div><div><span>Статус</span><b>${IST[x.st]}</b></div></div>
+ <div class="sumai">${ic(P.inv,15,2.3,'#0E6B62')}<span>Сигнал: ${x.sig}.</span></div>
+ ${x.draft?`<div class="draft"><div class="h">${ic(P.spark,13,2.4,'#0E6B62')} ${x.st===0?'Первое письмо, черновик':'Отправленное письмо'}</div><div class="tx">${x.draft}</div><div class="btns">${x.st===0?`<button class="btn p" data-act="isend" data-id="${x.id}">Одобрить и отправить</button>`:`<button class="btn s" data-act="isend" data-id="${x.id}">Вернуть в черновики</button>`}</div></div>`:`<div class="sub">Переписка уже идёт, агент ведёт диалог и покажет вам выжимку, когда собеседник будет готов к созвону.</div>`}`;
+}
+const VC=[
+ {q:'Сколько человек мне сегодня написало?',s:'Сводка по входящим',a:'Сегодня написали <b>14 человек</b>. Трое с бюджетом от $200 000: Игорь Савельев, Тимур Ахметов и новый контакт из Екатеринбурга. Остальным агент уже ответил сам.',b:'Показать сделки',f:()=>{go('deals')}},
+ {q:'Напиши Марине, узнай удобное время для созвона',s:'Сообщение от вашего имени',a:'Готово, вот текст: «Марина, добрый день! Хочу лично рассказать про закрытый старт. Когда вам удобно созвониться на 15 минут: завтра днём или в четверг вечером?»',b:'Отправить Марине',f:()=>{const d=S.deals.find(d=>d.id==='d3');d.chat.push(['out','Марина, добрый день! Хочу лично рассказать про закрытый старт. Когда вам удобно созвониться на 15 минут: завтра днём или в четверг вечером?','Вы, голосом, сейчас']);d.sent=true;toast('Отправлено Марине с вашего номера');openSheet('deal','d3')}},
+ {q:'Что с рекламой на этой неделе?',s:'Отчёт контролёра маркетинга',a:'Запущено <b>3 объявления из 5</b> по стандарту. Лучшее: видео про вид на океан, заявка по $26. Два объявления висят без решения дольше 4 дней.',b:'Открыть маркетинг',f:()=>{go('mkt')}}
+];
+function sVoice(){
+ if(S.vstep===null) return shHead(`<span class="av" style="background:#0E6B62">${ic(P.mic,20,2.2,'#fff')}</span>`,'Голосовая команда','Скажите, что нужно. Заполнять ничего не придётся.')+VC.map((c,i)=>`<button class="vc" data-act="vcmd" data-i="${i}">«${c.q}»<small>${c.s}</small></button>`).join('');
+ const c=VC[S.vstep.i];
+ if(S.vstep.listen) return shHead(`<span class="av" style="background:#0E6B62">${ic(P.mic,20,2.2,'#fff')}</span>`,'Слушаю','«'+c.q+'»')+`<div class="wave">${[0,1,2,3,4,5,6].map(i=>`<i style="animation-delay:${i*0.12}s"></i>`).join('')}</div>`;
+ return shHead(`<span class="av" style="background:#0E6B62">${ic(P.spark,20,2.2,'#fff')}</span>`,'Агент','«'+c.q+'»')+`<div class="ans">${c.a}</div><div class="btns"><button class="btn s" data-act="vback">Другая команда</button><button class="btn p" data-act="vgo">${c.b}</button></div>`;
+}
+function openSheet(kind,id){S.sheet={kind,id};renderSheet();$('sheet').classList.add('on');$('scrim').classList.add('on')}
+function closeSheet(){S.sheet=null;S.vstep=null;$('sheet').classList.remove('on');$('scrim').classList.remove('on')}
+function renderSheet(){
+ if(!S.sheet) return;const {kind,id}=S.sheet;
+ $('sheetIn').innerHTML=kind==='deal'?sDeal(S.deals.find(d=>d.id===id)):kind==='inv'?sInv(S.inv.find(x=>x.id===id)):sVoice();
+ $('sheetIn').scrollTop=0;
+}
+
+/* ---------- shell ---------- */
+const TABS=[['center','Центр'],['base','База'],['deals','Сделки'],['mkt','Маркетинг'],['inv','Инвестор']];
+const R={center:rCenter,base:rBase,deals:rDeals,mkt:rMkt,inv:rInv};
+function render(){
+ R[S.tab]();
+ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===S.tab));
+ $('tabbar').innerHTML=TABS.map(([k,l])=>`<button class="tab ${S.tab===k?'on':''}" data-act="tab" data-t="${k}">${ic(P[k])}<span>${l}</span></button>`).join('');
+ renderSheet();
+}
+function go(t){closeSheet();S.tab=t;render();$(t).scrollTop=0}
+let tt;function toast(t){$('toastTx').textContent=t;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function setAct(k,on){
+ S.acts[k]=on;
+ if(k==='reply'){const d=S.deals[0];d.sent=on;if(on)d.chat.push(['out',d.draft,'Вы, сейчас']);else d.chat=d.chat.filter(m=>m[2]!=='Вы, сейчас')}
+ if(k==='pay'){const d=S.deals[1];d.st=on?4:3;d.when=on?'Передан в расчёты':'Бронь подтверждена'}
+ if(k==='mkt'){S.creatives.forEach(c=>{if(c.rule)c.sent=on})}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,ds=b.dataset;
+ if(a==='tab'){go(ds.t);return}
+ if(a==='close'){closeSheet();return}
+ if(a==='do'){setAct(ds.k,true);toast({reply:'Ответ ушёл Игорю с вашего WhatsApp',pay:'Тимур передан команде расчётов',mkt:'Замечание отправлено агентству'}[ds.k])}
+ if(a==='undo'){setAct(ds.k,false);toast('Действие отменено')}
+ if(a==='contour'){S.contour=+ds.v}
+ if(a==='run'){S.running=!S.running;toast(S.running?'Рассылка возобновлена':'Рассылка на паузе')}
+ if(a==='lim'){S.limit=Math.max(5,Math.min(10,S.limit+ +ds.d));if(S.limit===10&&+ds.d>0)toast('10 в день: безопасный потолок для номера')}
+ if(a==='var'){S.variant=+ds.v;toast('Следующая волна пойдёт с вариантом '+(S.variant?'Б':'А'))}
+ if(a==='deal'){openSheet('deal',ds.id);return}
+ if(a==='inv'){openSheet('inv',ds.id);return}
+ if(a==='iseg'){S.invSeg=ds.v}
+ if(a==='note'){const c=S.creatives.find(c=>c.id===ds.id);c.sent=!c.sent;S.acts.mkt=S.creatives.filter(c=>c.rule).every(c=>c.sent);toast(c.sent?'Замечание отправлено агентству':'Замечание отозвано')}
+ if(a==='send'){const d=S.deals.find(d=>d.id===ds.id);d.sent=true;d.chat.push(['out',d.draft,'Вы, сейчас']);if(d.id==='d1')S.acts.reply=true;toast('Отправлено с вашего WhatsApp')}
+ if(a==='mv'){const d=S.deals.find(d=>d.id===ds.id);d.st=Math.max(0,Math.min(5,d.st+ +ds.d));if(d.id==='d2')S.acts.pay=d.st>=4;toast('Этап: '+STAGES[d.st])}
+ if(a==='isend'){const x=S.inv.find(x=>x.id===ds.id);x.st=x.st===0?1:0;toast(x.st?'Письмо отправлено':'Возвращено в черновики')}
+ if(a==='voice'){S.vstep=null;openSheet('voice');return}
+ if(a==='vcmd'){S.vstep={i:+ds.i,listen:true};renderSheet();setTimeout(()=>{if(S.vstep&&S.sheet&&S.sheet.kind==='voice'){S.vstep.listen=false;renderSheet()}},1300);return}
+ if(a==='vback'){S.vstep=null;renderSheet();return}
+ if(a==='vgo'){VC[S.vstep.i].f();return}
+ const sc=$(S.tab).scrollTop;render();$(S.tab).scrollTop=sc;
+});
+render();
+</script>
+</body>
+</html>
