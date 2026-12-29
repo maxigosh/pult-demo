@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D2B2A">
+<title>Pult AI Agent for a longevity clinic (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --accent:#0B7A6E; --navy:#0D2B2A; --teal:#0F8577; --wc:#229ED9; --wa:#25D366; --ml:#0B63CE; --tg:#229ED9; --doc:#6B4FD8;
+  --red:#E5484D; --amber:#E08A00; --green:#1F9D55;
+  --bg:#F2F3F7; --card:#fff; --text:#0F1720; --sub:#667085; --line:rgba(60,60,67,.12);
+  --sh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","PingFang SC","Noto Sans SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:var(--font);color:var(--text);background:#fff}
+body{display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+button:focus-visible,textarea:focus-visible{outline:3px solid rgba(11,122,110,.45);outline-offset:2px}
+.phone{position:relative;width:390px;max-width:100%;height:100dvh;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:500px) and (min-height:700px){
+  body{background:#d9e0ea}
+  .phone{height:min(844px,calc(100dvh - 40px));border-radius:44px;box-shadow:0 0 0 10px #11151c,0 30px 80px rgba(0,0,0,.35)}
+}
+.status{height:44px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:15px;font-weight:600;background:#fff}
+.status .r{display:flex;gap:6px;align-items:center}
+#scr{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 130px;background:#fff;scrollbar-width:none;outline:0}
+#scr::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--sub);padding-top:4px;min-height:30px}
+.brand>span:nth-child(2){white-space:nowrap;color:#2b3340}
+.brand small{font-size:11px;font-weight:600;color:#98a2b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand .sp{flex:1}
+.logo{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#0B7A6E,#0F8577);display:grid;place-items:center;flex:none}
+.lsw{display:inline-flex;background:rgba(118,118,128,.14);border-radius:8px;padding:2px;flex:none}
+.lsw button{font-size:10.5px;font-weight:700;padding:3px 6px;border-radius:6px;color:#6b6b73;line-height:12px}
+.lsw button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--accent);background:rgba(11,122,110,.1);padding:4px 9px;border-radius:99px;white-space:nowrap;flex:none}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--wa);flex:none}
+h1{font-size:31px;line-height:37px;font-weight:800;letter-spacing:-.02em;margin:6px 0 12px}
+h1 small{display:block;font-size:13px;line-height:17px;font-weight:600;color:var(--sub);letter-spacing:0;margin-top:2px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line);min-width:0}
+.pad{padding:12px 14px}
+.mb{margin-bottom:10px}
+.aicard{background:linear-gradient(135deg,#0D2B2A 0%,#124A45 55%,#0F8577 100%);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 10px 24px rgba(13,43,42,.28);margin-bottom:12px}
+.aicard .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;opacity:.85;margin-bottom:6px}
+.aicard .m{font-size:15px;line-height:21px;font-weight:500}
+.aicard .m b{font-weight:800}
+.aicard .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.aicard .acts button{background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:4px}
+.kpi{padding:10px 11px;min-width:0}
+.kpi b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi span{font-size:11.5px;color:var(--sub);line-height:14px;display:block}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 7px;gap:8px}
+.sec h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.sec span,.sec button{font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}
+.sec button{color:var(--accent)}
+.chips{display:flex;gap:7px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:99px;background:#F2F3F7;font-size:13.5px;font-weight:600;color:#3a3f48;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;display:block}
+.chip.on{background:var(--navy);color:#fff}
+.chip em{font-style:normal;font-size:11px;font-weight:800;opacity:.7}
+.seg{display:flex;background:rgba(118,118,128,.13);border-radius:10px;padding:2px;margin:0 0 10px}
+.seg button{flex:1;padding:7px 4px;border-radius:8px;font-size:13.5px;font-weight:700;color:#333;text-align:center;white-space:nowrap}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+/* list rows */
+.conv{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.conv:last-child{border-bottom:0}
+.av{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px}
+.badge{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}
+.badge svg{width:11px;height:11px}
+.cb{flex:1;min-width:0}
+.row1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nm{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nm small{font-weight:500;color:var(--sub);font-size:12.5px}
+.tm{font-size:12px;color:var(--sub);flex:none}
+.pv{font-size:13.5px;color:var(--sub);line-height:18px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.tg{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:#EEF2F7;color:#344054;white-space:nowrap}
+.tg.r{background:#FDECEC;color:#B42318}.tg.a{background:#FFF4DB;color:#93590B}.tg.g{background:#E6F6EC;color:#16733F}.tg.b{background:#E7F0FC;color:#0B4FA3}.tg.v{background:#EFEAFB;color:#5B3CC4}
+.conv.done .nm,.conv.done .pv{opacity:.55}
+/* detail */
+.back{display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-size:16px;font-weight:600;white-space:nowrap}
+.chead{display:flex;gap:12px;align-items:center;margin:8px 0 10px}
+.chead .av{width:52px;height:52px;font-size:19px}
+.chead h2{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:25px}
+.chead p{font-size:13px;color:var(--sub);margin-top:1px;line-height:17px}
+.kv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:7px 10px;font-size:13.5px;line-height:18px}
+.kv dt{color:var(--sub);font-weight:600;min-width:0}
+.kv dd{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.hd{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--teal);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.thread{background:#EDEFF2;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.msg{max-width:90%;padding:9px 11px;border-radius:10px;font-size:14px;line-height:20px;background:#fff;align-self:flex-start;overflow-wrap:anywhere}
+.msg.out{align-self:flex-end;background:#D7F5C8}
+.msg.out.ml{background:#DCEBFF}
+.msg .tr{display:block;font-size:12.5px;line-height:17px;color:#5d6675;margin-top:7px;padding-top:7px;border-top:1px dashed #d4d8de}
+.msg .meta{display:block;font-size:11px;color:#7a8291;margin-top:5px;font-weight:600}
+.msg .subj{display:block;font-weight:700;margin-bottom:4px}
+.draft{border-radius:20px;padding:12px;background:linear-gradient(180deg,#E8F6F3,#F4FBF9);border:1.5px solid rgba(11,122,110,.4);box-shadow:0 8px 24px rgba(11,122,110,.12);margin-bottom:12px}
+.draft .h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:7px}
+.draft .tx{font-size:14px;line-height:20px;background:#fff;border-radius:14px;padding:10px 12px;border:1px solid var(--line);overflow-wrap:anywhere}
+.draft .gist{font-size:12.5px;line-height:17px;color:#475467;margin-top:8px;display:flex;gap:6px}
+.draft textarea{width:100%;min-height:220px;font:inherit;font-size:14px;line-height:20px;border-radius:14px;border:1.5px solid var(--accent);padding:10px 12px;resize:vertical;background:#fff;color:var(--text)}
+.fx{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+.fx div,.fx button{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;line-height:17px;color:#344054;text-align:left}
+.fx button{color:var(--accent);font-weight:600}
+.fx svg{flex:none;margin-top:1px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{flex:1;padding:11px 10px;border-radius:14px;font-size:14.5px;font-weight:700;text-align:center;min-height:44px;white-space:nowrap}
+.btn.p{background:var(--accent);color:#fff;flex:1.7}
+.btn.wc{background:var(--wc);color:#fff;flex:1.7}
+.btn.wa{background:var(--wa);color:#fff;flex:1.7}
+.btn.s{background:#fff;color:var(--accent);border:1px solid rgba(11,122,110,.35)}
+.btn.q{background:#F2F3F7;color:#344054}
+.btn.d{background:#FDECEC;color:#B42318}
+.btn.ok{background:#E6F6EC;color:#16733F}
+.btn:disabled{opacity:.45;cursor:default}
+.sm{padding:8px 12px;min-height:36px;font-size:13px;border-radius:11px;flex:none}
+/* today */
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.task:last-child{border-bottom:0}
+.ck{flex:none;width:23px;height:23px;border-radius:50%;border:2px solid #C7CBD3;display:grid;place-items:center;margin-top:1px;transition:.15s}
+.ck svg{opacity:0}
+.task.done .ck{background:var(--accent);border-color:var(--accent)}
+.task.done .ck svg{opacity:1}
+.task .tt{font-size:14.5px;font-weight:600;line-height:19px}
+.task.done .tt{text-decoration:line-through;color:#a0a5ae}
+.task .ts{display:flex;gap:6px;align-items:center;margin-top:3px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.new{font-size:10px;font-weight:800;color:#fff;background:var(--teal);padding:1px 6px;border-radius:5px}
+.appr{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.appr:last-child{border-bottom:0}
+.appr .av{width:36px;height:36px;font-size:13px}
+.appr .badge{width:16px;height:16px}.appr .badge svg{width:9px;height:9px}
+.appr .cb b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appr .btn{flex:none}
+.appr .cb span{font-size:12px;color:var(--sub);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl{display:flex;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.dl:last-child{border-bottom:0}
+.dl .dd{flex:none;width:44px;text-align:center;border-radius:10px;background:#F2F3F7;padding:4px 0}
+.dl .dd b{display:block;font-size:17px;line-height:20px}
+.dl .dd span{font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase}
+.dl .dd.r{background:#FDECEC;color:#B42318}.dl .dd.r span{color:#B42318}
+.dl .cb b{font-size:14px;line-height:18px;display:block}
+.dl .cb span{font-size:12px;color:var(--sub)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;background:#EEF1F5}
+.bar div{min-width:4px}
+.legend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;margin-top:10px}
+.lg{display:flex;align-items:center;gap:6px;font-size:12px;min-width:0}
+.lg i{width:9px;height:9px;border-radius:3px;flex:none}
+.lg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lg b{margin-left:auto;font-weight:700;white-space:nowrap}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:8px}
+.sum b{font-size:16px;font-weight:800}
+.sum span{font-size:13px;color:var(--sub);white-space:nowrap}
+.risk{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;width:100%;text-align:left}
+.risk .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.risk b{font-size:14.5px;line-height:19px;display:block}
+.risk span{font-size:12.5px;color:var(--sub);line-height:17px;display:block;margin-top:2px}
+/* pipeline */
+.pj{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:9px}
+.pj .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pj h4{font-size:15.5px;font-weight:800;line-height:20px;margin-top:6px}
+.pj .cl{font-size:12.5px;color:var(--sub);margin-top:1px}
+.pj .ft{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:12.5px;color:var(--sub);gap:8px}
+.pj .ft b{color:var(--text);font-size:15px}
+.stg{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.cls{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px;color:#fff;letter-spacing:.02em}
+.prog{height:5px;border-radius:3px;background:#EEF1F5;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--teal);border-radius:3px}
+.stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:4px 0 4px}
+.stepper div{min-width:0;text-align:center}
+.stepper i{display:block;height:6px;border-radius:3px;background:#E4E7EC;margin-bottom:5px}
+.stepper span{font-size:10.5px;font-weight:700;color:#98a2b3;line-height:13px;display:block}
+.stepper .on i{background:var(--teal)}.stepper .on span{color:#344054}
+.stepper .cur span{color:var(--teal)}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mini div{min-width:0;background:#F6F7F9;border-radius:10px;padding:7px 8px}
+.mini b{display:block;font-size:15px}
+.mini span{font-size:10.5px;color:var(--sub);display:block;line-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:9px}
+.score{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.sig{font-size:13.5px;line-height:19px;margin-top:7px;color:#344054}
+/* team */
+.disc{display:block;width:100%;text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+.disc:last-child{border-bottom:0}
+.disc .l{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:700;margin-bottom:6px}
+.disc .l span{font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap}
+.disc .l em{font-style:normal;font-weight:800}
+.lb{position:relative;height:10px;border-radius:5px;background:#EEF1F5;overflow:hidden}
+.lb .c{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.lb .f{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(229,72,77,.55) 0 4px,rgba(229,72,77,.2) 4px 8px)}
+.lb .m{position:absolute;top:-2px;bottom:-2px;width:2px;background:#0F1720;left:83.333%}
+.parts{margin-top:8px;display:flex;flex-direction:column;gap:3px}
+.parts div{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#475467}
+.parts div span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.parts div b{white-space:nowrap}
+.lgd{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin:0 2px 8px}
+.lgd span{display:flex;align-items:center;gap:5px}
+.lgd i{width:14px;height:8px;border-radius:3px;display:block}
+.opt{padding:12px 14px;margin-bottom:9px;transition:.2s}
+.opt.on{border:1.5px solid var(--green);background:#F4FBF6}
+.opt b{font-size:14.5px;line-height:19px;display:block}
+.opt p{font-size:12.5px;color:var(--sub);line-height:17px;margin-top:3px}
+.opt .ft{display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:8px}
+.opt .ft span{font-size:12px;font-weight:700;color:var(--teal);min-width:0}
+/* class */
+.cm{padding:12px 14px;margin-bottom:9px}
+.cm .q{font-size:14px;line-height:20px;font-weight:600}
+.cm .q small{display:block;font-weight:500;font-size:12.5px;color:#5d6675;margin-top:4px;line-height:17px}
+.cm .ans{margin-top:9px;background:#F1FAF8;border:1px solid rgba(11,122,110,.2);border-radius:12px;padding:9px 11px;font-size:13px;line-height:18px}
+.cm .ans.ok{background:#F1FAF4;border-color:rgba(31,157,85,.3)}
+.cm .ans b{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--accent);margin-bottom:3px}
+.cm .ans.ok b{color:var(--green)}
+.cm .who{font-size:12px;color:var(--sub);margin-top:7px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.foot{text-align:center;font-size:11.5px;color:#98a2b3;margin:18px 4px 0;line-height:16px}
+.foot button{color:var(--accent);font-weight:700;font-size:11.5px;text-decoration:underline;margin-top:4px}
+.empty{padding:22px 14px;text-align:center;font-size:13.5px;color:var(--sub)}
+/* chrome */
+.tabbar{position:absolute;left:0;right:0;bottom:0;padding:7px 6px 22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(255,255,255,.97);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);z-index:5}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#8E8E93;padding:4px 0;min-width:0;white-space:nowrap;text-align:center}
+.tab.on{color:var(--accent)}
+.tab .nb{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;box-sizing:content-box}
+.fab{position:absolute;right:16px;bottom:94px;height:50px;padding:0 16px 0 13px;border-radius:25px;background:linear-gradient(135deg,#0D2B2A,#0F8577);display:flex;align-items:center;gap:7px;color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(13,43,42,.4);z-index:6}
+.toast{position:absolute;left:14px;right:14px;bottom:154px;z-index:30;background:rgba(20,24,31,.94);color:#fff;padding:11px 12px 11px 14px;border-radius:16px;font-size:13.5px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateY(40px);opacity:0;transition:.3s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.toast.show{transform:none;opacity:1;pointer-events:auto}
+.toast .ok{width:22px;height:22px;border-radius:50%;background:var(--wc);display:grid;place-items:center;flex:none}
+.toast #toastTx{flex:1;min-width:0;line-height:18px}
+.toast button{flex:none;color:#7CC4FF;font-weight:800;font-size:13.5px;padding:6px 8px}
+.sheetbg{position:absolute;inset:0;background:rgba(10,15,25,.4);z-index:20;opacity:0;pointer-events:none;transition:.25s}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:#fff;border-radius:22px 22px 0 0;z-index:21;transform:translateY(105%);transition:.3s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column}
+.sheetbg.show{opacity:1;pointer-events:auto}
+.sheet.show{transform:none}
+.sheet .grab{width:38px;height:5px;border-radius:3px;background:#D0D5DD;margin:8px auto 2px;flex:none}
+.sheet .sh{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 8px;gap:10px;flex:none}
+.sheet .sh h3{font-size:18px;font-weight:800;min-width:0}
+.sheet .sh button{color:var(--accent);font-weight:700;font-size:15px;flex:none}
+.sheet .sb{overflow-y:auto;padding:0 16px 28px;scrollbar-width:none}
+.doc h5{font-size:12px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 5px}
+.doc p,.doc li{font-size:13.5px;line-height:19px;color:#1d2430}
+.doc ul{padding-left:18px}
+.doc table{width:100%;border-collapse:collapse;font-size:13px}
+.doc td{padding:5px 0;border-bottom:1px solid var(--line)}
+.doc td:last-child{text-align:right;font-weight:700}
+.docmeta{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}
+.qa{display:flex;flex-direction:column;gap:8px}
+.qa button.qq{background:#F2F3F7;border-radius:14px;padding:11px 13px;font-size:14px;font-weight:600;text-align:left;display:flex;gap:8px;align-items:center}
+.qa button.qq.on{background:var(--navy);color:#fff}
+.answer{background:linear-gradient(180deg,#E8F6F3,#F4FBF9);border:1px solid rgba(11,122,110,.3);border-radius:16px;padding:12px 13px;font-size:14px;line-height:20px;margin-top:4px}
+.answer ul{padding-left:18px;margin-top:4px}
+/* ---- longevity additions ---- */
+.btn.tgm{background:var(--tg);color:#fff;flex:1.7}
+.btn.dr{background:var(--doc);color:#fff;flex:1.7}
+.btn.ml{background:var(--ml);color:#fff;flex:1.7}
+.tg.d{background:#EFEAFB;color:#5B3CC4}
+.draft.md{background:linear-gradient(180deg,#F1EDFE,#F8F6FF);border-color:rgba(107,79,216,.45);box-shadow:0 8px 24px rgba(107,79,216,.12)}
+.draft.md .h{color:var(--doc)}
+.mdnote{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;line-height:17px;color:#4B3A9A;background:#fff;border:1px dashed rgba(107,79,216,.45);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.mdnote svg{flex:none;margin-top:1px}
+.msg[dir=rtl]{text-align:right}
+.msg[dir=rtl] .tr,.msg[dir=rtl] .meta{text-align:left;direction:ltr}
+.draft .tx[dir=rtl]{text-align:right}
+/* biomarkers */
+.bms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bm{padding:10px 11px;min-width:0;display:block;text-align:left}
+.bm .n{font-size:11.5px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.bm .v{display:flex;align-items:baseline;gap:4px;margin-top:2px;min-width:0}
+.bm .v b{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:24px}
+.bm .v small{font-size:11px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bm svg{display:block;margin:5px 0 3px;width:100%;height:28px}
+.bm .rf{font-size:10.5px;color:#98a2b3;font-weight:600;line-height:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bm .tg{margin-top:5px;display:inline-block}
+.disc2{font-size:11.5px;line-height:16px;color:var(--sub);margin:8px 2px 0}
+.sumtx{font-size:13.5px;line-height:19.5px;white-space:pre-line;overflow-wrap:anywhere}
+.mdcard{border-radius:20px;padding:12px 13px;background:linear-gradient(180deg,#F1EDFE,#F8F6FF);border:1.5px solid rgba(107,79,216,.4);margin-bottom:12px}
+.mdcard .h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--doc);margin-bottom:8px;flex-wrap:wrap}
+.mdcard .in{background:#fff;border-radius:14px;padding:10px 12px;border:1px solid var(--line)}
+.mdcard textarea{width:100%;min-height:260px;font:inherit;font-size:13.5px;line-height:19.5px;border-radius:14px;border:1.5px solid var(--doc);padding:10px 12px;resize:vertical;background:#fff;color:var(--text)}
+.mdcard.ok{background:linear-gradient(180deg,#EEF8F2,#F7FCF9);border-color:rgba(31,157,85,.4)}
+.mdcard.ok .h{color:var(--green)}
+.pi{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.pi:last-child{border-bottom:0}
+.pi .box{flex:none;width:21px;height:21px;border-radius:6px;border:2px solid #C7CBD3;display:grid;place-items:center;margin-top:1px;background:#fff}
+.pi .box svg{opacity:0}
+.pi.on .box{background:var(--doc);border-color:var(--doc)}
+.pi.on .box svg{opacity:1}
+.pi.lock{cursor:default}
+.pi.lock.on .box{background:var(--green);border-color:var(--green)}
+.pi b{font-size:13.5px;line-height:18px;display:block;font-weight:700}
+.pi span.s{font-size:12px;color:var(--sub);line-height:16px;display:block;margin-top:1px}
+.pi:not(.on) b{color:#98a2b3;text-decoration:line-through}
+/* schedule */
+.res{margin-bottom:10px;overflow:hidden}
+.res .rh{display:flex;align-items:center;gap:10px;padding:11px 14px 9px}
+.res .ri{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#E8F6F3;color:var(--teal)}
+.res .rh b{font-size:15px;display:block;line-height:19px}
+.res .rh span{font-size:12px;color:var(--sub);display:block}
+.res .ld{margin-left:auto;text-align:right;flex:none;width:64px}
+.res .ld b{font-size:14px}
+.res .ld i{display:block;height:5px;border-radius:3px;background:#EEF1F5;margin-top:4px;overflow:hidden}
+.res .ld i em{display:block;height:100%;background:var(--teal);border-radius:3px}
+.sl{display:flex;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line);width:100%;text-align:left;min-height:52px}
+.sl .t{flex:none;width:44px;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.sl .t small{display:block;font-size:10.5px;color:var(--sub);font-weight:600}
+.sl .w{flex:1;min-width:0}
+.sl .w b{font-size:14px;line-height:18px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl .w span{font-size:12px;color:var(--sub);line-height:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl.free{background:repeating-linear-gradient(135deg,#FAFBFC 0 6px,#F4F6F8 6px 12px)}
+.sl.free .w b{color:#667085}
+.sl.done .w b,.sl.done .t{color:#98a2b3}
+.sl.ns{background:#FFF7F7}
+.sl.held{background:#F4FBF9}
+.sl .btn{flex:none}
+.sl.hl{box-shadow:inset 3px 0 0 var(--teal)}
+.nowl{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:var(--red);margin:0 14px;padding:2px 0}
+.nowl i{flex:1;height:2px;background:var(--red);border-radius:1px}
+/* today compact schedule */
+.ag{display:flex;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.ag:last-child{border-bottom:0}
+.ag .t{flex:none;width:42px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.ag .ri{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#E8F6F3;color:var(--teal)}
+.ag .cb b{font-size:13.5px;line-height:17px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag .cb span{font-size:12px;color:var(--sub);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* growth */
+.fnl{display:flex;flex-direction:column;gap:7px}
+.fnl .fr{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}
+.fnl .fb{height:30px;border-radius:9px;background:#EEF1F5;position:relative;overflow:hidden}
+.fnl .fb i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#BFE8E1,#86D3C7);transition:width .4s}
+.fnl .fb span{position:relative;z-index:1;font-size:12.5px;font-weight:700;color:#0D2B2A;line-height:30px;padding-left:10px;white-space:nowrap}
+.fnl .fr b{font-size:15px;text-align:right}
+.fnl .fr.lt .fb span{color:#344054;text-shadow:none}
+.ups{padding:12px 14px;margin-bottom:9px}
+.ups .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ups b{font-size:14.5px;line-height:19px;display:block}
+.ups p{font-size:12.5px;color:var(--sub);line-height:17px;margin-top:3px}
+.ups .why{font-size:12.5px;line-height:17px;color:#344054;margin-top:8px;display:flex;gap:6px}
+.ups .why svg{flex:none;margin-top:1px}
+.ups .pr{font-size:14px;font-weight:800;white-space:nowrap}
+.ups.off{opacity:.6}
+/* privacy */
+.srv{background:linear-gradient(135deg,#0D2B2A 0%,#123B39 60%,#0F5F57 100%);color:#fff;border-radius:20px;padding:14px 16px;margin-bottom:12px;box-shadow:0 10px 24px rgba(13,43,42,.28)}
+.srv .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;opacity:.9}
+.srv h4{font-size:18px;font-weight:800;margin:6px 0 2px;letter-spacing:-.01em}
+.srv p{font-size:12.5px;line-height:17px;opacity:.8}
+.srv .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.srv .g div{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px;min-width:0}
+.srv .g b{display:block;font-size:16px;font-weight:800}
+.srv .g span{font-size:11px;opacity:.75;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srv .live{width:8px;height:8px;border-radius:50%;background:#3EE6A4;box-shadow:0 0 0 4px rgba(62,230,164,.2);flex:none}
+.mdl{display:flex;gap:11px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.mdl:last-child{border-bottom:0}
+.mdl .ri{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#EFEAFB;color:var(--doc)}
+.mdl b{font-size:14px;display:block;line-height:18px}
+.mdl span{font-size:12px;color:var(--sub);display:block;line-height:16px}
+.mdl .st{margin-left:auto;flex:none;font-size:11px;font-weight:800;color:var(--green);display:flex;align-items:center;gap:5px}
+.mdl .st i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.lgr{display:flex;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);align-items:flex-start}
+.lgr:last-child{border-bottom:0}
+.lgr .t{flex:none;width:40px;font-size:12px;font-weight:800;color:#475467;font-variant-numeric:tabular-nums;padding-top:1px}
+.lgr .cb{min-width:0;flex:1}
+.lgr b{font-size:13px;line-height:17px;display:block}
+.lgr span{font-size:12px;color:var(--sub);line-height:16px;display:block}
+.lgr.nw{background:#F4FBF9}
+.cons{width:100%;border-collapse:collapse;font-size:12.5px}
+.cons th{font-size:10.5px;color:var(--sub);font-weight:700;text-align:center;padding:8px 4px 6px;line-height:12px}
+.cons th:first-child{text-align:left;padding-left:14px}
+.cons td{border-top:1px solid var(--line);padding:8px 4px;text-align:center;vertical-align:middle}
+.cons td:first-child{text-align:left;padding-left:14px;font-weight:700;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cons .y{color:var(--green);font-weight:800}.cons .n{color:#B42318;font-weight:800}.cons .p{color:#93590B;font-weight:800}
+.netok{margin-top:10px;background:#F1FAF4;border:1px solid rgba(31,157,85,.3);border-radius:12px;padding:9px 11px;font-size:12.5px;line-height:17px}
+.netok b{display:flex;gap:6px;align-items:center;color:var(--green);font-size:12px;margin-bottom:3px}
+.legal{font-size:11.5px;line-height:16px;color:var(--sub);background:#F6F7F9;border-radius:12px;padding:9px 11px;margin-top:10px}
+
+.toast .ok{background:var(--green)}
+.appr .btn,.sl .btn,.ups .btn{flex:none}
+.res .rh b{color:var(--text)}
+.cons .btn{min-height:32px;padding:6px 10px}
+.sec h3{min-width:0}
+.sec>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="status"><span>9:41</span><span class="r">
+    <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#111"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#111"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#111" opacity=".4"/></svg>
+  </span></div>
+  <main id="scr" tabindex="-1"></main>
+  <button class="fab" id="fab" data-a="ask"></button>
+  <nav class="tabbar" id="tabbar"></nav>
+  <div class="toast" id="toast" role="status"><span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span id="toastTx"></span><button id="toastUndo" data-a="undo"></button></div>
+  <div class="sheetbg" id="sheetbg" data-a="closeSheet"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<script>
+/* ===================== helpers ===================== */
+const LANGS=['en','ru'];
+let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q;try{const s=localStorage.getItem('slc-lang');if(LANGS.includes(s))return s}catch(e){}return 'en'})();
+const L=o=>o==null?'':(typeof o==='string'||typeof o==='number'?o:(o[lang]??o.en));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+const ic=(p,s=24,sw=2,col='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const MON={en:['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ru:['','янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек']};
+const fd=d=>lang==='ru'?`${d[1]} ${MON.ru[d[0]]}`:`${MON.en[d[0]]} ${d[1]}`;
+const aed=v=>'AED '+Math.round(v).toLocaleString('en-US').replace(/,/g,lang==='ru'?' ':',');
+const aedK=v=>v>=1000?('AED '+(v/1000).toFixed(v>=10000?2:2).replace('.',lang==='ru'?',':'.')+'M'):('AED '+Math.round(v)+'k');
+const DAYS=[{en:'Tue 12',ru:'Вт 12'},{en:'Wed 13',ru:'Ср 13'},{en:'Thu 14',ru:'Чт 14'}];
+const DAYL=[{en:'Today, Tue 12 Jan',ru:'Сегодня, вт 12 янв'},{en:'Tomorrow, Wed 13 Jan',ru:'Завтра, ср 13 янв'},{en:'Thu 14 Jan',ru:'Чт 14 янв'}];
+const mins=t=>{const[a,b]=t.split(':');return +a*60+ +b};
+const NOW=mins('09:41');
+const clockT=n=>{const m=NOW+n;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+
+const C={wa:'#25D366',tg:'#229ED9',mail:'#0B63CE'};
+const ICON={
+ wa:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 13.8c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>',
+ tg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM9.6 14.5l8.3-7.6c.4-.3-.1-.5-.6-.2L7.7 13.3"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>'
+};
+const P={
+ today:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8.5 15l2.5 2.5 4.5-5"/>',
+ inbox:'<path d="M3 13l2.5-7.5A2 2 0 0 1 7.4 4h9.2a2 2 0 0 1 1.9 1.5L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13h5l1 2.5h6l1-2.5h5"/>',
+ members:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
+ sched:'<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M7.5 13.5h3M13.5 13.5h3M7.5 17h3"/>',
+ growth:'<path d="M4 19V5M4 19h16"/><path d="M7.5 15l4-4 3 3 5-6"/><path d="M15.5 8h4v4"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ fwd:'<path d="M9 5l7 7-7 7"/>',
+ warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.1"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+ steth:'<path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="10" r="2"/>',
+ lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',
+ server:'<rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M11 7.5h5M11 16.5h5"/>',
+ chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>',
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ mri:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M3 20h18"/>',
+ dexa:'<rect x="3" y="9" width="18" height="6" rx="2"/><path d="M6 9V6h12v3M8 15v3M16 15v3"/>',
+ vo2:'<path d="M5 18a9 9 0 1 1 14 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.3"/>',
+ iv:'<path d="M9 3h6v8a3 3 0 0 1-6 0z"/><path d="M12 14v4a3 3 0 0 0 3 3h2M9 7h6"/>',
+ hbot:'<rect x="2.5" y="8" width="19" height="9" rx="4.5"/><path d="M7 12.5h.01M11 12.5h.01M15 12.5h.01"/>',
+ doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+ move:'<path d="M4 12h14M14 7l5 5-5 5"/>',
+ wifi:'<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M9 16a4.5 4.5 0 0 1 6 0M12 19.5h.01"/>'
+};
+const logo=`<span class="logo">${ic('<path d="M12 21s-7-4.4-7-10.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 16.6 12 21 12 21z"/><path d="M8 13h2l1-2 2 4 1-2h2"/>',13,2.2,'#fff')}</span>`;
+
+/* ===================== people (all fictional) ===================== */
+const WHO={
+ sarah:{n:{en:'Sarah Whitfield',ru:'Сара Уитфилд'},i:'SW',c:'#D9776B'},
+ dmitry:{n:{en:'Dmitry Orlov',ru:'Дмитрий Орлов'},i:{en:'DO',ru:'ДО'},c:'#3E6FD8'},
+ fatima:{n:{en:'Fatima Al Mansouri',ru:'Фатима Аль Мансури'},i:'FA',c:'#B4632E'},
+ liwei:{n:{en:'Li Wei',ru:'Ли Вэй'},i:'李',c:'#C23B3B'},
+ james:{n:{en:'James Carter',ru:'Джеймс Картер'},i:'JC',c:'#2F6B4F'},
+ anna:{n:{en:'Anna Petrova',ru:'Анна Петрова'},i:{en:'AP',ru:'АП'},c:'#9B4DCA'},
+ khalid:{n:{en:'Khalid Al Suwaidi',ru:'Халид Аль Сувейди'},i:'KS',c:'#0F7C8A'},
+ hana:{n:{en:'Hana Kim',ru:'Хана Ким'},i:'HK',c:'#E08A00'},
+ omar:{n:{en:'Omar Haddad',ru:'Омар Хаддад'},i:'OH',c:'#5A6B8C'},
+ priya:{n:{en:'Priya Nair',ru:'Прия Наир'},i:'PN',c:'#C2185B'},
+ rashid:{n:{en:'Rashid Al Nuaimi',ru:'Рашид Аль Нуайми'},i:'RN',c:'#6D7B2F'},
+ elena:{n:{en:'Elena Sokolova',ru:'Елена Соколова'},i:{en:'ES',ru:'ЕС'},c:'#7A5AC8'},
+ victor:{n:{en:'Victor Lebedev',ru:'Виктор Лебедев'},i:{en:'VL',ru:'ВЛ'},c:'#8C5A3C'},
+ mariam:{n:{en:'Mariam Saeed',ru:'Мариам Саид'},i:'MS',c:'#B23A70'},
+ daniel:{n:{en:'Daniel Moreau',ru:'Даниэль Моро'},i:'DM',c:'#3D7EA6'},
+ marco:{n:{en:'Marco Bellini',ru:'Марко Беллини'},i:'MB',c:'#4E8A3E'},
+ sofia:{n:{en:'Sofia Romano',ru:'София Романо'},i:'SR',c:'#C0563A'},
+ tom:{n:{en:'Tom Becker',ru:'Том Беккер'},i:'TB',c:'#566573'},
+ noura:{n:{en:'Noura Al Falasi',ru:'Нура Аль Фаласи'},i:'NF',c:'#8E44AD'}
+};
+const nm=k=>L(WHO[k].n);
+const DR={en:'Dr. Layla Rahman',ru:'д-р Лейла Рахман'};
+
+/* ===================== resources & slots ===================== */
+const RES=[
+ {id:'mri',n:{en:'MRI 3T · full-body',ru:'МРТ 3 Тл · всё тело'},s:{en:'Room 1 · radiographer on site',ru:'Кабинет 1 · рентгенолаборант'}},
+ {id:'dexa',n:{en:'DEXA',ru:'DEXA'},s:{en:'Body composition & bone density',ru:'Состав тела и плотность костей'}},
+ {id:'vo2',n:{en:'VO2max lab',ru:'Лаборатория VO2max'},s:{en:'Treadmill & metabolic cart',ru:'Дорожка и газоанализатор'}},
+ {id:'iv',n:{en:'IV lounge',ru:'Зал капельниц'},s:{en:'Nurse-led, physician orders only',ru:'Медсестра, только по назначению врача'}},
+ {id:'hbot',n:{en:'HBOT chamber',ru:'Барокамера HBOT'},s:{en:'Supervised sessions',ru:'Сеансы под наблюдением'}},
+ {id:'doc',n:{en:'Consult & lab room',ru:'Приём и забор крови'},s:{en:'Dr. Rahman · phlebotomy',ru:'Д-р Рахман · процедурная'}}
+];
+const RS=id=>RES.find(r=>r.id===id);
+const SVC={
+ mri:{en:'Full-body MRI',ru:'МРТ всего тела'},dexa:{en:'DEXA scan',ru:'DEXA-сканирование'},vo2:{en:'VO2max test',ru:'Тест VO2max'},
+ iv:{en:'IV therapy, as prescribed',ru:'Капельница по назначению'},hbot:{en:'HBOT session',ru:'Сеанс HBOT'},
+ blood:{en:'Blood panel, fasting',ru:'Анализ крови натощак'},res:{en:'Results review',ru:'Разбор результатов'},
+ plan:{en:'Plan discussion',ru:'Обсуждение плана'},dexaR:{en:'DEXA re-test',ru:'Повтор DEXA'},vo2R:{en:'VO2max re-test',ru:'Повтор VO2max'},
+ assess:{en:'Assessment',ru:'Обследование'}
+};
+const DUR={mri:60,dexa:30,vo2:45,iv:60,hbot:90,blood:15,res:40,plan:30,dexaR:30,vo2R:45};
+/* st: done | booked | noshow | free ; if: condition ; rsv: reserved free slot ; wl: waitlist candidate */
+const SL=[
+ // Tue 12 (today)
+ {id:'m1',d:0,r:'mri',t:'08:00',w:'hana',v:'mri',st:'done'},
+ {id:'m2',d:0,r:'mri',t:'10:00',w:'rashid',v:'mri',st:'booked'},
+ {id:'m3',d:0,r:'mri',t:'13:00',st:'free',wl:'marco',wlw:{en:'wants a full-body MRI, waitlisted since Jan 8',ru:'ждёт МРТ всего тела с 8 января'}},
+ {id:'m4',d:0,r:'mri',t:'15:00',w:'elena',v:'mri',st:'booked'},
+ {id:'m5',d:0,r:'mri',t:'17:00',st:'free'},
+ {id:'x1',d:0,r:'dexa',t:'09:00',w:'hana',v:'dexa',st:'done'},
+ {id:'x2',d:0,r:'dexa',t:'11:15',w:'rashid',v:'dexa',st:'booked'},
+ {id:'x3',d:0,r:'dexa',t:'16:00',w:'khalid',v:'dexaR',st:'booked'},
+ {id:'v1',d:0,r:'vo2',t:'09:45',w:'hana',v:'vo2',st:'done'},
+ {id:'v2',d:0,r:'vo2',t:'14:00',w:'khalid',v:'vo2R',st:'booked'},
+ {id:'v3',d:0,r:'vo2',t:'16:30',st:'free',wl:'tom',wlw:{en:'booked Thu 11:00, asked for an earlier slot',ru:'записан на чт 11:00, просил раньше'}},
+ {id:'i1',d:0,r:'iv',t:'08:00',w:'victor',v:'iv',st:'noshow'},
+ {id:'i2',d:0,r:'iv',t:'11:00',w:'james',v:'iv',st:'booked'},
+ {id:'i3',d:0,r:'iv',t:'12:00',w:'mariam',v:'iv',st:'booked'},
+ {id:'i4',d:0,r:'iv',t:'15:30',st:'free'},
+ {id:'h1',d:0,r:'hbot',t:'10:00',w:'daniel',v:'hbot',st:'booked'},
+ {id:'h2',d:0,r:'hbot',t:'14:00',w:'fatima',v:'hbot',st:'booked',if:S=>!S.conv.c3},
+ {id:'h2f',d:0,r:'hbot',t:'14:00',st:'free',wl:'sofia',wlw:{en:'member, asked for any HBOT slot this week',ru:'участница, просила любой слот HBOT на неделе'}},
+ {id:'h3',d:0,r:'hbot',t:'17:00',st:'free'},
+ {id:'d1',d:0,r:'doc',t:'12:30',w:'hana',v:'res',st:'booked'},
+ {id:'d2',d:0,r:'doc',t:'17:30',w:'khalid',v:'plan',st:'booked'},
+ // Wed 13
+ {id:'e1',d:1,r:'doc',t:'07:45',w:'liwei',v:'blood',st:'booked'},
+ {id:'e2',d:1,r:'doc',t:'08:00',w:'sarah',v:'blood',st:'booked',if:S=>!!S.conv.c1},
+ {id:'e2f',d:1,r:'doc',t:'08:00',st:'free',rsv:1},
+ {id:'e3',d:1,r:'doc',t:'12:00',w:'sarah',v:'res',st:'booked',if:S=>!!S.conv.c1},
+ {id:'e3f',d:1,r:'doc',t:'12:00',st:'free',rsv:1},
+ {id:'e4',d:1,r:'doc',t:'15:00',st:'free'},
+ {id:'e5',d:1,r:'dexa',t:'08:15',w:'liwei',v:'dexa',st:'booked'},
+ {id:'e6',d:1,r:'dexa',t:'10:00',w:'sarah',v:'dexa',st:'booked',if:S=>!!S.conv.c1},
+ {id:'e6f',d:1,r:'dexa',t:'10:00',st:'free',rsv:1},
+ {id:'e7',d:1,r:'vo2',t:'09:00',w:'liwei',v:'vo2',st:'booked'},
+ {id:'e8',d:1,r:'vo2',t:'10:45',w:'sarah',v:'vo2',st:'booked',if:S=>!!S.conv.c1},
+ {id:'e8f',d:1,r:'vo2',t:'10:45',st:'free',rsv:1},
+ {id:'e9',d:1,r:'mri',t:'08:30',w:'sarah',v:'mri',st:'booked',if:S=>!!S.conv.c1},
+ {id:'e9f',d:1,r:'mri',t:'08:30',st:'free',rsv:1},
+ {id:'e10',d:1,r:'mri',t:'11:00',w:'liwei',v:'mri',st:'booked'},
+ {id:'e11',d:1,r:'mri',t:'14:00',st:'free'},
+ {id:'e12',d:1,r:'iv',t:'10:00',w:'mariam',v:'iv',st:'booked'},
+ {id:'e13',d:1,r:'iv',t:'13:00',st:'free'},
+ {id:'e14',d:1,r:'hbot',t:'09:00',w:'daniel',v:'hbot',st:'booked'},
+ {id:'e15',d:1,r:'hbot',t:'16:00',st:'free'},
+ // Thu 14
+ {id:'f1',d:2,r:'mri',t:'09:00',w:'noura',v:'mri',st:'booked'},
+ {id:'f2',d:2,r:'mri',t:'12:00',st:'free'},
+ {id:'f3',d:2,r:'dexa',t:'10:00',st:'free'},
+ {id:'f4',d:2,r:'vo2',t:'11:00',w:'tom',v:'vo2',st:'booked'},
+ {id:'f5',d:2,r:'iv',t:'10:00',w:'victor',v:'iv',st:'held',if:S=>!!S.fu.i1},
+ {id:'f5f',d:2,r:'iv',t:'10:00',st:'free',rsv:1},
+ {id:'f6',d:2,r:'iv',t:'15:00',st:'free'},
+ {id:'f7',d:2,r:'hbot',t:'10:00',w:'fatima',v:'hbot',st:'booked',if:S=>!!S.conv.c3},
+ {id:'f7f',d:2,r:'hbot',t:'10:00',st:'free',rsv:1},
+ {id:'f8',d:2,r:'hbot',t:'12:00',w:'daniel',v:'hbot',st:'booked'},
+ {id:'f9',d:2,r:'doc',t:'16:00',w:'dmitry',v:'res',st:'booked',if:S=>!!S.conv.c2},
+ {id:'f9f',d:2,r:'doc',t:'16:00',st:'free',rsv:1},
+ {id:'f10',d:2,r:'doc',t:'11:30',w:'noura',v:'res',st:'booked'}
+];
+
+/* ===================== biomarkers ===================== */
+const BMD={
+ apob:{n:{en:'ApoB',ru:'ApoB'},u:'mg/dL',ref:{en:'Lab target < 100',ru:'Цель лаборатории < 100'}},
+ a1c:{n:{en:'HbA1c',ru:'HbA1c'},u:'%',ref:{en:'Ref. < 5.7 · 5.7–6.4 prediabetes',ru:'Норма < 5,7 · 5,7–6,4 предиабет'},dp:1},
+ crp:{n:{en:'hs-CRP',ru:'hs-CRP'},u:'mg/L',ref:{en:'< 1 lower · 1–3 average',ru:'< 1 ниже · 1–3 средний'},dp:1},
+ vitd:{n:{en:'Vitamin D (25-OH)',ru:'Витамин D (25-OH)'},u:'ng/mL',ref:{en:'Ref. 30–100',ru:'Норма 30–100'}},
+ epi:{n:{en:'Epigenetic age',ru:'Эпигенетический возраст'},u:{en:'yrs',ru:'лет'},ref:{en:'Estimate · vs age ',ru:'Оценка · возраст '},dp:1},
+ vo2:{n:{en:'VO2max',ru:'VO2max'},u:{en:'mL/kg/min',ru:'мл/кг/мин'},ref:{en:'Higher is better for age',ru:'Чем выше для возраста, тем лучше'}},
+ cgm:{n:{en:'CGM · time > 140',ru:'CGM · время > 140'},u:'%',ref:{en:'14-day sensor, lower is better',ru:'Сенсор 14 дней, ниже лучше'}},
+ sleep:{n:{en:'Sleep (wearable)',ru:'Сон (браслет)'},u:{en:'h / night',ru:'ч / ночь'},ref:{en:'Adults: 7–9 h',ru:'Взрослым: 7–9 ч'},dp:1}
+};
+const BMORDER=['apob','a1c','crp','vitd','epi','vo2','cgm','sleep'];
+const STL={flag:{c:'r',t:{en:'Above target',ru:'Выше цели'}},bord:{c:'a',t:{en:'Borderline',ru:'Пограничный'}},ok:{c:'g',t:{en:'In range',ru:'В норме'}},up:{c:'b',t:{en:'Improving',ru:'Улучшается'}},low:{c:'r',t:{en:'Below target',ru:'Ниже цели'}},info:{c:'',t:{en:'For context',ru:'Для контекста'}}};
+const STCOL={flag:'#E5484D',bord:'#E08A00',ok:'#1F9D55',up:'#0B63CE',low:'#E5484D',info:'#667085'};
+
+/* ===================== members ===================== */
+const MB={
+ dmitry:{age:47,plan:'Platinum',since:{en:'Member since 2025',ru:'Участник с 2025 г.'},lng:{en:'Russian, English',ru:'русский, английский'},wear:{en:'Smart ring + CGM',ru:'Умное кольцо + CGM'},ch:'tg',conv:'c2',
+  dates:{en:['Jan ’26','Jul ’26','Jan ’27'],ru:['янв 26','июл 26','янв 27']},
+  pan:{apob:[104,118,131,'flag'],a1c:[5.6,5.7,5.8,'bord'],crp:[2.4,1.6,1.1,'up'],vitd:[22,34,41,'ok'],epi:[49.1,48.2,47.0,'info'],vo2:[34,37,39,'up'],cgm:[9,7,6,'ok'],sleep:[6.0,6.1,6.2,'low']},
+  sum:{en:`Draft for physician review, not a diagnosis.
+• ApoB rose from 104 to 131 mg/dL over 12 months and is above the lab target.
+• HbA1c 5.8%: within the prediabetes range by ADA criteria (5.7–6.4%), slowly rising.
+• Improving: hs-CRP 2.4 → 1.1 mg/L, vitamin D 22 → 41 ng/mL, VO2max 34 → 39.
+• Wearables (30 days): sleep averages 6 h 12 min; CGM 6% of time above 140 mg/dL.
+• Not on file: Lp(a), updated family history.
+Points for the visit: cardiovascular risk assessment per current guidelines, diet and alcohol history, family history. The member asked about statins in chat; no medication advice was given.`,
+  ru:`Черновик на проверку врачу, не диагноз.
+• ApoB вырос со 104 до 131 мг/дл за 12 месяцев и выше цели лаборатории.
+• HbA1c 5,8%: в диапазоне предиабета по критериям ADA (5,7–6,4%), медленно растёт.
+• Улучшились: hs-CRP 2,4 → 1,1 мг/л, витамин D 22 → 41 нг/мл, VO2max 34 → 39.
+• Носимые устройства (30 дней): сон в среднем 6 ч 12 мин; CGM 6% времени выше 140 мг/дл.
+• Нет в карте: Lp(a), обновлённый семейный анамнез.
+На приём: оценка сердечно-сосудистого риска по действующим рекомендациям, питание и алкоголь, семейный анамнез. В чате пациент спрашивал о статинах; советов по препаратам не давали.`},
+  items:[
+   {id:'p1',k:'re',w:12,t:{en:'Repeat lipid panel with ApoB and Lp(a)',ru:'Повтор липидограммы с ApoB и Lp(a)'}},
+   {id:'p2',k:'re',w:12,t:{en:'HbA1c and fasting insulin',ru:'HbA1c и инсулин натощак'}},
+   {id:'p3',k:'pr',w:2,t:{en:'Dietitian session: fibre, saturated fat, alcohol',ru:'Диетолог: клетчатка, насыщенные жиры, алкоголь'}},
+   {id:'p4',k:'rf',w:0,t:{en:'Coronary calcium score: decide at visit',ru:'Кальциевый индекс: решить на приёме'}},
+   {id:'p5',k:'re',w:12,t:{en:'Repeat 14-day CGM',ru:'Повтор CGM на 14 дней'}},
+   {id:'p6',k:'re',w:26,t:{en:'VO2max re-test',ru:'Повтор VO2max'}}
+  ]},
+ khalid:{age:54,plan:'Gold',since:{en:'Member since 2024',ru:'Участник с 2024 г.'},lng:{en:'Arabic, English',ru:'арабский, английский'},wear:{en:'Smartwatch + CGM',ru:'Смарт-часы + CGM'},ch:'wa',
+  dates:{en:['Jan ’26','Jul ’26','Jan ’27'],ru:['янв 26','июл 26','янв 27']},
+  pan:{apob:[92,88,85,'ok'],a1c:[5.9,6.0,6.1,'bord'],crp:[3.1,3.4,3.8,'flag'],vitd:[28,31,30,'ok'],epi:[57.3,57.6,57.9,'info'],vo2:[30,29,28,'low'],cgm:[9,10,11,'bord'],sleep:[5.9,5.8,5.8,'low']},
+  sum:{en:`Draft for physician review, not a diagnosis.
+• VO2max declined 30 → 28 mL/kg/min over 12 months.
+• HbA1c 6.1%: within the prediabetes range by ADA criteria, rising for the third test; CGM time above 140 mg/dL up to 11%.
+• hs-CRP 3.8 mg/L, above 3 for two tests in a row; it is non-specific and worth repeating when free of acute illness.
+• Wearable sleep averages 5 h 48 min; the member reports daytime tiredness and snoring (intake form, Dec 2026).
+• ApoB and vitamin D within range.
+Points for the visit: sleep assessment, activity routine, nutrition. Today: VO2max and DEXA re-tests, plan discussion at 17:30.`,
+  ru:`Черновик на проверку врачу, не диагноз.
+• VO2max снизился с 30 до 28 мл/кг/мин за 12 месяцев.
+• HbA1c 6,1%: в диапазоне предиабета по критериям ADA, растёт третий анализ подряд; CGM: время выше 140 мг/дл выросло до 11%.
+• hs-CRP 3,8 мг/л, выше 3 второй раз подряд; показатель неспецифичный, стоит повторить вне острого заболевания.
+• Сон по браслету в среднем 5 ч 48 мин; в анкете (дек 2026) жалобы на дневную усталость и храп.
+• ApoB и витамин D в норме.
+На приём: оценка сна, режим активности, питание. Сегодня: повтор VO2max и DEXA, обсуждение плана в 17:30.`},
+  items:[
+   {id:'k1',k:'rf',w:2,t:{en:'Sleep assessment referral',ru:'Направление на оценку сна'}},
+   {id:'k2',k:'pr',w:1,t:{en:'Supervised exercise plan with coach, 3× a week',ru:'Тренировки с тренером, 3 раза в неделю'}},
+   {id:'k3',k:'pr',w:2,t:{en:'Dietitian session',ru:'Консультация диетолога'}},
+   {id:'k4',k:'re',w:4,t:{en:'Repeat hs-CRP',ru:'Повтор hs-CRP'}},
+   {id:'k5',k:'re',w:12,t:{en:'HbA1c, fasting glucose and insulin',ru:'HbA1c, глюкоза и инсулин натощак'}},
+   {id:'k6',k:'re',w:26,t:{en:'VO2max and DEXA re-test',ru:'Повтор VO2max и DEXA'}}
+  ]},
+ james:{age:61,plan:'Platinum',since:{en:'Member since 2024',ru:'Участник с 2024 г.'},lng:{en:'English',ru:'английский'},wear:{en:'Smartwatch',ru:'Смарт-часы'},ch:'mail',conv:'c5',renew:[1,31],
+  dates:{en:['Jan ’26','Jul ’26','Jan ’27'],ru:['янв 26','июл 26','янв 27']},
+  pan:{apob:[96,88,84,'ok'],a1c:[5.5,5.5,5.4,'ok'],crp:[1.2,0.9,0.8,'ok'],vitd:[38,44,46,'ok'],epi:[60.2,59.6,59.1,'info'],vo2:[31,33,34,'up'],cgm:[5,4,4,'ok'],sleep:[7.1,7.2,7.0,'ok']},
+  note:{en:'Plan approved by Dr. Rahman in July 2026. Next full assessment: July 2027.',ru:'План утверждён д-ром Рахман в июле 2026. Следующее полное обследование: июль 2027.'}},
+ hana:{age:42,plan:{en:'Assessment client',ru:'Клиент обследования'},lng:{en:'English, Korean',ru:'английский, корейский'},wear:{en:'Not connected',ru:'Не подключено'},ch:'wa',
+  note:{en:'Executive assessment this morning: MRI, DEXA and VO2max done. Radiology report expected by 12:00; results review at 12:30.',ru:'Утром обследование: МРТ, DEXA и VO2max сделаны. Заключение рентгенолога к 12:00, разбор в 12:30.'}},
+ liwei:{age:51,plan:'Gold',since:{en:'New member, Jan 2027',ru:'Новый участник, янв 2027'},lng:{en:'Chinese',ru:'китайский'},wear:{en:'Smartwatch (consent: no)',ru:'Смарт-часы (согласия нет)'},ch:'mail',conv:'c4',
+  note:{en:'Baseline assessment tomorrow from 07:45: blood panel, DEXA, VO2max, full-body MRI.',ru:'Базовое обследование завтра с 07:45: кровь, DEXA, VO2max, МРТ всего тела.'}},
+ fatima:{age:44,plan:'Gold',since:{en:'Member since 2025',ru:'Участница с 2025 г.'},lng:{en:'Arabic, English',ru:'арабский, английский'},wear:{en:'Smart ring',ru:'Умное кольцо'},ch:'wa',conv:'c3',
+  note:{en:'HBOT course as prescribed: session 6 of 10.',ru:'Курс HBOT по назначению: сеанс 6 из 10.'}},
+ anna:{age:36,plan:'Essentials',since:{en:'Member since 2026',ru:'Участница с 2026 г.'},lng:{en:'Russian',ru:'русский'},wear:{en:'Not connected',ru:'Не подключено'},ch:'wa',conv:'c6',
+  note:{en:'IV therapy yesterday at 17:00 (physician order on file). Reported bruising and mild headache this morning.',ru:'Вчера в 17:00 капельница (назначение врача в карте). Утром сообщила о синяке и лёгкой головной боли.'}},
+ omar:{age:49,plan:'Gold',since:{en:'Member since 2025',ru:'Участник с 2025 г.'},lng:{en:'Arabic, English',ru:'арабский, английский'},wear:{en:'Smartwatch',ru:'Смарт-часы'},ch:'wa',due:[1,15],renew:[2,9],
+  note:{en:'6-month re-test due Jan 15: blood panel, DEXA. Last results July 2026, plan approved.',ru:'Полугодовой повтор 15 января: кровь, DEXA. Последние результаты в июле 2026, план утверждён.'}},
+ priya:{age:45,plan:'Gold',since:{en:'Member since 2025',ru:'Участница с 2025 г.'},lng:{en:'English, Hindi',ru:'английский, хинди'},wear:{en:'Smart ring',ru:'Умное кольцо'},ch:'wa',due:[1,20],renew:[2,3],
+  note:{en:'6-month re-test due Jan 20: blood panel, VO2max. Membership renews Feb 3.',ru:'Полугодовой повтор 20 января: кровь, VO2max. Членство продлевается 3 февраля.'}},
+ sarah:{age:39,plan:{en:'Prospect',ru:'Потенциальный клиент'},lng:{en:'English',ru:'английский'},wear:{en:'Not connected',ru:'Не подключено'},ch:'wa',conv:'c1',prospect:1,
+  note:{en:'Referred by a member. Executive Longevity Assessment booked for tomorrow from 08:00.',ru:'По рекомендации участника. Обследование Executive Longevity завтра с 08:00.'}}
+};
+const MORDER=['dmitry','khalid','omar','priya','james','hana','liwei','fatima','anna','sarah'];
+const PLANC={Platinum:'#0D2B2A',Gold:'#B7892B',Essentials:'#0F8577'};
+/* consent: data processing, wearables, marketing ; y/n/p */
+const CONS={dmitry:'yyy',khalid:'yyy',james:'yyy',hana:'yny',liwei:'yny',fatima:'yyn',anna:'ynn',omar:'yyy',priya:'yyy',sarah:'ppp'};
+
+/* ===================== conversations ===================== */
+const CONV=[
+ {id:'c1',who:'sarah',ch:'wa',ml:'en',time:{en:'07:12',ru:'07:12'},
+  msg:`Hi! A friend who is a member recommended you. I’d like the full longevity assessment, ideally tomorrow or Thursday, as I fly out on the 16th. How long does it take, do I need to prepare, and what’s the price?`,
+  tr:{ru:'Здравствуйте! Мне посоветовала подруга, она у вас участница. Хочу полное лонгевити-обследование, лучше завтра или в четверг: 16-го улетаю. Сколько длится, нужна ли подготовка и сколько стоит?'},
+  draft:`Hi Sarah, thank you for reaching out, and please thank your friend! We can do your Executive Longevity Assessment tomorrow, Wed 13 Jan:
+• 08:00 blood panel (fasting)
+• 08:30 full-body MRI, about 60 min
+• 10:00 DEXA body composition and bone density
+• 10:45 VO2max test
+• 12:00 results review with Dr. Layla Rahman
+Total about 4.5 hours. The assessment is AED 14,500, including a written report.
+To prepare: nothing to eat after 22:00 (water is fine), no caffeine in the morning, skip calcium supplements for 24 hours, wear comfortable sports clothes and no jewellery. We’ll serve a light breakfast after the MRI. Please tell us if you have a pacemaker, any implants, or could be pregnant.
+I’ll send a short health form and consent. Shall I confirm these times?`,
+  gist:{en:'Books tomorrow’s full assessment (4 devices + review), quotes AED 14,500, gives standard prep and MRI safety questions.',ru:'Записывает на полное обследование завтра (4 аппарата + разбор), называет AED 14 500, даёт стандартную подготовку и вопросы безопасности МРТ.'},
+  sum:[[{en:'Who',ru:'Кто'},{en:'New enquiry, referred by a member',ru:'Новый запрос, рекомендация участника'}],[{en:'Wants',ru:'Хочет'},{en:'Full assessment before Jan 16',ru:'Полное обследование до 16 января'}],[{en:'Free slots',ru:'Свободно'},{en:'Wed 13: lab 08:00, MRI 08:30, DEXA 10:00, VO2max 10:45, consult 12:00',ru:'Ср 13: кровь 08:00, МРТ 08:30, DEXA 10:00, VO2max 10:45, приём 12:00'}],[{en:'Value',ru:'Сумма'},'AED 14,500']],
+  fx:[[{en:'Books 5 slots on Wed 13 (lab, MRI, DEXA, VO2max, consult)',ru:'Бронирует 5 слотов на ср 13 (кровь, МРТ, DEXA, VO2max, приём)'},'sched'],[{en:'Adds Sarah to members as a prospect',ru:'Добавляет Сару в участники как потенциального клиента'},'m:sarah'],[{en:'Task: send health form and e-consent',ru:'Задача: отправить анкету и e-согласие'},'today'],[{en:'Funnel: +1 assessment booked',ru:'Воронка: +1 записанное обследование'},'growth']],
+  tags:[['g',{en:'New enquiry',ru:'Новый запрос'}],['b',{en:'Booking',ru:'Запись'}]]},
+ {id:'c2',who:'dmitry',ch:'tg',ml:'ru',md:1,time:{en:'06:48',ru:'06:48'},
+  msg:`Доброе утро! Пришли результаты в приложении. ApoB 131, в прошлый раз было 118. Это плохо? Мне начинать статины? Друг пьёт, говорит, помогает.`,
+  tr:{en:'Good morning! My results arrived in the app. ApoB 131, last time it was 118. Is that bad? Should I start statins? A friend takes them and says they help.'},
+  draft:`Дмитрий, доброе утро! Спасибо, что написали. Доктор Рахман смотрит вашу панель целиком: ApoB оценивают вместе с другими показателями и общим сердечно-сосудистым риском. Решение о любых препаратах принимает только врач на приёме, поэтому до консультации, пожалуйста, ничего не начинайте и не меняйте сами.
+Предлагаю разбор результатов с доктором Рахман в четверг, 14 января, в 16:00 (40 минут, можно онлайн). Есть и хорошие новости: hs-CRP и VO2max заметно улучшились. Подтвердить время?`,
+  gist:{en:'No medication advice. Explains ApoB is judged with overall risk, asks not to start anything alone, offers a results consult Thu 16:00, notes hs-CRP and VO2max improved.',ru:'Без советов по препаратам. Объясняет, что ApoB оценивают вместе с общим риском, просит ничего не начинать самому, предлагает разбор в чт 16:00, отмечает улучшение hs-CRP и VO2max.'},
+  why:{en:'Clinical question about results and medication. The agent never sends these on its own.',ru:'Клинический вопрос о результатах и препаратах. Такие ответы агент сам не отправляет.'},
+  sum:[[{en:'Member',ru:'Участник'},{en:'Platinum, 47',ru:'Platinum, 47 лет'}],[{en:'Asks',ru:'Спрашивает'},{en:'Is ApoB 131 bad, should he start statins',ru:'Плох ли ApoB 131, начинать ли статины'}],[{en:'Context',ru:'Контекст'},{en:'Protocol draft awaits your review',ru:'Черновик протокола ждёт вашей проверки'}],[{en:'Free slot',ru:'Свободно'},{en:'Thu 14, 16:00 consult',ru:'Чт 14, 16:00 приём'}]],
+  fx:[[{en:'Books results consult Thu 16:00',ru:'Бронирует разбор в чт 16:00'},'sched'],[{en:'Task: prepare the consult',ru:'Задача: подготовить приём'},'today'],[{en:'Audit log: physician sign-off recorded',ru:'Журнал: подпись врача записана'},'privacy']],
+  link:'dmitry',tags:[['d',{en:'Physician sign-off',ru:'Подпись врача'}],['r',{en:'Results question',ru:'Вопрос о результатах'}]]},
+ {id:'c3',who:'fatima',ch:'wa',ml:'ar',time:{en:'08:05',ru:'08:05'},
+  msg:`صباح الخير، أعتذر ولكن لدي سفر مفاجئ اليوم. هل يمكن نقل جلسة الأكسجين (HBOT) من الساعة الثانية اليوم إلى يوم الخميس صباحاً؟ شكراً`,
+  tr:{en:'Good morning, sorry, I have an unexpected trip today. Could we move my oxygen (HBOT) session from 2 pm today to Thursday morning? Thank you',ru:'Доброе утро, простите, у меня внезапная поездка сегодня. Можно перенести сеанс HBOT с 14:00 сегодня на утро четверга? Спасибо'},
+  draft:`صباح النور سيدة فاطمة، لا مشكلة على الإطلاق. نقلنا جلستك إلى يوم الخميس ١٤ يناير الساعة ١٠:٠٠ صباحاً، وسنرسل لك تذكيراً قبلها بيوم. رحلة موفقة!`,
+  gist:{en:'Confirms the move to Thu 14 Jan, 10:00, promises a reminder the day before, wishes a good trip.',ru:'Подтверждает перенос на чт 14 января, 10:00, обещает напоминание накануне, желает хорошей поездки.'},
+  sum:[[{en:'Member',ru:'Участница'},{en:'Gold, HBOT course 6/10',ru:'Gold, курс HBOT 6/10'}],[{en:'Asks',ru:'Просит'},{en:'Move today 14:00 → Thursday morning',ru:'Перенести с 14:00 сегодня на утро четверга'}],[{en:'Free slot',ru:'Свободно'},{en:'Thu 14, HBOT 10:00',ru:'Чт 14, HBOT 10:00'}],[{en:'Then',ru:'Далее'},{en:'Today 14:00 frees up; Sofia Romano is on the waitlist',ru:'Сегодня 14:00 освободится; в листе ожидания София Романо'}]],
+  fx:[[{en:'Moves HBOT to Thu 10:00',ru:'Переносит HBOT на чт 10:00'},'sched'],[{en:'Frees today 14:00 and suggests the waitlist',ru:'Освобождает сегодня 14:00 и предлагает лист ожидания'},'sched']],
+  tags:[['b',{en:'Reschedule',ru:'Перенос'}]]},
+ {id:'c4',who:'liwei',ch:'mail',ml:'zh',time:{en:'Yesterday',ru:'Вчера'},subj:'明天的体检准备',
+  msg:`您好，我明天早上7:45做基线检查。请问需要空腹吗？可以喝咖啡吗？我平时每天吃钙片和维生素D，需要停吗？谢谢。
+李伟`,
+  tr:{en:'Hello, I have my baseline check tomorrow at 7:45. Do I need to fast? Can I drink coffee? I take calcium and vitamin D every day, should I stop? Thank you. Li Wei',ru:'Здравствуйте, завтра в 7:45 у меня базовое обследование. Нужно ли быть натощак? Можно кофе? Каждый день принимаю кальций и витамин D, нужно ли прекратить? Спасибо. Ли Вэй'},
+  draft:`李先生您好，感谢您的来信。明天的安排：
+• 07:45 抽血（需空腹）
+• 08:15 DEXA 身体成分与骨密度
+• 09:00 VO2max 运动测试
+• 11:00 全身核磁共振
+请从今晚22:00起禁食，可以喝白水；明早请不要喝咖啡。钙片请暂停到检查结束，维生素D可照常服用；其他处方药请不要自行停用。抽血后我们会为您准备轻食早餐。
+请穿舒适的运动服，不要佩戴金属饰品。如有心脏起搏器或体内植入物，请提前告知我们。
+明天见！
+Solenne 长寿诊所`,
+  gist:{en:'Lists tomorrow’s 4 steps; fast from 22:00 (water OK), no coffee, pause calcium until after the scan, keep vitamin D, do not stop prescribed medicines; sports clothes, no metal, tell us about implants.',ru:'Перечисляет 4 этапа завтра; не есть с 22:00 (воду можно), без кофе, кальций отложить до конца обследования, витамин D как обычно, рецептурные препараты не отменять; спортивная одежда, без металла, сообщить об имплантах.'},
+  sum:[[{en:'Member',ru:'Участник'},{en:'Gold, new, baseline tomorrow',ru:'Gold, новый, база завтра'}],[{en:'Asks',ru:'Спрашивает'},{en:'Fasting, coffee, calcium & vitamin D',ru:'Голод, кофе, кальций и витамин D'}],[{en:'Source',ru:'Источник'},{en:'Clinic prep protocol v3 (approved by Dr. Rahman)',ru:'Протокол подготовки v3 (утвердила д-р Рахман)'}]],
+  fx:[[{en:'Marks prep as sent on tomorrow’s 4 bookings',ru:'Отмечает подготовку отправленной на 4 записях завтра'},'sched'],[{en:'Reminder at 20:00 tonight: fasting from 22:00',ru:'Напоминание сегодня в 20:00: не есть с 22:00'},'today']],
+  link:'liwei',tags:[['b',{en:'Prep instructions',ru:'Подготовка'}]]},
+ {id:'c5',who:'james',ch:'mail',ml:'en',time:{en:'Mon',ru:'Пн'},subj:'Renewal + adding my wife',
+  msg:`Hi team, my Platinum membership ends on 31 January. Before I renew: what changes for 2027, and can I add my wife Claire? She hasn’t done any tests yet. Could someone send me the options?
+Best, James`,
+  tr:{ru:'Здравствуйте! Моё членство Platinum заканчивается 31 января. Прежде чем продлить: что меняется в 2027 году и можно ли добавить жену Клэр? Она ещё не проходила обследований. Пришлите, пожалуйста, варианты. Джеймс'},
+  draft:`Dear James,
+Thank you for two years with us. Your Platinum renewal for 2027 is AED 68,000 and includes two full assessments, quarterly physician reviews, messaging with your care team, wearable and CGM monitoring, and up to 12 IV or HBOT sessions when prescribed.
+For Claire, we suggest starting with the Executive Longevity Assessment. The Couples Platinum plan is AED 118,000 a year for you both, AED 18,000 less than two separate memberships. Renewing before 31 January keeps your current re-test schedule.
+Would you like a joint consultation with Dr. Rahman to go through it together?
+Kind regards,
+Solenne Longevity Clinic`,
+  gist:{en:'Renewal AED 68,000 with what’s included; Couples Platinum AED 118,000 for both; offers a joint consult.',ru:'Продление AED 68 000 и что входит; Couples Platinum AED 118 000 на двоих; предлагает совместную консультацию.'},
+  sum:[[{en:'Member',ru:'Участник'},{en:'Platinum, renews Jan 31',ru:'Platinum, продление 31 января'}],[{en:'Asks',ru:'Спрашивает'},{en:'2027 terms, adding spouse',ru:'Условия 2027, добавить супругу'}],[{en:'Value',ru:'Сумма'},{en:'AED 68,000 → 118,000 with spouse',ru:'AED 68 000 → 118 000 с супругой'}]],
+  fx:[[{en:'Growth: renewal offer sent',ru:'Рост: предложение о продлении отправлено'},'growth'],[{en:'Task: follow up on Jan 19',ru:'Задача: напомнить 19 января'},'today']],
+  link:'james',tags:[['g',{en:'Renewal',ru:'Продление'}],['v',{en:'Upsell',ru:'Допродажа'}]]},
+ {id:'c6',who:'anna',ch:'wa',ml:'ru',md:1,time:{en:'08:31',ru:'08:31'},
+  msg:`Здравствуйте! Вчера была капельница, сегодня на месте укола синяк и немного болит голова. Это нормально или стоит волноваться?`,
+  tr:{en:'Hello! I had an IV drip yesterday; today there’s a bruise where the needle went in and a slight headache. Is that normal or should I worry?'},
+  draft:`Анна, здравствуйте! Спасибо, что сообщили. Небольшой синяк на месте катетера бывает и обычно проходит за несколько дней; можно прикладывать холод через ткань по 10–15 минут. Пожалуйста, пейте достаточно воды.
+Наша медсестра позвонит вам до 11:00, чтобы уточнить самочувствие.
+Если появятся сильная или нарастающая головная боль, температура, покраснение или отёк руки, который увеличивается, слабость или онемение, сразу звоните нам или в скорую по номеру 998.`,
+  gist:{en:'Bruising is common and usually resolves; cold compress, fluids; nurse calls before 11:00; clear red flags with the clinic number and ambulance 998.',ru:'Синяк бывает и обычно проходит; холод, вода; медсестра позвонит до 11:00; чёткие тревожные признаки и номер скорой 998.'},
+  why:{en:'Symptom after a procedure. Needs a clinician to sign off and a nurse call-back.',ru:'Симптомы после процедуры. Нужны подпись врача и звонок медсестры.'},
+  sum:[[{en:'Member',ru:'Участница'},{en:'Essentials, IV yesterday 17:00',ru:'Essentials, капельница вчера в 17:00'}],[{en:'Reports',ru:'Сообщает'},{en:'Bruise at site, mild headache',ru:'Синяк на месте укола, лёгкая головная боль'}],[{en:'Triage',ru:'Сортировка'},{en:'No red flags in message · nurse call today',ru:'Тревожных признаков нет · звонок медсестры сегодня'}]],
+  fx:[[{en:'Task: nurse call-back before 11:00',ru:'Задача: звонок медсестры до 11:00'},'today'],[{en:'Adds a note to Anna’s record',ru:'Добавляет запись в карту Анны'},'m:anna']],
+  link:'anna',tags:[['d',{en:'Physician sign-off',ru:'Подпись врача'}],['a',{en:'After procedure',ru:'После процедуры'}]]}
+];
+const CV=id=>CONV.find(c=>c.id===id);
+
+/* ===================== growth ===================== */
+const UPS=[
+ {id:'u1',m:'dmitry',req:'prot',t:{en:'12-week nutrition & lipid coaching',ru:'12 недель коучинга по питанию и липидам'},pr:4800,why:{en:'Matches the dietitian item in his approved plan.',ru:'Совпадает с пунктом «диетолог» в утверждённом плане.'}},
+ {id:'u2',m:'khalid',req:'prot',t:{en:'8-week sleep & recovery programme',ru:'8-недельная программа сна и восстановления'},pr:6500,why:{en:'Follows the sleep referral in his approved plan.',ru:'Следует из направления на оценку сна в утверждённом плане.'}},
+ {id:'u3',m:'hana',req:'mkt',t:{en:'Gold membership after today’s assessment',ru:'Членство Gold после сегодняшнего обследования'},pr:36000,why:{en:'Assessment clients who join within 30 days keep their baseline for re-tests.',ru:'Клиенты, вступившие в течение 30 дней, сохраняют базовые данные для повторов.'}}
+];
+const REN=[
+ {id:'james',pl:'Platinum',pr:68000,d:[1,31]},
+ {id:'priya',pl:'Gold',pr:36000,d:[2,3]},
+ {id:'omar',pl:'Gold',pr:36000,d:[2,9]}
+];
+const REV=[{k:{en:'Memberships',ru:'Членства'},v:412,c:'#0D2B2A'},{k:{en:'Assessments',ru:'Обследования'},v:174,c:'#0F8577'},{k:{en:'Diagnostics à la carte',ru:'Диагностика отдельно'},v:96,c:'#3FB8A6'},{k:{en:'IV & HBOT',ru:'Капельницы и HBOT'},v:58,c:'#9AD9CF'},{k:{en:'Consults',ru:'Консультации'},v:31,c:'#6B4FD8'}];
+const MODELS=[
+ {i:'spark',n:{en:'Language model · open-weight, 70B class',ru:'Языковая модель · открытые веса, класс 70B'},s:{en:'Drafts replies, summarises results, plans slots',ru:'Черновики ответов, сводки, планирование слотов'}},
+ {i:'globe',n:{en:'Translation · EN / RU / AR / ZH',ru:'Перевод · EN / RU / AR / ZH'},s:{en:'Patient languages, on this server',ru:'Языки пациентов, на этом сервере'}},
+ {i:'mic',n:{en:'Speech recognition',ru:'Распознавание речи'},s:{en:'Voice notes from patients and doctors',ru:'Голосовые от пациентов и врачей'}},
+ {i:'doc',n:{en:'Document reader',ru:'Чтение документов'},s:{en:'Lab PDFs, radiology reports, intake forms',ru:'PDF лабораторий, заключения, анкеты'}}
+];
+
+/* ===================== UI strings ===================== */
+const D={
+en:{
+ tabs:['Today','Inbox','Members','Schedule','Growth'],ask:'Ask Pult',forB:'Solenne Clinic',online:'Local AI online',date:'Tue, Jan 12',
+ demo:'Demo. Solenne Longevity Clinic, its staff and members are fictional; figures are illustrative. Medical text is sample content for physician review, not medical advice. Nothing is really sent; changes are saved in this browser.',
+ reset:'Reset demo',resetT:'Demo reset to the morning state',undo:'Undo',back:'Back',open:'Open',close:'Close',
+ hello:'Good morning, Layla',helloS:'Solenne Longevity Clinic · Dubai (fictional)',brief:'Morning brief',
+ briefM:(p,m,pp,rd,b,g,ns)=>`Overnight I handled <b>38 messages</b> in 4 languages and filed 32. ${p?`<b>${p} repl${p===1?'y waits':'ies wait'}</b> for you${m?`, ${m} need${m===1?'s':''} your physician sign-off`:''}. `:'All replies are sent. '}${pp?`<b>${pp} protocol${pp===1?'':'s'}</b> await${pp===1?'s':''} review. `:''}${rd?`${rd} member${rd===1?' is':'s are'} due for re-tests. `:''}Today: <b>${b} bookings</b>${g?`, ${g} open slot${g===1?'':'s'} with waitlist`:''}${ns?', 1 no-show to follow up':''}.`,
+ goInbox:'Inbox',goSched:'Schedule',goMem:'Sign-off',
+ kBook:'bookings today',kLoad:'device load today',kRen:'AED renewals due · 30 d',
+ mdH:'Physician sign-off',mdNone:'Nothing waits for sign-off. Clinical replies and protocols will appear here.',signOff:'Sign off',review:'Review',
+ protRow:{en:'Protocol draft · ',ru:'Протокол · '},
+ apprH:'Replies to approve',apprNone:'All replies are sent. New drafts appear as messages arrive.',approve:'Approve',
+ schedH:'Today’s schedule',schedAll:'Full schedule',nowL:'now',
+ rtH:'Re-tests due',invite:'Invite',invited:'Invited',
+ tasksH:'Tasks',left:n=>n+' open',revH:'January so far',revS:'month to date',renLine:(s,n)=>`Renewal offers sent: ${s} of ${n} due in 30 days`,
+ inbox:'Inbox',inboxS:'WhatsApp · Telegram · Email · 4 languages',all:'All',mdF:'Sign-off',
+ sumT:'Overnight triage',sumM:(p,m)=>`38 messages in, 32 filed automatically (confirmations, receipts, lab notifications). <b>${p} need${p===1?'s':''} you</b>${m?`, ${m} of them clinical and held for physician sign-off`:''}.`,sumDone:'All conversations handled. New messages are triaged as they arrive.',
+ sentL:'Sent',aiSum:'AI summary',trL:'Translation',
+ dl:{en:'AI draft in English (patient’s language)',ru:'AI draft in Russian (patient’s language)',ar:'AI draft in Arabic (patient’s language)',zh:'AI draft in Chinese (patient’s language)'},
+ gistL:'In short:',sendVia:{wa:'Approve & send on WhatsApp',tg:'Approve & send on Telegram',mail:'Approve & send email'},mdSend:'Sign off & send',
+ mdHead:'Clinical reply · held for physician sign-off',
+ edit:'Edit',save:'Save',cancel:'Cancel',restore:'Restore AI draft',edited:'Edited by you',
+ onSend:'On approval the agent will also:',didSend:'Done by the agent:',
+ sentBy:(ch,t,md)=>`${ch} · ${md?'signed off by Dr. Rahman':'approved by you'} · ${t}`,recall:{wa:'Delete for everyone',tg:'Delete for everyone',mail:'Undo send'},
+ sentT:n=>'Sent to '+n,recalled:'Message recalled, draft is back in the queue',savedT:'Draft saved',
+ chName:{wa:'WhatsApp',tg:'Telegram',mail:'Email'},openCard:'Open member card',
+ members:'Members',membersS:'214 active · results, protocols, re-tests',
+ memAi:(pp,rd,rn)=>`${pp?`<b>${pp} protocol draft${pp===1?'':'s'}</b> wait${pp===1?'s':''} for your review. `:'All protocol drafts are reviewed. '}${rd?`${rd} member${rd===1?'':'s'} due for a 6-month re-test. `:''}${rn} renewal${rn===1?'':'s'} in the next 30 days.`,
+ fAll:'All',fMd:'Sign-off',fRt:'Re-test due',fRn:'Renewal',
+ tProt:'Protocol to review',tAppr:'Plan approved',tRt:d=>'Re-test due '+d,tRn:d=>'Renews '+d,tNew:'New today',tInv:'Invite sent',
+ age:'Age',plan:'Plan',lng:'Languages',wear:'Wearables',phys:'Physician',cons:'Consent',consOk:'Data, wearables, marketing',consP:'Pending',
+ panelH:'Biomarkers',panelS:'last 3 panels',bmNote:'Values from the clinic’s lab and connected devices. Targets shown are the lab’s reference ranges; epigenetic age is an estimate with limited clinical validation.',
+ mdDraft:'AI summary · for physician review',mdOk:t=>`Approved by Dr. Layla Rahman · ${t}`,
+ itemsH:'Suggested next steps',itemsS:'tap to include or exclude',
+ apprProt:'Approve as Dr. Rahman',revoke:'Revoke approval',editSum:'Edit summary',
+ kind:{re:'Re-test',pr:'Programme',rf:'Referral'},inW:(w,d)=>w===0?'at the next visit':`by ${d}`,
+ planH:'Re-test plan',planNone:'Appears after the physician approves the protocol.',
+ protT:n=>`Protocol approved for ${n}. Re-test tasks created`,protU:'Approval revoked. Tasks removed',sumSaved:'Summary saved',
+ upH:'Upcoming',upNone:'No bookings in the next 3 days.',
+ noPanel:'Results',chatL:'Conversation',
+ invT:n=>`Re-test invite sent to ${n}`,invU:'Invite withdrawn',
+ sched:'Schedule',schedS:'Devices, rooms and waitlist',
+ schAi:(d,b,f,w,ns,rm)=>`${d}: <b>${b} bookings</b>${f?`, ${f} free slot${f===1?'':'s'}`:''}${w?` (${w} with a waitlist match)`:''}${ns?`, <b>1 no-show</b> to follow up`:''}. ${rm}`,
+ remToday:'Reminders for today went out last night: 13 of 13 confirmed.',remTom:(a,b)=>`Reminders for tomorrow: ${a} of ${b} sent, the rest go out at 18:00.`,remThu:'Reminders go out the day before at 18:00.',
+ load:'load',free:'Free',offer:n=>'Offer to '+n.split(' ')[0],offered:'Offered · holding 2 h',cancelOffer:'Cancel',
+ ns:'No-show',fu:'Follow up',fuDone:'Follow-up sent · Thu 10:00 held',
+ heldS:'Held · awaiting reply',done:'Done',prep:'Prep sent',moved:'Moved',rem:'Reminder sent',
+ fillT:n=>`Slot offered to ${n} on WhatsApp`,fillU:'Offer cancelled',fuT:'Follow-up sent to Victor, Thu 10:00 held',fuU:'Follow-up recalled',
+ slotH:'Booking',remind:'Send reminder',remindOk:'Reminder sent',unremind:'Undo reminder',moveTo:(d,t)=>`Move to ${d} ${t}`,moveBack:'Move back',noMove:'No free slot on this device in the next 3 days.',
+ movedT:(n,d,t)=>`${n} moved to ${d} ${t}, patient notified`,movedU:'Move undone',remT:'Reminder sent',
+ growth:'Growth',growthS:'Funnel, renewals and offers',privacy:'Data stays here',privacyS:'On-premise server, models, audit, consent',
+ segG:'Growth',segP:'Data stays here',
+ gAi:(s,q)=>`January is on track: 6 assessments booked against 19 in December. ${s} renewal offer${s===1?'':'s'} sent. ${q?`${q} offer${q===1?'':'s'} queued from approved plans.`:'Offers unlock only after a physician approves a plan.'}`,
+ kMem:'active members',kMrr:'January revenue',kRn:'renewals · 30 d',
+ fnlH:'Funnel · January',fnl:['Enquiries','Consults','Assessments','Memberships'],
+ renH:'Renewals · next 30 days',renSend:'Send reminder',renSent:'Reminder sent',renOffer:'Offer sent',renOpen:'Reply drafted',
+ renT:n=>`Renewal reminder sent to ${n}`,renU:'Reminder withdrawn',
+ upsH:'Offers after results',upsS:'Built only from physician-approved plans; no medical claims in offers.',
+ upsQueue:'Queue offer',upsQueued:'Queued for your approval',upsWithdraw:'Withdraw',upsLocked:'Unlocks after the physician approves the plan',
+ upsNoMkt:'No marketing consent · the agent won’t send offers',upsAsk:'Ask at results visit',upsAsked:'Task: ask at 12:30 visit',
+ upsT:'Offer queued',upsU:'Offer withdrawn',
+ revL:'Revenue by line',
+ srvT:'Clinic server · on-premise',srvH:'Online · Server room B-02',srvP:'AI runs on hardware inside the clinic, supplied and serviced by our hardware partner. Patient records, imaging and AI processing stay on this machine.',
+ srvG:[['41 d','uptime'],['38%','GPU load now'],['4.1 / 16 TB','imaging & records'],['03:00','encrypted backup, on site']],
+ mdlH:'Models running locally',mdlOn:'running',
+ outH:'What leaves the building',outP:'Only messages you approve, through the clinic’s own WhatsApp, Telegram and email accounts. Nothing is sent to outside AI services.',
+ netBtn:'Run network check',netAgain:'Run again',netRes:t=>`Checked at ${t}`,netTx:'Outbound connections, last 24 h: messaging providers and the lab’s results server only. External AI services: 0 requests. Patient files uploaded: 0.',netT:'Network check complete',
+ logH:'Audit log · today',logS:'who opened or changed what',
+ consH:'Consent records',consCols:['Member','Health data','Wearables','Marketing'],consReq:'Request',consReqd:'Requested',consT:'E-consent request sent to Sarah',consU:'Request withdrawn',
+ legal:'Built to support the clinic’s obligations under GDPR, HIPAA and UAE health-data rules: data residency, access logging, consent records. Compliance itself depends on the clinic’s policies, configuration and legal review; this demo is not legal advice.',
+ askH:'Ask Pult',askS:'Ask about patients, schedule, revenue or data. Answers come from the clinic’s own records on this server.',voice:'Ask by voice',voiceT:'Voice mode: speak in English, Russian or Arabic, the agent answers aloud',
+ taskDone:'Task done',
+ who:{agent:'AI agent',dr:'Dr. L. Rahman',nadia:'Nadia K., front desk',sys:'System',nurse:'Nurse R. Santos'}
+},
+ru:{
+ tabs:['Сегодня','Входящие','Участники','Расписание','Рост'],ask:'Спросить',forB:'клиника Solenne',online:'Локальный ИИ',date:'Вт, 12 янв',
+ demo:'Демо. Клиника Solenne Longevity, её сотрудники и участники вымышлены; цифры условные. Медицинские тексты — примеры для проверки врачом, не медицинская рекомендация. Ничего реально не отправляется; изменения хранятся в этом браузере.',
+ reset:'Сбросить демо',resetT:'Демо возвращено к утру',undo:'Отменить',back:'Назад',open:'Открыть',close:'Закрыть',
+ hello:'Доброе утро, Лейла',helloS:'Solenne Longevity Clinic · Дубай (вымышленная)',brief:'Утренняя сводка',
+ briefM:(p,m,pp,rd,b,g,ns)=>`За ночь разобрала <b>38 сообщений</b> на 4 языках, 32 закрыла сама. ${p?`<b>${p} ${p===1?'ответ ждёт':p<5?'ответа ждут':'ответов ждут'}</b> вас${m?`, из них ${m} — на подпись врача`:''}. `:'Все ответы отправлены. '}${pp?`<b>${pp} ${pp===1?'протокол ждёт':'протокола ждут'}</b> проверки. `:''}${rd?`${rd} ${rd===1?'участнику':'участникам'} пора на повторные анализы. `:''}Сегодня: <b>${b} записей</b>${g?`, ${g} ${g===1?'свободный слот':'свободных слота'} с листом ожидания`:''}${ns?', 1 неявка':''}.`,
+ goInbox:'Входящие',goSched:'Расписание',goMem:'На подпись',
+ kBook:'записей сегодня',kLoad:'загрузка аппаратов',kRen:'AED продлений · 30 дн',
+ mdH:'На подпись врача',mdNone:'На подписи ничего нет. Клинические ответы и протоколы появятся здесь.',signOff:'Подписать',review:'Открыть',
+ protRow:{en:'Protocol draft · ',ru:'Протокол · '},
+ apprH:'Ответы на одобрение',apprNone:'Все ответы отправлены. Новые черновики появятся с новыми сообщениями.',approve:'Одобрить',
+ schedH:'Расписание на сегодня',schedAll:'Всё расписание',nowL:'сейчас',
+ rtH:'Пора на повторные анализы',invite:'Пригласить',invited:'Приглашён',
+ tasksH:'Задачи',left:n=>'открыто: '+n,revH:'Январь на сегодня',revS:'с начала месяца',renLine:(s,n)=>`Предложений о продлении отправлено: ${s} из ${n} за 30 дней`,
+ inbox:'Входящие',inboxS:'WhatsApp · Telegram · Почта · 4 языка',all:'Все',mdF:'Подпись',
+ sumT:'Ночная сортировка',sumM:(p,m)=>`Пришло 38 сообщений, 32 закрыты автоматически (подтверждения, квитанции, уведомления лаборатории). <b>Нужны вы: ${p}</b>${m?`, из них ${m} клинических — ждут подписи врача`:''}.`,sumDone:'Все переписки обработаны. Новые сообщения сортируются по мере поступления.',
+ sentL:'Отправлено',aiSum:'Сводка ИИ',trL:'Перевод',
+ dl:{en:'Черновик ИИ на английском (язык пациента)',ru:'Черновик ИИ на русском (язык пациента)',ar:'Черновик ИИ на арабском (язык пациента)',zh:'Черновик ИИ на китайском (язык пациента)'},
+ gistL:'Кратко:',sendVia:{wa:'Одобрить и отправить в WhatsApp',tg:'Одобрить и отправить в Telegram',mail:'Одобрить и отправить письмо'},mdSend:'Подписать и отправить',
+ mdHead:'Клинический ответ · ждёт подписи врача',
+ edit:'Править',save:'Сохранить',cancel:'Отмена',restore:'Вернуть черновик ИИ',edited:'Изменено вами',
+ onSend:'После одобрения агент также:',didSend:'Агент сделал:',
+ sentBy:(ch,t,md)=>`${ch} · ${md?'подписала д-р Рахман':'одобрено вами'} · ${t}`,recall:{wa:'Удалить у всех',tg:'Удалить у всех',mail:'Отменить отправку'},
+ sentT:n=>'Отправлено: '+n,recalled:'Сообщение отозвано, черновик снова в очереди',savedT:'Черновик сохранён',
+ chName:{wa:'WhatsApp',tg:'Telegram',mail:'Почта'},openCard:'Открыть карту участника',
+ members:'Участники',membersS:'214 активных · результаты, протоколы, повторы',
+ memAi:(pp,rd,rn)=>`${pp?`<b>${pp} ${pp===1?'черновик протокола ждёт':'черновика протокола ждут'}</b> вашей проверки. `:'Все черновики протоколов проверены. '}${rd?`${rd} ${rd===1?'участнику':'участникам'} пора на полугодовой повтор. `:''}Продлений в ближайшие 30 дней: ${rn}.`,
+ fAll:'Все',fMd:'На подпись',fRt:'Повторы',fRn:'Продление',
+ tProt:'Протокол на проверку',tAppr:'План утверждён',tRt:d=>'Повтор '+d,tRn:d=>'Продление '+d,tNew:'Новый сегодня',tInv:'Приглашение отправлено',
+ age:'Возраст',plan:'Тариф',lng:'Языки',wear:'Устройства',phys:'Врач',cons:'Согласия',consOk:'Данные, устройства, рассылки',consP:'Ожидается',
+ panelH:'Биомаркеры',panelS:'последние 3 панели',bmNote:'Значения из лаборатории клиники и подключённых устройств. Цели — референсы лаборатории; эпигенетический возраст — оценка с ограниченной клинической валидацией.',
+ mdDraft:'Сводка ИИ · на проверку врачу',mdOk:t=>`Утвердила д-р Лейла Рахман · ${t}`,
+ itemsH:'Предлагаемые шаги',itemsS:'нажмите, чтобы включить или исключить',
+ apprProt:'Утвердить как д-р Рахман',revoke:'Отозвать утверждение',editSum:'Править сводку',
+ kind:{re:'Повтор',pr:'Программа',rf:'Направление'},inW:(w,d)=>w===0?'на ближайшем приёме':`до ${d}`,
+ planH:'План повторных анализов',planNone:'Появится после утверждения протокола врачом.',
+ protT:n=>`Протокол для ${n} утверждён. Задачи на повторы созданы`,protU:'Утверждение отозвано. Задачи удалены',sumSaved:'Сводка сохранена',
+ upH:'Ближайшие записи',upNone:'Записей на ближайшие 3 дня нет.',
+ noPanel:'Результаты',chatL:'Переписка',
+ invT:n=>`Приглашение на повтор отправлено: ${n}`,invU:'Приглашение отозвано',
+ sched:'Расписание',schedS:'Аппараты, кабинеты и лист ожидания',
+ schAi:(d,b,f,w,ns,rm)=>`${d}: <b>${b} записей</b>${f?`, свободно: ${f}`:''}${w?` (для ${w} есть кандидат из листа ожидания)`:''}${ns?`, <b>1 неявка</b>`:''}. ${rm}`,
+ remToday:'Напоминания на сегодня ушли вечером: 13 из 13 подтвердили.',remTom:(a,b)=>`Напоминания на завтра: отправлено ${a} из ${b}, остальные уйдут в 18:00.`,remThu:'Напоминания уходят накануне в 18:00.',
+ load:'загрузка',free:'Свободно',offer:n=>'Предложить: '+n.split(' ')[0],offered:'Предложено · держим 2 ч',cancelOffer:'Отменить',
+ ns:'Неявка',fu:'Связаться',fuDone:'Написали · держим чт 10:00',
+ heldS:'Забронировано · ждём ответа',done:'Готово',prep:'Подготовка отправлена',moved:'Перенесено',rem:'Напоминание отправлено',
+ fillT:n=>`Слот предложен в WhatsApp: ${n}`,fillU:'Предложение отменено',fuT:'Виктору написали, держим чт 10:00',fuU:'Сообщение отозвано',
+ slotH:'Запись',remind:'Напомнить',remindOk:'Напоминание отправлено',unremind:'Отменить напоминание',moveTo:(d,t)=>`Перенести на ${d} ${t}`,moveBack:'Вернуть обратно',noMove:'На этом аппарате нет свободных слотов в ближайшие 3 дня.',
+ movedT:(n,d,t)=>`${n}: перенос на ${d} ${t}, пациент уведомлён`,movedU:'Перенос отменён',remT:'Напоминание отправлено',
+ growth:'Рост',growthS:'Воронка, продления и предложения',privacy:'Данные остаются здесь',privacyS:'Свой сервер, модели, журнал, согласия',
+ segG:'Рост',segP:'Данные здесь',
+ gAi:(s,q)=>`Январь идёт по плану: 6 обследований против 19 за весь декабрь. Предложений о продлении отправлено: ${s}. ${q?`В очереди предложений из утверждённых планов: ${q}.`:'Предложения открываются только после утверждения плана врачом.'}`,
+ kMem:'активных участников',kMrr:'выручка января',kRn:'продления · 30 дн',
+ fnlH:'Воронка · январь',fnl:['Запросы','Консультации','Обследования','Членства'],
+ renH:'Продления · 30 дней',renSend:'Напомнить',renSent:'Напомнили',renOffer:'Отправлено',renOpen:'Ответ готов',
+ renT:n=>`Напоминание о продлении отправлено: ${n}`,renU:'Напоминание отозвано',
+ upsH:'Предложения после результатов',upsS:'Только из планов, утверждённых врачом; без медицинских обещаний.',
+ upsQueue:'В очередь',upsQueued:'Ждёт вашего одобрения',upsWithdraw:'Убрать',upsLocked:'Откроется после утверждения плана врачом',
+ upsNoMkt:'Нет согласия на рассылки · агент не отправит предложение',upsAsk:'Спросить на приёме',upsAsked:'Задача: спросить в 12:30',
+ upsT:'Предложение в очереди',upsU:'Предложение убрано',
+ revL:'Выручка по направлениям',
+ srvT:'Сервер клиники · on-premise',srvH:'В работе · серверная B-02',srvP:'ИИ работает на оборудовании внутри клиники; поставляет и обслуживает его наш партнёр по железу. Карты, снимки и обработка ИИ остаются на этой машине.',
+ srvG:[['41 дн','без перерыва'],['38%','загрузка GPU'],['4,1 / 16 ТБ','снимки и карты'],['03:00','шифрованная копия, на месте']],
+ mdlH:'Модели работают локально',mdlOn:'работает',
+ outH:'Что выходит за стены клиники',outP:'Только одобренные вами сообщения, через собственные аккаунты клиники в WhatsApp, Telegram и почте. Во внешние ИИ-сервисы ничего не уходит.',
+ netBtn:'Проверить сеть',netAgain:'Проверить ещё раз',netRes:t=>`Проверено в ${t}`,netTx:'Исходящие соединения за 24 ч: только мессенджеры и сервер результатов лаборатории. Внешние ИИ-сервисы: 0 запросов. Загружено файлов пациентов: 0.',netT:'Проверка сети завершена',
+ logH:'Журнал доступа · сегодня',logS:'кто что открывал и менял',
+ consH:'Согласия',consCols:['Участник','Мед. данные','Устройства','Рассылки'],consReq:'Запросить',consReqd:'Запрошено',consT:'Запрос e-согласия отправлен Саре',consU:'Запрос отозван',
+ legal:'Помогает клинике выполнять требования GDPR, HIPAA и правил ОАЭ о медицинских данных: хранение в стране, журнал доступа, учёт согласий. Само соответствие зависит от политик, настройки и юридической проверки клиники; демо не является юридической консультацией.',
+ askH:'Спросить Pult',askS:'Спросите о пациентах, расписании, выручке или данных. Ответы берутся из записей клиники на этом сервере.',voice:'Спросить голосом',voiceT:'Голосовой режим: говорите по-русски, по-английски или по-арабски, агент ответит голосом',
+ taskDone:'Задача выполнена',
+ who:{agent:'ИИ-агент',dr:'Д-р Л. Рахман',nadia:'Надя К., ресепшн',sys:'Система',nurse:'Медсестра Р. Сантос'}
+}};
+const T=()=>D[lang];
+
+/* ===================== state ===================== */
+const KEY='solenne-pult-demo-v1';
+const fresh=()=>({nav:{tab:'today',d:null},conv:{},txt:{},prot:{dmitry:{st:0,x:{}},khalid:{st:0,x:{}}},stxt:{},fill:{},fu:{},mv:{},rem:{},inv:{},ren:{},ups:{},cons:{},done:{},at:{},view:{},net:null,day:0,flt:'all',mflt:'all',seg:'growth',clk:0});
+let S=(()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.conv&&x.prot&&x.at&&x.nav)return x}catch(e){}return fresh()})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const UI={edit:null,sheet:null,q:null};
+const stamp=k=>{S.clk=Math.min(S.clk+1,170);S.at[k]=S.clk;return S.clk};
+const unstamp=k=>{delete S.at[k]};
+const atT=k=>S.at[k]!=null?clockT(S.at[k]):'9:41';
+
+/* ===================== derived ===================== */
+const sent=id=>!!S.conv[id];
+const pending=()=>CONV.filter(c=>!sent(c.id));
+const protPending=()=>['dmitry','khalid'].filter(m=>!S.prot[m].st);
+const rtDue=()=>['omar','priya'];
+const addW=w=>{const d=new Date(2027,0,12+w*7);return [d.getMonth()+1,d.getDate()]};
+function slots(){
+ let a=SL.filter(s=>!s.if||s.if(S)).map(s=>({...s}));
+ // moves
+ a.forEach(s=>{const m=S.mv[s.id];if(m){a.push({id:s.id+'_o',d:s.d,r:s.r,t:s.t,st:'free',orig:1});s.d=m.d;s.t=m.t;s.moved=1}});
+ // fills
+ a.forEach(s=>{if(s.st==='free'&&S.fill[s.id]){s.st='held';s.w=s.wl;s.v=s.r;s.fill=1}});
+ const occ=a.filter(s=>s.st!=='free');
+ a=a.filter(s=>s.st!=='free'||!occ.some(o=>o.r===s.r&&o.d===s.d&&o.t===s.t));
+ // de-dup identical free slots
+ const seen={};a=a.filter(s=>{if(s.st!=='free')return true;const k=s.r+s.d+s.t;if(seen[k])return false;seen[k]=1;return true});
+ return a.sort((x,y)=>x.d-y.d||mins(x.t)-mins(y.t));
+}
+const daySlots=d=>slots().filter(s=>s.d===d);
+const isBooked=s=>s.st==='booked'||s.st==='done'||s.st==='held';
+function loadPct(list){const n=list.length;return n?Math.round(list.filter(isBooked).length/n*100):0}
+const diag=s=>['mri','dexa','vo2'].includes(s.r);
+function tasks(){
+ const t=[
+  {id:'b1',t:{en:'Review Hana Kim’s radiology report before 12:30',ru:'Посмотреть заключение МРТ Ханы Ким до 12:30'},s:{en:'Results review · consult room',ru:'Разбор · кабинет приёма'}},
+  {id:'b2',t:{en:'HBOT chamber monthly safety check',ru:'Ежемесячная проверка барокамеры'},s:{en:'Facilities · due today',ru:'Техслужба · сегодня'}},
+  {id:'b3',t:{en:'Sign December quality report',ru:'Подписать отчёт о качестве за декабрь'},s:{en:'Prepared by Nadia K.',ru:'Подготовила Надя К.'}}
+ ];
+ if(sent('c6'))t.unshift({id:'tc6',ai:1,t:{en:'Nurse call-back: Anna Petrova, before 11:00',ru:'Звонок медсестры: Анна Петрова, до 11:00'},s:{en:'After IV · signed-off reply sent',ru:'После капельницы · ответ подписан'}});
+ if(sent('c1'))t.push({id:'tc1',ai:1,t:{en:'Send health form & e-consent to Sarah Whitfield',ru:'Отправить анкету и e-согласие Саре Уитфилд'},s:{en:'Before tomorrow 08:00 · WhatsApp',ru:'До завтра 08:00 · WhatsApp'}});
+ if(sent('c2'))t.push({id:'tc2',ai:1,t:{en:'Prepare Dmitry Orlov’s results consult, Thu 16:00',ru:'Подготовить разбор Дмитрия Орлова, чт 16:00'},s:{en:'Agent attaches panel and protocol',ru:'Агент приложит панель и протокол'}});
+ if(sent('c4'))t.push({id:'tc4',ai:1,t:{en:'Fasting reminder to Li Wei at 20:00',ru:'Напоминание Ли Вэю о голоде в 20:00'},s:{en:'Scheduled · email',ru:'Запланировано · почта'}});
+ if(sent('c5'))t.push({id:'tc5',ai:1,t:{en:'Follow up James Carter’s renewal',ru:'Вернуться к продлению Джеймса Картера'},s:{en:'Jan 19 if no reply',ru:'19 янв, если не ответит'}});
+ ['dmitry','khalid'].forEach(m=>{const p=S.prot[m];if(!p.st)return;MB[m].items.forEach(it=>{if(p.x[it.id])return;const d=addW(it.w);
+  t.push({id:'tp_'+m+'_'+it.id,ai:1,t:{en:`${WHO[m].n.en}: ${it.t.en}`,ru:`${WHO[m].n.ru}: ${it.t.ru}`},s:{en:it.w?`${D.en.kind[it.k]} · book by ${fd2(d,'en')}`:`${D.en.kind[it.k]} · at next visit`,ru:it.w?`${D.ru.kind[it.k]} · записать до ${fd2(d,'ru')}`:`${D.ru.kind[it.k]} · на ближайшем приёме`}})})});
+ ['omar','priya'].forEach(m=>{if(S.inv[m])t.push({id:'ti_'+m,ai:1,t:{en:`Confirm ${WHO[m].n.en}’s re-test slot`,ru:`Подтвердить слот повтора: ${WHO[m].n.ru}`},s:{en:'Invite sent on WhatsApp',ru:'Приглашение в WhatsApp'}})});
+ if(S.fill.m3)t.push({id:'tf_m3',ai:1,t:{en:'Marco Bellini: MRI safety form before 13:00',ru:'Марко Беллини: анкета безопасности МРТ до 13:00'},s:{en:'If he accepts the offer',ru:'Если примет предложение'}});
+ if(S.ups.u3==='ask')t.push({id:'tu3',ai:1,t:{en:'Ask Hana Kim about membership and marketing consent',ru:'Спросить Хану Ким о членстве и согласии на рассылки'},s:{en:'At 12:30 results review',ru:'На разборе в 12:30'}});
+ return t;
+}
+const fd2=(d,l)=>l==='ru'?`${d[1]} ${MON.ru[d[0]]}`:`${MON.en[d[0]]} ${d[1]}`;
+const consOf=m=>{let c=CONS[m];if(m==='sarah'&&S.cons.sarah)c='qqq';return c};
+const memberVisible=m=>m!=='sarah'||sent('c1');
+const renSent=()=>REN.filter(r=>r.id==='james'?sent('c5'):S.ren[r.id]).length;
+const upsQueued=()=>Object.values(S.ups).filter(v=>v==='q').length;
+function funnel(){const c=sent('c1')?1:0;return [23,11+c,6+c,2]}
+function revenue(){return REV.map((r,i)=>({...r,v:r.v+(i===1&&sent('c1')?14.5:0)}))}
+
+/* ===================== chrome ===================== */
+const lsw=()=>`<span class="lsw" role="group" aria-label="Language">${[['en','EN'],['ru','RU']].map(([k,l])=>`<button data-a="lang" data-id="${k}" class="${lang===k?'on':''}" aria-pressed="${lang===k}">${l}</button>`).join('')}</span>`;
+const head=right=>`<div class="brand">${logo}<span>Pult AI Agent</span><small>${T().forB}</small><span class="sp"></span>${lsw()}${right||''}</div>`;
+const backBar=(a,id,label)=>`<div class="brand"><button class="back" data-a="${a}" ${id?`data-id="${id}"`:''}>${ic(P.back,22,2.4)}${label}</button><span class="sp"></span>${lsw()}</div>`;
+const badge=ch=>`<span class="badge" style="background:${C[ch]}">${ICON[ch]}</span>`;
+const av=(k,ch,size)=>`<span class="av" style="background:${WHO[k].c}${size?`;width:${size}px;height:${size}px;font-size:${Math.round(size*.36)}px`:''}">${L(WHO[k].i)}${ch?badge(ch):''}</span>`;
+const foot=()=>`<div class="foot">${T().demo}<br><button data-a="reset">${T().reset}</button></div>`;
+const tag=(c,t)=>`<span class="tg ${c}">${L(t)}</span>`;
+const onl=()=>`<span class="pill"><span class="dot"></span>${T().online}</span>`;
+const planL=m=>L(MB[m].plan);
+const BC={wa:'wa',tg:'tgm',mail:'ml'};
+const planTag=m=>{const p=MB[m].plan;return typeof p==='string'?`<span class="tg" style="background:${PLANC[p]};color:#fff">${p}</span>`:tag('',p)};
+
+function renderTabs(){
+ const t=T(),pc=pending().length,pp=protPending().length;
+ const k=['today','inbox','members','sched','growth'],nb=[0,pc,pp,0,0];
+ document.getElementById('tabbar').innerHTML=k.map((x,i)=>`<button class="tab ${S.nav.tab===x?'on':''}" data-a="tab" data-id="${x}" aria-label="${t.tabs[i]}">${ic(P[x],25,1.9)}<span>${t.tabs[i]}</span>${nb[i]?`<span class="nb">${nb[i]}</span>`:''}</button>`).join('');
+ document.getElementById('fab').innerHTML=`${ic(P.spark,18,2.2,'#fff')}<span>${t.ask}</span>`;
+}
+
+/* ===================== TODAY ===================== */
+function vToday(){
+ const t=T(),pend=pending(),md=pend.filter(c=>c.md),rest=pend.filter(c=>!c.md),pp=protPending();
+ const ds=daySlots(0),book=ds.filter(s=>s.st==='booked'||s.st==='done').length,gaps=ds.filter(s=>s.st==='free'&&s.wl).length,ns=ds.some(s=>s.st==='noshow'&&!S.fu[s.id]);
+ const dl=loadPct(ds.filter(diag));
+ const renDue=REN.reduce((a,r)=>a+r.pr,0)+148000;
+ const ag=ds.filter(s=>mins(s.t)+(DUR[s.v]||30)>NOW||s.st==='noshow').filter(s=>s.st!=='free'||s.wl).slice(0,8);
+ const tk=tasks().sort((a,b)=>(!!S.done[a.id])-(!!S.done[b.id]));
+ const rv=revenue(),tot=rv.reduce((a,r)=>a+r.v,0);
+ let nowShown=false;
+ return `${head(`<span class="pill">${t.date}</span>`)}
+ <h1>${t.hello}<small>${t.helloS}</small></h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${t.brief}</div><div class="m">${t.briefM(pend.length,md.length,pp.length,rtDue().filter(m=>!S.inv[m]).length,book,gaps,ns)}</div>
+  <div class="acts">${pend.length?`<button data-a="tab" data-id="inbox">${t.goInbox} · ${pend.length}</button>`:''}${md.length+pp.length?`<button data-a="mflt" data-id="md">${t.goMem} · ${md.length+pp.length}</button>`:''}<button data-a="tab" data-id="sched">${t.goSched}</button></div></div>
+ <div class="kpis">
+  <button class="card kpi" data-a="tab" data-id="sched"><b>${book}</b><span>${t.kBook}</span></button>
+  <button class="card kpi" data-a="tab" data-id="sched"><b>${dl}%</b><span>${t.kLoad}</span></button>
+  <button class="card kpi" data-a="seg" data-id="growth"><b>${Math.round(renDue/1000)}k</b><span>${t.kRen}</span></button>
+ </div>
+ <div class="sec"><h3>${t.mdH}</h3><span>${md.length+pp.length}</span></div>
+ <div class="card" style="overflow:hidden">${md.length+pp.length?
+  md.map(c=>`<div class="appr"><button class="av" style="background:${WHO[c.who].c}" data-a="conv" data-id="${c.id}" aria-label="${esc(nm(c.who))}">${L(WHO[c.who].i)}${badge(c.ch)}</button><button class="cb" data-a="conv" data-id="${c.id}" style="min-width:0;text-align:left"><b>${nm(c.who)}</b><span>${L(c.sum[1][1])}</span></button><button class="btn dr sm" data-a="send" data-id="${c.id}">${t.signOff}</button></div>`).join('')+
+  pp.map(m=>`<div class="appr"><button class="av" style="background:${WHO[m].c}" data-a="mem" data-id="${m}" aria-label="${esc(nm(m))}">${L(WHO[m].i)}</button><button class="cb" data-a="mem" data-id="${m}" style="min-width:0;text-align:left"><b>${nm(m)}</b><span>${L(t.protRow)}${MB[m].items.length} ${lang==='ru'?'шагов':'steps'}</span></button><button class="btn s sm" data-a="mem" data-id="${m}">${t.review}</button></div>`).join('')
+  :`<div class="empty">${t.mdNone}</div>`}</div>
+ <div class="sec"><h3>${t.apprH}</h3><span>${rest.length}</span></div>
+ <div class="card" style="overflow:hidden">${rest.length?rest.map(c=>`<div class="appr"><button class="av" style="background:${WHO[c.who].c}" data-a="conv" data-id="${c.id}" aria-label="${esc(nm(c.who))}">${L(WHO[c.who].i)}${badge(c.ch)}</button><button class="cb" data-a="conv" data-id="${c.id}" style="min-width:0;text-align:left"><b>${nm(c.who)}</b><span>${L(c.sum[1][1])}</span></button><button class="btn ${BC[c.ch]} sm" data-a="send" data-id="${c.id}">${t.approve}</button></div>`).join(''):`<div class="empty">${t.apprNone}</div>`}</div>
+ <div class="sec"><h3>${t.schedH}</h3><button data-a="day" data-id="0">${t.schedAll} ›</button></div>
+ <div class="card" style="overflow:hidden">${ag.map(s=>{let pre='';if(!nowShown&&mins(s.t)>=NOW){nowShown=true;pre=`<div class="nowl">${clockT(0)} ${t.nowL}<i></i></div>`}
+  const r=RS(s.r);let b,sub;
+  if(s.st==='free'){b=`${t.free} · ${L(r.n)}`;sub=`${lang==='ru'?'Кандидат':'Waitlist'}: ${nm(s.wl)}`}
+  else{b=nm(s.w);sub=`${L(SVC[s.v]||r.n)} · ${L(r.n)}`}
+  const tg2=s.st==='noshow'?(S.fu[s.id]?tag('g',t.fuDone):tag('r',t.ns)):s.st==='held'?tag('a',t.heldS):s.st==='free'?tag('a',t.free):s.moved?tag('b',t.moved):'';
+  return `${pre}<button class="ag" data-a="day" data-id="0"><span class="t">${s.t}</span><span class="ri">${ic(P[s.r],16,2)}</span><span class="cb" style="min-width:0;flex:1"><b>${b}</b><span>${sub}</span></span>${tg2}</button>`}).join('')}</div>
+ <div class="sec"><h3>${t.rtH}</h3><span>${rtDue().length}</span></div>
+ <div class="card" style="overflow:hidden">${rtDue().map(m=>`<div class="appr"><button class="av" style="background:${WHO[m].c}" data-a="mem" data-id="${m}" aria-label="${esc(nm(m))}">${L(WHO[m].i)}</button><button class="cb" data-a="mem" data-id="${m}" style="min-width:0;text-align:left"><b>${nm(m)}</b><span>${t.tRt(fd(MB[m].due))} · ${MB[m].plan}</span></button>${S.inv[m]?`<button class="btn ok sm" data-a="uninv" data-id="${m}">${ic(P.check,14,2.6)} ${t.invited}</button>`:`<button class="btn wa sm" data-a="inv" data-id="${m}">${t.invite}</button>`}</div>`).join('')}</div>
+ <div class="sec"><h3>${t.tasksH}</h3><span>${t.left(tk.filter(x=>!S.done[x.id]).length)}</span></div>
+ <div class="card" style="overflow:hidden">${tk.map(k=>`<button class="task ${S.done[k.id]?'done':''}" data-a="task" data-id="${k.id}" aria-pressed="${!!S.done[k.id]}"><span class="ck">${ic(P.check,13,3.5,'#fff')}</span><span style="min-width:0"><span class="tt" style="display:block">${L(k.t)}</span><span class="ts">${k.ai?`<span class="new">AI</span>`:''}<span>${L(k.s)}</span></span></span></button>`).join('')}</div>
+ <div class="sec"><h3>${t.revH}</h3><button data-a="seg" data-id="growth">${t.growth} ›</button></div>
+ <div class="card pad"><div class="sum"><b>${aedK(tot)}</b><span>${t.revS}</span></div>
+  <div class="bar">${rv.map(r=>`<div style="flex:${r.v};background:${r.c}"></div>`).join('')}</div>
+  <div class="legend">${rv.map(r=>`<div class="lg"><i style="background:${r.c}"></i><span>${L(r.k)}</span><b>${Math.round(r.v)}k</b></div>`).join('')}</div>
+  <div class="disc2" style="margin:10px 0 0">${t.renLine(renSent(),7)}</div></div>
+ ${foot()}`;
+}
+
+/* ===================== INBOX ===================== */
+function vInbox(){
+ const t=T(),pend=pending(),fl=S.flt;
+ const list=CONV.filter(c=>fl==='all'||(fl==='md'?c.md&&!sent(c.id):c.ch===fl)).sort((a,b)=>sent(a.id)-sent(b.id)||(b.md||0)-(a.md||0));
+ const chips=[['all',t.all,CONV.length],['md',t.mdF,pend.filter(c=>c.md).length],['wa','WhatsApp'],['tg','Telegram'],['mail',t.chName.mail]];
+ return `${head(onl())}
+ <h1>${t.inbox}<small>${t.inboxS}</small></h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${t.sumT}</div><div class="m">${pend.length?t.sumM(pend.length,pend.filter(c=>c.md).length):t.sumDone}</div></div>
+ <div class="chips">${chips.map(([k,l,n])=>`<button class="chip ${fl===k?'on':''}" data-a="flt" data-id="${k}">${C[k]?`<i style="background:${fl===k?'#fff':C[k]}"></i>`:''}${l}${n!=null?` <em>${n}</em>`:''}</button>`).join('')}</div>
+ <div>${list.length?list.map(c=>{const sd=sent(c.id);return `<button class="conv ${sd?'done':''}" data-a="conv" data-id="${c.id}">${av(c.who,c.ch)}<span class="cb"><span class="row1"><span class="nm">${nm(c.who)}</span><span class="tm" style="${sd?'':'color:var(--accent);font-weight:700'}">${L(c.time)}</span></span><span class="pv" ${c.ml==='ar'&&!sd?'dir="rtl" style="text-align:left"':''}>${sd?'✓ '+t.sentL+': '+esc(curDraft(c.id).slice(0,90)):esc((c.subj?c.subj+' · ':'')+c.msg.replace(/\n/g,' '))}</span><span class="tags">${sd?tag('g',t.sentL):c.tags.map(x=>tag(x[0],x[1])).join('')}</span></span></button>`}).join(''):`<div class="empty">—</div>`}</div>
+ ${foot()}`;
+}
+const curDraft=id=>S.txt[id]!=null?S.txt[id]:CV(id).draft;
+const LTAG={en:'en',ru:'ru',ar:'ar',zh:'zh-CN'};
+function fxList(c,done){
+ const t=T();
+ return `<div class="fx"><div style="font-weight:700;color:#475467">${ic(P.spark,14,2.2,'#0F8577')}${done?t.didSend:t.onSend}</div>${c.fx.map(f=>{const nav=f[1].startsWith('m:')?`data-a="mem" data-id="${f[1].slice(2)}"`:f[1]==='privacy'?`data-a="seg" data-id="privacy"`:f[1]==='growth'?`data-a="seg" data-id="growth"`:f[1]==='sched'?`data-a="day" data-id="${c.id==='c1'||c.id==='c4'?1:c.id==='c2'?2:c.id==='c3'?0:0}"`:`data-a="tab" data-id="${f[1]}"`;
+  return done?`<button ${nav}>${ic(P.check,14,2.6,'#1F9D55')}<span>${L(f[0])} ›</span></button>`:`<div>${ic(P.plus,14,2.4,'#98a2b3')}<span>${L(f[0])}</span></div>`}).join('')}</div>`;
+}
+function vConv(id){
+ const t=T(),c=CV(id),sd=sent(id),showTr=c.ml!==lang,ed=UI.edit===id,txt=curDraft(id),rtl=c.ml==='ar';
+ return `${backBar('back','',t.inbox)}
+ <div class="chead">${av(c.who,c.ch)}<div style="min-width:0"><h2>${nm(c.who)}</h2><p>${MB[c.who]?`${planL(c.who)} · ${L(MB[c.who].lng)}`:''}</p></div></div>
+ <div class="card pad mb"><div class="hd">${ic(P.spark,14,2.4)} ${t.aiSum}</div><dl class="kv">${c.sum.map(r=>`<dt>${L(r[0])}</dt><dd>${L(r[1])}</dd>`).join('')}</dl>
+  ${c.link||MB[c.who]?`<div class="btns"><button class="btn s sm" data-a="mem" data-id="${c.who}">${ic(P.members,15,2)} ${t.openCard}</button></div>`:''}</div>
+ <div class="thread"><div class="msg" lang="${LTAG[c.ml]}" ${rtl?'dir="rtl"':''}>${c.subj?`<span class="subj">${esc(c.subj)}</span>`:''}${nl(c.msg)}${showTr?`<span class="tr" lang="${lang}" dir="ltr"><b>${t.trL}:</b> ${esc(L(c.tr))}</span>`:''}<span class="meta">${t.chName[c.ch]} · ${L(c.time)}</span></div>
+  ${sd?`<div class="msg out ${c.ch==='mail'?'ml':''}" lang="${LTAG[c.ml]}" ${rtl?'dir="rtl"':''}>${nl(txt)}<span class="meta">✓✓ ${t.sentBy(t.chName[c.ch],atT(id),c.md)}</span></div>
+  <button class="btn q sm" style="align-self:flex-end" data-a="unsend" data-id="${id}">${ic(P.undo,14,2.2)} ${t.recall[c.ch]}</button>`:''}</div>
+ ${sd?`<div class="card pad">${fxList(c,true)}</div>`:
+ `<div class="draft ${c.md?'md':''}"><div class="h">${ic(c.md?P.steth:P.spark,15,2.2)} ${c.md?t.mdHead:t.dl[c.ml]}${S.txt[id]!=null?` · <span style="color:#93590B">${t.edited}</span>`:''}</div>
+  ${c.md?`<div class="mdnote">${ic(P.lock,14,2.2,'#6B4FD8')}<span>${L(c.why)}</span></div>`:''}
+  ${ed?`<textarea id="ed" aria-label="${t.edit}" ${rtl?'dir="rtl"':''}>${esc(txt)}</textarea>`:`<div class="tx" lang="${LTAG[c.ml]}" ${rtl?'dir="rtl"':''}>${nl(txt)}</div>`}
+  ${!ed&&c.ml!==lang?`<div class="gist">${ic(P.globe,14,2,'#667085')}<span><b>${t.gistL}</b> ${L(c.gist)}</span></div>`:''}
+  ${fxList(c,false)}
+  <div class="btns">${ed?`<button class="btn p" data-a="saveEd" data-id="${id}">${t.save}</button><button class="btn q" data-a="cancelEd">${t.cancel}</button>`:
+   `<button class="btn ${c.md?'dr':BC[c.ch]}" data-a="send" data-id="${id}">${c.md?t.mdSend:t.sendVia[c.ch]}</button><button class="btn s" data-a="edit" data-id="${id}">${t.edit}</button>`}</div>
+  ${S.txt[id]!=null&&!ed?`<div class="btns"><button class="btn q sm" data-a="resetEd" data-id="${id}">${ic(P.undo,14,2.2)} ${t.restore}</button></div>`:''}</div>`}
+ ${foot()}`;
+}
+
+/* ===================== MEMBERS ===================== */
+function memTags(m){
+ const t=T(),b=MB[m],o=[];
+ if(b.items)o.push(S.prot[m].st?tag('g',t.tAppr):tag('d',t.tProt));
+ if(b.due)o.push(S.inv[m]?tag('g',t.tInv):tag('a',t.tRt(fd(b.due))));
+ if(b.renew)o.push(tag('v',t.tRn(fd(b.renew))));
+ if(b.prospect)o.push(tag('b',t.tNew));
+ const c=CV(b.conv);if(c&&!sent(c.id))o.push(tag(c.md?'d':'b',c.tags[0][1]));
+ return o.join('');
+}
+function vMembers(){
+ const t=T(),f=S.mflt,pp=protPending().length;
+ const ok=m=>f==='all'||(f==='md'?(MB[m].items&&!S.prot[m].st)||(CV(MB[m].conv)&&CV(MB[m].conv).md&&!sent(MB[m].conv)):f==='rt'?!!MB[m].due:!!MB[m].renew);
+ const list=MORDER.filter(memberVisible).filter(ok);
+ const mdN=MORDER.filter(m=>(MB[m].items&&!S.prot[m].st)||(CV(MB[m].conv)&&CV(MB[m].conv).md&&!sent(MB[m].conv))).length;
+ const chips=[['all',t.fAll,MORDER.filter(memberVisible).length],['md',t.fMd,mdN],['rt',t.fRt,2],['rn',t.fRn,3]];
+ return `${head(onl())}
+ <h1>${t.members}<small>${t.membersS}</small></h1>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${lang==='ru'?'Что важно':'What matters'}</div><div class="m">${t.memAi(pp,rtDue().filter(m=>!S.inv[m]).length,3)}</div></div>
+ <div class="chips">${chips.map(([k,l,n])=>`<button class="chip ${f===k?'on':''}" data-a="mflt2" data-id="${k}">${l} <em>${n}</em></button>`).join('')}</div>
+ <div>${list.length?list.map(m=>`<button class="conv" data-a="mem" data-id="${m}">${av(m,MB[m].ch)}<span class="cb"><span class="row1"><span class="nm">${nm(m)} <small>${MB[m].age}</small></span><span class="tm">${planL(m)}</span></span><span class="pv">${L(MB[m].note||{en:'Panel '+MB[m].dates.en[2],ru:'Панель '+MB[m].dates.ru[2]})}</span><span class="tags">${memTags(m)}</span></span></button>`).join(''):`<div class="empty">—</div>`}</div>
+ ${foot()}`;
+}
+function spark(vals,col){
+ const mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1,w=140,h=28;
+ const pts=vals.map((v,i)=>[6+i*(w-12)/(vals.length-1),h-5-(v-mn)/r*(h-10)]);
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pts.length-1?3:2}" fill="${i===pts.length-1?col:'#fff'}" stroke="${col}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`;
+}
+const fmtV=(v,dp)=>{const s=dp?v.toFixed(dp):String(Math.round(v));return lang==='ru'?s.replace('.',','):s};
+function vMember(m){
+ const t=T(),b=MB[m],p=S.prot[m],c=CV(b.conv);
+ const up=slots().filter(s=>s.w===m&&s.st!=='free');
+ const cs=consOf(m);
+ const csTxt=cs==='yyy'?t.consOk:cs.startsWith('p')||cs.startsWith('q')?(cs==='qqq'?t.consReqd:t.consP):t.consCols.slice(1).map((x,i)=>`${x} ${cs[i]==='y'?'✓':'✗'}`).join(' · ');
+ let h=`${backBar('back','',t.members)}
+ <div class="chead">${av(m,b.ch)}<div style="min-width:0"><h2>${nm(m)}</h2><p>${planL(m)}${b.since?' · '+L(b.since):''}</p></div></div>
+ <div class="card pad mb"><dl class="kv"><dt>${t.age}</dt><dd>${b.age}</dd><dt>${t.lng}</dt><dd>${L(b.lng)}</dd><dt>${t.wear}</dt><dd>${L(b.wear)}</dd><dt>${t.phys}</dt><dd>${L(DR)}</dd><dt>${t.cons}</dt><dd>${csTxt}</dd></dl>
+  ${c?`<div class="btns"><button class="btn s sm" data-a="conv" data-id="${c.id}">${ic(P.inbox,15,2)} ${t.chatL}${!sent(c.id)?' · 1':''}</button></div>`:''}</div>`;
+ if(b.note&&!b.pan)h+=`<div class="card pad mb"><div class="hd">${ic(P.doc,14,2.4)} ${t.noPanel}</div><div style="font-size:14px;line-height:20px">${L(b.note)}</div>
+  ${b.due?`<div class="btns">${S.inv[m]?`<button class="btn ok" data-a="uninv" data-id="${m}">${ic(P.check,15,2.6)} ${t.tInv} · ${t.undo}</button>`:`<button class="btn wa" data-a="inv" data-id="${m}">${t.invite} · WhatsApp</button>`}</div>`:''}</div>`;
+ if(b.pan){
+  h+=`<div class="sec"><h3>${t.panelH}</h3><span>${L(b.dates).join(' · ')}</span></div><div class="bms">${BMORDER.map(k=>{const d=BMD[k],v=b.pan[k],st=v[3],col=STCOL[st];
+   return `<div class="card bm"><span class="n">${L(d.n)}</span><span class="v"><b>${fmtV(v[2],d.dp)}</b><small>${L(d.u)}</small></span>${spark(v.slice(0,3),col)}<span class="rf">${L(d.ref)}${k==='epi'?b.age:''}</span>${tag(STL[st].c,STL[st].t)}</div>`}).join('')}</div>
+  <div class="disc2">${t.bmNote}</div>`;
+  if(b.note&&!b.items)h+=`<div class="card pad" style="margin-top:12px"><div class="hd">${ic(P.check,14,2.4)} ${t.tAppr}</div><div style="font-size:13.5px;line-height:19px">${L(b.note)}</div></div>`;
+ }
+ if(b.items){
+  const ed=UI.edit==='s_'+m,txt=S.stxt[m]!=null?S.stxt[m]:L(b.sum);
+  h+=`<div class="sec"><h3>${lang==='ru'?'Проверка врача':'Physician review'}</h3>${p.st?tag('g',t.tAppr):tag('d',t.tProt)}</div>
+  <div class="mdcard ${p.st?'ok':''}"><div class="h">${ic(p.st?P.check:P.steth,15,2.2)} ${p.st?t.mdOk(atT('p_'+m)):t.mdDraft}${S.stxt[m]!=null?` · <span style="color:#93590B">${t.edited}</span>`:''}</div>
+   ${ed?`<textarea id="ed" aria-label="${t.editSum}">${esc(txt)}</textarea>`:`<div class="in sumtx">${esc(txt)}</div>`}
+   <div class="hd" style="margin:12px 0 2px;color:${p.st?'#1F9D55':'#6B4FD8'}">${t.itemsH}${p.st?'':` <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--sub)">· ${t.itemsS}</span>`}</div>
+   <div>${b.items.map(it=>{const on=!p.x[it.id],d=addW(it.w);return `<button class="pi ${on?'on':''} ${p.st?'lock':''}" ${p.st?'disabled':`data-a="pit" data-id="${m}" data-k="${it.id}"`} aria-pressed="${on}"><span class="box">${ic(P.check,12,3.4,'#fff')}</span><span style="min-width:0"><b>${L(it.t)}</b><span class="s">${t.kind[it.k]} · ${t.inW(it.w,fd(d))}</span></span></button>`}).join('')}</div>
+   <div class="btns">${ed?`<button class="btn dr" data-a="saveSum" data-id="${m}">${t.save}</button><button class="btn q" data-a="cancelEd">${t.cancel}</button>`:
+    p.st?`<button class="btn q" data-a="unprot" data-id="${m}">${ic(P.undo,15,2.2)} ${t.revoke}</button>`:`<button class="btn dr" data-a="prot" data-id="${m}">${t.apprProt}</button><button class="btn s" data-a="editSum" data-id="${m}">${t.edit}</button>`}</div>
+  </div>
+  <div class="sec"><h3>${t.planH}</h3></div>
+  <div class="card" style="overflow:hidden">${p.st?b.items.filter(it=>!p.x[it.id]).map(it=>{const d=addW(it.w);return `<div class="dl"><span class="dd"><b>${it.w?d[1]:'—'}</b><span>${it.w?MON[lang][d[0]]:''}</span></span><span class="cb" style="min-width:0;flex:1"><b>${L(it.t)}</b><span>${t.kind[it.k]} · ${lang==='ru'?'задача создана':'task created'}</span></span>${tag('g','AI')}</div>`}).join(''):`<div class="empty">${t.planNone}</div>`}</div>`;
+ }
+ h+=`<div class="sec"><h3>${t.upH}</h3></div><div class="card" style="overflow:hidden">${up.length?up.map(s=>`<button class="ag" data-a="day" data-id="${s.d}"><span class="t">${s.t}</span><span class="ri">${ic(P[s.r],16,2)}</span><span class="cb" style="min-width:0;flex:1"><b>${L(SVC[s.v])}</b><span>${L(DAYS[s.d])} · ${L(RS(s.r).n)}</span></span>${s.st==='held'?tag('a',t.heldS):s.st==='done'?tag('g',t.done):''}</button>`).join(''):`<div class="empty">${t.upNone}</div>`}</div>`;
+ return h+foot();
+}
+
+/* ===================== SCHEDULE ===================== */
+function slotRow(s){
+ const t=T();
+ if(s.st==='free'){
+  if(s.wl&&!s.rsv)return `<div class="sl free"><span class="t">${s.t}</span><span class="w"><b>${t.free}</b><span>${nm(s.wl)} · ${L(s.wlw)}</span></span><button class="btn s sm" data-a="fill" data-id="${s.id}">${t.offer(nm(s.wl))}</button></div>`;
+  return `<div class="sl free"><span class="t">${s.t}</span><span class="w"><b>${t.free}</b><span>${s.orig?(lang==='ru'?'освободилось после переноса':'freed by a move'):(lang==='ru'?'можно записать':'open for booking')}</span></span></div>`;
+ }
+ if(s.st==='noshow')return `<div class="sl ns"><span class="t">${s.t}</span><span class="w"><b>${nm(s.w)}</b><span>${L(SVC[s.v])} · ${S.fu[s.id]?t.fuDone:t.ns}</span></span>${S.fu[s.id]?`<button class="btn q sm" data-a="unfu" data-id="${s.id}">${ic(P.undo,14,2.2)} ${t.undo}</button>`:`<button class="btn wa sm" data-a="fu" data-id="${s.id}">${t.fu}</button>`}</div>`;
+ if(s.fill)return `<div class="sl held"><span class="t">${s.t}</span><span class="w"><b>${nm(s.w)}</b><span>${t.offered}</span></span><button class="btn q sm" data-a="unfill" data-id="${S.fill[s.id]?s.id:s.id}">${t.cancelOffer}</button></div>`;
+ const fresh=(s.w==='sarah'&&sent('c1'))||(s.w==='fatima'&&s.d===2&&sent('c3'))||(s.w==='dmitry'&&sent('c2'));
+ const sub=[L(SVC[s.v])];
+ if(s.st==='done')sub.push(t.done);else if(s.st==='held')sub.push(t.heldS);
+ if(s.w==='liwei'&&sent('c4'))sub.push(t.prep);
+ if(S.rem[s.id])sub.push(t.rem);
+ if(s.moved)sub.push(t.moved);
+ return `<button class="sl ${s.st==='done'?'done':''} ${fresh?'hl':''} ${s.st==='held'?'held':''}" data-a="slot" data-id="${s.id}"><span class="t">${s.t}<small>${DUR[s.v]||30}′</small></span><span class="w"><b>${nm(s.w)}</b><span>${sub.join(' · ')}</span></span>${fresh?tag('g','AI'):''}${ic(P.fwd,16,2,'#98a2b3')}</button>`;
+}
+function vSched(){
+ const t=T(),d=S.day,ds=daySlots(d);
+ const book=ds.filter(s=>s.st==='booked'||s.st==='done').length,fr=ds.filter(s=>s.st==='free').length,w=ds.filter(s=>s.st==='free'&&s.wl).length,ns=ds.some(s=>s.st==='noshow'&&!S.fu[s.id]);
+ const tom=daySlots(1).filter(s=>s.st==='booked'),remN=Math.min(tom.length,tom.filter(s=>s.w!=='liwei'||sent('c4')).length);
+ const rm=d===0?t.remToday:d===1?t.remTom(remN,tom.length):t.remThu;
+ return `${head(onl())}
+ <h1>${t.sched}<small>${t.schedS}</small></h1>
+ <div class="seg" role="tablist">${DAYS.map((x,i)=>`<button class="${d===i?'on':''}" data-a="day" data-id="${i}" role="tab" aria-selected="${d===i}">${L(x)}</button>`).join('')}</div>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${lang==='ru'?'Агент по расписанию':'Scheduling agent'}</div><div class="m">${t.schAi(L(DAYL[d]),book,fr,w,ns,rm)}</div></div>
+ ${RES.map(r=>{const rs=ds.filter(s=>s.r===r.id);if(!rs.length)return '';const lp=loadPct(rs);
+  let rows='',nowDone=false;rs.forEach(s=>{if(d===0&&!nowDone&&mins(s.t)>=NOW){nowDone=true;rows+=`<div class="nowl">${clockT(0)}<i></i></div>`}rows+=slotRow(s)});
+  return `<div class="card res"><div class="rh"><span class="ri">${ic(P[r.id],18,2)}</span><span style="min-width:0"><b>${L(r.n)}</b><span>${L(r.s)}</span></span><span class="ld"><b>${lp}%</b><i><em style="width:${lp}%"></em></i></span></div>${rows}</div>`}).join('')}
+ ${foot()}`;
+}
+function slotSheet(id){
+ const t=T(),s=slots().find(x=>x.id===id);if(!s)return `<div class="empty">—</div>`;
+ const tgt=nextFree(s);const mv=S.mv[s.id];
+ return `<div class="chead" style="margin-top:0">${av(s.w)}<div style="min-width:0"><h2>${nm(s.w)}</h2><p>${L(SVC[s.v])} · ${L(DAYS[s.d])} ${s.t} · ${DUR[s.v]||30} ${lang==='ru'?'мин':'min'}</p><p>${L(RS(s.r).n)}</p></div></div>
+ <div class="card pad mb"><dl class="kv">
+  <dt>${lang==='ru'?'Статус':'Status'}</dt><dd>${s.st==='done'?t.done:s.st==='held'?t.heldS:(lang==='ru'?'Подтверждено':'Confirmed')}</dd>
+  <dt>${lang==='ru'?'Подготовка':'Prep'}</dt><dd>${s.w==='liwei'?(sent('c4')?t.prep:(lang==='ru'?'Вопрос во входящих':'Question in inbox')):s.w==='sarah'?(lang==='ru'?'В ответе на запрос':'In booking reply'):(lang==='ru'?'Стандартная, отправлена при записи':'Standard, sent at booking')}</dd>
+  <dt>${lang==='ru'?'Напоминание':'Reminder'}</dt><dd>${S.rem[s.id]?t.rem+' · '+atT('r_'+s.id):s.d===0?(lang==='ru'?'Ушло вчера в 18:00':'Sent yesterday 18:00'):(lang==='ru'?'Уйдёт накануне в 18:00':'Goes out the day before, 18:00')}</dd>
+ </dl></div>
+ ${s.st==='done'?'':`<div class="btns" style="flex-direction:column">
+  ${S.rem[s.id]?`<button class="btn q" data-a="unrem" data-id="${s.id}">${ic(P.undo,15,2.2)} ${t.unremind}</button>`:`<button class="btn s" data-a="rem" data-id="${s.id}">${ic(P.bell,15,2.2)} ${t.remind}</button>`}
+  ${mv?`<button class="btn q" data-a="unmove" data-id="${s.id}">${ic(P.undo,15,2.2)} ${t.moveBack}</button>`:tgt?`<button class="btn p" data-a="move" data-id="${s.id}">${ic(P.move,15,2.2,'#fff')} ${t.moveTo(L(DAYS[tgt.d]),tgt.t)}</button>`:`<div class="empty" style="padding:8px">${t.noMove}</div>`}
+ </div>`}`;
+}
+function nextFree(s){
+ if(s.st==='done'||s.st==='held'||s.fill)return null;
+ const all=slots();
+ return all.find(x=>x.st==='free'&&!x.rsv&&!x.orig&&x.r===s.r&&(x.d>s.d||(x.d===s.d&&mins(x.t)>mins(s.t))))||null;
+}
+
+/* ===================== GROWTH & PRIVACY ===================== */
+function vGrowth(){
+ const t=T(),seg=S.seg;
+ const top=`${head(onl())}<h1>${seg==='privacy'?t.privacy:t.growth}<small>${seg==='privacy'?t.privacyS:t.growthS}</small></h1>
+ <div class="seg">${[['growth',t.segG],['privacy',t.segP]].map(([k,l])=>`<button class="${seg===k?'on':''}" data-a="seg" data-id="${k}">${k==='privacy'?ic(P.lock,13,2.4)+' ':''}${l}</button>`).join('')}</div>`;
+ return top+(seg==='privacy'?vPrivacy():vGrowthBody())+foot();
+}
+function vGrowthBody(){
+ const t=T(),f=funnel(),rv=revenue(),tot=rv.reduce((a,r)=>a+r.v,0),mx=f[0];
+ return `<div class="aicard"><div class="t">${ic(P.spark,15,2.2,'#fff')} ${lang==='ru'?'Сводка роста':'Growth brief'}</div><div class="m">${t.gAi(renSent(),upsQueued())}</div></div>
+ <div class="kpis"><div class="card kpi"><b>214</b><span>${t.kMem}</span></div><div class="card kpi"><b>${aedK(tot)}</b><span>${t.kMrr}</span></div><div class="card kpi"><b>7</b><span>${t.kRn}</span></div></div>
+ <div class="sec"><h3>${t.fnlH}</h3><span>${lang==='ru'?'декабрь: 64 → 31 → 19 → 9':'Dec: 64 → 31 → 19 → 9'}</span></div>
+ <div class="card pad"><div class="fnl">${f.map((v,i)=>{const w=Math.max(v/mx*100,14);return `<div class="fr ${w<34?'lt':''}"><div class="fb"><i style="width:${w}%"></i><span>${t.fnl[i]}</span></div><b>${v}</b></div>`}).join('')}</div>
+  ${sent('c1')?`<div class="disc2" style="margin:9px 0 0">${ic(P.check,13,2.6,'#1F9D55')} ${lang==='ru'?'Сара Уитфилд: запрос → обследование завтра':'Sarah Whitfield: enquiry → assessment tomorrow'}</div>`:''}</div>
+ <div class="sec"><h3>${t.renH}</h3><span>3 ${lang==='ru'?'из':'of'} 7</span></div>
+ <div class="card" style="overflow:hidden">${REN.map(r=>{const isJ=r.id==='james',st=isJ?sent('c5'):S.ren[r.id];
+  const btn=isJ?(st?`<button class="btn ok sm" data-a="conv" data-id="c5">${ic(P.check,14,2.6)} ${t.renOffer}</button>`:`<button class="btn s sm" data-a="conv" data-id="c5">${t.renOpen}</button>`):(st?`<button class="btn ok sm" data-a="unren" data-id="${r.id}">${ic(P.check,14,2.6)} ${t.renSent}</button>`:`<button class="btn wa sm" data-a="ren" data-id="${r.id}">${t.renSend}</button>`);
+  return `<div class="appr"><button class="av" style="background:${WHO[r.id].c}" data-a="mem" data-id="${r.id}" aria-label="${esc(nm(r.id))}">${L(WHO[r.id].i)}</button><button class="cb" data-a="mem" data-id="${r.id}" style="min-width:0;text-align:left"><b>${nm(r.id)}</b><span>${r.pl} · ${aed(r.pr)} · ${fd(r.d)}</span></button>${btn}</div>`}).join('')}</div>
+ <div class="sec"><h3>${t.upsH}</h3></div><div class="disc2" style="margin:-4px 2px 8px">${t.upsS}</div>
+ ${UPS.map(u=>{const st=S.ups[u.id];let foot2,off=false,why=L(u.why);
+  if(u.req==='prot'){const ok=S.prot[u.m].st;if(!ok){off=true;foot2=`<span style="font-size:12px;font-weight:700;color:var(--sub)">${ic(P.lock,13,2.2)} ${t.upsLocked}</span><button class="btn s sm" data-a="mem" data-id="${u.m}">${t.review}</button>`}
+   else foot2=st==='q'?`<span style="font-size:12px;font-weight:700;color:var(--teal)">${ic(P.check,13,2.6)} ${t.upsQueued}</span><button class="btn q sm" data-a="unups" data-id="${u.id}">${t.upsWithdraw}</button>`:`<span></span><button class="btn p sm" data-a="ups" data-id="${u.id}">${t.upsQueue}</button>`}
+  else{foot2=st==='ask'?`<span style="font-size:12px;font-weight:700;color:var(--teal)">${ic(P.check,13,2.6)} ${t.upsAsked}</span><button class="btn q sm" data-a="unups" data-id="${u.id}">${t.undo}</button>`:`<span style="font-size:12px;font-weight:700;color:#B42318;min-width:0">${t.upsNoMkt}</span><button class="btn s sm" data-a="upsAsk" data-id="${u.id}">${t.upsAsk}</button>`}
+  return `<div class="card ups ${off?'off':''}"><div class="top"><div style="display:flex;gap:10px;align-items:center;min-width:0">${av(u.m,null,36)}<div style="min-width:0"><b>${L(u.t)}</b><p>${nm(u.m)}</p></div></div><span class="pr">${aed(u.pr)}</span></div>
+   <div class="why">${ic(P.spark,14,2.2,'#0F8577')}<span>${why}</span></div><div class="opt" style="padding:0;margin:0"><div class="ft">${foot2}</div></div></div>`}).join('')}
+ <div class="sec"><h3>${t.revL}</h3><span>${lang==='ru'?'январь, тыс. AED':'January, AED k'}</span></div>
+ <div class="card pad"><div class="sum"><b>${aedK(tot)}</b><span>${t.revS}</span></div><div class="bar">${rv.map(r=>`<div style="flex:${r.v};background:${r.c}"></div>`).join('')}</div>
+  <div class="legend">${rv.map(r=>`<div class="lg"><i style="background:${r.c}"></i><span>${L(r.k)}</span><b>${Math.round(r.v*10)/10}k</b></div>`).join('')}</div></div>`;
+}
+function auditLog(){
+ const t=T(),W=t.who;
+ const base=[
+  [-401,W.sys,{en:'Encrypted backup completed on clinic storage',ru:'Шифрованная копия сохранена в хранилище клиники'}],
+  [-173,W.agent,{en:'Imported Dmitry Orlov’s lab PDF, drafted summary',ru:'Импорт PDF лаборатории Дмитрия Орлова, черновик сводки'}],
+  [-146,W.agent,{en:'Triaged 38 messages, drafted 6 replies on this server',ru:'Разобрал 38 сообщений, 6 черновиков на этом сервере'}],
+  [-99,W.nadia,{en:'Opened today’s schedule',ru:'Открыла расписание на сегодня'}],
+  [-61,W.dr,{en:'Opened Khalid Al Suwaidi’s results',ru:'Открыла результаты Халида Аль Сувейди'}],
+  [-38,W.nurse,{en:'Viewed Hana Kim’s booking (prep check)',ru:'Посмотрела запись Ханы Ким (подготовка)'}]
+ ];
+ const ev=[];
+ const add=(k,who,what)=>{if(S.at[k]!=null)ev.push([S.at[k],who,what,1])};
+ CONV.forEach(c=>add(c.id,c.md?W.dr:W.dr,{en:`${c.md?'Signed off':'Approved'} reply to ${WHO[c.who].n.en}, sent via ${D.en.chName[c.ch]}`,ru:`${c.md?'Подписала':'Одобрила'} ответ: ${WHO[c.who].n.ru}, ${D.ru.chName[c.ch]}`}));
+ ['dmitry','khalid'].forEach(m=>add('p_'+m,W.dr,{en:`Approved protocol for ${WHO[m].n.en}`,ru:`Утвердила протокол: ${WHO[m].n.ru}`}));
+ Object.keys(S.view).forEach(m=>{ev.push([S.view[m],W.dr,{en:`Opened ${WHO[m].n.en}’s member card`,ru:`Открыла карту: ${WHO[m].n.ru}`},1])});
+ Object.keys(S.fill).forEach(k=>add('f_'+k,W.agent,{en:'Offered a freed slot to the waitlist (name and time only)',ru:'Предложил освободившийся слот из листа ожидания (только имя и время)'}));
+ if(S.fu.i1)add('fu_i1',W.agent,{en:'Sent no-show follow-up to Victor Lebedev',ru:'Написал Виктору Лебедеву после неявки'});
+ Object.keys(S.inv).forEach(m=>add('i_'+m,W.agent,{en:`Sent re-test invite to ${WHO[m].n.en}`,ru:`Приглашение на повтор: ${WHO[m].n.ru}`}));
+ if(S.cons.sarah)add('c_sarah',W.agent,{en:'Sent e-consent request to Sarah Whitfield',ru:'Запрос e-согласия Саре Уитфилд'});
+ if(S.net!=null)add('net',W.sys,{en:'Network check: 0 requests to external AI services',ru:'Проверка сети: 0 запросов во внешние ИИ-сервисы'});
+ return [...ev,...base].sort((a,b)=>b[0]-a[0]).slice(0,10);
+}
+function vPrivacy(){
+ const t=T(),log=auditLog();
+ const cm=['dmitry','khalid','james','hana','liwei','anna',...(sent('c1')?['sarah']:[])];
+ const cell=v=>v==='y'?'<span class="y">✓</span>':v==='n'?'<span class="n">✗</span>':v==='q'?'<span class="p">…</span>':'<span class="p">?</span>';
+ return `<div class="srv"><div class="t"><span class="live"></span>${ic(P.server,15,2.2,'#fff')} ${t.srvT}</div><h4>${t.srvH}</h4><p>${t.srvP}</p>
+  <div class="g">${t.srvG.map(g=>`<div><b>${g[0]}</b><span>${g[1]}</span></div>`).join('')}</div></div>
+ <div class="sec"><h3>${t.mdlH}</h3><span>4</span></div>
+ <div class="card" style="overflow:hidden">${MODELS.map(m=>`<div class="mdl"><span class="ri">${ic(P[m.i],17,2)}</span><span style="min-width:0"><b>${L(m.n)}</b><span>${L(m.s)}</span></span><span class="st"><i></i>${t.mdlOn}</span></div>`).join('')}</div>
+ <div class="sec"><h3>${t.outH}</h3></div>
+ <div class="card pad"><div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#E6F6EC">${ic(P.shield,18,2.2,'#1F9D55')}</span><span style="font-size:13.5px;line-height:19px">${t.outP}</span></div>
+  ${S.net!=null?`<div class="netok"><b>${ic(P.check,13,2.8)} ${t.netRes(atT('net'))}</b>${t.netTx}</div>`:''}
+  <div class="btns"><button class="btn s" data-a="net">${ic(P.wifi,15,2.2)} ${S.net!=null?t.netAgain:t.netBtn}</button></div></div>
+ <div class="sec"><h3>${t.logH}</h3><span>${t.logS}</span></div>
+ <div class="card" style="overflow:hidden">${log.map(e=>`<div class="lgr ${e[3]?'nw':''}"><span class="t">${clockT(e[0])}</span><span class="cb"><b>${L(e[2])}</b><span>${e[1]}</span></span></div>`).join('')}</div>
+ <div class="sec"><h3>${t.consH}</h3></div>
+ <div class="card" style="overflow:hidden"><table class="cons"><thead><tr>${t.consCols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${cm.map(m=>{const c=consOf(m);return `<tr><td>${nm(m)}</td>${m==='sarah'?`<td colspan="3">${S.cons.sarah?`<button class="btn ok sm" data-a="uncons" data-id="sarah">${ic(P.check,13,2.6)} ${t.consReqd}</button>`:`<button class="btn wa sm" data-a="cons" data-id="sarah">${t.consReq}</button>`}</td>`:[0,1,2].map(i=>`<td>${cell(c[i])}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+ <div class="legal">${ic(P.shield,13,2.2)} ${t.legal}</div>`;
+}
+
+/* ===================== ASK ===================== */
+const QS=[
+ {q:{en:'Who is due for a re-test this month?',ru:'Кому пора на повтор в этом месяце?'},go:'members',a:()=>{const L2=lang==='ru';const r=[`${nm('omar')} · ${fd(MB.omar.due)}${S.inv.omar?(L2?' · приглашён':' · invited'):''}`,`${nm('priya')} · ${fd(MB.priya.due)}${S.inv.priya?(L2?' · приглашена':' · invited'):''}`];['dmitry','khalid'].forEach(m=>{if(S.prot[m].st)r.push(`${nm(m)} · ${L2?'план утверждён, первый шаг':'plan approved, first step'} ${fd(addW(Math.min(...MB[m].items.filter(i=>!S.prot[m].x[i.id]&&i.w).map(i=>i.w))))}`)});return `<ul>${r.map(x=>`<li>${x}</li>`).join('')}</ul>`}},
+ {q:{en:'What’s free on the MRI this week?',ru:'Что свободно на МРТ на этой неделе?'},go:'sched',a:()=>{const f=slots().filter(s=>s.r==='mri'&&s.st==='free');return f.length?`<ul>${f.map(s=>`<li>${L(DAYS[s.d])} ${s.t}${s.wl?` · ${lang==='ru'?'кандидат':'waitlist'}: ${nm(s.wl)}`:''}</li>`).join('')}</ul>`:(lang==='ru'?'Свободных слотов нет.':'No free MRI slots.')}},
+ {q:{en:'How is January going?',ru:'Как идёт январь?'},go:'growth',a:()=>{const tot=revenue().reduce((a,r)=>a+r.v,0);return lang==='ru'?`Выручка с начала месяца ${aedK(tot)}. Записано обследований: ${funnel()[2]}. Продлений за 30 дней: 7, предложений отправлено: ${renSent()}.`:`Month-to-date revenue ${aedK(tot)}. Assessments booked: ${funnel()[2]}. Renewals in 30 days: 7, offers sent: ${renSent()}.`}},
+ {q:{en:'Where does patient data go?',ru:'Куда уходят данные пациентов?'},go:'privacy',a:()=>lang==='ru'?'Карты, снимки, анализы и вся обработка ИИ остаются на сервере клиники. Наружу уходят только одобренные вами сообщения через аккаунты клиники. Каждый доступ записывается в журнал.':'Records, imaging, labs and all AI processing stay on the clinic’s server. Only messages you approve leave, through the clinic’s own accounts. Every access is written to the audit log.'}
+];
+function askHtml(){
+ const t=T();
+ return `<p style="font-size:13px;color:var(--sub);margin-bottom:10px">${t.askS}</p><div class="qa">${QS.map((q,i)=>`<button class="qq ${UI.q===i?'on':''}" data-a="q" data-id="${i}">${ic(P.spark,16,2.2)} ${L(q.q)}</button>${UI.q===i?`<div class="answer">${q.a()}<div class="btns"><button class="btn s sm" data-a="qgo" data-id="${q.go}">${t.open} ›</button></div></div>`:''}`).join('')}</div>
+ <div class="btns" style="margin-top:14px"><button class="btn q" data-a="voice">${ic(P.mic,16,2.2)} ${t.voice}</button></div>`;
+}
+function renderSheet(){
+ const sh=document.getElementById('sheet'),bg=document.getElementById('sheetbg');
+ if(!UI.sheet){sh.classList.remove('show');bg.classList.remove('show');sh.setAttribute('aria-hidden','true');return}
+ const t=T(),k=UI.sheet.k;
+ sh.innerHTML=`<div class="grab"></div><div class="sh"><h3>${k==='slot'?t.slotH:t.askH}</h3><button data-a="closeSheet">${t.close}</button></div><div class="sb">${k==='slot'?slotSheet(UI.sheet.id):askHtml()}</div>`;
+ sh.removeAttribute('aria-hidden');
+ requestAnimationFrame(()=>{sh.classList.add('show');bg.classList.add('show')});
+}
+
+/* ===================== render ===================== */
+let lastView='';
+function render(){
+ const scr=document.getElementById('scr'),n=S.nav,d=n.d;
+ const vk=n.tab+(d?d.k+d.id:'')+(n.tab==='sched'?S.day:'')+(n.tab==='growth'?S.seg:'');
+ const keep=vk===lastView?scr.scrollTop:0;
+ let h;
+ if(d){h=d.k==='conv'?vConv(d.id):d.k==='mem'?vMember(d.id):''}
+ else h={today:vToday,inbox:vInbox,members:vMembers,sched:vSched,growth:vGrowth}[n.tab]();
+ scr.innerHTML=h;scr.scrollTop=keep;lastView=vk;document.getElementById('phone').scrollTop=0;
+ renderTabs();if(UI.sheet)renderSheet();
+ document.documentElement.lang=lang;
+ document.title=lang==='ru'?'Pult AI Agent для лонгевити-клиники (демо)':'Pult AI Agent for a longevity clinic (demo)';
+ save();
+}
+
+/* ===================== toast & undo ===================== */
+let tt,undoFn=null;
+function toast(m,u){
+ const el=document.getElementById('toast');document.getElementById('toastTx').textContent=m;
+ undoFn=u||null;const b=document.getElementById('toastUndo');b.textContent=T().undo;b.style.display=u?'':'none';
+ el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>{el.classList.remove('show');undoFn=null},u?5000:2600);
+}
+const hideToast=()=>{document.getElementById('toast').classList.remove('show');undoFn=null};
+
+/* ===================== actions ===================== */
+function doSend(id){
+ if(sent(id))return;const c=CV(id);
+ S.conv[id]=1;stamp(id);UI.edit=null;
+ render();toast(T().sentT(nm(c.who)),()=>doUnsend(id,true));
+}
+function doUnsend(id,silent){
+ if(!sent(id))return;
+ delete S.conv[id];unstamp(id);
+ if(id==='c3'&&S.fill.h2f){delete S.fill.h2f;unstamp('f_h2f')}
+ if(id==='c1'){delete S.cons.sarah;unstamp('c_sarah');if(S.nav.d&&S.nav.d.k==='mem'&&S.nav.d.id==='sarah')S.nav.d=null;delete S.view.sarah;['e2','e3','e6','e8','e9'].forEach(k=>{delete S.rem[k];delete S.mv[k]})}
+ if(id==='c2'){delete S.rem.f9;delete S.mv.f9}
+ if(id==='c3'){delete S.rem.f7;delete S.mv.f7}
+ if(UI.sheet&&UI.sheet.k==='slot'&&!slots().find(s=>s.id===UI.sheet.id))UI.sheet=null;
+ render();renderSheet();
+ if(!silent)toast(T().recalled);else hideToast();
+}
+function go(tab,d){S.nav={tab,d:d||null};UI.edit=null;UI.sheet=null;lastView='';
+ if(d&&d.k==='mem'&&S.view[d.id]==null)S.view[d.id]=stamp('v_'+d.id);
+ render();renderSheet();document.getElementById('scr').focus({preventScroll:true})}
+const flipUndo=(set,unset,msgOn,msgOff)=>{set();render();toast(msgOn,()=>{unset();render();renderSheet()})};
+const A={
+ tab:id=>go(id),
+ back:()=>{S.nav.d=null;UI.edit=null;lastView='';render()},
+ conv:id=>go('inbox',{k:'conv',id}),
+ mem:id=>{if(!memberVisible(id))return;go('members',{k:'mem',id})},
+ lang:l=>setLang(l),
+ flt:id=>{S.flt=id;render()},
+ mflt:id=>{S.mflt=id;go('members')},
+ mflt2:id=>{S.mflt=id;render()},
+ day:id=>{S.day=+id;if(S.nav.tab!=='sched'||S.nav.d)go('sched');else render()},
+ seg:id=>{S.seg=id;if(S.nav.tab!=='growth'||S.nav.d)go('growth');else render()},
+ send:id=>doSend(id),
+ unsend:id=>doUnsend(id),
+ edit:id=>{UI.edit=id;render();const e=document.getElementById('ed');if(e){e.focus();e.setSelectionRange(0,0)}},
+ cancelEd:()=>{UI.edit=null;render()},
+ saveEd:id=>{const v=document.getElementById('ed').value;S.txt[id]=v.trim()===CV(id).draft.trim()?null:v;if(S.txt[id]==null)delete S.txt[id];UI.edit=null;render();toast(T().savedT)},
+ resetEd:id=>{const prev=S.txt[id];delete S.txt[id];render();toast(T().restore,()=>{S.txt[id]=prev;render()})},
+ editSum:m=>{UI.edit='s_'+m;render();const e=document.getElementById('ed');if(e){e.focus();e.setSelectionRange(0,0)}},
+ saveSum:m=>{const v=document.getElementById('ed').value;const prev=S.stxt[m];if(v.trim()===L(MB[m].sum).trim())delete S.stxt[m];else S.stxt[m]=v;UI.edit=null;render();toast(T().sumSaved,()=>{if(prev==null)delete S.stxt[m];else S.stxt[m]=prev;render()})},
+ task:id=>{S.done[id]=!S.done[id];if(!S.done[id])delete S.done[id];render()},
+ pit:(m,el)=>{const k=el.dataset.k,x=S.prot[m].x;if(x[k])delete x[k];else x[k]=1;render()},
+ prot:m=>{S.prot[m].st=1;stamp('p_'+m);UI.edit=null;render();toast(T().protT(nm(m)),()=>A.unprot(m,true))},
+ unprot:(m,silent)=>{S.prot[m].st=0;unstamp('p_'+m);['u1','u2'].forEach(u=>{if(UPS.find(x=>x.id===u).m===m)delete S.ups[u]});render();if(silent===true)hideToast();else toast(T().protU)},
+ inv:m=>flipUndo(()=>{S.inv[m]=1;stamp('i_'+m)},()=>{delete S.inv[m];unstamp('i_'+m)},T().invT(nm(m))),
+ uninv:m=>{delete S.inv[m];unstamp('i_'+m);render();toast(T().invU)},
+ fill:id=>{const s=SL.find(x=>x.id===id);flipUndo(()=>{S.fill[id]=1;stamp('f_'+id)},()=>{delete S.fill[id];unstamp('f_'+id)},T().fillT(nm(s.wl)))},
+ unfill:id=>{delete S.fill[id];unstamp('f_'+id);render();toast(T().fillU)},
+ fu:id=>flipUndo(()=>{S.fu[id]=1;stamp('fu_'+id)},()=>{delete S.fu[id];unstamp('fu_'+id);delete S.rem.f5;delete S.mv.f5},T().fuT),
+ unfu:id=>{delete S.fu[id];unstamp('fu_'+id);delete S.rem.f5;delete S.mv.f5;render();toast(T().fuU)},
+ slot:id=>{UI.sheet={k:'slot',id};renderSheet()},
+ rem:id=>{S.rem[id]=1;stamp('r_'+id);render();renderSheet();toast(T().remT,()=>{delete S.rem[id];unstamp('r_'+id);render();renderSheet()})},
+ unrem:id=>{delete S.rem[id];unstamp('r_'+id);render();renderSheet()},
+ move:id=>{const s=slots().find(x=>x.id===id),tg=nextFree(s);if(!tg)return;S.mv[id]={d:tg.d,t:tg.t};stamp('m_'+id);UI.sheet=null;render();renderSheet();
+  toast(T().movedT(nm(s.w),L(DAYS[tg.d]),tg.t),()=>{delete S.mv[id];unstamp('m_'+id);render()})},
+ unmove:id=>{delete S.mv[id];unstamp('m_'+id);UI.sheet=null;render();renderSheet();toast(T().movedU)},
+ ren:id=>flipUndo(()=>{S.ren[id]=1;stamp('rn_'+id)},()=>{delete S.ren[id];unstamp('rn_'+id)},T().renT(nm(id))),
+ unren:id=>{delete S.ren[id];unstamp('rn_'+id);render();toast(T().renU)},
+ ups:id=>flipUndo(()=>{S.ups[id]='q'},()=>{delete S.ups[id]},T().upsT),
+ upsAsk:id=>flipUndo(()=>{S.ups[id]='ask'},()=>{delete S.ups[id]},T().upsAsked),
+ unups:id=>{delete S.ups[id];render();toast(T().upsU)},
+ cons:id=>flipUndo(()=>{S.cons[id]=1;stamp('c_'+id)},()=>{delete S.cons[id];unstamp('c_'+id)},T().consT),
+ uncons:id=>{delete S.cons[id];unstamp('c_'+id);render();toast(T().consU)},
+ net:()=>{const prev=S.net,pa=S.at.net;S.net=1;stamp('net');render();toast(T().netT,()=>{S.net=prev;if(pa==null)unstamp('net');else S.at.net=pa;render()})},
+ closeSheet:()=>{UI.sheet=null;UI.q=null;renderSheet()},
+ ask:()=>{UI.sheet={k:'ask'};renderSheet()},
+ q:id=>{UI.q=UI.q===+id?null:+id;renderSheet()},
+ qgo:id=>{UI.sheet=null;UI.q=null;if(id==='privacy'||id==='growth')A.seg(id);else go(id)},
+ voice:()=>toast(T().voiceT),
+ undo:()=>{const f=undoFn;hideToast();if(f)f()},
+ reset:()=>{try{localStorage.removeItem(KEY)}catch(e){}S=fresh();UI.edit=null;UI.sheet=null;UI.q=null;lastView='';render();renderSheet();toast(T().resetT)}
+};
+document.getElementById('phone').addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
+ const f=A[b.dataset.a];if(f){e.preventDefault();f(b.dataset.id,b)}
+});
+function setLang(l){
+ if(!LANGS.includes(l)||l===lang)return;
+ lang=l;try{localStorage.setItem('slc-lang',l)}catch(e){}
+ const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u.pathname+u.search+u.hash);
+ render();renderSheet();
+ if(undoFn===null)hideToast();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.sheet)A.closeSheet()});
+render();
+</script>
+</body>
+</html>
