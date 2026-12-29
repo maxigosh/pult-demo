@@ -302,7 +302,7 @@ const U=[
  {id:'A-305',t:['Апартаменты, 1 спальня','One-bedroom apartment','อพาร์ตเมนต์ 1 ห้องนอน','一居室公寓'],a:['Центр Пхукета, корпус A','Central Phuket, building A','ใจกลางภูเก็ต อาคาร A','普吉市中心，A栋'],z:['Центр','Central','ใจกลางเมือง','市中心'],img:'bed.jpg',price:2900,rev:78400,com:9300,cost:8200},
  {id:'B-208',t:['Апартаменты у бассейна','Pool-access apartment','อพาร์ตเมนต์ติดสระ','泳池景公寓'],a:['Центр Пхукета, корпус B','Central Phuket, building B','ใจกลางภูเก็ต อาคาร B','普吉市中心，B栋'],z:['Центр','Central','ใจกลางเมือง','市中心'],img:'render1.jpg',price:1600,rev:41600,com:4400,cost:6200}
 ];
-const D0=new Date(2026,11,28),TODAY=2,DAYS=21,W=44;
+const D0=new Date(2026,11,28),TODAY=2,DAYS=35,W=44;
 const WD=[['вс','пн','вт','ср','чт','пт','сб'],['Su','Mo','Tu','We','Th','Fr','Sa'],['อา','จ','อ','พ','พฤ','ศ','ส'],['日','一','二','三','四','五','六']];
 const MO=[['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']];
 const dt=i=>{const d=new Date(D0);d.setDate(d.getDate()+i);return d};
@@ -565,6 +565,7 @@ function renderMore(){
   <div class="cmp">${X([`С прямой брони вы не платите комиссию площадки: при ставке 15% это ${B(ota)} с этой брони.`,`A direct booking carries no channel fee: at a 15% rate that is ${B(ota)} on this booking.`,`การจองตรงไม่มีค่าคอมมิชชัน: ที่อัตรา 15% เท่ากับ ${B(ota)} สำหรับการจองนี้`,`直订无需支付渠道佣金：按15%计算，这一单可省${B(ota)}。`])}</div>
   <button class="btn w" id="sbook" ${S.siteBooked?'disabled':''}>${S.siteBooked?X(['Бронь создана','Booking created','สร้างการจองแล้ว','订单已创建']):X(['Забронировать напрямую','Book directly','จองตรง','立即直订'])}</button>
   <button class="btn g w" style="margin-top:8px" id="slead" ${S.lead?'disabled':''}>${S.lead?X(['Заявка в воронке','Enquiry is in the funnel','คำถามอยู่ในไปป์ไลน์แล้ว','咨询已进入漏斗']):X(['Хочу купить апартаменты','I want to buy an apartment','สนใจซื้ออพาร์ตเมนต์','我想购买公寓'])}</button></div></div>
+  <a class="btn w" style="display:block;margin-top:12px;text-decoration:none" href="site/?lang=${lang}">${X(['Открыть сайт целиком','Open the full website','เปิดเว็บไซต์เต็ม','打开完整网站'])} →</a>
   <div class="note">${X(['Это превью вашего сайта: 4 языка, фото объектов, свободные даты из общего календаря, оплата и заявки на покупку. Попробуйте обе кнопки.','This is a preview of your website: 4 languages, unit photos, live availability from the shared calendar, payments and purchase enquiries. Try both buttons.','นี่คือตัวอย่างเว็บไซต์ของคุณ: 4 ภาษา รูปยูนิต วันว่างจากปฏิทินกลาง การชำระเงิน และแบบสอบถามซื้อ ลองกดทั้งสองปุ่ม','这是您官网的预览：4种语言、房源照片、来自统一日历的实时房态、在线支付和购房咨询。两个按钮都可以试试。'])}</div>`;
  } else if(m==='ops'){
   const tk=[
@@ -648,11 +649,19 @@ function renderSide(){
   ['Продажа: объявления, покупатели, расчёт доходности','Sales: listings, buyers, yield calculation','การขาย: ประกาศ ผู้ซื้อ และการคำนวณผลตอบแทน','销售：挂牌、买家、收益测算'],
   ['Сайт с прямым бронированием, операции и деньги по каждому объекту','Direct-booking website, operations and money per unit','เว็บไซต์จองตรง งานประจำ และการเงินรายยูนิต','直订官网、日常运营和每套房源的收支']
  ].map(x=>`<li><i>${ic(P.check,13,3.2,'#fff')}</i><span>${X(x)}</span></li>`).join('')}</ul>
+ <p style="margin-top:18px"><a href="site/?lang=${lang}" style="color:var(--accent);font-weight:700;text-decoration:none">${X(['Сайт с бронированием для гостей','Booking website for guests','เว็บไซต์จองสำหรับแขก','面向住客的预订网站'])} →</a></p>
  <div class="n">${X(TX.demo)}</div>`;
 }
 function setLang(l){lang=l;document.documentElement.lang=l==='zh'?'zh-CN':l;const sc=$('s-'+cur).scrollTop;R[cur]();bind();renderTabs();renderSide();$('s-'+cur).scrollTop=sc}
 document.documentElement.lang=lang==='zh'?'zh-CN':lang;
-renderSide();show('today');
+renderSide();
+(()=>{const q=new URLSearchParams(location.search),st=q.get('site');
+ if(st){const [u,s,l,sum]=st.split('.').map(Number);
+  if(U[u]&&s>=TODAY&&l>0){S.siteU=u;S.siteBooked=true;BK.push({u,s,l,ch:'dr',g:['Гость с сайта','Website guest','แขกจากเว็บไซต์','官网住客'],sum:sum||U[u].price*l,site:1,nw:1});
+   show('cal');const c=$('s-cal').querySelector('.cals');if(c)c.scrollLeft=Math.max(0,(s-2)*W);
+   toast(X([`Бронь с сайта: ${U[u].id}, ${dl(s)} – ${dl(s+l)}. Даты закрыты на всех площадках`,`Website booking: ${U[u].id}, ${dl(s)} – ${dl(s+l)}. Dates blocked on every channel`,`การจองจากเว็บไซต์: ${U[u].id}, ${dl(s)} – ${dl(s+l)} ปิดวันที่บนทุกช่องทางแล้ว`,`官网订单：${U[u].id}，${dl(s)} – ${dl(s+l)}。所有渠道的日期已关闭`]));return}}
+ if(q.get('lead')){S.lead=true;S.saleSeg='buy';show('sale');toast(X(['Заявка с сайта попала в «Покупатели», агент уже ответил','The website enquiry is in Buyers, the agent has already replied','คำขอจากเว็บไซต์เข้าไปที่ผู้ซื้อแล้ว เอเจนต์ตอบแล้ว','官网咨询已进入“买家”，助手已回复']));return}
+ show('today')})();
 </script>
 </body>
 </html>
