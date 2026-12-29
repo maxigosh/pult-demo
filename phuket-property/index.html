@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pult AI Agent · Phuket property (demo)</title>
+<style>
+:root{
+  --accent:#0B7A75; --accent2:#075E5A; --soft:rgba(11,122,117,.1);
+  --bk:#1F4FBF; --ab:#E8484F; --ag:#8A5BD6; --tr:#2E86F0; --ex:#E2A100; --dr:#0B7A75;
+  --wa:#25D366; --tg:#229ED9; --ln:#06C755; --wc:#4C8A2F;
+  --bg:#F2F4F5; --card:#fff; --text:#101316; --sub:#667079; --line:rgba(40,60,70,.13);
+  --sh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","PingFang SC","Noto Sans SC","Microsoft YaHei","Noto Sans Thai","Thonburi","Leelawadee UI","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:var(--font);color:var(--text);background:#fff}
+body{display:flex;align-items:center;justify-content:center;gap:56px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+input,select{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.phone{position:relative;width:390px;max-width:100%;height:100dvh;background:#fff;overflow:hidden;display:flex;flex-direction:column;flex:none}
+.side{display:none}
+@media (min-width:500px) and (min-height:700px){
+  body{background:linear-gradient(160deg,#dfe8ea,#cfdcdf)}
+  .phone{height:min(844px,calc(100dvh - 40px));border-radius:44px;box-shadow:0 0 0 10px #15161a,0 30px 80px rgba(0,0,0,.35)}
+}
+@media (min-width:1100px) and (min-height:700px){
+  .side{display:block;width:430px;flex:none}
+  .side .k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .side h2{font-size:40px;line-height:46px;font-weight:800;letter-spacing:-.025em;margin:10px 0 14px}
+  .side p{font-size:17px;line-height:26px;color:#3d474e}
+  .side ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+  .side li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:23px;color:#1d252a}
+  .side li i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin-top:0}
+  .side .n{margin-top:26px;font-size:13px;color:#6b767d}
+}
+.status{height:40px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 4px;font-size:15px;font-weight:600;background:#fff}
+.status .r{display:flex;gap:6px;align-items:center}
+.screen{display:none;flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 110px;background:#fff;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{display:block}
+.brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--sub);padding-top:4px;min-height:30px}
+.brand .sp{flex:1}
+.brand>span{white-space:nowrap}
+.logo{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;flex:none}
+.lsw{display:inline-flex;background:rgba(118,118,128,.14);border-radius:9px;padding:2px;flex:none}
+.lsw button{font-size:11px;font-weight:700;padding:4px 7px;border-radius:7px;color:#6b6b73;line-height:14px}
+.lsw button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+h1{font-size:30px;line-height:36px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+.h1s{font-size:14px;color:var(--sub);margin-bottom:12px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 8px}
+.sec h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sec span{font-size:13px;color:var(--sub);text-align:right}
+.hero{position:relative;border-radius:20px;overflow:hidden;height:150px;margin-bottom:12px;background:#9bb}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.62));display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;color:#fff}
+.hero .ov b{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.hero .ov span{font-size:13px;opacity:.92;margin-top:1px}
+.aicard{background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);color:#fff;border-radius:20px;padding:13px 15px;box-shadow:0 10px 24px rgba(11,122,117,.28);margin-bottom:12px}
+.aicard .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;opacity:.92;margin-bottom:5px}
+.aicard .m{font-size:15px;line-height:21px;font-weight:600}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi button,.kpi div.k1{padding:12px 13px;border-radius:16px;background:var(--bg);min-width:0;display:block;width:100%}
+.kpi b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:27px;white-space:nowrap}
+.kpi span{font-size:12.5px;color:var(--sub);line-height:16px;display:block}
+.kpi em{font-style:normal;font-size:12px;font-weight:700;color:var(--accent)}
+.row{display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);width:100%}
+.row:last-child{border-bottom:0}
+.row .b{flex:1;min-width:0}
+.row .b b{display:block;font-size:15px;font-weight:650;line-height:20px}
+.row .b span{display:block;font-size:13px;color:var(--sub);line-height:17px;margin-top:1px}
+.tmb{flex:none;width:52px;text-align:center}
+.tmb b{display:block;font-size:15px;font-weight:800}
+.tmb span{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.in{color:var(--accent)} .out{color:#C2410C}
+.chv{flex:none;color:#b3bac0}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.tag i{width:7px;height:7px;border-radius:50%;display:block}
+.dec{padding:13px 14px;margin-bottom:10px}
+.dec b{display:block;font-size:15px;line-height:20px;font-weight:700}
+.dec p{font-size:13px;line-height:18px;color:var(--sub);margin:3px 0 10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;background:var(--accent);color:#fff;text-align:center}
+.btn.g{background:var(--bg);color:#2b3338}
+.btn.w{width:100%;padding:12px}
+.btn[disabled]{background:#E6F3F1;color:var(--accent);cursor:default}
+.done{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:14px;line-height:19px;color:#2b3338}
+.done i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-top:0}
+.demo{text-align:center;font-size:11px;color:#a0a7ad;margin:18px 0 0;letter-spacing:.02em}
+.tabbar{position:absolute;left:0;right:0;bottom:0;padding:7px 6px 20px;display:flex;background:rgba(255,255,255,.97);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);z-index:5}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:#8E959B;padding:4px 0;position:relative}
+.tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:14px}
+.tab.on{color:var(--accent)}
+.tab u{position:absolute;top:0;left:50%;margin-left:6px;min-width:16px;height:16px;border-radius:8px;background:#E5483D;color:#fff;font-size:10px;font-weight:700;text-decoration:none;display:grid;place-items:center;padding:0 4px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:99px;background:var(--bg);font-size:13.5px;font-weight:600;color:#3a4248;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;display:block}
+.chip.on{background:var(--accent);color:#fff}
+.seg{display:flex;background:rgba(118,118,128,.14);border-radius:11px;padding:2px;margin:8px 0 12px}
+.seg button{flex:1;min-width:0;padding:8px 2px;border-radius:9px;font-size:13px;font-weight:650;color:#4a5258;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+/* calendar */
+.guard{padding:12px 14px;margin-bottom:12px;background:linear-gradient(180deg,#E9F5F3,#F5FAF9);border:1.5px solid rgba(11,122,117,.35)}
+.guard b{display:flex;gap:7px;align-items:center;font-size:14.5px;font-weight:800;color:var(--accent2)}
+.guard p{font-size:13px;line-height:18px;color:#39454b;margin:5px 0 10px}
+.sync{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sync .tag{background:#fff;border:1px solid var(--line);color:#39454b;transition:.3s}
+.sync .tag.ok{background:var(--accent);color:#fff;border-color:var(--accent)}
+.calw{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;background:#fff}
+.calu{flex:none;width:86px;border-right:1px solid var(--line);background:#FAFBFB}
+.calu div{height:48px;padding:6px 8px;border-top:1px solid var(--line);font-size:12.5px;font-weight:750;line-height:16px;display:flex;flex-direction:column;justify-content:center}
+.calu div:first-child{height:38px;border-top:0}
+.calu small{display:block;font-size:10.5px;font-weight:500;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cals{flex:1;overflow-x:auto;scrollbar-width:none}
+.cals::-webkit-scrollbar{display:none}
+.calg{position:relative}
+.cald{display:flex;height:38px}
+.cald div{flex:none;width:44px;text-align:center;font-size:10.5px;color:var(--sub);padding-top:5px;line-height:13px;border-left:1px solid var(--line)}
+.cald div:first-child{border-left:0}
+.cald b{display:block;font-size:13px;color:var(--text)}
+.cald .td{background:var(--soft)} .cald .td b{color:var(--accent)}
+.cald .pk{box-shadow:inset 0 3px 0 #E2A100}
+.calr{position:relative;height:48px;border-top:1px solid var(--line);background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 100%;background-position:-1px 0}
+.bar{position:absolute;top:8px;height:32px;border-radius:9px;color:#fff;font-size:11.5px;font-weight:700;padding:0 8px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.bar.new{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.03em;text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:12px;white-space:normal}
+.tbl td:last-child,.tbl th:last-child{padding-right:12px}
+.tbl tr:last-child td{border-bottom:0}
+.tbl small{display:block;font-size:11.5px;color:var(--sub);font-weight:500}
+.tbl .tot td{font-weight:800;background:#FAFBFB}
+.sw{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:19px}
+.sw .tg{flex:none;width:46px;height:28px;border-radius:99px;background:#D5DADD;position:relative;transition:.2s}
+.sw .tg::after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.sw .tg.on{background:var(--accent)} .sw .tg.on::after{left:20px}
+/* inbox */
+.conv{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);width:100%}
+.av{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px}
+.badge{position:absolute;right:-4px;bottom:-4px;height:18px;padding:0 5px;border-radius:9px;border:2px solid #fff;font-size:9px;font-weight:800;color:#fff;display:grid;place-items:center;letter-spacing:.02em;white-space:nowrap}
+.cb{flex:1;min-width:0}
+.row1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nm{font-size:15.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{font-size:12px;color:var(--sub);flex:none}
+.pv{display:block;font-size:13.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.st{display:inline-block;font-size:11px;font-weight:700;margin-top:4px;padding:2px 8px;border-radius:99px}
+.st.w{background:#FFF1D6;color:#A15C07} .st.a{background:var(--soft);color:var(--accent2)}
+.back{display:flex;align-items:center;gap:2px;color:var(--accent);font-size:16px;font-weight:600;padding:8px 0 0}
+.chead{display:flex;gap:12px;align-items:center;margin:8px 0 10px}
+.chead h2{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:25px}
+.chead p{font-size:13px;color:var(--sub);margin-top:1px}
+.thread{background:#EDF0F1;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.msg{max-width:86%;padding:8px 11px;border-radius:12px;font-size:14.5px;line-height:20px;overflow-wrap:anywhere}
+.msg.i{align-self:flex-start;background:#fff}
+.msg.o{align-self:flex-end;background:#CFEFE9}
+.msg em{display:block;font-style:normal;font-size:12.5px;line-height:17px;color:#5d676e;margin-top:4px;padding-top:4px;border-top:1px dashed rgba(0,0,0,.12)}
+.msg small{display:block;font-size:10.5px;font-weight:700;color:var(--accent);margin-bottom:2px;letter-spacing:.02em}
+.draft{border-radius:20px;padding:12px;background:linear-gradient(180deg,#E9F5F3,#F5FAF9);border:1.5px solid rgba(11,122,117,.45);box-shadow:0 8px 24px rgba(11,122,117,.14);margin-bottom:12px}
+.draft .h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--accent);margin-bottom:6px}
+.draft .tx{font-size:14.5px;line-height:20px;background:#fff;border-radius:14px;padding:9px 11px;border:1px solid var(--line);margin-bottom:10px;overflow-wrap:anywhere}
+.draft .tx em{display:block;font-style:normal;color:#5d676e;font-size:12.5px;line-height:17px;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(0,0,0,.12)}
+/* sale */
+.obj{overflow:hidden;margin-bottom:12px;display:block;width:100%}
+.obj img{width:100%;height:150px;object-fit:cover}
+.obj .p{display:block;padding:11px 14px 13px}
+.obj .p b{display:block;font-size:16px;font-weight:800;line-height:21px}
+.obj .p span{display:block;font-size:13px;color:var(--sub);margin-top:2px;line-height:18px}
+.obj .pr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px}
+.obj .pr strong{font-size:19px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.fun{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.fun div{background:var(--bg);border-radius:14px;padding:9px 6px;text-align:center;min-width:0}
+.fun b{display:block;font-size:21px;font-weight:800}
+.fun span{display:block;font-size:10.5px;line-height:13px;color:var(--sub);font-weight:600;overflow-wrap:anywhere}
+.gal{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:none;width:260px;height:170px;object-fit:cover;border-radius:16px;scroll-snap-align:center}
+.plat{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:650}
+.plat:last-child{border-bottom:0}
+.plat .sp{flex:1;min-width:0}
+.plat small{display:block;font-size:12px;font-weight:500;color:var(--sub)}
+.pst{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pst.y{background:var(--soft);color:var(--accent2)} .pst.n{background:#FFF1D6;color:#A15C07}
+.calc{padding:13px 14px}
+.fld{margin-bottom:12px}
+.fld label{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:#39454b;margin-bottom:4px}
+.fld label b{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.res div{background:var(--bg);border-radius:14px;padding:10px 11px;min-width:0}
+.res .big{grid-column:1/3;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.res b{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res .big b{font-size:26px}
+.res span{display:block;font-size:12px;line-height:16px;color:var(--sub)}
+.res .big span{color:rgba(255,255,255,.9)}
+.note{font-size:12px;line-height:17px;color:var(--sub);margin-top:10px}
+/* site */
+.brw{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh)}
+.brw .bar2{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#EEF1F2}
+.brw .bar2 i{width:9px;height:9px;border-radius:50%;background:#cfd5d8;display:block}
+.brw .url{flex:1;background:#fff;border-radius:8px;font-size:11.5px;color:#6b767d;padding:4px 9px;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh{position:relative;height:190px}
+.sh img{width:100%;height:100%;object-fit:cover}
+.sh .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.6));color:#fff;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end}
+.sh .ov b{font-size:21px;line-height:25px;font-weight:800;letter-spacing:-.01em}
+.sh .ov span{font-size:13px;line-height:18px;opacity:.95;margin-top:3px}
+.sl{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.sl button{font-size:10.5px;font-weight:800;color:#fff;padding:3px 7px;border-radius:7px;background:rgba(0,0,0,.35)}
+.sl button.on{background:#fff;color:#111}
+.sb{padding:12px 14px}
+.sel{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:14.5px;font-weight:600;margin-bottom:8px;appearance:none;-webkit-appearance:none}
+.dts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.dts div{border:1px solid var(--line);border-radius:12px;padding:7px 12px}
+.dts small{display:block;font-size:11px;color:var(--sub)}
+.dts b{font-size:14.5px}
+.tot2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:4px 0 10px;font-size:14px}
+.tot2 b{font-size:19px;font-weight:800;white-space:nowrap}
+.cmp{font-size:12.5px;line-height:17px;color:var(--accent2);background:var(--soft);border-radius:10px;padding:7px 10px;margin-bottom:10px}
+/* ops */
+.chk{display:flex;gap:11px;align-items:flex-start;padding:11px 14px;border-bottom:1px solid var(--line);width:100%}
+.chk:last-child{border-bottom:0}
+.chk .bx{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid #C5CCD1;display:grid;place-items:center;margin-top:1px}
+.chk.on .bx{background:var(--accent);border-color:var(--accent)}
+.chk .b{flex:1;min-width:0}
+.chk b{display:block;font-size:14.5px;font-weight:650;line-height:19px}
+.chk.on b{text-decoration:line-through;color:#8a949a}
+.chk span{display:block;font-size:12.5px;color:var(--sub);line-height:17px;margin-top:1px}
+.hb{margin-bottom:10px}
+.hb .l{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin-bottom:4px}
+.hb .l span{color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hb .tr{height:8px;border-radius:99px;background:var(--bg);overflow:hidden}
+.hb .tr i{display:block;height:100%;border-radius:99px}
+/* sheet */
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:8;display:none;align-items:flex-end}
+.shade.on{display:flex}
+.sheet{width:100%;max-height:82%;overflow-y:auto;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 26px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .gr{width:38px;height:5px;border-radius:3px;background:#D5DADD;margin:0 auto 12px}
+.sheet h2{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:26px}
+.sheet .s2{font-size:13.5px;color:var(--sub);margin:2px 0 12px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv span{color:var(--sub)} .kv b{font-weight:700;text-align:right}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:#15191C;color:#fff;border-radius:14px;padding:11px 14px;font-size:14px;line-height:19px;font-weight:600;z-index:9;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;display:flex;gap:9px;align-items:flex-start}
+.toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<aside class="side" id="side"></aside>
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="#111"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.500" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.500" width="3" height="8.500" rx="1"/><rect x="13.500" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.500" stroke="#111" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="#111"/><rect x="23" y="4" width="1.500" height="4" rx=".75" fill="#111" opacity=".4"/></svg></span></div>
+  <div class="screen on" id="s-today"></div>
+  <div class="screen" id="s-cal"></div>
+  <div class="screen" id="s-inbox"></div>
+  <div class="screen" id="s-chat"></div>
+  <div class="screen" id="s-sale"></div>
+  <div class="screen" id="s-obj"></div>
+  <div class="screen" id="s-more"></div>
+  <div class="tabbar" id="tabbar"></div>
+  <div class="shade" id="shade"><div class="sheet" id="sheet"></div></div>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+const LANGS=['ru','en','th','zh'];
+let lang=(()=>{const l=new URLSearchParams(location.search).get('lang');return LANGS.includes(l)?l:'ru'})();
+const X=a=>Array.isArray(a)?(a[LANGS.indexOf(lang)]??a[1]??a[0]):a;
+const N=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,lang==='ru'?' ':',');
+const B=v=>'฿ '+N(v);
+const ic=(p,s=24,sw=2,col='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const P={
+ today:'<path d="M4 11.500 12 4l8 7.500V20h-5v-5.500h-6V20H4z"/>',
+ cal:'<rect x="3.500" y="5" width="17" height="15" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4"/>',
+ inbox:'<path d="M4 5h16v11H9l-5 4z"/>',
+ sale:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.300"/>',
+ more:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ spark:'<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ shield:'<path d="M12 3l7.500 3v6c0 4.500-3.200 7.800-7.500 9-4.300-1.200-7.500-4.500-7.500-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>',
+ chev:'<path d="M9 5l7 7-7 7"/>',
+ left:'<path d="M15 5l-7 7 7 7"/>'
+};
+const logo=`<span class="logo">${ic(P.spark,12,2.6,'#fff')}</span>`;
+const CH={
+ bk:{n:'Booking.com',c:'var(--bk)',s:'B.com'},
+ ab:{n:'Airbnb',c:'var(--ab)',s:'Airbnb'},
+ ag:{n:'Agoda',c:'var(--ag)',s:'Agoda'},
+ tr:{n:'Trip.com',c:'var(--tr)',s:'Trip'},
+ ex:{n:'Expedia / Vrbo',c:'var(--ex)',s:'Expedia'},
+ dr:{n:['Сайт (прямая)','Website (direct)','เว็บไซต์ (จองตรง)','官网直订'],c:'var(--dr)',s:['Сайт','Direct','จองตรง','直订']},
+ wa:{n:'WhatsApp',c:'var(--wa)',s:'WA'},tg:{n:'Telegram',c:'var(--tg)',s:'TG'},ln:{n:'LINE',c:'var(--ln)',s:'LINE'},wc:{n:'WeChat',c:'var(--wc)',s:'WeChat'}
+};
+const tagc=k=>`<span class="tag" style="background:color-mix(in srgb,${CH[k].c} 13%,#fff);color:${CH[k].c}"><i style="background:${CH[k].c}"></i>${X(CH[k].n)}</span>`;
+
+/* ===== DATA (demo) ===== */
+const U=[
+ {id:'D-507',t:['Студия, вид на море','Sea-view studio','สตูดิโอวิวทะเล','海景开间'],a:['Най Харн, корпус D, 5 этаж','Nai Harn, building D, 5th floor','ในหาน อาคาร D ชั้น 5','奈汉，D栋5层'],z:['Най Харн','Nai Harn','ในหาน','奈汉'],img:'tub.jpg',price:3600,rev:96200,com:11800,cost:9400},
+ {id:'D-312',t:['Студия у бассейна','Poolside studio','สตูดิโอติดสระ','泳池畔开间'],a:['Най Харн, корпус D, 3 этаж','Nai Harn, building D, 3rd floor','ในหาน อาคาร D ชั้น 3','奈汉，D栋3层'],z:['Най Харн','Nai Harn','ในหาน','奈汉'],img:'studio.jpg',price:3100,rev:84600,com:10900,cost:8900},
+ {id:'A-305',t:['Апартаменты, 1 спальня','One-bedroom apartment','อพาร์ตเมนต์ 1 ห้องนอน','一居室公寓'],a:['Центр Пхукета, корпус A','Central Phuket, building A','ใจกลางภูเก็ต อาคาร A','普吉市中心，A栋'],z:['Центр','Central','ใจกลางเมือง','市中心'],img:'bed.jpg',price:2900,rev:78400,com:9300,cost:8200},
+ {id:'B-208',t:['Апартаменты у бассейна','Pool-access apartment','อพาร์ตเมนต์ติดสระ','泳池景公寓'],a:['Центр Пхукета, корпус B','Central Phuket, building B','ใจกลางภูเก็ต อาคาร B','普吉市中心，B栋'],z:['Центр','Central','ใจกลางเมือง','市中心'],img:'render1.jpg',price:1600,rev:41600,com:4400,cost:6200}
+];
+const D0=new Date(2026,11,28),TODAY=2,DAYS=21,W=44;
+const WD=[['вс','пн','вт','ср','чт','пт','сб'],['Su','Mo','Tu','We','Th','Fr','Sa'],['อา','จ','อ','พ','พฤ','ศ','ส'],['日','一','二','三','四','五','六']];
+const MO=[['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']];
+const dt=i=>{const d=new Date(D0);d.setDate(d.getDate()+i);return d};
+const dl=i=>{const d=dt(i),li=LANGS.indexOf(lang);return lang==='zh'?`${d.getMonth()+1}月${d.getDate()}日`:`${d.getDate()} ${MO[li][d.getMonth()]}`};
+let BK=[
+ {u:0,s:0,l:2,ch:'bk',g:'Markus H.',sum:6800},{u:0,s:2,l:5,ch:'ab',g:['Анна К.','Anna K.','Anna K.','Anna K.'],sum:19500},{u:0,s:8,l:4,ch:'dr',g:'Olivia P.',sum:14400},
+ {u:1,s:0,l:2,ch:'tr',g:'Li Wei',sum:6200},{u:1,s:3,l:3,ch:'ag',g:'Yuki T.',sum:11400},{u:1,s:10,l:4,ch:'ex',g:'Daniel R.',sum:12400},
+ {u:2,s:2,l:6,ch:'bk',g:'Markus B.',sum:18900},{u:2,s:9,l:3,ch:'ab',g:'Chen Y.',sum:8700},
+ {u:3,s:0,l:4,ch:'dr',g:['Дмитрий С.','Dmitry S.','Dmitry S.','Dmitry S.'],sum:10400},{u:3,s:4,l:5,ch:'ag',g:'Sophie L.',sum:12500},{u:3,s:10,l:3,ch:'tr',g:'Zhang M.',sum:7200}
+];
+const RATE={bk:15,ag:15,tr:15,ex:15,ab:15.5,dr:0};
+const S={dec:[0,0,0],guard:0,auto:true,inboxF:'all',chat:null,saleSeg:'obj',obj:0,more:'site',ops:[true,false,false,false,true],pub:[false,false],siteU:0,siteBooked:false,lead:false,y:{p:2550000,n:1600,o:60,c:35},v:{u:4,n:3000,o:70,s:75,c:15,d:30}};
+
+const TX={
+ tabs:[['Сегодня','Today','วันนี้','今天'],['Календарь','Calendar','ปฏิทิน','日历'],['Входящие','Inbox','ข้อความ','消息'],['Продажа','Sales','ขาย','销售'],['Управление','Manage','จัดการ','管理']],
+ demo:['Демо-данные: брони, гости и суммы приведены для примера','Demo data: bookings, guests and amounts are examples','ข้อมูลตัวอย่าง: การจอง ผู้เข้าพัก และยอดเงินเป็นเพียงตัวอย่าง','演示数据：预订、住客和金额均为示例'],
+ night:['ночь','night','คืน','晚'],nights:['ночей','nights','คืน','晚'],
+ back:['Назад','Back','กลับ','返回']
+};
+const lsw=()=>`<span class="lsw" role="group" aria-label="Language">${[['ru','RU'],['en','EN'],['th','ไทย'],['zh','中文']].map(([k,l])=>`<button data-lang="${k}" class="${lang===k?'on':''}">${l}</button>`).join('')}</span>`;
+const head=()=>`<div class="brand">${logo}<span>Pult AI Agent</span><span class="sp"></span>${lsw()}</div>`;
+const demo=()=>`<div class="demo">${X(TX.demo)}</div>`;
+const sec=(h,s)=>`<div class="sec"><h3>${h}</h3>${s?`<span>${s}</span>`:''}</div>`;
+const $=id=>document.getElementById(id);
+let tt;function toast(m){const t=$('toast');t.innerHTML=`<span style="flex:none;margin-top:1px">${ic(P.check,18,2.6,'#5EE0C8')}</span><span>${m}</span>`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3400)}
+
+/* ===== TODAY ===== */
+function renderToday(){
+ const rev=U.reduce((a,u)=>a+u.rev,0);
+ const mv=[
+  ['12:00','out',1,['Выезд: Li Wei','Check-out: Li Wei','เช็กเอาต์: Li Wei','退房：Li Wei'],['Trip.com · уборка назначена на 12:30','Trip.com · cleaning booked for 12:30','Trip.com · นัดทำความสะอาด 12:30','Trip.com · 已安排12:30保洁']],
+  ['12:00','out',0,['Выезд: Markus H.','Check-out: Markus H.','เช็กเอาต์: Markus H.','退房：Markus H.'],['Booking.com · отзыв запрошен','Booking.com · review requested','Booking.com · ขอรีวิวแล้ว','Booking.com · 已邀请评价']],
+  ['14:00','in',0,['Заезд: Анна К., 5 ночей','Check-in: Anna K., 5 nights','เช็กอิน: Anna K. 5 คืน','入住：Anna K.，5晚'],['Airbnb · код замка и инструкция отправлены','Airbnb · door code and guide sent','Airbnb · ส่งรหัสประตูและคู่มือแล้ว','Airbnb · 已发送门锁密码和入住指南']],
+  ['15:00','in',2,['Заезд: Markus B., 6 ночей','Check-in: Markus B., 6 nights','เช็กอิน: Markus B. 6 คืน','入住：Markus B.，6晚'],['Booking.com · трансфер из аэропорта заказан','Booking.com · airport transfer booked','Booking.com · จองรถรับจากสนามบินแล้ว','Booking.com · 已预订机场接送']]
+ ];
+ const decs=[
+  [['Поднять цену D-312 на 31 декабря – 3 января на 15%?','Raise the D-312 rate for 31 Dec – 3 Jan by 15%?','ขึ้นราคา D-312 ช่วง 31 ธ.ค. – 3 ม.ค. อีก 15%?','将 D-312 在12月31日至1月3日的房价上调15%？'],['За сутки 3 запроса на эти даты, соседние юниты уже заняты','3 enquiries for these dates in 24 hours, neighbouring units are taken','มีผู้สอบถามช่วงนี้ 3 รายใน 24 ชม. ห้องข้างเคียงเต็มแล้ว','24小时内有3个咨询，相邻房源已订满'],['Одобрить','Approve','อนุมัติ','批准'],['Цена обновлена на всех площадках','Rate updated on every channel','อัปเดตราคาทุกช่องทางแล้ว','已在所有渠道更新房价']],
+  [['Поздний выезд до 16:00 для Li Wei (D-312) за ฿500?','Late check-out until 16:00 for Li Wei (D-312) for ฿500?','ให้ Li Wei (D-312) เช็กเอาต์ช้าถึง 16:00 คิด ฿500?','同意 Li Wei（D-312）延迟到16:00退房并收费฿500？'],['Следующий гость заезжает завтра, уборка успевает','The next guest arrives tomorrow, cleaning still fits','แขกคนถัดไปเข้าพรุ่งนี้ ทำความสะอาดทัน','下一位住客明天入住，保洁来得及'],['Разрешить','Allow','อนุญาต','同意'],['Гостю отправлено подтверждение на китайском, уборка перенесена на 16:30','Confirmation sent to the guest in Chinese, cleaning moved to 16:30','ส่งคำยืนยันเป็นภาษาจีนแล้ว เลื่อนทำความสะอาดเป็น 16:30','已用中文向住客确认，保洁改到16:30']],
+  [['Покупатель предлагает ฿2 480 000 за B-208','A buyer offers ฿2,480,000 for B-208','ผู้ซื้อเสนอ ฿2,480,000 สำหรับ B-208','买家出价฿2,480,000购买 B-208'],['Цена в объявлении ฿2 550 000. Агент подготовил расчёт доходности','Listed at ฿2,550,000. The agent prepared a yield calculation','ราคาประกาศ ฿2,550,000 เอเจนต์เตรียมตัวเลขผลตอบแทนแล้ว','挂牌价฿2,550,000，助手已准备好收益测算'],['Открыть сделку','Open the deal','เปิดดีล','查看交易'],null]
+ ];
+ const did=[
+  ['Синхронизировал календари на 6 площадках','Synced calendars across 6 channels','ซิงก์ปฏิทิน 6 ช่องทาง','同步了6个渠道的日历'],
+  ['Ответил 9 гостям на русском, английском, китайском и тайском','Replied to 9 guests in Russian, English, Chinese and Thai','ตอบแขก 9 รายเป็นภาษารัสเซีย อังกฤษ จีน และไทย','用俄语、英语、中文和泰语回复了9位住客'],
+  ['Отправил инструкции по заселению двум гостям','Sent check-in guides to two guests','ส่งคู่มือเช็กอินให้แขก 2 ราย','向2位住客发送了入住指南'],
+  ['Запросил отзывы у трёх выехавших гостей','Asked three departed guests for reviews','ขอรีวิวจากแขกที่เช็กเอาต์ 3 ราย','向3位已退房住客邀请评价'],
+  ['Обновил объявление B-208 на площадках продажи','Refreshed the B-208 listing on sales portals','อัปเดตประกาศขาย B-208 บนเว็บประกาศ','更新了 B-208 在各房产平台的挂牌信息'],
+  ['Напомнил уборщице о выезде в 12:00','Reminded the cleaner about the 12:00 check-out','เตือนแม่บ้านเรื่องเช็กเอาต์ 12:00','提醒保洁12:00退房']
+ ];
+ const open=S.dec.filter(x=>!x).length;
+ $('s-today').innerHTML=head()+
+ `<h1>${X(['Сегодня','Today','วันนี้','今天'])}</h1><div class="h1s">${WD[LANGS.indexOf(lang)][dt(TODAY).getDay()]}, ${dl(TODAY)} · ${X(['высокий сезон','high season','ไฮซีซัน','旺季'])}</div>
+ <div class="hero"><img src="img/pool.jpg" alt=""><div class="ov"><b>${X(['4 юнита на Пхукете','4 units in Phuket','4 ยูนิตในภูเก็ต','普吉岛4套房源'])}</b><span>${X(['Сдача и продажа в одном окне','Rentals and sales in one window','ปล่อยเช่าและขายในหน้าจอเดียว','出租与出售，一个窗口全搞定'])}</span></div></div>
+ <div class="aicard"><div class="t">${ic(P.spark,15,2.4,'#fff')}${X(['ИИ-агент · работал, пока вы спали','AI agent · worked while you slept','เอเจนต์ AI · ทำงานขณะคุณหลับ','AI助手 · 您休息时仍在工作'])}</div><div class="m">${X(['За ночь ответил 9 гостям на 4 языках, принял 2 брони и закрыл их даты на всех площадках.','Overnight it replied to 9 guests in 4 languages, took 2 bookings and blocked their dates on every channel.','เมื่อคืนตอบแขก 9 รายใน 4 ภาษา รับจอง 2 รายการ และปิดวันที่บนทุกช่องทาง','昨晚用4种语言回复了9位住客，接了2个订单，并在所有渠道关闭了相应日期。'])}</div></div>
+ <div class="kpi">
+  <button data-go="cal"><b>87%</b><span>${X(['загрузка в декабре','occupancy in December','อัตราเข้าพักเดือน ธ.ค.','12月入住率'])}</span></button>
+  <button data-go="more:money"><b>${B(rev)}</b><span>${X(['выручка месяца','revenue this month','รายได้เดือนนี้','本月营收'])}</span></button>
+  <button data-go="cal"><b>${B(2950)}</b><span>${X(['средняя цена ночи','average nightly rate','ราคาเฉลี่ยต่อคืน','平均每晚房价'])}</span></button>
+  <button data-go="more:site"><b>24%</b><span>${X(['прямые брони с сайта','direct website bookings','จองตรงผ่านเว็บไซต์','官网直订占比'])}</span></button>
+ </div>
+ ${sec(X(['Заезды и выезды','Arrivals and departures','เช็กอินและเช็กเอาต์','入住与退房']),X(['сегодня','today','วันนี้','今天']))}
+ <div class="card" style="padding:2px 14px">${mv.map(m=>`<button class="row" data-go="cal"><span class="tmb ${m[1]}"><b>${m[0]}</b><span>${m[1]==='in'?X(['заезд','in','เข้า','入住']):X(['выезд','out','ออก','退房'])}</span></span><span class="b"><b>${U[m[2]].id} · ${X(m[3]).split(': ')[1]||X(m[3]).split('：')[1]}</b><span>${X(m[4])}</span></span><span class="chv">${ic(P.chev,18,2.2)}</span></button>`).join('')}</div>
+ ${sec(X(['Ждёт вашего решения','Needs your decision','รอการตัดสินใจของคุณ','等待您决定']),open?String(open):X(['всё решено','all done','เรียบร้อย','已全部处理']))}
+ ${decs.map((d,i)=>`<div class="card dec"><b>${X(d[0])}</b><p>${X(d[1])}</p><div class="btns">${S.dec[i]?`<button class="btn" disabled>${ic(P.check,14,3)} ${X(['Сделано','Done','เสร็จแล้ว','已完成'])}</button>`:`<button class="btn" data-dec="${i}">${X(d[2])}</button>${i<2?`<button class="btn g" data-decn="${i}">${X(['Не сейчас','Not now','ยังก่อน','暂不'])}</button>`:''}`}</div></div>`).join('')}
+ ${sec(X(['Агент сделал сам','Done by the agent','เอเจนต์ทำให้แล้ว','助手已自动完成']),X(['за сутки','last 24 hours','24 ชม. ล่าสุด','过去24小时']))}
+ <div class="card" style="padding:6px 14px">${did.map(x=>`<div class="done"><i>${ic(P.check,12,3,'var(--accent)')}</i><span>${X(x)}</span></div>`).join('')}</div>
+ ${demo()}`;
+ document.querySelectorAll('#s-today [data-dec]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dec;if(i===2){S.saleSeg='buy';show('sale');return}S.dec[i]=1;toast(X(decs[i][3]));renderToday();renderTabs()});
+ document.querySelectorAll('#s-today [data-decn]').forEach(b=>b.onclick=()=>{S.dec[+b.dataset.decn]=1;toast(X(['Отложено, агент напомнит вечером','Postponed, the agent will remind you tonight','เลื่อนไว้ก่อน เอเจนต์จะเตือนคืนนี้','已推迟，助手今晚会提醒您']));renderToday();renderTabs()});
+}
+
+/* ===== CALENDAR ===== */
+function renderCal(){
+ const keep=$('s-cal').querySelector('.cals')?.scrollLeft||0;
+ const li=LANGS.indexOf(lang);
+ const days=[...Array(DAYS)].map((_,i)=>{const d=dt(i);return `<div class="${i===TODAY?'td':''} ${d.getMonth()===11||d.getDate()<=10?'pk':''}">${WD[li][d.getDay()]}<b>${d.getDate()}</b></div>`}).join('');
+ const rows=U.map((u,ui)=>`<div class="calr">${BK.filter(b=>b.u===ui).map(b=>{const i=BK.indexOf(b);return `<button class="bar ${b.nw?'new':''}" data-bk="${i}" style="left:${b.s*W+W/2+2}px;width:${b.l*W-4}px;background:${CH[b.ch].c}">${X(CH[b.ch].s)} · ${X(b.g)}</button>`}).join('')}</div>`).join('');
+ const chs=['bk','ab','ag','tr','ex','dr'];
+ const seas=[
+  [['Пик: 20 дек – 10 янв','Peak: 20 Dec – 10 Jan','พีก: 20 ธ.ค. – 10 ม.ค.','高峰：12月20日–1月10日'],1.25],
+  [['Высокий: ноябрь – апрель','High: November – April','ไฮซีซัน: พ.ย. – เม.ย.','旺季：11月–4月'],1],
+  [['Низкий: май – октябрь','Low: May – October','โลว์ซีซัน: พ.ค. – ต.ค.','淡季：5月–10月'],0.6]
+ ];
+ $('s-cal').innerHTML=head()+
+ `<h1>${X(TX.tabs[1])}</h1><div class="h1s">${X(['Все площадки и все юниты в одной сетке','Every channel and every unit in one grid','ทุกช่องทาง ทุกยูนิต ในตารางเดียว','所有渠道、所有房源，一张表'])}</div>
+ <div class="card guard"><b>${ic(P.shield,18,2.2)}${X(['Защита от двойных броней','Double-booking protection','ป้องกันการจองซ้อน','防止重复预订'])}</b>
+  <p>${X(['Бронь на любой площадке сразу закрывает эти даты на остальных и на сайте.','A booking on any channel instantly blocks those dates on all the others and on the website.','เมื่อมีการจองจากช่องทางใด วันที่นั้นจะถูกปิดบนช่องทางอื่นและเว็บไซต์ทันที','任一渠道产生订单后，其他渠道和官网的对应日期会立即关闭。'])}</p>
+  ${S.guard?`<div style="font-size:13.5px;font-weight:700;color:var(--accent2)">${X(['Новая бронь Booking.com: D-312, 3–6 января. Даты закрыты:','New Booking.com reservation: D-312, 3–6 Jan. Dates blocked on:','การจองใหม่จาก Booking.com: D-312 วันที่ 3–6 ม.ค. ปิดวันที่แล้วบน:','Booking.com 新订单：D-312，1月3–6日。已关闭日期：'])}</div><div class="sync">${['ab','ag','tr','ex','dr'].map(k=>`<span class="tag" data-sy>${ic(P.check,11,3.2)}${X(CH[k].n)}</span>`).join('')}</div>`:`<button class="btn" id="simb">${X(['Показать на примере','Show me an example','ดูตัวอย่าง','演示一下'])}</button>`}
+ </div>
+ <div class="chips">${chs.map(k=>`<span class="chip"><i style="background:${CH[k].c}"></i>${X(CH[k].n)}</span>`).join('')}</div>
+ <div class="calw"><div class="calu"><div></div>${U.map(u=>`<div>${u.id}<small>${X(u.z)}</small></div>`).join('')}</div><div class="cals"><div class="calg" style="width:${DAYS*W}px"><div class="cald">${days}</div>${rows}</div></div></div>
+ <div class="note">${X(['Нажмите на бронь, чтобы увидеть гостя, сумму и комиссию площадки. Сетка листается вбок. Жёлтая линия сверху отмечает пиковые даты.','Tap a booking to see the guest, the amount and the channel fee. Swipe the grid sideways. The yellow line on top marks peak dates.','แตะที่การจองเพื่อดูแขก ยอดเงิน และค่าคอมมิชชัน เลื่อนตารางไปด้านข้างได้ เส้นสีเหลืองด้านบนคือช่วงพีก','点击订单可查看住客、金额和渠道佣金。表格可左右滑动。顶部黄线表示高峰日期。'])}</div>
+ ${sec(X(['Цены по сезонам','Seasonal rates','ราคาตามฤดูกาล','季节房价']),X(['за ночь','per night','ต่อคืน','每晚']))}
+ <div class="card" style="overflow:hidden"><table class="tbl"><tr><th>${X(['Сезон','Season','ฤดูกาล','季节'])}</th><th>D-507</th><th>D-312</th><th>A-305</th></tr>${seas.map(s=>`<tr><td>${X(s[0])}</td>${[0,1,2].map(i=>`<td>${N(Math.round(U[i].price*s[1]/50)*50)}</td>`).join('')}</tr>`).join('')}</table></div>
+ <button class="card sw" id="autob" style="width:100%"><span class="tg ${S.auto?'on':''}"></span><span>${X(['Агент предлагает цену по спросу, вы утверждаете одним нажатием','The agent suggests rates based on demand, you approve in one tap','เอเจนต์เสนอราคาตามความต้องการ คุณอนุมัติได้ในแตะเดียว','助手根据需求建议房价，您一键批准'])}</span></button>
+ ${demo()}`;
+ const sc=$('s-cal').querySelector('.cals');sc.scrollLeft=keep;
+ BK.forEach(b=>delete b.nw);
+ $('autob').onclick=()=>{S.auto=!S.auto;renderCal()};
+ const sb=$('simb');if(sb)sb.onclick=()=>{S.guard=1;BK.push({u:1,s:6,l:3,ch:'bk',g:'Emma W.',sum:9300,nw:1});renderCal();const c=$('s-cal').querySelector('.cals');c.scrollTo({left:4*W,behavior:'smooth'});$('s-cal').querySelector('.calw').scrollIntoView({behavior:'smooth',block:'center'});document.querySelectorAll('[data-sy]').forEach((e,i)=>setTimeout(()=>e.classList.add('ok'),350+i*280));setTimeout(()=>toast(X(['Двойная бронь исключена: даты закрыты на 5 каналах за 2 секунды','No double booking: dates blocked on 5 channels in 2 seconds','ไม่มีการจองซ้อน: ปิดวันที่บน 5 ช่องทางใน 2 วินาที','杜绝重复预订：2秒内已在5个渠道关闭日期'])),1900)};
+ if(S.guard)document.querySelectorAll('[data-sy]').forEach(e=>{if(!sb)e.classList.add('ok')});
+ document.querySelectorAll('#s-cal [data-bk]').forEach(b=>b.onclick=()=>bookingSheet(+b.dataset.bk));
+}
+function bookingSheet(i){
+ const b=BK[i],u=U[b.u],fee=Math.round(b.sum*RATE[b.ch]/100);
+ sheet(`<h2>${X(b.g)}</h2><div class="s2">${u.id} · ${X(u.t)}</div>${tagc(b.ch)}
+ <div style="margin-top:8px">
+ <div class="kv"><span>${X(['Заезд','Check-in','เช็กอิน','入住'])}</span><b>${dl(b.s)}, 14:00</b></div>
+ <div class="kv"><span>${X(['Выезд','Check-out','เช็กเอาต์','退房'])}</span><b>${dl(b.s+b.l)}, 12:00</b></div>
+ <div class="kv"><span>${X(['Ночей','Nights','จำนวนคืน','晚数'])}</span><b>${b.l}</b></div>
+ <div class="kv"><span>${X(['Сумма брони','Booking total','ยอดจอง','订单金额'])}</span><b>${B(b.sum)}</b></div>
+ <div class="kv"><span>${X(['Комиссия площадки','Channel fee','ค่าคอมมิชชัน','渠道佣金'])}${RATE[b.ch]?` (${String(RATE[b.ch]).replace('.',lang==='ru'?',':'.')}%)`:''}</span><b>${fee?'− '+B(fee):X(['нет','none','ไม่มี','无'])}</b></div>
+ <div class="kv" style="border:0"><span>${X(['Вам чистыми','Your payout','คุณได้รับสุทธิ','您的实收'])}</span><b style="color:var(--accent);font-size:17px">${B(b.sum-fee)}</b></div></div>
+ <div class="btns" style="margin-top:12px"><button class="btn" style="flex:1" id="bsm">${X(['Написать гостю','Message the guest','ส่งข้อความถึงแขก','联系住客'])}</button><button class="btn g" style="flex:1" id="bsc">${X(['Закрыть','Close','ปิด','关闭'])}</button></div>`);
+ $('bsc').onclick=closeSheet;$('bsm').onclick=()=>{closeSheet();show('inbox')};
+}
+
+/* ===== INBOX ===== */
+const CV=[
+ {id:'li',n:'Li Wei',ch:'wc',lg:'zh',col:'#C2410C',tm:'09:12',u:1,st:'w',
+  ctx:['D-312 · выезд сегодня','D-312 · checking out today','D-312 · เช็กเอาต์วันนี้','D-312 · 今天退房'],
+  m:[['i','你好，我们今天的航班是晚上的，可以延迟到下午4点退房吗？',['Здравствуйте, у нас сегодня вечерний рейс. Можно продлить выезд до 16:00?','Hello, our flight is tonight. Could we check out late, at 4 pm?','สวัสดีค่ะ เที่ยวบินของเราเป็นตอนค่ำ ขอเช็กเอาต์ช้าเป็น 16:00 ได้ไหมคะ','']]],
+  d:['可以的！延迟到下午4点退房的费用是500泰铢，可以通过此链接支付。祝您旅途愉快！',['Да, можно! Поздний выезд до 16:00 стоит 500 бат, оплатить можно по этой ссылке. Хорошей дороги!','Yes, of course! Late check-out until 4 pm is 500 THB, you can pay via this link. Have a great trip!','ได้เลยค่ะ! เช็กเอาต์ช้าถึง 16:00 มีค่าบริการ 500 บาท ชำระผ่านลิงก์นี้ได้เลย เดินทางปลอดภัยนะคะ','']],
+  why:['Следующая бронь завтра, уборка успевает. Нужно ваше «да» на цену.','The next booking is tomorrow and cleaning fits. Needs your OK on the price.','การจองถัดไปคือพรุ่งนี้ ทำความสะอาดทัน รอคุณยืนยันราคา','下一个订单在明天，保洁来得及。价格需要您确认。']},
+ {id:'ja',n:'James T.',ch:'wa',lg:'en',col:'#1F4FBF',tm:'08:47',u:3,st:'w',
+  ctx:['Покупатель · B-208','Buyer · B-208','ผู้ซื้อ · B-208','买家 · B-208'],
+  m:[['i','Hi, is the B-208 apartment still available? What rental yield can I expect?',['Здравствуйте, апартаменты B-208 ещё продаются? На какую доходность от аренды можно рассчитывать?','','สวัสดีครับ อพาร์ตเมนต์ B-208 ยังขายอยู่ไหม คาดว่าจะได้ผลตอบแทนค่าเช่าเท่าไร','您好，B-208 公寓还在售吗？租金收益率大概多少？']],
+     ['o','Hi James! Yes, it is available. I have sent you the yield calculation based on this year\'s actual bookings.',['Здравствуйте, Джеймс! Да, продаётся. Отправил вам расчёт доходности по фактическим броням этого года.','','สวัสดีครับคุณ James ยังขายอยู่ครับ ส่งตัวเลขผลตอบแทนจากยอดจองจริงของปีนี้ให้แล้ว','James 您好！还在售。已把按今年实际订单计算的收益测算发给您。'],1],
+     ['i','Thanks. Would the owner accept 2.48M THB?',['Спасибо. Собственник согласится на 2,48 млн бат?','','ขอบคุณครับ เจ้าของจะรับที่ 2.48 ล้านบาทไหม','谢谢。业主能接受248万泰铢吗？']]],
+  d:['Thank you for the offer, James. The owner can agree to 2.52M THB with the furniture package included. Shall I arrange a video viewing tomorrow at 11:00?',['Спасибо за предложение, Джеймс. Собственник готов на 2,52 млн бат вместе с мебелью. Организовать видеопоказ завтра в 11:00?','','ขอบคุณสำหรับข้อเสนอครับ เจ้าของตกลงที่ 2.52 ล้านบาทพร้อมเฟอร์นิเจอร์ ให้นัดดูห้องทางวิดีโอพรุ่งนี้ 11:00 ไหมครับ','感谢您的出价。业主可接受252万泰铢并含全套家具。需要安排明天11:00视频看房吗？']],
+  why:['Встречная цена взята из вашего минимума по объекту. Решение за вами.','The counter-offer uses your minimum for this unit. The decision is yours.','ราคาต่อรองอิงจากราคาขั้นต่ำที่คุณตั้งไว้ คุณเป็นผู้ตัดสินใจ','还价依据您为该房源设定的底价，由您决定。']},
+ {id:'an',n:['Анна К.','Anna K.','Anna K.','Anna K.'],ch:'tg',lg:'ru',col:'#8A5BD6',tm:'07:58',u:0,st:'a',
+  ctx:['D-507 · заезд сегодня','D-507 · arriving today','D-507 · เข้าพักวันนี้','D-507 · 今天入住'],
+  m:[['i','Доброе утро! Мы прилетаем в 10 утра, можно заселиться пораньше?',['','Good morning! We land at 10 am, can we check in early?','อรุณสวัสดิ์ค่ะ เราจะถึง 10 โมงเช้า ขอเช็กอินก่อนเวลาได้ไหมคะ','早上好！我们上午10点到，可以提前入住吗？']],
+     ['o','Доброе утро, Анна! Предыдущие гости выезжают в 12:00, после уборки студия будет готова к 14:00. Багаж можно оставить в лобби с 10:00, бассейн и кафе уже доступны. Код замка пришлю в 13:45.',['','Good morning, Anna! The previous guests leave at 12:00, the studio will be ready by 14:00 after cleaning. You can leave luggage in the lobby from 10:00 and use the pool and cafe. I will send the door code at 13:45.','อรุณสวัสดิ์ค่ะคุณ Anna แขกก่อนหน้าเช็กเอาต์ 12:00 ห้องจะพร้อม 14:00 หลังทำความสะอาด ฝากกระเป๋าที่ล็อบบี้ได้ตั้งแต่ 10:00 ใช้สระว่ายน้ำและคาเฟ่ได้เลย จะส่งรหัสประตูเวลา 13:45','早上好，Anna！上一批住客12:00退房，保洁后14:00可入住。10:00起可在大堂寄存行李，泳池和咖啡厅可直接使用。13:45我会发送门锁密码。'],1]]},
+ {id:'ma',n:'Markus B.',ch:'bk',lg:'en',col:'#0B7A75',tm:['вчера','yesterday','เมื่อวาน','昨天'],u:2,st:'a',
+  ctx:['A-305 · заезд сегодня','A-305 · arriving today','A-305 · เข้าพักวันนี้','A-305 · 今天入住'],
+  m:[['i','Hello, do you offer an airport transfer? We arrive at 13:20, flight from Frankfurt.',['Здравствуйте, у вас есть трансфер из аэропорта? Прилетаем в 13:20 рейсом из Франкфурта.','','สวัสดีครับ มีบริการรถรับจากสนามบินไหม เราถึง 13:20 เที่ยวบินจากแฟรงก์เฟิร์ต','您好，提供机场接送吗？我们13:20到，从法兰克福起飞。']],
+     ['o','Hello Markus! Yes, a private car is 900 THB. The driver will meet you at arrivals with a name sign. Confirmed for 13:20.',['Здравствуйте, Маркус! Да, отдельная машина стоит 900 бат. Водитель встретит вас в зале прилёта с табличкой. Подтверждено на 13:20.','','สวัสดีครับคุณ Markus มีครับ รถส่วนตัว 900 บาท คนขับจะรอที่ขาเข้าพร้อมป้ายชื่อ ยืนยันเวลา 13:20 แล้ว','Markus 您好！有的，专车900泰铢。司机会举牌在到达厅等候，已确认13:20。'],1]]},
+ {id:'pl',n:'Ploy S.',ch:'ln',lg:'th',col:'#E2A100',tm:['вчера','yesterday','เมื่อวาน','昨天'],u:1,st:'a',
+  ctx:['Новый запрос · D-312','New enquiry · D-312','สอบถามใหม่ · D-312','新咨询 · D-312'],
+  m:[['i','สวัสดีค่ะ ห้องสตูดิโอว่างวันที่ 14–17 ม.ค. ไหมคะ ราคาเท่าไหร่',['Здравствуйте, студия свободна 14–17 января? Сколько стоит?','Hello, is the studio available 14–17 January? How much is it?','','您好，开间1月14–17日有房吗？多少钱？']],
+     ['o','สวัสดีค่ะ ว่างค่ะ ราคา 3,100 บาทต่อคืน รวม 3 คืน 9,300 บาท จองตรงผ่านเว็บไซต์ได้ที่ลิงก์นี้ ไม่มีค่าธรรมเนียมเพิ่มเติมค่ะ',['Здравствуйте, свободна. 3 100 бат за ночь, за 3 ночи 9 300 бат. Забронировать напрямую можно по этой ссылке, без доплат.','Hello, yes it is. 3,100 THB per night, 9,300 THB for 3 nights. You can book directly via this link with no extra fees.','','您好，有房。每晚3,100泰铢，3晚共9,300泰铢。可通过此链接在官网直接预订，无额外费用。'],1]]}
+];
+const LGN={ru:['русский','Russian','รัสเซีย','俄语'],en:['английский','English','อังกฤษ','英语'],th:['тайский','Thai','ไทย','泰语'],zh:['китайский','Chinese','จีน','中文']};
+const LGW={ru:['русском','Russian','รัสเซีย','俄语'],en:['английском','English','อังกฤษ','英语'],th:['тайском','Thai','ไทย','泰语'],zh:['китайском','Chinese','จีน','中文']};
+const tr=(orig,arr,lg)=>lg===lang?'':arr[LANGS.indexOf(lang)]||'';
+function renderInbox(){
+ const f=S.inboxF,list=CV.filter(c=>f==='all'||c.st===f);
+ const fl=[['all',['Все','All','ทั้งหมด','全部']],['w',['Ждут вас','Need you','รอคุณ','待您处理']],['a',['Агент ответил','Agent replied','เอเจนต์ตอบแล้ว','助手已回复']]];
+ $('s-inbox').innerHTML=head()+
+ `<h1>${X(TX.tabs[2])}</h1><div class="h1s">${X(['Гости и покупатели со всех площадок и мессенджеров','Guests and buyers from every channel and messenger','แขกและผู้ซื้อจากทุกช่องทางและแอปแชต','来自所有渠道和通讯软件的住客与买家'])}</div>
+ <div class="chips">${fl.map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-f="${k}">${X(l)}${k!=='all'?` · ${CV.filter(c=>c.st===k).length}`:''}</button>`).join('')}</div>
+ <div>${list.map(c=>{const last=c.m[c.m.length-1];return `<button class="conv" data-c="${c.id}"><span class="av" style="background:${c.col}">${X(c.n)[0]}<span class="badge" style="background:${CH[c.ch].c}">${X(CH[c.ch].s)}</span></span><span class="cb"><span class="row1"><span class="nm">${X(c.n)}</span><span class="tm">${X(c.tm)}</span></span><span class="pv">${last[1]}</span><span class="st ${c.st}">${c.st==='w'?X(['Ждёт вашего «да»','Waiting for your OK','รอคุณยืนยัน','等待您确认']):X(['Агент ответил сам','Agent replied','เอเจนต์ตอบแล้ว','助手已自动回复'])} · ${X(LGN[c.lg])}</span></span></button>`}).join('')||`<div class="note" style="padding:20px 0;text-align:center">${X(['Здесь пусто: всё разобрано','Nothing here: all handled','ไม่มีรายการ: จัดการครบแล้ว','这里是空的：已全部处理'])}</div>`}</div>
+ <div class="card" style="padding:12px 14px;margin-top:14px;font-size:13.5px;line-height:19px;color:#39454b"><b style="display:block;font-size:14.5px;margin-bottom:6px">${X(['Каналы в одной ленте','Channels in one feed','ทุกช่องทางในฟีดเดียว','所有渠道汇成一个列表'])}</b><div style="display:flex;flex-wrap:wrap;gap:6px">${['bk','ab','ag','tr','ex','wa','tg','ln','wc'].map(tagc).join('')}</div></div>
+ ${demo()}`;
+ document.querySelectorAll('#s-inbox [data-f]').forEach(b=>b.onclick=()=>{S.inboxF=b.dataset.f;renderInbox()});
+ document.querySelectorAll('#s-inbox [data-c]').forEach(b=>b.onclick=()=>{S.chat=b.dataset.c;show('chat')});
+}
+function renderChat(){
+ const c=CV.find(x=>x.id===S.chat)||CV[0],u=U[c.u];
+ const ai=X(['Агент','Agent','เอเจนต์','AI助手']);
+ const tl=X(['Перевод','Translation','คำแปล','翻译']);
+ $('s-chat').innerHTML=`<button class="back" id="cback">${ic(P.left,20,2.4)}${X(TX.tabs[2])}</button>
+ <div class="chead"><span class="av" style="background:${c.col}">${X(c.n)[0]}<span class="badge" style="background:${CH[c.ch].c}">${X(CH[c.ch].s)}</span></span><div style="min-width:0"><h2>${X(c.n)}</h2><p>${X(c.ctx)} · ${X(['пишет на','writes in','เขียนเป็นภาษา','使用'])} ${X(LGW[c.lg])}</p></div></div>
+ <div class="thread">${c.m.map(m=>{const t=tr(m[1],m[2],c.lg);return `<div class="msg ${m[0]}">${m[3]?`<small>${ai}</small>`:''}${m[1]}${t?`<em>${tl}: ${t}</em>`:''}</div>`}).join('')}</div>
+ ${c.st==='w'?`<div class="draft"><div class="h">${ic(P.spark,15,2.4)}${X(['Черновик агента на языке гостя','Agent draft in the guest\'s language','ร่างคำตอบของเอเจนต์ในภาษาของแขก','助手用对方语言拟好的回复'])}</div><div class="tx">${c.d[0]}${tr(c.d[0],c.d[1],c.lg)?`<em>${tl}: ${tr(c.d[0],c.d[1],c.lg)}</em>`:''}</div><div class="note" style="margin:0 0 10px">${X(c.why)}</div><div class="btns"><button class="btn" style="flex:1" id="csend">${X(['Отправить','Send','ส่ง','发送'])}</button><button class="btn g" id="cedit">${X(['Изменить','Edit','แก้ไข','修改'])}</button></div></div>`:`<div class="card" style="padding:11px 14px;font-size:13.5px;line-height:19px;color:#39454b;display:flex;gap:9px"><span style="flex:none;color:var(--accent)">${ic(P.check,18,2.6)}</span><span>${X(['Агент ответил сам по вашим правилам: цены, время заезда, услуги. Вы можете вмешаться в любой момент.','The agent replied on its own using your rules: rates, check-in times, services. You can step in at any moment.','เอเจนต์ตอบเองตามกฎของคุณ: ราคา เวลาเช็กอิน บริการ คุณเข้ามาตอบเองได้ทุกเมื่อ','助手已按您的规则（房价、入住时间、服务）自动回复，您可随时接手。'])}</span></div>`}
+ <button class="card row" style="padding:11px 14px;margin-top:12px" id="cunit"><img src="img/${u.img}" alt="" style="width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none"><span class="b"><b>${u.id} · ${X(u.t)}</b><span>${X(u.a)}</span></span><span class="chv">${ic(P.chev,18,2.2)}</span></button>
+ ${demo()}`;
+ $('cback').onclick=()=>show('inbox');
+ $('cunit').onclick=()=>{if(c.id==='ja'){openObj(0)}else show('cal')};
+ const s=$('csend');if(s)s.onclick=()=>{c.m.push(['o',c.d[0],c.d[1],1]);c.st='a';if(c.id==='li')S.dec[1]=1;toast(X(['Отправлено через','Sent via','ส่งแล้วทาง','已发送，渠道：'])+' '+X(CH[c.ch].n)+' · '+X(LGN[c.lg]));renderChat();renderTabs();$('s-chat').scrollTo({top:0})};
+ const e=$('cedit');if(e)e.onclick=()=>toast(X(['Скажите голосом или напишите, что изменить: агент перепишет на языке гостя','Say or type what to change: the agent rewrites it in the guest\'s language','พูดหรือพิมพ์สิ่งที่ต้องการแก้ เอเจนต์จะเขียนใหม่ในภาษาของแขก','用语音或文字说明要改什么，助手会用对方语言重写']));
+}
+
+/* ===== SALE ===== */
+const OBJ=[
+ {u:3,price:2550000,from:true,area:35,imgs:['render1.jpg','render2.jpg','render3.jpg','bed.jpg'],
+  d:['1 спальня · 35 м² · бассейн, фитнес, коворкинг','1 bedroom · 35 m² · pool, gym, co-working','1 ห้องนอน · 35 ตร.ม. · สระว่ายน้ำ ฟิตเนส โคเวิร์กกิง','1居室 · 35㎡ · 泳池、健身房、共享办公'],
+  pl:[['FazWaz',1],['Hipflat',1],['DDproperty',1],['Prian.ru',0],['Tranio',0]]},
+ {u:1,price:3900000,from:false,area:32,imgs:['studio.jpg','pool2.jpg','gym.jpg','living.jpg'],
+  d:['Студия · 32 м² · сдаётся, продаётся с бронями','Studio · 32 m² · rented, sold with bookings','สตูดิโอ · 32 ตร.ม. · ปล่อยเช่าอยู่ ขายพร้อมยอดจอง','开间 · 32㎡ · 出租中，带订单出售'],
+  pl:[['FazWaz',1],['Hipflat',1],['DDproperty',0],['Prian.ru',1],['Tranio',0]]}
+];
+const BUY=[
+ {n:'James T.',ch:'wa',st:1,o:0,t:['Предложил ฿2 480 000, агент подготовил встречную цену','Offered ฿2,480,000, the agent drafted a counter-offer','เสนอ ฿2,480,000 เอเจนต์ร่างราคาต่อรองแล้ว','出价฿2,480,000，助手已拟好还价'],c:'ja'},
+ {n:'Wang Fang',ch:'wc',st:1,o:0,t:['Видеопоказ завтра в 11:00, презентация на китайском отправлена','Video viewing tomorrow at 11:00, Chinese brochure sent','นัดดูห้องทางวิดีโอพรุ่งนี้ 11:00 ส่งโบรชัวร์ภาษาจีนแล้ว','明天11:00视频看房，已发送中文资料']},
+ {n:['Дмитрий С.','Dmitry S.','Dmitry S.','Dmitry S.'],ch:'tg',st:2,o:1,t:['Внёс депозит за D-312, юрист готовит договор','Paid the deposit for D-312, the lawyer is drafting the contract','วางมัดจำ D-312 แล้ว ทนายกำลังร่างสัญญา','已付 D-312 定金，律师正在起草合同']},
+ {n:'Somchai P.',ch:'ln',st:0,o:0,t:['Агент по недвижимости, спросил про комиссию за клиента','Property agent, asked about the referral commission','นายหน้าอสังหาฯ สอบถามค่าคอมมิชชัน','房产中介，询问带客佣金']},
+ {n:'Elena V.',ch:'dr',st:0,o:1,t:['Заявка с сайта: инвестиция под сдачу, бюджет до ฿4 млн','Website enquiry: buy-to-let investment, budget up to ฿4M','สอบถามจากเว็บไซต์: ลงทุนปล่อยเช่า งบไม่เกิน ฿4 ล้าน','官网咨询：以租养房投资，预算฿400万以内']},
+ {n:'Robert K.',ch:'dr',st:3,o:1,t:['Договор по соседнему юниту подписан в ноябре','Contract for the neighbouring unit signed in November','เซ็นสัญญายูนิตข้างเคียงเมื่อ พ.ย.','相邻房源的合同已于11月签署']}
+];
+const STG=[['Заявка','Enquiry','สอบถาม','咨询'],['Показ','Viewing','ดูห้อง','看房'],['Депозит','Deposit','มัดจำ','定金'],['Договор','Contract','สัญญา','合同']];
+function renderSale(){
+ const seg=S.saleSeg;
+ let body;
+ if(seg==='obj') body=OBJ.map((o,i)=>{const u=U[o.u],n=o.pl.filter(p=>p[1]).length+(S.pub[i]?o.pl.filter(p=>!p[1]).length:0);return `<button class="card obj" data-o="${i}"><img src="img/${o.imgs[0]}" alt=""><span class="p"><b>${u.id} · ${X(u.t)}</b><span>${X(u.a)}</span><span>${X(o.d)}</span><span class="pr"><strong>${o.from?X(['от ','from ','เริ่ม ','']):''}${B(o.price)}${o.from&&lang==='zh'?' 起':''}</strong><span class="pst y">${X(['Площадок','Portals','เว็บประกาศ','发布平台'])}: ${n+1}</span></span></span></button>`}).join('')+
+  `<div class="note">${X(['Агент сам готовит описание на четырёх языках, размещает объявление и отвечает покупателям.','The agent writes the description in four languages, posts the listing and answers buyers.','เอเจนต์เขียนรายละเอียด 4 ภาษา ลงประกาศ และตอบผู้ซื้อให้เอง','助手会自动撰写四种语言的房源介绍、发布挂牌并回复买家。'])}</div>`;
+ else {
+  if(S.lead&&!BUY.find(b=>b.nw)) BUY.unshift({n:['Вы (заявка с сайта)','You (website enquiry)','คุณ (สอบถามจากเว็บไซต์)','您（官网咨询）'],ch:'dr',st:0,o:0,nw:1,t:['Только что: заявка на покупку с сайта, агент уже ответил','Just now: purchase enquiry from the website, the agent has replied','เมื่อสักครู่: สอบถามซื้อจากเว็บไซต์ เอเจนต์ตอบแล้ว','刚刚：官网购房咨询，助手已回复']});
+  body=`<div class="fun">${STG.map((s,i)=>`<div><b>${BUY.filter(b=>b.st===i).length}</b><span>${X(s)}</span></div>`).join('')}</div>
+  <div class="card" style="padding:2px 14px">${BUY.map((b,i)=>`<button class="row" data-b="${i}"><span class="av" style="background:${CH[b.ch].c};width:42px;height:42px;font-size:15px">${X(b.n)[0]}</span><span class="b"><b>${X(b.n)} <span style="display:inline;font-weight:600;font-size:12px;color:var(--accent2)">· ${X(STG[b.st])}</span></b><span>${U[OBJ[b.o].u].id} · ${X(CH[b.ch].n)}</span><span>${X(b.t)}</span></span><span class="chv">${ic(P.chev,18,2.2)}</span></button>`).join('')}</div>`;
+ }
+ $('s-sale').innerHTML=head()+`<h1>${X(TX.tabs[3])}</h1><div class="h1s">${X(['Объекты, объявления и покупатели','Units, listings and buyers','ยูนิต ประกาศ และผู้ซื้อ','房源、挂牌与买家'])}</div>
+ <div class="seg"><button class="${seg==='obj'?'on':''}" data-s="obj">${X(['Объекты','Units','ยูนิต','房源'])}</button><button class="${seg==='buy'?'on':''}" data-s="buy">${X(['Покупатели','Buyers','ผู้ซื้อ','买家'])} · ${BUY.length}</button></div>${body}${demo()}`;
+ document.querySelectorAll('#s-sale [data-s]').forEach(b=>b.onclick=()=>{S.saleSeg=b.dataset.s;renderSale()});
+ document.querySelectorAll('#s-sale [data-o]').forEach(b=>b.onclick=()=>{openObj(+b.dataset.o)});
+ document.querySelectorAll('#s-sale [data-b]').forEach(b=>b.onclick=()=>{const x=BUY[+b.dataset.b];if(x.c){S.chat=x.c;show('chat')}else buyerSheet(x)});
+}
+function buyerSheet(b){
+ sheet(`<h2>${X(b.n)}</h2><div class="s2">${U[OBJ[b.o].u].id} · ${X(U[OBJ[b.o].u].t)}</div>${tagc(b.ch)}
+ <div style="margin-top:8px"><div class="kv"><span>${X(['Этап','Stage','ขั้นตอน','阶段'])}</span><b>${X(STG[b.st])}</b></div>
+ <div class="kv" style="border:0"><span>${X(['Что происходит','Status','สถานะ','进展'])}</span><b style="max-width:62%">${X(b.t)}</b></div></div>
+ <div class="note">${X(['Агент ведёт покупателя сам: отвечает на его языке, отправляет расчёт доходности и напоминает о следующем шаге.','The agent leads the buyer: replies in their language, sends the yield calculation and reminds about the next step.','เอเจนต์ดูแลผู้ซื้อให้เอง: ตอบในภาษาของเขา ส่งตัวเลขผลตอบแทน และเตือนขั้นตอนถัดไป','助手全程跟进买家：用对方语言回复、发送收益测算，并提醒下一步。'])}</div>
+ <button class="btn w" style="margin-top:12px" id="bsc">${X(['Закрыть','Close','ปิด','关闭'])}</button>`);$('bsc').onclick=closeSheet;
+}
+function yieldHtml(){
+ const y=S.y,gross=y.n*365*y.o/100,net=gross*(1-y.c/100);
+ return `<div class="res"><div class="big"><b>${(net/y.p*100).toFixed(1).replace('.',lang==='ru'?',':'.')}%</b><span>${X(['чистая доходность в год','net yield per year','ผลตอบแทนสุทธิต่อปี','年净收益率'])}</span></div><div><b>${B(gross)}</b><span>${X(['доход от аренды в год','rental income per year','รายได้ค่าเช่าต่อปี','年租金收入'])}</span></div><div><b>${B(net)}</b><span>${X(['после расходов','after costs','หลังหักค่าใช้จ่าย','扣除费用后'])}</span></div></div>`;
+}
+function openObj(i){S.obj=i;S.y={p:OBJ[i].price,n:U[OBJ[i].u].price,o:60,c:35};show('obj')}
+function renderObj(){
+ const i=S.obj,o=OBJ[i],u=U[o.u],pub=S.pub[i];
+ const left=o.pl.filter(p=>!p[1]).length;
+ const fld=(k,l,min,max,st,fmt)=>`<div class="fld"><label><span>${l}</span><b id="yv-${k}">${fmt(S.y[k])}</b></label><input type="range" min="${min}" max="${max}" step="${st}" value="${S.y[k]}" data-y="${k}" aria-label="${l}"></div>`;
+ const F={p:B,n:B,o:v=>v+'%',c:v=>v+'%'};
+ $('s-obj').innerHTML=`<button class="back" id="oback">${ic(P.left,20,2.4)}${X(TX.tabs[3])}</button>
+ <div class="chead" style="margin-bottom:8px"><div style="min-width:0"><h2>${u.id} · ${X(u.t)}</h2><p>${X(u.a)} · ${o.area} ${X(['м²','m²','ตร.ม.','㎡'])}</p></div></div>
+ <div class="gal">${o.imgs.map(x=>`<img src="img/${x}" alt="">`).join('')}</div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:24px;font-weight:800;letter-spacing:-.01em">${o.from?X(['от ','from ','เริ่ม ','']):''}${B(o.price)}${o.from&&lang==='zh'?' 起':''}</strong><span class="lsw">${['RU','EN','ไทย','中文'].map(l=>`<button class="on" style="margin:0 1px">${l}</button>`).join('')}</span></div>
+ <div class="note" style="margin-top:6px">${X(['Описание и презентация готовы на 4 языках','Description and brochure ready in 4 languages','รายละเอียดและโบรชัวร์พร้อมใน 4 ภาษา','房源介绍与资料已备好4种语言'])}</div>
+ ${sec(X(['Где размещено','Where it is listed','ลงประกาศที่ไหน','发布渠道']))}
+ <div class="card">${o.pl.map(p=>{const on=p[1]||pub;return `<div class="plat"><span class="sp">${p[0]}<small>${['FazWaz','Hipflat','DDproperty'].includes(p[0])?X(['площадка недвижимости Таиланда','Thailand property portal','เว็บประกาศอสังหาฯ ในไทย','泰国房产平台']):X(['для русскоязычных покупателей','for Russian-speaking buyers','สำหรับผู้ซื้อที่ใช้ภาษารัสเซีย','面向俄语买家'])}</small></span><span class="pst ${on?'y':'n'}">${on?X(['опубликовано','published','เผยแพร่แล้ว','已发布']):X(['готово к публикации','ready to publish','พร้อมเผยแพร่','待发布'])}</span></div>`}).join('')}<div class="plat"><span class="sp">${X(['Ваш сайт','Your website','เว็บไซต์ของคุณ','您的官网'])}<small>${X(['заявка сразу попадает в воронку','enquiries go straight into the funnel','คำถามเข้าสู่ไปป์ไลน์ทันที','咨询直接进入销售漏斗'])}</small></span><span class="pst y">${X(['опубликовано','published','เผยแพร่แล้ว','已发布'])}</span></div></div>
+ ${left&&!pub?`<button class="btn w" style="margin-top:10px" id="opub">${X(['Опубликовать на остальных','Publish on the rest','เผยแพร่บนเว็บที่เหลือ','发布到其余平台'])} (${left})</button>`:''}
+ ${sec(X(['Доходность для покупателя','Yield for the buyer','ผลตอบแทนสำหรับผู้ซื้อ','买家收益测算']))}
+ <div class="card calc">${fld('p',X(['Цена покупки','Purchase price','ราคาซื้อ','购买价格']),1500000,6000000,50000,B)}${fld('n',X(['Цена ночи','Nightly rate','ราคาต่อคืน','每晚房价']),1000,6000,100,B)}${fld('o',X(['Загрузка за год','Yearly occupancy','อัตราเข้าพักต่อปี','全年入住率']),30,95,1,F.o)}${fld('c',X(['Расходы и комиссии','Costs and fees','ค่าใช้จ่ายและค่าคอมมิชชัน','费用与佣金']),10,50,1,F.c)}<div id="yres">${yieldHtml()}</div>
+ <div class="note">${X(['Расчёт считает по вашим цифрам и по фактическим броням юнита. Агент отправляет его покупателю на его языке.','The calculation uses your inputs and the unit\'s actual bookings. The agent sends it to the buyer in their language.','คำนวณจากตัวเลขของคุณและยอดจองจริงของยูนิต เอเจนต์ส่งให้ผู้ซื้อในภาษาของเขา','按您输入的数字和房源的实际订单计算，助手会用买家的语言发送给对方。'])}</div></div>
+ <button class="btn w" style="margin-top:12px" id="osend">${X(['Отправить расчёт покупателю','Send the calculation to a buyer','ส่งตัวเลขให้ผู้ซื้อ','把测算发给买家'])}</button>
+ ${demo()}`;
+ $('oback').onclick=()=>show('sale');
+ const pb=$('opub');if(pb)pb.onclick=()=>{S.pub[i]=true;toast(X(['Объявление опубликовано на всех площадках на 4 языках','Listing published on every portal in 4 languages','เผยแพร่ประกาศบนทุกเว็บใน 4 ภาษาแล้ว','挂牌信息已用4种语言发布到所有平台']));const st=$('s-obj').scrollTop;renderObj();$('s-obj').scrollTop=st};
+ $('osend').onclick=()=>toast(X(['Расчёт отправлен: PDF на языке покупателя, копия в карточке сделки','Calculation sent: a PDF in the buyer\'s language, a copy saved to the deal','ส่งแล้ว: PDF ในภาษาของผู้ซื้อ สำเนาบันทึกในดีล','已发送：按买家语言生成的PDF，副本已存入交易卡片']));
+ document.querySelectorAll('#s-obj [data-y]').forEach(r=>r.oninput=()=>{S.y[r.dataset.y]=+r.value;$('yv-'+r.dataset.y).textContent=F[r.dataset.y](+r.value);$('yres').innerHTML=yieldHtml()});
+}
+
+/* ===== MORE ===== */
+function valHtml(){
+ const v=S.v,rev=v.u*v.n*30*v.o/100,fee=rev*v.s/100*v.c/100,save=fee*v.d/100,pp=v.u*v.n*365/100;
+ return `<div class="res"><div class="big"><b>${B(save*12)}</b><span>${X(['остаётся у вас за год, если эта доля броней перейдёт на сайт','stays with you per year if this share of bookings moves to your website','เงินที่เหลือกับคุณต่อปี หากสัดส่วนนี้ย้ายมาจองผ่านเว็บไซต์','若这部分订单转到官网，每年可为您省下'])}</span></div><div><b>${B(rev)}</b><span>${X(['выручка в месяц','revenue per month','รายได้ต่อเดือน','月营收'])}</span></div><div><b>${B(fee)}</b><span>${X(['комиссии площадок в месяц','channel fees per month','ค่าคอมมิชชันต่อเดือน','每月渠道佣金'])}</span></div><div style="grid-column:1/3"><b>${B(pp)}</b><span>${X(['в год даёт каждый +1 процентный пункт загрузки','per year from each +1 percentage point of occupancy','ต่อปีจากอัตราเข้าพักที่เพิ่มขึ้นทุก 1 จุด','入住率每提高1个百分点，每年增加'])}</span></div></div>`;
+}
+function renderMore(){
+ const m=S.more,tabs=[['site',['Сайт','Website','เว็บไซต์','官网']],['ops',['Операции','Operations','งานประจำ','运营']],['money',['Деньги','Money','การเงิน','财务']],['value',['Выгода','Value','ความคุ้มค่า','价值']]];
+ let body='';
+ if(m==='site'){
+  const u=U[S.siteU],n=3,tot=u.price*n,ota=Math.round(tot*.15);
+  body=`<div class="brw"><div class="bar2"><i></i><i></i><i></i><span class="url">your-domain.com/${lang}</span></div>
+  <div class="sh"><img src="img/sea.jpg" alt=""><div class="sl">${[['ru','RU'],['en','EN'],['th','ไทย'],['zh','中文']].map(([k,l])=>`<button data-lang="${k}" class="${lang===k?'on':''}">${l}</button>`).join('')}</div><div class="ov"><b>${X(['Апартаменты у моря на Пхукете','Seaside apartments in Phuket','อพาร์ตเมนต์ใกล้ทะเลในภูเก็ต','普吉岛海边公寓'])}</b><span>${X(['Бронируйте напрямую у собственника: лучшая цена, без наценки площадок','Book directly with the owner: best rate, no platform mark-up','จองตรงกับเจ้าของ: ราคาดีที่สุด ไม่มีค่าธรรมเนียมแพลตฟอร์ม','直接向业主预订：最优价格，无平台加价'])}</span></div></div>
+  <div class="sb"><select class="sel" id="ssel" aria-label="unit">${U.map((x,i)=>`<option value="${i}" ${i===S.siteU?'selected':''}>${x.id} · ${X(x.t)}</option>`).join('')}</select>
+  <div class="dts"><div><small>${X(['Заезд','Check-in','เช็กอิน','入住'])}</small><b>${dl(17)}</b></div><div><small>${X(['Выезд','Check-out','เช็กเอาต์','退房'])}</small><b>${dl(20)}</b></div></div>
+  <div class="tot2"><span>${n} × ${B(u.price)}</span><b>${B(tot)}</b></div>
+  <div class="cmp">${X([`С прямой брони вы не платите комиссию площадки: при ставке 15% это ${B(ota)} с этой брони.`,`A direct booking carries no channel fee: at a 15% rate that is ${B(ota)} on this booking.`,`การจองตรงไม่มีค่าคอมมิชชัน: ที่อัตรา 15% เท่ากับ ${B(ota)} สำหรับการจองนี้`,`直订无需支付渠道佣金：按15%计算，这一单可省${B(ota)}。`])}</div>
+  <button class="btn w" id="sbook" ${S.siteBooked?'disabled':''}>${S.siteBooked?X(['Бронь создана','Booking created','สร้างการจองแล้ว','订单已创建']):X(['Забронировать напрямую','Book directly','จองตรง','立即直订'])}</button>
+  <button class="btn g w" style="margin-top:8px" id="slead" ${S.lead?'disabled':''}>${S.lead?X(['Заявка в воронке','Enquiry is in the funnel','คำถามอยู่ในไปป์ไลน์แล้ว','咨询已进入漏斗']):X(['Хочу купить апартаменты','I want to buy an apartment','สนใจซื้ออพาร์ตเมนต์','我想购买公寓'])}</button></div></div>
+  <div class="note">${X(['Это превью вашего сайта: 4 языка, фото объектов, свободные даты из общего календаря, оплата и заявки на покупку. Попробуйте обе кнопки.','This is a preview of your website: 4 languages, unit photos, live availability from the shared calendar, payments and purchase enquiries. Try both buttons.','นี่คือตัวอย่างเว็บไซต์ของคุณ: 4 ภาษา รูปยูนิต วันว่างจากปฏิทินกลาง การชำระเงิน และแบบสอบถามซื้อ ลองกดทั้งสองปุ่ม','这是您官网的预览：4种语言、房源照片、来自统一日历的实时房态、在线支付和购房咨询。两个按钮都可以试试。'])}</div>`;
+ } else if(m==='ops'){
+  const tk=[
+   [['Уборка D-312 после выезда, 12:30','Clean D-312 after check-out, 12:30','ทำความสะอาด D-312 หลังเช็กเอาต์ 12:30','D-312 退房后保洁，12:30'],['Уборщица подтвердила, фото после уборки придут сюда','Cleaner confirmed, after-photos will arrive here','แม่บ้านยืนยันแล้ว รูปหลังทำความสะอาดจะส่งมาที่นี่','保洁已确认，完成后照片会发到这里']],
+   [['Уборка D-507 к заезду в 14:00','Clean D-507 before the 14:00 check-in','ทำความสะอาด D-507 ก่อนเช็กอิน 14:00','D-507 在14:00入住前保洁'],['Между выездом и заездом 2 часа','2 hours between check-out and check-in','มีเวลา 2 ชม. ระหว่างเช็กเอาต์กับเช็กอิน','退房到入住间隔2小时']],
+   [['Отправить код замка Анне К., 13:45','Send the door code to Anna K., 13:45','ส่งรหัสประตูให้ Anna K. 13:45','13:45 向 Anna K. 发送门锁密码'],['Агент отправит сам после фото уборки','The agent sends it after the cleaning photos','เอเจนต์ส่งเองหลังได้รับรูปทำความสะอาด','收到保洁照片后助手自动发送']],
+   [['Мастер по кондиционерам в A-305, завтра 10:00','Air-con technician at A-305, tomorrow 10:00','ช่างแอร์เข้า A-305 พรุ่งนี้ 10:00','空调师傅明天10:00到 A-305'],['Гость написал, что капает; согласовано с гостем','The guest reported a leak; time agreed with the guest','แขกแจ้งว่าน้ำหยด นัดเวลากับแขกแล้ว','住客反映滴水，时间已与住客确认']],
+   [['Заменить лампу в D-507','Replace a light bulb in D-507','เปลี่ยนหลอดไฟ D-507','更换 D-507 的灯泡'],['Сделано вчера, фото в карточке юнита','Done yesterday, photo saved to the unit','เสร็จเมื่อวาน รูปบันทึกในยูนิตแล้ว','昨天已完成，照片已存入房源卡片']]
+  ];
+  const mt=[[0,412,2884],[1,356,2492],[2,298,2086],[3,187,1309]];
+  body=`${sec(X(['Задачи на сегодня','Tasks for today','งานวันนี้','今日任务']),`${S.ops.filter(Boolean).length}/${tk.length}`)}
+  <div class="card">${tk.map((t,i)=>`<button class="chk ${S.ops[i]?'on':''}" data-k="${i}"><span class="bx">${S.ops[i]?ic(P.check,14,3.2,'#fff'):''}</span><span class="b"><b>${X(t[0])}</b><span>${X(t[1])}</span></span></button>`).join('')}</div>
+  ${sec(X(['Счётчики электричества','Electricity meters','มิเตอร์ไฟฟ้า','电表']),X(['декабрь','December','ธ.ค.','12月']))}
+  <div class="card" style="overflow:hidden"><table class="tbl"><tr><th>${X(['Юнит','Unit','ยูนิต','房源'])}</th><th>${X(['кВт·ч','kWh','kWh','度'])}</th><th>${X(['К оплате','To pay','ยอดชำระ','应付'])}</th></tr>${mt.map(r=>`<tr><td>${U[r[0]].id}</td><td>${N(r[1])}</td><td>${B(r[2])}</td></tr>`).join('')}</table></div>
+  <div class="note">${X(['Показания присылает уборщица фотографией, агент сам считает сумму и выставляет её гостю при долгой аренде.','The cleaner sends meter photos, the agent calculates the amount and bills long-stay guests.','แม่บ้านส่งรูปมิเตอร์ เอเจนต์คำนวณยอดและเรียกเก็บจากผู้เช่าระยะยาวให้เอง','保洁拍照上传读数，助手自动计算金额并向长租住客收取。'])}</div>`;
+ } else if(m==='money'){
+  const t={rev:0,com:0,cost:0};U.forEach(u=>{t.rev+=u.rev;t.com+=u.com;t.cost+=u.cost});
+  const by=[['bk',28],['ab',22],['dr',24],['ag',12],['tr',9],['ex',5]];
+  body=`<div class="kpi"><div class="k1"><b>${B(t.rev-t.com-t.cost)}</b><span>${X(['чистыми за декабрь','net for December','สุทธิเดือน ธ.ค.','12月净收入'])}</span></div><div class="k1"><b>${B(t.com)}</b><span>${X(['ушло площадкам','paid to channels','จ่ายให้ช่องทาง','支付渠道佣金'])}</span></div></div>
+  ${sec(X(['По каждому объекту','By unit','แยกตามยูนิต','按房源']),X(['декабрь, ฿','December, ฿','ธ.ค., ฿','12月，฿']))}
+  <div class="card" style="overflow:hidden"><table class="tbl"><tr><th>${X(['Юнит','Unit','ยูนิต','房源'])}</th><th>${X(['Доход','Income','รายได้','收入'])}</th><th>${X(['Комиссии','Fees','ค่าคอมฯ','佣金'])}</th><th>${X(['Чистыми','Net','สุทธิ','净额'])}</th></tr>${U.map(u=>`<tr><td>${u.id}<small>${X(['расходы','costs','ค่าใช้จ่าย','费用'])} ${N(u.cost)}</small></td><td>${N(u.rev)}</td><td>−${N(u.com)}</td><td><b>${N(u.rev-u.com-u.cost)}</b></td></tr>`).join('')}<tr class="tot"><td>${X(['Итого','Total','รวม','合计'])}</td><td>${N(t.rev)}</td><td>−${N(t.com)}</td><td>${N(t.rev-t.com-t.cost)}</td></tr></table></div>
+  ${sec(X(['Откуда приходят брони','Where bookings come from','การจองมาจากไหน','订单来源']),X(['доля выручки','share of revenue','สัดส่วนรายได้','营收占比']))}
+  <div class="card" style="padding:13px 14px 4px">${by.map(([k,p])=>`<div class="hb"><div class="l"><div>${X(CH[k].n)}</div><span>${p}% · ${B(t.rev*p/100)}</span></div><div class="tr"><i style="width:${p*3}%;background:${CH[k].c}"></i></div></div>`).join('')}</div>
+  <div class="note">${X(['Расходы: уборка, электричество, обслуживание. Агент собирает их из чеков и сообщений команды.','Costs: cleaning, electricity, maintenance. The agent collects them from receipts and team messages.','ค่าใช้จ่าย: ทำความสะอาด ค่าไฟ ซ่อมบำรุง เอเจนต์รวบรวมจากใบเสร็จและข้อความของทีม','费用：保洁、电费、维护。助手从票据和团队消息中自动汇总。'])}</div>`;
+ } else {
+  const fld=(k,l,min,max,st,fmt)=>`<div class="fld"><label><span>${l}</span><b id="vv-${k}">${fmt(S.v[k])}</b></label><input type="range" min="${min}" max="${max}" step="${st}" value="${S.v[k]}" data-v="${k}" aria-label="${l}"></div>`;
+  const pc=v=>v+'%';
+  body=`<div class="card calc" style="margin-top:4px"><b style="display:block;font-size:16px;font-weight:800;margin-bottom:10px">${X(['Посчитайте на своих цифрах','Run it with your own numbers','ลองคำนวณด้วยตัวเลขของคุณ','用您自己的数字算一算'])}</b>
+  ${fld('u',X(['Юнитов','Units','จำนวนยูนิต','房源数量']),1,30,1,v=>v)}${fld('n',X(['Средняя цена ночи','Average nightly rate','ราคาเฉลี่ยต่อคืน','平均每晚房价']),1000,8000,100,B)}${fld('o',X(['Загрузка','Occupancy','อัตราเข้าพัก','入住率']),20,95,1,pc)}${fld('s',X(['Доля броней через площадки','Share of bookings via channels','สัดส่วนการจองผ่านแพลตฟอร์ม','通过平台预订的比例']),0,100,5,pc)}${fld('c',X(['Комиссия площадок','Channel fee','ค่าคอมมิชชันแพลตฟอร์ม','平台佣金']),10,25,0.5,v=>String(v).replace('.',lang==='ru'?',':'.')+'%')}${fld('d',X(['Из них перевести на свой сайт','Of those, move to your own website','ย้ายมาจองผ่านเว็บไซต์ของคุณ','其中转到自有官网的比例']),0,60,5,pc)}
+  <div id="vres">${valHtml()}</div>
+  <div class="note">${X(['Это арифметика по вашим вводным, а не обещание. Комиссия Airbnb для хозяев 15,5%; ставки остальных площадок зависят от вашего договора.','This is arithmetic on your inputs, not a promise. Airbnb charges hosts 15.5%; other channels depend on your contract.','นี่คือการคำนวณจากตัวเลขของคุณ ไม่ใช่คำสัญญา Airbnb เก็บจากโฮสต์ 15.5% ส่วนช่องทางอื่นขึ้นกับสัญญาของคุณ','以上仅为按您输入所做的计算，并非承诺。Airbnb 向房东收取15.5%，其他渠道以您的合同为准。'])}</div></div>
+  ${sec(X(['Что берёт на себя агент','What the agent takes over','สิ่งที่เอเจนต์ทำแทนคุณ','助手为您接手的工作']))}
+  <div class="card" style="padding:6px 14px">${[
+   ['Отвечает гостям и покупателям круглосуточно на их языке','Answers guests and buyers around the clock in their language','ตอบแขกและผู้ซื้อ 24 ชม. ในภาษาของเขา','全天候用对方语言回复住客和买家'],
+   ['Держит один календарь на все площадки, без двойных броней','Keeps one calendar for every channel, no double bookings','ดูแลปฏิทินเดียวสำหรับทุกช่องทาง ไม่มีการจองซ้อน','用一个日历管理所有渠道，杜绝重复预订'],
+   ['Ставит задачи уборке и мастерам, проверяет фото','Assigns cleaning and repairs, checks the photos','มอบหมายงานแม่บ้านและช่าง ตรวจรูปงาน','给保洁和维修派单并检查照片'],
+   ['Размещает объявления о продаже и ведёт покупателей до договора','Posts sale listings and leads buyers to the contract','ลงประกาศขายและดูแลผู้ซื้อจนถึงสัญญา','发布出售信息并跟进买家直到签约'],
+   ['Каждое утро показывает деньги по каждому объекту','Shows the money for every unit each morning','ทุกเช้าแสดงตัวเลขการเงินของแต่ละยูนิต','每天早上展示每套房源的收支'],
+   ['Всё работает на вашем сервере, данные остаются у вас','Everything runs on your server, the data stays with you','ทุกอย่างทำงานบนเซิร์ฟเวอร์ของคุณ ข้อมูลอยู่กับคุณ','一切运行在您的服务器上，数据归您所有']
+  ].map(x=>`<div class="done"><i>${ic(P.check,12,3,'var(--accent)')}</i><span>${X(x)}</span></div>`).join('')}</div>`;
+ }
+ $('s-more').innerHTML=head()+`<h1>${X(TX.tabs[4])}</h1><div class="seg">${tabs.map(([k,l])=>`<button class="${m===k?'on':''}" data-m="${k}">${X(l)}</button>`).join('')}</div>${body}${demo()}`;
+ document.querySelectorAll('#s-more [data-m]').forEach(b=>b.onclick=()=>{S.more=b.dataset.m;renderMore();$('s-more').scrollTop=0});
+ document.querySelectorAll('#s-more [data-k]').forEach(b=>b.onclick=()=>{const i=+b.dataset.k;S.ops[i]=!S.ops[i];if(S.ops[i])toast(X(['Отмечено. Команда и календарь это уже видят','Checked. The team and the calendar already see it','บันทึกแล้ว ทีมและปฏิทินเห็นแล้ว','已勾选，团队和日历已同步']));const st=$('s-more').scrollTop;renderMore();$('s-more').scrollTop=st});
+ document.querySelectorAll('#s-more [data-v]').forEach(r=>r.oninput=()=>{const k=r.dataset.v;S.v[k]=+r.value;const f=k==='n'?B:k==='u'?(v=>v):k==='c'?(v=>String(v).replace('.',lang==='ru'?',':'.')+'%'):(v=>v+'%');$('vv-'+k).textContent=f(+r.value);$('vres').innerHTML=valHtml()});
+ const ss=$('ssel');if(ss)ss.onchange=()=>{S.siteU=+ss.value;S.siteBooked=false;const st=$('s-more').scrollTop;renderMore();$('s-more').scrollTop=st};
+ const sbk=$('sbook');if(sbk)sbk.onclick=()=>{S.siteBooked=true;const u=S.siteU;if(!BK.find(b=>b.site))BK.push({u,s:17,l:3,ch:'dr',g:['Гость с сайта','Website guest','แขกจากเว็บไซต์','官网住客'],sum:U[u].price*3,site:1});toast(X(['Бронь создана, оплата принята, даты закрыты на всех площадках','Booking created, payment taken, dates blocked on every channel','สร้างการจองและรับชำระแล้ว ปิดวันที่บนทุกช่องทาง','订单已创建并完成支付，所有渠道的日期已关闭']));const st=$('s-more').scrollTop;renderMore();$('s-more').scrollTop=st};
+ const sl=$('slead');if(sl)sl.onclick=()=>{S.lead=true;toast(X(['Заявка попала в «Продажа → Покупатели», агент уже ответил','The enquiry is in Sales → Buyers, the agent has already replied','คำถามเข้าไปที่ ขาย → ผู้ซื้อ แล้ว เอเจนต์ตอบแล้ว','咨询已进入“销售 → 买家”，助手已回复']));const st=$('s-more').scrollTop;renderMore();$('s-more').scrollTop=st;renderTabs()};
+}
+
+/* ===== SHELL ===== */
+function sheet(h){$('sheet').innerHTML=`<div class="gr"></div>${h}`;$('shade').classList.add('on')}
+function closeSheet(){$('shade').classList.remove('on')}
+$('shade').onclick=e=>{if(e.target.id==='shade')closeSheet()};
+const TABS=['today','cal','inbox','sale','more'],PARENT={chat:'inbox',obj:'sale'};
+let cur='today';
+function renderTabs(){
+ const wait=CV.filter(c=>c.st==='w').length;
+ $('tabbar').innerHTML=TABS.map((id,i)=>`<button class="tab ${(PARENT[cur]||cur)===id?'on':''}" data-t="${id}">${ic(P[id],24,1.9)}<span>${X(TX.tabs[i])}</span>${id==='inbox'&&wait?`<u>${wait}</u>`:''}</button>`).join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
+}
+const R={today:renderToday,cal:renderCal,inbox:renderInbox,chat:renderChat,sale:renderSale,obj:renderObj,more:renderMore};
+function show(id){
+ let sub;[id,sub]=id.split(':');if(sub)S.more=sub;
+ cur=id;closeSheet();$('toast').classList.remove('on');
+ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+ R[id]();bind();renderTabs();$('s-'+id).scrollTop=0;
+ if(id==='cal')$('s-cal').querySelector('.cals').scrollLeft=0;
+}
+function bind(){
+ document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=e=>{e.stopPropagation();setLang(b.dataset.lang)});
+ document.querySelectorAll('.screen.on [data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+}
+function renderSide(){
+ $('side').innerHTML=`<div class="k">Pult AI Agent</div><h2>${X(['Сдавайте и продавайте недвижимость из одного окна','Rent out and sell your property from one window','ปล่อยเช่าและขายอสังหาฯ จากหน้าจอเดียว','在一个窗口里出租和出售您的房产'])}</h2>
+ <p>${X(['Демо для владельца апартаментов на Пхукете. Нажимайте на экран телефона: все кнопки рабочие.','A demo for an apartment owner in Phuket. Tap the phone screen: every button works.','เดโมสำหรับเจ้าของอพาร์ตเมนต์ในภูเก็ต ลองแตะหน้าจอโทรศัพท์ ทุกปุ่มใช้งานได้','面向普吉岛公寓业主的演示。请点击手机屏幕：所有按钮均可操作。'])}</p>
+ <ul>${[
+  ['Единый календарь: Booking.com, Airbnb, Agoda, Trip.com, Expedia и сайт','One calendar: Booking.com, Airbnb, Agoda, Trip.com, Expedia and the website','ปฏิทินเดียว: Booking.com, Airbnb, Agoda, Trip.com, Expedia และเว็บไซต์','统一日历：Booking.com、Airbnb、Agoda、Trip.com、Expedia 和官网'],
+  ['Гости и покупатели из WhatsApp, Telegram, LINE и WeChat в одной ленте','Guests and buyers from WhatsApp, Telegram, LINE and WeChat in one feed','แขกและผู้ซื้อจาก WhatsApp, Telegram, LINE และ WeChat ในฟีดเดียว','WhatsApp、Telegram、LINE、微信的住客与买家汇成一个列表'],
+  ['ИИ-агент отвечает на русском, английском, тайском и китайском','The AI agent replies in Russian, English, Thai and Chinese','เอเจนต์ AI ตอบเป็นภาษารัสเซีย อังกฤษ ไทย และจีน','AI助手可用俄语、英语、泰语和中文回复'],
+  ['Продажа: объявления, покупатели, расчёт доходности','Sales: listings, buyers, yield calculation','การขาย: ประกาศ ผู้ซื้อ และการคำนวณผลตอบแทน','销售：挂牌、买家、收益测算'],
+  ['Сайт с прямым бронированием, операции и деньги по каждому объекту','Direct-booking website, operations and money per unit','เว็บไซต์จองตรง งานประจำ และการเงินรายยูนิต','直订官网、日常运营和每套房源的收支']
+ ].map(x=>`<li><i>${ic(P.check,13,3.2,'#fff')}</i><span>${X(x)}</span></li>`).join('')}</ul>
+ <div class="n">${X(TX.demo)}</div>`;
+}
+function setLang(l){lang=l;document.documentElement.lang=l==='zh'?'zh-CN':l;const sc=$('s-'+cur).scrollTop;R[cur]();bind();renderTabs();renderSide();$('s-'+cur).scrollTop=sc}
+document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+renderSide();show('today');
+</script>
+</body>
+</html>
